@@ -1,0 +1,601 @@
+/* A single film and two prints, arranged as different editorial sequences. */
+.ce-edit {
+  --ce-tint: color-mix(in srgb, var(--pc-paper) 48%, var(--paper));
+  --ce-rule: color-mix(in srgb, var(--pc-ink) 25%, transparent);
+  --ce-gap: clamp(2rem, 4vw, 5rem);
+  --ce-radius: clamp(16px, 2vw, 35px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(5rem, 9vw, 10rem);
+}
+.ce-layout {
+  position: relative;
+  margin-inline: auto;
+  width: min(89%, 1460px);
+  display: grid;
+  align-items: center;
+  grid-template-areas: 'q q c c' 'a f f b';
+  grid-template-columns: 29fr 18fr 18fr 29fr;
+  gap: var(--ce-gap) 3%;
+}
+.ce-layout > * {
+  min-width: 0;
+}
+.ce-question {
+  grid-area: q;
+}
+.ce-answer {
+  grid-area: c;
+}
+.ce-movie {
+  grid-area: f;
+  position: relative;
+  z-index: 1;
+}
+.ce-a {
+  grid-area: a;
+}
+.ce-b {
+  grid-area: b;
+}
+.ce-label {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+  font-size: clamp(0.86rem, 1vw, 1.05rem);
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  color: color-mix(in srgb, var(--pc-ink) 65%, var(--ink));
+  margin-bottom: 1.35rem;
+}
+.ce-label i {
+  background: var(--pc-ink);
+  width: 0.66em;
+  height: 0.66em;
+  border-radius: 100%;
+}
+.ce-edit .ce-question h2 {
+  font-size: clamp(2.3rem, 4.45vw, 4.65rem);
+  letter-spacing: -0.065em;
+  line-height: 1.01;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.ce-answer,
+.ce-photo p {
+  margin: 0;
+  font-size: var(--pc-space, 1.18rem);
+  line-height: 1.48;
+  letter-spacing: -0.021em;
+  color: #365359;
+  text-wrap: pretty;
+  font-weight: 460;
+}
+.ce-projector {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, max(250px, 42svh), 480px);
+  aspect-ratio: 9/16;
+}
+.pc-page .ce-edit .ce-projector > .pc-film {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  rotate: none;
+  border-radius: var(--ce-radius);
+  box-shadow: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ce-projector .pc-still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ce-projector .rf-controls {
+  z-index: 1;
+}
+.ce-projector .pc-original:focus-visible {
+  outline-offset: -5px;
+}
+/* This releases Film's existing intersection observer without unmounting it. */
+.ce-edit:has(.ce-viewer[open]) .ce-projector .pc-film {
+  display: none;
+}
+.ce-photo {
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+.ce-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  border-radius: var(--ce-radius);
+  background: var(--ce-tint);
+  overflow: hidden;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+.ce-zoom .rf-still {
+  width: 100%;
+  display: block;
+  aspect-ratio: var(--ce-photo, 4/5);
+  object-fit: cover;
+  transition: scale 0.72s var(--pc-ease, ease-out);
+}
+.ce-zoom .rf-post {
+  width: 100%;
+}
+.ce-viewer.pc-light figure .rf-post img {
+  max-height: none;
+  max-width: none;
+  border-radius: 0;
+}
+.ce-more {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: auto 0.78rem 0.78rem auto;
+  color: var(--ink);
+  background: white;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition:
+    color 0.26s,
+    background 0.26s,
+    rotate 0.36s;
+}
+.ce-more .ico {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+.ce-photo figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.48rem 0.85rem;
+  margin-top: 1.3rem;
+}
+.ce-index {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-ink);
+  font-weight: 720;
+}
+.ce-photo h3 {
+  font-weight: 690;
+  font-size: clamp(1.22rem, 1.68vw, 1.86rem);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.ce-photo p {
+  grid-column: 2;
+  font-size: clamp(1rem, 1.2vw, 1.21rem);
+}
+.ce-edit :is(button, a):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .ce-zoom:hover .rf-still {
+    scale: 1.053;
+  }
+  .ce-zoom:hover .ce-more {
+    rotate: 90deg;
+    background: var(--ink);
+    color: white;
+  }
+}
+
+/* Workshop — a fixed viewing station alongside a measured contact sheet. */
+.ce-edit[data-edit='workshop'] {
+  background:
+    linear-gradient(90deg, var(--ce-tint), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 43px, #1a525008 43px 44px),
+    repeating-linear-gradient(90deg, transparent 0 43px, #1a525008 43px 44px);
+  --ce-radius: 9px;
+}
+[data-edit='workshop'] .ce-layout {
+  grid-template: 'f q' auto 'f c' auto 'f a' auto 'f b' auto / 43fr 52fr;
+  column-gap: 5%;
+  row-gap: calc(0.74 * var(--ce-gap));
+}
+[data-edit='workshop'] .ce-movie {
+  position: sticky;
+  align-self: start;
+  top: max(12svh, calc(var(--head, 65px) + 16px));
+}
+[data-edit='workshop'] .ce-projector {
+  outline: 1px solid var(--ce-rule);
+  outline-offset: 12px;
+}
+[data-edit='workshop'] .ce-photo {
+  display: grid;
+  grid-template-columns: 43% 52%;
+  align-items: center;
+  column-gap: 5%;
+  border-top: 1px solid var(--ce-rule);
+  padding-top: 1.75rem;
+  --ce-photo: 1;
+}
+[data-edit='workshop'] .ce-photo figcaption {
+  margin: 0;
+  display: block;
+}
+[data-edit='workshop'] h3 {
+  margin-block: 0.6rem;
+}
+
+/* Diary — alternate a vertical film with loosely mounted prints. */
+[data-edit='diary'] {
+  background: linear-gradient(140deg, var(--ce-tint), transparent 74%);
+}
+[data-edit='diary'] .ce-layout {
+  grid-template: 'q f' auto 'c f' auto 'a b' auto / 1fr 1fr;
+  gap: 2.6rem 8%;
+}
+[data-edit='diary'] .ce-question {
+  align-self: end;
+}
+[data-edit='diary'] .ce-answer {
+  align-self: start;
+}
+[data-edit='diary'] .ce-photo {
+  width: 82%;
+  justify-self: center;
+}
+[data-edit='diary'] .ce-zoom {
+  box-shadow: 0 15px 28px -10px #22332f20;
+  border: 10px solid white;
+  border-radius: 3px;
+  rotate: -3deg;
+}
+[data-edit='diary'] .ce-b {
+  margin-top: 24%;
+}
+[data-edit='diary'] .ce-b .ce-zoom {
+  rotate: 3deg;
+}
+[data-edit='diary'] .ce-photo figcaption {
+  margin-top: 2rem;
+}
+
+/* Table — the vertical cut in the middle, stills at opposite ends. */
+[data-edit='table'] .ce-layout::before {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: -16%;
+  inset-inline: -18%;
+  border-radius: 54% 46% 0 0;
+  background: radial-gradient(ellipse at 50% 65%, var(--pc-paper), transparent 68%);
+  z-index: -1;
+}
+[data-edit='table'] .ce-a {
+  align-self: start;
+  margin-top: 4%;
+}
+[data-edit='table'] .ce-b {
+  align-self: end;
+  margin-top: 28%;
+}
+[data-edit='table'] .ce-zoom {
+  border-radius: 2.5vw 2.5vw 18% 2.5vw;
+}
+[data-edit='table'] .ce-b .ce-zoom {
+  border-radius: 18% 2.5vw 2.5vw;
+}
+[data-edit='table'] .ce-answer {
+  padding-inline-start: 7%;
+}
+
+/* Spread — a wide headline above two unequal fashion columns. */
+[data-edit='spread'] .ce-layout {
+  grid-template: 'q q q' auto 'a c f' auto 'a b f' auto / 36fr 26fr 32fr;
+}
+[data-edit='spread'] .ce-question {
+  text-align: center;
+  max-width: 75rem;
+  margin-inline: auto;
+}
+[data-edit='spread'] .ce-label {
+  justify-content: center;
+}
+[data-edit='spread'] .ce-question h2 {
+  font-size: clamp(3.1rem, 5.8vw, 6.1rem);
+  font-weight: 520;
+}
+[data-edit='spread'] .ce-answer {
+  font-size: clamp(1.05rem, 1.28vw, 1.44rem);
+}
+[data-edit='spread'] .ce-a {
+  align-self: start;
+}
+[data-edit='spread'] {
+  --ce-radius: 6px;
+  --ce-photo: 2/3;
+}
+[data-edit='spread'] .ce-b {
+  margin-top: -0.8rem;
+}
+
+/* Poster — oversize typographic backdrop, followed by staggered stills. */
+[data-edit='poster'] {
+  background: linear-gradient(180deg, var(--ce-tint), var(--ce-tint) 58%, transparent 58%);
+}
+[data-edit='poster'] .ce-layout {
+  grid-template: 'f q' auto 'f c' auto 'a b' auto / 48fr 45fr;
+  column-gap: 7%;
+}
+[data-edit='poster'] .ce-question {
+  align-self: end;
+}
+[data-edit='poster'] .ce-answer {
+  align-self: start;
+}
+.ce-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  user-select: none;
+  pointer-events: none;
+  text-transform: uppercase;
+  font-size: min(11vw, 10rem);
+  color: var(--pc-ink);
+  opacity: 0.18;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.085em;
+  white-space: nowrap;
+}
+[data-edit='poster'] .ce-movie {
+  clip-path: inset(-3% -5% -3% -20%);
+}
+[data-edit='poster'] .ce-photo {
+  width: 84%;
+}
+[data-edit='poster'] .ce-a {
+  justify-self: end;
+  align-self: start;
+}
+[data-edit='poster'] .ce-b {
+  margin-top: 20%;
+}
+
+/* Window — a pair of architectural arches next to the walkthrough. */
+[data-edit='window'] .ce-layout {
+  grid-template: 'q q f' auto 'c c f' auto 'a b f' auto / 30fr 30fr 34fr;
+}
+[data-edit='window'] .ce-answer {
+  max-width: 36em;
+}
+[data-edit='window'] .ce-movie {
+  align-self: start;
+  position: sticky;
+  top: max(12svh, calc(var(--head, 65px) + 16px));
+}
+[data-edit='window'] .ce-photo {
+  align-self: start;
+}
+[data-edit='window'] .ce-zoom {
+  border-radius: 50vw 50vw 5px 5px;
+  outline: 1px solid var(--ce-rule);
+  outline-offset: 6px;
+}
+
+/* Envíos Flex has copy and a poll. Its actual examples follow in Result. */
+[data-edit='poll'] {
+  background: radial-gradient(circle at 25% 46%, var(--pc-paper), transparent 49%);
+}
+[data-edit='poll'] .ce-layout {
+  grid-template: 'q c' auto / 1.5fr 1fr;
+  gap: var(--ce-gap);
+}
+[data-edit='poll'] .ce-question h2 {
+  font-size: clamp(2.4rem, 5.4vw, 6.1rem);
+}
+[data-edit='poll'] .ce-answer {
+  border-left: 2px solid var(--pc-ink);
+  padding-left: 2rem;
+}
+
+/* Protect wide frames, typographic posts and the IG crops. */
+.pc-page:is([data-brand='estacion'], [data-brand='pitburger'], [data-brand='miguel']) .ce-b,
+.pc-page:is(
+    [data-brand='vidriero'],
+    [data-brand='ecogom'],
+    [data-brand='calafate'],
+    [data-brand='loyola'],
+    [data-brand='logistica']
+  )
+  .ce-a,
+.pc-page[data-brand='ecogom'] .ce-b {
+  --ce-photo: 1.42;
+}
+.pc-page:is(
+    [data-brand='vespucio'],
+    [data-brand='yestravel'],
+    [data-brand='cardios'],
+    [data-brand='laura'],
+    [data-brand='sanjose']
+  )
+  .ce-zoom {
+  --ce-photo: auto;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+  .ce-edit .ce-movie {
+    position: relative;
+    top: auto;
+    align-self: center;
+  }
+}
+@media (max-width: 900px) {
+  .ce-edit {
+    --ce-gap: clamp(2.25rem, 6vw, 4rem);
+    padding-block: 4.5rem;
+  }
+  .ce-edit .ce-layout {
+    width: min(88%, 645px);
+    grid-template: 'q q' auto 'c c' auto 'f f' auto 'a b' auto / 1fr 1fr;
+    column-gap: 5%;
+    row-gap: 2rem;
+  }
+  .ce-edit .ce-question h2 {
+    font-size: clamp(2.08rem, 7.6vw, 3.6rem);
+  }
+  .ce-edit .ce-answer {
+    padding: 0;
+    border: 0;
+  }
+  .ce-edit .ce-projector {
+    width: min(77vw, 42svh, 370px);
+  }
+  .ce-poster {
+    font-size: 22vw;
+  }
+  .ce-edit .ce-photo {
+    margin-top: 0;
+    width: 100%;
+    align-self: start;
+  }
+  .ce-edit .ce-photo figcaption {
+    display: block;
+  }
+  .ce-photo h3 {
+    margin: 0.35rem 0 0.55rem;
+  }
+  .ce-edit[data-edit='poll'] .ce-layout {
+    grid-template: 'q' auto 'c' auto / 1fr;
+  }
+  .ce-edit[data-edit='workshop'] .ce-layout {
+    grid-template: 'q' auto 'f' auto 'c' auto 'a' auto 'b' auto / 1fr;
+  }
+  [data-edit='workshop'] .ce-movie {
+    margin-block: 0.75rem;
+  }
+  [data-edit='spread'] .ce-layout {
+    grid-template-areas: 'q q' 'f f' 'c c' 'a b';
+  }
+  [data-edit='spread'] .ce-b,
+  [data-edit='diary'] .ce-b {
+    margin-top: 22%;
+  }
+  [data-edit='diary'] .ce-zoom {
+    border-width: 5px;
+  }
+  [data-edit='poster'] .ce-movie {
+    clip-path: none;
+  }
+  [data-edit='window'] .ce-zoom {
+    outline-offset: 3px;
+  }
+  .ce-more {
+    width: 36px;
+    inset: auto 0.47rem 0.47rem auto;
+  }
+}
+@media (max-width: 560px) {
+  .ce-edit .ce-layout {
+    grid-template: 'q' auto 'c' auto 'f' auto 'a' auto 'b' auto / minmax(0, 1fr);
+  }
+  .ce-edit[data-edit='spread'] .ce-layout,
+  .ce-edit[data-edit='poster'] .ce-layout {
+    grid-template-areas: 'q' 'f' 'c' 'a' 'b';
+  }
+  .ce-edit[data-edit='poll'] .ce-layout {
+    grid-template-areas: 'q' 'c';
+  }
+  .ce-edit .ce-photo {
+    width: 89%;
+    margin-top: 0;
+  }
+  .ce-edit .ce-b {
+    justify-self: end;
+  }
+  .ce-edit .ce-photo figcaption {
+    display: grid;
+    margin-top: 1.22rem;
+    gap: 0.45rem 0.72rem;
+  }
+  .ce-edit .ce-photo h3 {
+    margin: 0;
+  }
+  [data-edit='table'] .ce-a .ce-zoom {
+    border-radius: 22px 22px 24% 22px;
+  }
+  [data-edit='table'] .ce-b .ce-zoom {
+    border-radius: 24% 22px 22px;
+  }
+  [data-edit='poster'] .ce-b,
+  [data-edit='window'] .ce-a {
+    justify-self: start;
+  }
+  [data-edit='window'] .ce-b {
+    width: 77%;
+  }
+  [data-edit='spread'] .ce-a {
+    width: 100%;
+  }
+  [data-edit='spread'] .ce-b {
+    width: 79%;
+  }
+  [data-edit='workshop'] .ce-photo {
+    width: 100%;
+    display: block;
+  }
+  [data-edit='workshop'] .ce-photo figcaption {
+    margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ce-edit .ce-photo {
+      animation: ce-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    [data-edit='diary'] .ce-a,
+    [data-edit='poster'] .ce-a {
+      --ce-x: -6%;
+    }
+    [data-edit='diary'] .ce-b,
+    [data-edit='poster'] .ce-b {
+      --ce-x: 6%;
+    }
+    [data-edit='workshop'] .ce-photo {
+      --ce-x: 4%;
+    }
+  }
+}
+@keyframes ce-arrive {
+  from {
+    translate: var(--ce-x, 0) 48px;
+    opacity: 0.68;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-edit .ce-zoom .rf-still,
+  .ce-edit .ce-more {
+    transition: none;
+    rotate: none;
+    scale: 1;
+  }
+}

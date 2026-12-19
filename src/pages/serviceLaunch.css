@@ -1,0 +1,821 @@
+/* Launch sequences for the six individual services.
+ * Each 3D canvas lives in a square with its own optical centre. Its hit area is
+ * kept above the illustration but behind the controls, including on tablets. */
+.jl-service {
+  --svl-edge: max(5.8vw, (100vw - 1620px)/2);
+  --svl-soft: 0 0.8em 2.4em -0.7em #18334536, 0 0.12em 0.28em #18334512;
+  --svl-glass: linear-gradient(120deg, #fffffff2, #ffffffd6);
+  --svl-ease: cubic-bezier(0.18, 0.75, 0.24, 1);
+  display: grid;
+  grid-template-areas: 'info art';
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  align-items: center;
+  align-content: center;
+  min-height: min(94svh, 1050px);
+  padding: calc(var(--head) + clamp(24px, 4.4svh, 62px)) var(--svl-edge) clamp(3rem, 7svh, 6.45rem);
+}
+.jl-service .jl-info {
+  grid-area: info;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.jl-service .jl-info h1 {
+  margin: 0.16em 0 0.215em -0.043em;
+  font-size: clamp(4.05rem, min(8.35vw, 14svh), 9.65rem);
+  text-wrap: balance;
+  word-spacing: 0;
+  line-height: 0.94;
+}
+.jl-service .jl-info p {
+  font-size: clamp(1.06rem, 1.48vw, 1.55rem);
+  line-height: 1.36;
+  letter-spacing: -0.033em;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+.jl-service .jl-info .jl-mark {
+  font-size: clamp(0.94rem, 1.19vw, 1.2rem);
+  font-weight: 655;
+  letter-spacing: -0.025em;
+}
+.jl-service .jl-info .jl-cta {
+  margin-top: clamp(1.3rem, 2.15vw, 2rem);
+}
+.jl-service .jl-art {
+  grid-area: art;
+  position: relative;
+  width: min(100%, 86svh);
+  max-width: 850px;
+  justify-self: center;
+  min-width: 0;
+  aspect-ratio: 1.07;
+  isolation: isolate;
+}
+.jl-service .jl-art :is(.jl-question, .jl-answer, .jl-broadcast > span, .jl-search) {
+  border: 1px solid #fff;
+  box-shadow: var(--svl-soft);
+  background: var(--svl-glass);
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+  font-weight: 625;
+  font-size: clamp(0.97rem, 1.46vw, 1.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.17;
+  border-radius: 1.55em;
+  padding: 0.82em 1.2em;
+}
+.jl-service .jl-art :is(.jl-answer, .jl-broadcast > span) .ico {
+  width: 1.3em;
+  height: 1.3em;
+  color: #13715d;
+}
+.jl-service .jl-art :is(.jl-toggle, .jl-question, .jl-answer, .jl-broadcast > span, .jl-search) {
+  white-space: nowrap;
+}
+@keyframes svl-float {
+  0%,
+  100% {
+    transform: translateY(-2.3%) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(2.3%) rotate(1.5deg);
+  }
+}
+@keyframes svl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8%) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes svl-beacon {
+  0% {
+    opacity: 0;
+    scale: 0.42;
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.21;
+  }
+}
+@keyframes svl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.jl-service .jl-info > :not(.jl-cta) {
+  animation: svl-rise 0.78s var(--svl-ease) both;
+}
+.jl-service .jl-info > h1 {
+  animation-delay: 0.05s;
+}
+.jl-service .jl-info > p {
+  animation-delay: 0.12s;
+}
+
+/* Social. The real reel breaks out of a tilted grid of photos. */
+.jl-service.jl-social {
+  --tone: #b5edda;
+  --light: #e6f8ed;
+}
+.jl-service.jl-social .jl-info h1 {
+  font-size: clamp(4.75rem, min(10vw, 17.5svh), 11.7rem);
+  max-width: 3.73em;
+}
+.jl-service.jl-social .jl-pilot {
+  --size: 81%;
+  --x: 33%;
+  --y: 55%;
+}
+.jl-service .jl-feed {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2.3%;
+  width: 77%;
+  aspect-ratio: 1.38;
+  top: 15%;
+  left: 19%;
+  padding: 1.35%;
+  border-radius: 6%/8%;
+  background: #fff9;
+  border: 1px solid #ffffffd9;
+  box-shadow: 0 18px 66px -21px #14464047;
+  rotate: -12deg;
+  animation: svl-float 9s ease-in-out infinite;
+}
+.jl-service .jl-feed > .jl-shot {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14%;
+  opacity: 0.97;
+}
+.jl-service.jl-social .jl-art > .jl-phone {
+  position: absolute;
+  width: 31.5%;
+  left: 62.4%;
+  top: 25%;
+  z-index: 3;
+  rotate: 9deg;
+  animation: svl-float 6.2s -0.7s ease-in-out infinite;
+}
+
+/* Film. The reel runs edge-to-edge, framed like a camera monitor. */
+.jl-service.jl-film,
+.jl-service.jl-google {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'mark' 'heading' 'art' 'body' 'action';
+  padding: calc(var(--head) + 2.9svh) 0 clamp(2.4rem, 6svh, 6rem);
+  justify-items: center;
+  text-align: center;
+  min-height: min(100svh, 1130px);
+}
+.jl-service:is(.jl-film, .jl-google) .jl-info {
+  display: contents;
+}
+.jl-service:is(.jl-film, .jl-google) .jl-mark {
+  grid-area: mark;
+}
+.jl-service:is(.jl-film, .jl-google) .jl-info h1 {
+  grid-area: heading;
+  max-width: 95%;
+  margin: 0.09em auto 0;
+  font-size: min(8.04vw, 13svh, 9.2rem);
+}
+.jl-service:is(.jl-film, .jl-google) .jl-info p {
+  grid-area: body;
+  max-width: min(87%, 37em);
+  text-wrap: balance;
+}
+.jl-service:is(.jl-film, .jl-google) .jl-info .jl-cta {
+  grid-area: action;
+  margin-top: clamp(1rem, 2.3svh, 1.65rem);
+}
+.jl-service.jl-film {
+  --tone: #ffcba9;
+  --light: #fff0da;
+}
+.jl-service.jl-film .jl-art {
+  --svl-field: clamp(285px, 43svh, 490px);
+  height: var(--svl-field);
+  width: 100%;
+  aspect-ratio: auto;
+  max-width: none;
+}
+.jl-service.jl-film .jl-pilot {
+  --size: min(42vw, calc(1.075 * var(--svl-field)));
+  --x: 49%;
+  --y: 50%;
+}
+.jl-service .jl-filmstrip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 100%;
+  gap: clamp(4px, 0.68vw, 0.7rem);
+  position: absolute;
+  top: 21%;
+  left: -5%;
+  width: 110%;
+  height: 58%;
+  background: #fffefa;
+  padding-block: clamp(0.64rem, 2.5svh, 1.75rem);
+  box-shadow: 0 12px 48px -12px #5d3c302d;
+  rotate: -2.9deg;
+}
+.jl-service .jl-filmstrip > :is(.jl-shot, .jl-loop) {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(5px, 0.86vw, 0.875rem);
+  overflow: hidden;
+}
+.jl-service .jl-filmstrip::before,
+.jl-service .jl-filmstrip::after {
+  content: '';
+  position: absolute;
+  inset: 2.1% 0 auto;
+  height: 4.1%;
+  background: repeating-linear-gradient(90deg, #e4baa0bb 0 1.08%, transparent 1.08% 1.9%);
+}
+.jl-service .jl-filmstrip::after {
+  top: auto;
+  bottom: 2.1%;
+}
+.jl-service .jl-lens {
+  position: absolute;
+  inset: 9% auto 9% 50%;
+  width: min(40vw, 52svh);
+  translate: -50% 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.jl-service .jl-lens:before {
+  content: '';
+  position: absolute;
+  inset: 1% -26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffdec4ee 0% 30%, #ffdec4cb 45%, transparent 71%);
+}
+.jl-service .jl-lens span {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border: solid white;
+  border-width: 3px 0 0 3px;
+  border-top-left-radius: 42%;
+  filter: drop-shadow(0 1px 2px #51280926);
+}
+.jl-service .jl-lens span:nth-child(1) {
+  left: 0;
+  top: 0;
+}
+.jl-service .jl-lens span:nth-child(2) {
+  right: 0;
+  top: 0;
+  rotate: 90deg;
+}
+.jl-service .jl-lens span:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  rotate: 180deg;
+}
+.jl-service .jl-lens span:nth-child(4) {
+  left: 0;
+  bottom: 0;
+  rotate: 270deg;
+}
+
+/* Meta. Waves leave the 3D megaphone and meet the posts. */
+.jl-service.jl-meta {
+  --tone: #ffc7bb;
+  --light: #fff0dd;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 43fr);
+  grid-template-areas: 'art info';
+  column-gap: 2%;
+}
+.jl-service.jl-meta .jl-info h1 {
+  font-size: min(8.4vw, 14svh, 9.1rem);
+}
+.jl-service.jl-meta .jl-pilot {
+  --size: 76%;
+  --x: 33%;
+  --y: 50%;
+}
+.jl-service .jl-echo,
+.jl-service .jl-echo:after,
+.jl-service .jl-echo:before {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #ffffffc7;
+}
+.jl-service .jl-echo {
+  width: 82%;
+  top: 47%;
+  left: 54%;
+  translate: -50% -50%;
+}
+.jl-service .jl-echo:after,
+.jl-service .jl-echo:before {
+  content: '';
+  inset: 0;
+  width: 100%;
+  animation: svl-beacon 4s ease-out infinite;
+}
+.jl-service .jl-echo:before {
+  animation-delay: -2s;
+}
+.jl-service .jl-broadcast {
+  position: absolute;
+  inset: 0;
+}
+.jl-service .jl-broadcast .jl-photo {
+  position: absolute;
+  width: 27%;
+}
+.jl-service .jl-broadcast .jl-photo:first-child {
+  left: 62%;
+  top: 8%;
+  rotate: -10deg;
+  animation: svl-float 6s -0.8s ease-in-out infinite;
+}
+.jl-service .jl-broadcast .jl-photo:nth-child(2) {
+  left: 70%;
+  top: 38%;
+  rotate: 13deg;
+  animation: svl-float 7s -4s ease-in-out infinite;
+}
+.jl-service .jl-art .jl-broadcast > span {
+  position: absolute;
+  right: 4%;
+  top: 70%;
+  z-index: 3;
+  border-bottom-right-radius: 0.32em;
+  rotate: 5deg;
+  animation: svl-float 6s -3.4s ease-in-out infinite;
+}
+
+/* Search. The visor sits inside a translucent magnifier. */
+.jl-service.jl-google {
+  --tone: #b7dbfe;
+  --light: #e8f7ff;
+}
+.jl-service.jl-google .jl-info h1 {
+  font-size: min(11.75vw, 14.3svh, 10rem);
+}
+.jl-service.jl-google .jl-art {
+  --svl-field: clamp(320px, 47svh, 530px);
+  height: var(--svl-field);
+  width: min(100%, calc(var(--svl-field) * 1.9));
+  aspect-ratio: auto;
+  margin-bottom: 1em;
+}
+.jl-service.jl-google .jl-pilot {
+  --size: 48%;
+  --x: 49%;
+  --y: 42%;
+}
+.jl-service .jl-glass {
+  position: absolute;
+  height: 78%;
+  aspect-ratio: 1;
+  top: 43%;
+  left: 49%;
+  translate: -50% -50%;
+  border: clamp(0.5rem, 1.15vw, 1.15rem) solid #fff9;
+  border-top-color: #fffe;
+  border-right-color: #d4eefacc;
+  border-radius: 50%;
+  background: linear-gradient(142deg, #fff5, #d5e9f966 38%, #f5fcff88);
+  box-shadow:
+    inset 8px -14px 30px #417ec629,
+    0 0.9rem 2rem #437bac28,
+    1px 1px 3px #488acd44;
+}
+.jl-service .jl-glass:before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 3px solid transparent;
+  border-top-color: white;
+  border-radius: 50%;
+  rotate: -29deg;
+}
+.jl-service .jl-glass span {
+  position: absolute;
+  width: 47%;
+  height: 14%;
+  left: 86%;
+  top: 81%;
+  border-radius: 99em;
+  transform-origin: 0 50%;
+  rotate: 29deg;
+  background: linear-gradient(#496677, #1b3448 85%);
+  box-shadow: 0.35rem 0.7rem 0.85rem #244a741c;
+}
+.jl-service .jl-art .jl-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  translate: -50% 0;
+  background: white;
+  z-index: 5;
+  font-size: clamp(1rem, 1.56vw, 1.66rem);
+  box-shadow: 0 8px 28px -9px #2a638644;
+  padding: 0.88em 1.55em;
+  pointer-events: none;
+}
+.jl-service .jl-search svg {
+  width: 1.16em;
+  flex: none;
+}
+.jl-service .jl-search span:after {
+  content: '';
+  display: inline-block;
+  vertical-align: -0.12em;
+  margin-left: 0.2em;
+  width: 2px;
+  height: 1.05em;
+  background: #5e95c8;
+  animation: svl-caret 1.2s steps(1) 4;
+}
+@keyframes svl-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Design. The browser can change client without disturbing the floating pilot. */
+.jl-service.jl-web {
+  --tone: #c4c8fc;
+  --light: #e9ecff;
+  grid-template-areas: 'art info';
+  grid-template-columns: minmax(0, 55fr) minmax(0, 41fr);
+  column-gap: 4%;
+}
+.jl-service.jl-web .jl-info h1 {
+  font-size: clamp(4rem, min(10.25vw, 16svh), 11.77rem);
+  max-width: 3.5em;
+}
+.jl-service.jl-web .jl-art {
+  perspective: 1350px;
+}
+.jl-service.jl-web .jl-pilot {
+  --size: 66%;
+  --x: 72%;
+  --y: 69%;
+}
+.jl-service .jl-site-wrap {
+  position: absolute;
+  top: 10%;
+  left: 1.5%;
+  width: 91%;
+  rotate: -6deg;
+  animation: svl-rise 0.76s var(--svl-ease) both;
+}
+.jl-service .jl-browser {
+  background: #fffffff5;
+  border: 0.25em solid #fff;
+  border-radius: clamp(0.85rem, 1.9vw, 2.1rem);
+  box-shadow:
+    0 2rem 3.5rem -1.5rem #1f295863,
+    0 0.5rem 0.8rem -0.35rem #1c2b4625;
+  overflow: hidden;
+  animation: svl-float 8s ease-in-out infinite;
+}
+.jl-service .jl-browser > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: clamp(0.79rem, 1.1vw, 1.08rem);
+  letter-spacing: -0.025em;
+  padding: 0.47em 1em 0.66em;
+  font-weight: 625;
+}
+.jl-service .jl-browser > div i {
+  width: 0.67em;
+  height: 0.67em;
+  border-radius: 50%;
+  background: #ff9d63;
+}
+.jl-service .jl-browser > div i:nth-child(2) {
+  background: #f4d599;
+}
+.jl-service .jl-browser > div i:nth-child(3) {
+  background: #a1dfc0;
+  margin-right: 0.55em;
+}
+.jl-service .jl-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.jl-service.jl-web .jl-toggle {
+  position: absolute;
+  top: 82%;
+  left: 2%;
+  z-index: 7;
+  color: var(--ink);
+  background: #fffffff2;
+  font-size: clamp(0.94rem, 1.26vw, 1.2rem);
+  letter-spacing: -0.025em;
+  font-weight: 655;
+  padding: 0.83em 1.1em;
+  min-height: 44px;
+  border-radius: 5em;
+  box-shadow: var(--svl-soft);
+  transition:
+    translate 0.33s,
+    background 0.33s,
+    color 0.33s;
+}
+.jl-service.jl-web .jl-toggle:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: white;
+  translate: 0 -3px;
+}
+
+/* Search & generative search. Send a query through the radar and receive an itinerary. */
+.jl-service.jl-seo {
+  --tone: #c7eced;
+  --light: #f0fcf2;
+}
+.jl-service.jl-seo .jl-info h1 {
+  font-size: min(7.7vw, 12.5svh, 8.9rem);
+}
+.jl-service.jl-seo .jl-pilot {
+  --size: 76%;
+  --x: 39%;
+  --y: 51%;
+}
+.jl-service .jl-radar {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: 84%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0% 13.59%,
+      #ffffffbe 13.6% 13.9%,
+      transparent 14% 14.2%
+    ),
+    conic-gradient(transparent 0 270deg, #fff8 359deg, #ffff);
+  animation: svl-turn 20s linear infinite;
+}
+.jl-service .jl-radar span {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -0.1em -0.15em 0.4em #44290726;
+}
+.jl-service .jl-radar span:nth-child(1) {
+  width: 4%;
+  top: 10%;
+  left: 20%;
+  background: radial-gradient(at 35% 26%, #fff, #ffb06a 49%, #f47231);
+}
+.jl-service .jl-radar span:nth-child(2) {
+  width: 2%;
+  top: 64%;
+  left: 86%;
+  background: white;
+}
+.jl-service .jl-radar span:nth-child(3) {
+  width: 2.5%;
+  top: 74%;
+  left: 18%;
+  background: #8dd9ff;
+}
+.jl-service .jl-radar span:nth-child(4) {
+  width: 3%;
+  top: 22%;
+  left: 78%;
+  background: white;
+}
+.jl-service.jl-seo .jl-art .jl-question {
+  position: absolute;
+  top: 10%;
+  left: 17%;
+  border-bottom-left-radius: 0.24em;
+  rotate: -4deg;
+  animation: svl-float 6.7s ease-in-out infinite;
+}
+.jl-service.jl-seo .jl-art .jl-photo {
+  width: 29%;
+  position: absolute;
+  top: 35%;
+  right: 1%;
+  rotate: 14deg;
+  animation: svl-float 6s -4s ease-in-out infinite;
+}
+.jl-service.jl-seo .jl-art .jl-answer {
+  position: absolute;
+  bottom: 18%;
+  right: 4%;
+  rotate: 6deg;
+  animation: svl-float 7s -2s ease-in-out infinite;
+}
+
+/* The handset sequence reads label, title, scene, copy, action.
+ * A short landscape display keeps each sequence in normal document flow. */
+@media (min-width: 761px) and (max-width: 1020px) {
+  .jl-service {
+    --svl-edge: 4.7vw;
+    min-height: clamp(575px, 79svh, 800px);
+  }
+  .jl-service:is(.jl-google, .jl-film) {
+    min-height: min(94svh, 900px);
+  }
+  .jl-service .jl-info p {
+    font-size: clamp(1rem, 1.86vw, 1.15rem);
+  }
+  .jl-service.jl-film .jl-art {
+    --svl-field: clamp(275px, 42svh, 388px);
+  }
+  .jl-service.jl-film .jl-pilot {
+    --size: min(49vw, calc(1.06 * var(--svl-field)));
+  }
+  .jl-service .jl-lens {
+    width: min(45vw, 48svh);
+  }
+  .jl-service.jl-google .jl-art {
+    --svl-field: clamp(300px, 46svh, 410px);
+  }
+  .jl-service.jl-seo .jl-art .jl-question {
+    left: 10%;
+  }
+  .jl-service.jl-web .jl-toggle {
+    font-size: 0.91rem;
+    padding-inline: 0.92em;
+    left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .jl-service,
+  .jl-service:is(.jl-web, .jl-film, .jl-meta, .jl-social, .jl-google, .jl-seo) {
+    grid-template-areas: 'mark' 'heading' 'art' 'body' 'action';
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    min-height: min(96svh, 910px);
+    padding: calc(var(--head) + 1.4rem) 0 3.2rem;
+    gap: 0;
+  }
+  .jl-service .jl-info {
+    display: contents;
+  }
+  .jl-service .jl-info .jl-mark {
+    grid-area: mark;
+    font-size: 1rem;
+  }
+  .jl-service .jl-info h1,
+  .jl-service:is(.jl-web, .jl-social, .jl-seo, .jl-film, .jl-google, .jl-meta) .jl-info h1 {
+    grid-area: heading;
+    max-width: 94%;
+    font-size: clamp(3.2rem, 16.3vw, 5rem);
+    margin: 0.18em auto 0;
+    line-height: 0.96;
+  }
+  .jl-service.jl-social .jl-info h1 {
+    font-size: min(13.3vw, 5rem);
+  }
+  .jl-service.jl-film .jl-info h1 {
+    font-size: min(13.7vw, 4.7rem);
+    max-width: 8.05em;
+  }
+  .jl-service.jl-web .jl-info h1 {
+    font-size: min(15.7vw, 5rem);
+  }
+  .jl-service .jl-info p,
+  .jl-service:is(.jl-film, .jl-google) .jl-info p {
+    grid-area: body;
+    max-width: min(88%, 31em);
+    font-size: clamp(1rem, 3.7vw, 1.18rem);
+    line-height: 1.36;
+    text-wrap: pretty;
+    margin-bottom: 0;
+  }
+  .jl-service .jl-info .jl-cta,
+  .jl-service:is(.jl-film, .jl-google) .jl-info .jl-cta {
+    grid-area: action;
+    margin-top: 1.3rem;
+  }
+  .jl-service .jl-art {
+    width: min(95%, 49svh, 480px);
+    min-width: min(90%, 310px);
+    margin: 0 auto 0.45rem;
+  }
+  .jl-service .jl-art :is(.jl-broadcast > span, .jl-answer, .jl-question) {
+    font-size: clamp(0.88rem, 3.7vw, 1.08rem);
+    padding: 0.7em 1em;
+  }
+  .jl-service.jl-film .jl-art {
+    --svl-field: clamp(242px, 36svh, 355px);
+    height: var(--svl-field);
+    width: 100%;
+    max-width: none;
+  }
+  .jl-service.jl-film .jl-pilot {
+    --size: min(85vw, calc(1.08 * var(--svl-field)));
+  }
+  .jl-service .jl-filmstrip {
+    width: 164%;
+    left: -32%;
+    rotate: -6deg;
+    height: 56%;
+    top: 22%;
+    padding-block: 0.75rem;
+    gap: 0.42rem;
+  }
+  .jl-service .jl-lens {
+    width: min(80vw, 37svh);
+  }
+  .jl-service.jl-google .jl-art {
+    --svl-field: clamp(273px, 39svh, 360px);
+    width: min(100%, 582px);
+    height: var(--svl-field);
+    margin: 0.72em auto 1.55em;
+  }
+  .jl-service.jl-google .jl-pilot {
+    --size: min(78vw, calc(0.9 * var(--svl-field)));
+  }
+  .jl-service .jl-glass {
+    height: min(68vw, calc(0.75 * var(--svl-field)));
+  }
+  .jl-service .jl-glass span {
+    width: 38%;
+    rotate: 34deg;
+  }
+  .jl-service .jl-art .jl-search {
+    font-size: clamp(0.9rem, 4vw, 1.08rem);
+    padding: 0.86em 1em;
+    max-width: 96%;
+    gap: 0.55em;
+  }
+  .jl-service.jl-web .jl-art {
+    margin-bottom: 1.4rem;
+  }
+  .jl-service.jl-web .jl-toggle {
+    font-size: 0.9rem;
+    left: 0;
+    top: 81%;
+    padding-inline: 0.88em;
+  }
+  .jl-service.jl-seo .jl-art .jl-question {
+    top: 8%;
+    left: 8%;
+  }
+  .jl-service.jl-seo .jl-art .jl-answer {
+    bottom: 16%;
+  }
+}
+@media (max-width: 355px) {
+  .jl-service.jl-web .jl-toggle {
+    font-size: 0.875rem;
+    gap: 0.3em;
+  }
+  .jl-service.jl-web .jl-toggle svg {
+    display: none;
+  }
+  .jl-service .jl-search svg {
+    display: none;
+  }
+  .jl-service.jl-seo .jl-art .jl-question {
+    left: 4%;
+  }
+  .jl-service .jl-art :is(.jl-broadcast > span, .jl-answer, .jl-question) {
+    padding-inline: 0.79em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jl-service *,
+  .jl-service *::before,
+  .jl-service *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

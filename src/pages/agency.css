@@ -1,0 +1,474 @@
+.ag-road,
+.ag-pair,
+.ag-cosmos {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  --shadow: 0 1.8svh 4svh #152e3526;
+}
+.sp-main :is(.ag-road, .ag-cosmos, .ag-pair) :is(h2, h3) {
+  font-size: clamp(44px, min(6.2vw, 11svh), 124px);
+  line-height: 0.94;
+  letter-spacing: -0.072em;
+  font-weight: 820;
+  text-wrap: balance;
+}
+.sp-main :is(.ag-road, .ag-cosmos) p {
+  font-size: clamp(17px, 1.5vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.36;
+  margin: 2.5svh 0;
+  max-width: 37ch;
+}
+.ag-road a,
+.ag-final a,
+.ag-exit {
+  border-bottom: 1px solid;
+  padding: 0.35em 0;
+  display: inline-block;
+  font-size: clamp(16px, 1.225vw, 21px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+:is(.ag-road, .ag-final, .ag-pair) a:hover {
+  color: var(--green);
+}
+.studio[data-studio='services'] {
+  --length: 332svh;
+  background: #fcf8ed;
+}
+.ag-road {
+  background: linear-gradient(160deg, #fff1d6, #fcf6ed 43%, #d5f0ee);
+  height: 285%;
+  translate: 0 calc(-64.912% * var(--flight));
+}
+.ag-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ag-path path {
+  stroke: #e3d6bd;
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 5 8;
+  vector-effect: non-scaling-stroke;
+}
+.ag-path path + path {
+  stroke: #fc9258;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--flight));
+  stroke-linecap: round;
+  vector-effect: none;
+}
+.ag-road section {
+  position: relative;
+  width: 100%;
+  height: 33.333%;
+  display: flex;
+  align-items: center;
+  padding: 9svh 8% 0;
+  justify-content: space-between;
+}
+.ag-road section:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+.ag-words {
+  width: 40%;
+  z-index: 1;
+}
+.ag-words > b {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(16px, 1.25vw, 22px);
+  margin-bottom: 1em;
+}
+.ag-plate {
+  position: relative;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1vw #fff6,
+    0 0 0 0.7vw #faf8eb,
+    var(--shadow);
+  border: min(1.8vw, 2.3svh) solid white;
+  width: min(31vw, 48svh);
+  aspect-ratio: 1;
+  rotate: calc(-17deg + 27deg * var(--flight));
+}
+.ag-plate .jl-shot {
+  border-radius: 50%;
+}
+.ag-plate > b {
+  position: absolute;
+  bottom: -6%;
+  right: 2%;
+  display: inline-flex;
+  background: #fff;
+  padding: 0.63em 1.04em;
+  box-shadow: var(--shadow);
+  border-radius: 100px;
+  font-size: clamp(15px, 1.55vw, 24px);
+  font-weight: 675;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.ag-road section:nth-of-type(even) .ag-plate {
+  border-radius: 5svh;
+  rotate: calc(20deg - 28deg * var(--flight));
+}
+.ag-road section:nth-of-type(even) .jl-shot {
+  border-radius: 3.5svh;
+}
+.ag-road .studio-dock {
+  left: calc(60% - var(--lift) * 20%);
+  top: calc(20.5% + 65% * var(--flight) - 3% * var(--cross));
+  width: min(30vw, 42svh);
+}
+.studio[data-studio='about'] {
+  --length: 234svh;
+}
+.ag-cosmos {
+  background: radial-gradient(ellipse at center, #fffef6, #d9eaff 68%, #c5dcf5);
+  --expand: clamp(0, (var(--flight) - 0.12) * 1.65, 1);
+}
+.ag-num,
+.ag-rim,
+.ag-brands {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.ag-num {
+  font-size: 31vw;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.105em;
+  padding-right: 0.1em;
+  color: #153138;
+  transform: scale(calc(1 + 5 * var(--expand)));
+  opacity: calc(1 - var(--expand) * 1.6);
+}
+.ag-brands {
+  top: 54%;
+  width: min(75vw, 132svh);
+  height: min(53vw, 65svh);
+  rotate: calc(-107deg * (1 - var(--expand)));
+  opacity: clamp(0, (var(--flight) - 0.33) * 6, 1);
+}
+.ag-rim {
+  width: 80%;
+  height: 60%;
+  rotate: calc(-14deg + 22deg * var(--flight));
+  border-radius: 100%;
+  border: 1.5px solid #fff;
+  z-index: -1;
+}
+.ag-rim i {
+  position: absolute;
+  inset: -21%;
+  border: 1px solid #fff;
+  border-radius: 100%;
+}
+.ag-rim i + i {
+  inset: 12%;
+  border-style: dashed;
+  border-color: #7397b044;
+}
+.ag-brands > a {
+  --angle: calc(var(--j) * 45deg);
+  --r: calc(129% - 79% * var(--expand));
+  width: min(9.8vw, 14svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  left: calc(50% + var(--r) * cos(var(--angle)));
+  top: calc(50% + var(--r) * sin(var(--angle)));
+  background: white;
+  border: 0.35vw solid white;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  translate: -50% -50%;
+  rotate: calc(107deg * (1 - var(--expand)));
+  transition: scale 0.24s var(--ease);
+  pointer-events: auto;
+}
+.ag-brands > a:is(:focus-visible, :hover) {
+  scale: 1.08;
+  outline: 2px solid #ea7736;
+  outline-offset: 3px;
+}
+.ag-cosmos h2 {
+  pointer-events: none;
+}
+.studio[data-step='0'] .ag-brands {
+  visibility: hidden;
+}
+.studio[data-step='0'] .ag-brands > a {
+  pointer-events: none;
+}
+.ag-brands img {
+  position: absolute;
+  max-width: none;
+}
+.ag-cosmos h2 {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  opacity: calc(1 - var(--expand) * 2);
+}
+.sp-main .ag-cosmos h2 {
+  font-size: min(5vw, 8svh);
+}
+.ag-cosmos .studio-dock {
+  width: min(calc(45vw - 15vw * var(--expand)), calc(65svh - 29svh * var(--expand)));
+  left: calc(73% - 41% * var(--expand));
+  top: calc(52% - 15% * var(--cross) - 6% * var(--expand));
+}
+.ag-final {
+  position: absolute;
+  top: 51%;
+  left: 57%;
+  width: min(33vw, 52svh);
+  translate: -50% -50%;
+  opacity: var(--land);
+  text-align: center;
+  pointer-events: none;
+  transform: scale(calc(0.78 + 0.22 * var(--land)));
+}
+.studio[data-step='2'] .ag-final {
+  pointer-events: auto;
+}
+.sp-main .ag-final h3 {
+  font-size: clamp(35px, min(4.5vw, 7svh), 86px);
+}
+.sp-main .ag-final p {
+  margin-inline: auto;
+  max-width: 32ch;
+  font-size: clamp(16px, min(1.5vw, 2.6svh), 23px);
+}
+.studio[data-studio='work'] {
+  --length: 198svh;
+}
+.ag-pair {
+  --split: calc(67% - 34% * var(--flight));
+}
+.ag-split {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--split) auto;
+}
+.ag-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2svh;
+  padding-top: 13svh;
+  background: linear-gradient(145deg, #f3bbc6, #fff4e9);
+}
+.ag-half + .ag-half {
+  background: linear-gradient(45deg, #fbe2b8, #ffc477);
+}
+.ag-half a {
+  font-size: clamp(21px, 2.4vw, 53px);
+  font-weight: 775;
+  letter-spacing: -0.054em;
+}
+.ag-half b {
+  font-weight: 600;
+  font-size: clamp(15px, 1.3vw, 23px);
+}
+.ag-half > div {
+  width: min(64%, 44svh);
+  aspect-ratio: 1;
+  border: 5px solid white;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  rotate: calc(-23deg * var(--flight));
+  box-shadow: var(--shadow);
+}
+.ag-half + .ag-half > div {
+  rotate: calc(-20deg + 20deg * var(--flight));
+  border-radius: 22% 44%;
+}
+.ag-pair .studio-dock {
+  top: calc(56% + 7% * var(--lift));
+  left: var(--split);
+  width: min(33vw, 51svh);
+}
+.sp-main .ag-pair h2 {
+  position: absolute;
+  top: calc(var(--head) + 4svh);
+  text-align: center;
+  width: 100%;
+  font-size: min(5.3vw, 7.6svh);
+}
+.ag-exit {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .sp-main .ag-words h2 {
+    font-size: min(9.1vw, 5.5svh);
+  }
+  .ag-road section,
+  .ag-road section:nth-of-type(even) {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 5.2svh;
+  }
+  .ag-road .studio-dock {
+    --along: abs(sin(calc(360deg * var(--flight))));
+    --edge: clamp(0, (var(--along) - 0.15) * 2, 1);
+    left: calc(27% + 46% * var(--lift) + (59% - 46% * var(--lift)) * var(--edge));
+    top: calc(11.2% + 65% * var(--flight));
+    width: min(calc(58vw - 23vw * var(--edge)), calc(33svh - 13svh * var(--edge)));
+  }
+  .ag-path {
+    height: 96%;
+    opacity: 0.3;
+    top: -7%;
+  }
+  .ag-words {
+    width: 78%;
+    align-self: flex-start;
+    max-width: 520px;
+  }
+  .ag-words > b {
+    margin-bottom: 1.2svh;
+  }
+  .ag-plate {
+    width: min(55vw, 30svh);
+    translate: 19% 0;
+    border-width: 7px;
+  }
+  .ag-road section:nth-of-type(even) .ag-plate {
+    translate: -21% 0;
+  }
+  .sp-main .ag-road p {
+    margin: 1.5svh 0;
+    font-size: clamp(16px, 2.1svh, 22px);
+  }
+
+  .ag-cosmos .studio-dock {
+    width: min(calc(72vw - 26vw * var(--expand)), 26svh);
+    left: calc(58% - 7% * var(--cross) - 8% * var(--expand));
+    top: calc(40% - 3% * var(--cross) - 5% * var(--expand));
+  }
+  .ag-num {
+    top: 53%;
+    font-size: 39vw;
+  }
+  .ag-rim {
+    height: 51%;
+    width: 121%;
+  }
+  .ag-brands {
+    height: 70svh;
+    width: 94%;
+    top: 53%;
+    rotate: 0deg;
+    --settled: clamp(0, (var(--flight) - 0.22) * 2.4, 1);
+  }
+  .ag-brands > a {
+    width: min(19.5vw, 11.8svh);
+    --sx: calc(50% + var(--r) * cos(var(--angle)));
+    --sy: calc(50% + var(--r) * sin(var(--angle)));
+    --dest-x: calc(12.5% + var(--column) * 25%);
+    --dest-y: calc((var(--row) * 100%) + (1 - 2 * var(--row)) * (3.5% - 4% * var(--outer)));
+    left: calc(var(--sx) * (1 - var(--settled)) + var(--dest-x) * var(--settled));
+    top: calc(var(--sy) * (1 - var(--settled)) + var(--dest-y) * var(--settled));
+    rotate: calc((1 - var(--settled)) * 60deg);
+  }
+  .ag-final {
+    left: 50%;
+    top: 61%;
+    width: 86%;
+  }
+  .sp-main .ag-final h3 {
+    font-size: min(10vw, 4.6svh);
+  }
+  .sp-main .ag-final p {
+    font-size: clamp(14px, 2svh, 19px);
+    margin-block: 1.4svh;
+    line-height: 1.3;
+  }
+  .sp-main .ag-cosmos h2 {
+    font-size: 8vw;
+    bottom: 23%;
+    max-width: 86%;
+    left: 7%;
+  }
+  .ag-pair {
+    --split: calc(60% - 20% * var(--flight));
+  }
+  .sp-main .ag-pair h2 {
+    font-size: 10vw;
+    left: 4%;
+    width: 92%;
+  }
+  .ag-half {
+    padding: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+  .ag-half + .ag-half {
+    clip-path: polygon(calc(var(--split) + 18%) 0, 100% 0, 100% 100%, calc(var(--split) - 18%) 100%);
+  }
+  .ag-half > div {
+    width: min(43vw, 27svh);
+    position: absolute;
+    top: 36%;
+    left: 4%;
+  }
+  .ag-half + .ag-half > div {
+    top: auto;
+    bottom: 20%;
+    left: auto;
+    right: 3%;
+  }
+  .ag-half a,
+  .ag-half b {
+    position: absolute;
+    left: 6%;
+    top: 31.5%;
+    font-size: 5vw;
+  }
+  .ag-half b {
+    top: calc(36% + min(43vw, 27svh) + 1vh);
+    font-size: 15px;
+  }
+  .ag-half + .ag-half a {
+    top: auto;
+    bottom: calc(20% + min(43vw, 27svh) + 1vh);
+    left: auto;
+    right: 6%;
+  }
+  .ag-half + .ag-half b {
+    top: auto;
+    bottom: 15.6%;
+    left: auto;
+    right: 6%;
+  }
+  .ag-pair .studio-dock {
+    width: 50vw;
+    top: calc(39% + 37% * var(--flight));
+    left: calc(70% - 46% * var(--flight));
+  }
+  .ag-exit {
+    bottom: 5%;
+  }
+}

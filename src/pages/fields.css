@@ -1,0 +1,893 @@
+.field {
+  overflow-x: clip;
+  --tint: #c7f3e4;
+  --shade: #82cdb8;
+  --tone: #0d6853;
+}
+.field-sanMiguel {
+  --tint: #dbeaff;
+  --shade: #91bfe3;
+  --tone: #245b85;
+}
+.field-gastro {
+  --tint: #ffe2cb;
+  --shade: #ffae78;
+  --tone: #8a482c;
+}
+.field-mexico {
+  --tint: #e6e3ff;
+  --shade: #b7b3eb;
+  --tone: #534d8f;
+}
+.field .studio {
+  --length: 285svh;
+}
+.field-flight {
+  height: 100%;
+  width: 100%;
+  max-width: 1920px;
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+  --scene: min(51vw, 76svh, 930px);
+  --sx: 73%;
+  --sy: 52%;
+}
+.fd-world {
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--paper), transparent 24%),
+    radial-gradient(circle at calc(50% + min(24vw, 461px)) 49%, var(--tint), transparent min(60vw, 1030px));
+}
+.field-visuals,
+.field .studio-dock {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  width: var(--scene);
+}
+.field-visuals {
+  pointer-events: none;
+}
+.field .studio-dock {
+  width: calc(var(--scene) * 0.86);
+  margin-left: calc(var(--scene) * (-0.022 + 0.044 * var(--cross)));
+  margin-top: calc(var(--scene) * (-0.05 * var(--lift)));
+}
+.fd-globe,
+.fd-track,
+.fd-snap,
+.fd-stars,
+.fd-trail {
+  position: absolute;
+  display: block;
+}
+.fd-globe {
+  inset: 10%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffffae, var(--tint) 43%, var(--shade) 155%);
+  box-shadow:
+    inset 0 1px 1px white,
+    0 25px 100px -35px var(--shade);
+  transform: scale(calc(1 - 0.12 * var(--lift)));
+}
+.fd-track {
+  inset: 4%;
+  border: 1px solid color-mix(in srgb, var(--tone) 21%, transparent);
+  border-radius: 50%;
+  transform: rotate(calc(18deg + 201deg * var(--flight)));
+}
+.fd-track b {
+  position: absolute;
+  width: 2.4%;
+  aspect-ratio: 1;
+  top: -1.2%;
+  left: 49%;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 1px 3px #ffeddb,
+    0 5px 10px #b75d231c;
+}
+.fd-track b + b {
+  top: 84.1%;
+  left: 84.1%;
+  width: 1.6%;
+  background: var(--tone);
+  box-shadow: none;
+}
+.fd-track.fd-tilt {
+  inset: 24% -7%;
+  transform: rotate(calc(-30deg + 26deg * var(--cross)));
+  border-color: #fff;
+}
+.fd-stars,
+.fd-trail {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--tone);
+  color: var(--tone);
+  transform: translateY(calc(var(--lift) * 4%));
+}
+.fd-trail {
+  opacity: 0.74;
+}
+.fd-snap {
+  --r: 12deg;
+  top: 5%;
+  right: 7%;
+  width: 22%;
+  aspect-ratio: 4/5;
+  border: clamp(4px, 0.55vw, 10px) solid white;
+  background: #fff;
+  border-radius: 14%;
+  overflow: hidden;
+  transform: rotate(calc(var(--r) + 13deg * var(--cross))) translateY(calc(-15% * var(--lift)));
+  box-shadow:
+    0 15px 32px -12px #193f4936,
+    0 3px 6px #193f4915;
+  transition:
+    opacity 0.55s,
+    scale 0.6s var(--ease);
+}
+.fd-snap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fd-snap-1 {
+  --r: -12deg;
+  right: auto;
+  left: -2%;
+  top: 56%;
+  width: 20%;
+}
+.fd-snap-2 {
+  right: 3%;
+  top: 68%;
+  width: 24%;
+  --r: 9deg;
+  aspect-ratio: 1.28;
+}
+.field-pilar .fd-globe:after {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px dashed #fff;
+}
+.field-pilar .fd-snap-0 {
+  top: 6%;
+  right: 5%;
+  width: 20%;
+}
+.field-pilar .fd-snap-1 {
+  left: -1%;
+  top: 66%;
+  opacity: 0;
+}
+.field-pilar [data-step='1'] .fd-snap-1 {
+  opacity: 1;
+}
+.field-pilar .fd-snap-2 {
+  width: 25%;
+  right: 6%;
+  top: 72%;
+  --r: -9deg;
+}
+.field-sanMiguel .fd-globe {
+  overflow: hidden;
+  transform: rotate(calc(-15deg + var(--flight) * 20deg));
+}
+.field-sanMiguel .fd-globe:before,
+.field-mexico .fd-globe:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      ellipse 23% 50% at center,
+      transparent 0 23%,
+      #ffffff91 23.15% 23.47%,
+      transparent 23.6% 30%
+    ),
+    repeating-linear-gradient(0deg, transparent 0 12%, #ffffffa6 12.1% 12.35%, transparent 12.45% 13%);
+}
+.field-sanMiguel .fd-snap {
+  border-radius: 50% 50% 50% 9%;
+  aspect-ratio: 1;
+  --r: -45deg;
+}
+.field-sanMiguel .fd-snap img {
+  rotate: 45deg;
+  scale: 1.26;
+}
+.field-sanMiguel .fd-snap-1 {
+  top: 65%;
+  left: 0;
+}
+.field-sanMiguel .fd-snap-2 {
+  display: none;
+}
+.field-sanMiguel .studio-dock {
+  margin-left: calc(var(--scene) * 0.089 * var(--cross));
+  margin-top: calc(var(--scene) * (0.035 - 0.09 * var(--flight)));
+}
+.field-gastro .fd-globe {
+  background: radial-gradient(circle, #ffe2c9 0 48%, #efbc9375 51%, #ffeddc 53%, #fff3e7 55%, #ffe0c4 75%);
+  box-shadow:
+    inset 0 3px 3px white,
+    0 17px 60px -29px #b17755;
+}
+.field-gastro .fd-snap {
+  width: 23%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border-width: clamp(6px, 0.78vw, 15px);
+  scale: 0.78;
+}
+.field-gastro .fd-snap-1 {
+  top: 56%;
+  left: 0;
+}
+.field-gastro .fd-snap-2 {
+  top: 68%;
+  right: 5%;
+}
+.field-gastro [data-step='0'] .fd-snap-0,
+.field-gastro [data-step='1'] .fd-snap-1,
+.field-gastro [data-step='2'] .fd-snap-2 {
+  scale: 1.14;
+}
+.field-mexico .fd-snap {
+  width: 32%;
+  border-radius: 10%;
+  aspect-ratio: 1.68;
+}
+.field-mexico .fd-snap-1 {
+  top: 71%;
+  left: 4%;
+}
+.field-mexico .fd-snap-2 {
+  display: none;
+}
+.field-mexico .fd-globe {
+  transform: rotate(calc(-20deg + 40deg * var(--flight)));
+}
+.field-words {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 43%;
+  left: 6%;
+  display: grid;
+  z-index: 7;
+}
+.field-copy {
+  grid-area: 1/1;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition:
+    opacity 0.28s,
+    visibility 0s 0.28s,
+    transform 0.45s var(--ease);
+  pointer-events: none;
+}
+.field-copy[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.13s;
+  pointer-events: auto;
+}
+.fd-locator,
+.fd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--tone);
+  font-weight: 680;
+  font-size: clamp(0.96rem, 1.15vw, 1.35rem);
+  margin-bottom: 1.35rem;
+}
+.fd-locator svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+.field .field-copy :is(h1, h2) {
+  font-size: clamp(2.9rem, min(5.7vw, 10.4svh), 7rem);
+  font-weight: 760;
+  line-height: 0.98;
+  letter-spacing: -0.069em;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.field-gastro .field-copy h1 {
+  font-size: clamp(2.9rem, min(5.65vw, 10.4svh), 6.8rem);
+}
+.field-sanMiguel .field-copy h1 {
+  font-size: clamp(2.6rem, min(5.18vw, 9.6svh), 6.1rem);
+}
+.field :is(.field-copy, .fd-detail, .fd-guide, .fd-plan) p {
+  font-size: clamp(1.05rem, min(1.42vw, 2.55svh), 1.55rem);
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+  color: #3c555b;
+  max-width: 43ch;
+  margin-top: 1.32em;
+  text-wrap: pretty;
+}
+.fd-action {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.55vw, 2.25rem);
+  flex-wrap: wrap;
+  margin-top: clamp(1.45rem, 3.75svh, 3rem);
+}
+.field .btn {
+  font-size: clamp(0.98rem, 1.12vw, 1.2rem);
+  white-space: nowrap;
+  padding: 0.94em 1.48em;
+  min-height: 46px;
+}
+.fd-anchor,
+.br-links a {
+  font-weight: 660;
+}
+.fd-anchor {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: clamp(1rem, 1.12vw, 1.2rem);
+  text-decoration: underline;
+  text-underline-offset: 0.31em;
+  text-decoration-color: var(--shade);
+  text-decoration-thickness: 2px;
+}
+.fd-anchor:hover {
+  color: var(--tone);
+  text-decoration-color: currentColor;
+}
+.field-controls {
+  position: absolute;
+  bottom: 5.6%;
+  left: 6%;
+  width: 39%;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.field-controls button {
+  flex: 1;
+  position: relative;
+  text-align: center;
+  font-size: clamp(0.91rem, 1vw, 1.08rem);
+  padding: 0.82rem 0;
+  color: #526568;
+  font-weight: 560;
+}
+.field-controls button[aria-pressed='true'] {
+  color: var(--tone);
+  font-weight: 770;
+}
+.field-controls button:hover {
+  color: var(--ink);
+}
+.field-bar,
+.field-bar:after {
+  position: absolute;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  background: #17363221;
+  border-radius: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+.field-bar:after {
+  content: '';
+  background: var(--tone);
+  width: 33.3333%;
+  transform: translateX(calc(var(--step) * 100%));
+  transition: transform 0.46s var(--ease);
+}
+.fd-work,
+.fd-guide,
+.fd-plan {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 46%;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(4rem, 8vw, 10rem) 0;
+}
+.fd-work {
+  scroll-margin-top: 1.4rem;
+}
+.fd-media {
+  position: relative;
+  min-height: clamp(340px, 41vw, 674px);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(142deg, var(--tint), color-mix(in srgb, var(--tint) 38%, white));
+  border-radius: clamp(2rem, 3.7vw, 5.25rem);
+  isolation: isolate;
+}
+.fd-media:before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1.5px solid #ffffffed;
+  transform: rotate(-25deg) scale(1.21, 0.71);
+  z-index: -1;
+}
+.fd-media > a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.fd-photo,
+.fd-clip,
+.fd-note {
+  position: relative;
+  width: 55%;
+  object-fit: cover;
+  height: auto;
+  border-radius: clamp(18px, 2.1vw, 34px);
+  box-shadow: 0 25px 48px -21px #152e3545;
+  overflow: hidden;
+  rotate: -5deg;
+  aspect-ratio: 0.74;
+}
+.fd-note {
+  position: absolute;
+  right: 7%;
+  bottom: 8%;
+  width: 28%;
+  rotate: 9deg;
+  border-radius: 16%;
+  border: 5px solid white;
+  pointer-events: none;
+}
+.fd-clip {
+  aspect-ratio: 9/16;
+  width: 50%;
+  border: 5px solid white;
+  rotate: 0deg;
+}
+.fd-clip video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fd-clip button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffffeb;
+  position: absolute;
+  bottom: 13px;
+  right: 13px;
+  display: grid;
+  place-items: center;
+}
+.fd-clip .ico {
+  width: 18px;
+}
+.field-mexico .fd-photo {
+  width: 91%;
+  aspect-ratio: 16/9;
+  rotate: -3deg;
+  border: 3px solid white;
+}
+.field-mexico .fd-media {
+  min-height: clamp(235px, 30vw, 500px);
+}
+.field :is(.fd-detail, .fd-guide, .fd-plan) h2 {
+  font-size: clamp(2.5rem, 4.55vw, 5.5rem);
+  letter-spacing: -0.061em;
+  line-height: 1.02;
+  font-weight: 720;
+  text-wrap: balance;
+}
+.fd-detail .fd-anchor,
+.fd-guide .fd-anchor {
+  margin-top: 1.2rem;
+}
+.fd-guide {
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.fd-switch {
+  display: inline-flex;
+  gap: 0.15em;
+  padding: 0.32rem;
+  border-radius: 2em;
+  margin-bottom: 1.65rem;
+  background: #ebefeb;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.fd-switch button {
+  padding: 0.72em 1em;
+  font-size: clamp(0.93rem, 1.13vw, 1.12rem);
+  line-height: 1.24;
+  font-weight: 620;
+  border-radius: 1.7em;
+  transition: background 0.23s;
+}
+.fd-switch button:hover {
+  background: #fff;
+}
+.fd-switch [aria-pressed='true'],
+.fd-switch [aria-pressed='true']:hover {
+  background: var(--ink);
+  color: white;
+}
+.field .fd-guide h3 {
+  font-size: clamp(1.65rem, 2.05vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 680;
+}
+.fd-plan {
+  background: var(--tint);
+  padding: clamp(2rem, 5.3vw, 6rem);
+  border-radius: clamp(1.95rem, 4.8vw, 5rem);
+  margin-bottom: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+}
+.field .fd-plan p:first-child {
+  margin: 0;
+}
+.field .fd-plan p + p {
+  font-size: 1rem;
+}
+@media (max-width: 1000px) {
+  .field .field-copy :is(h1, h2) {
+    font-size: clamp(2.4rem, 5.5vw, 3.9rem);
+  }
+  .field .btn {
+    padding-inline: 1.14em;
+  }
+  .fd-action {
+    gap: 0.9rem;
+  }
+  .field-words {
+    width: 45%;
+    left: 5%;
+  }
+  .field-controls {
+    width: 43%;
+    left: 5%;
+  }
+  .field-controls button {
+    font-size: 0.86rem;
+  }
+  .fd-switch button {
+    padding-inline: 0.78em;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 9/10) {
+  .field .studio {
+    --length: 262svh;
+  }
+  .field-flight {
+    --sx: 50%;
+    --sy: calc(var(--head) + (100svh - var(--head)) * 0.235);
+    --scene: min(86vw, 44svh);
+  }
+  .field .studio-dock {
+    width: calc(var(--scene) * 0.93);
+  }
+  .fd-world {
+    background: radial-gradient(ellipse 48vw 33svh at 50% 27%, var(--tint), transparent);
+  }
+  .field-words {
+    left: 5%;
+    width: 90%;
+    text-align: center;
+    top: calc(var(--head) + (100svh - var(--head)) * 0.47);
+    bottom: calc(5svh + 47px);
+    translate: 0;
+    align-items: center;
+  }
+  .field .field-copy :is(h1, h2) {
+    font-size: clamp(2.2rem, min(10.4vw, 5.8svh), 4.8rem);
+    line-height: 1.01;
+    max-width: 17ch;
+    margin-inline: auto;
+  }
+  .field .field-copy p {
+    font-size: clamp(1rem, min(3.7vw, 2.15svh), 1.24rem);
+    line-height: 1.35;
+    margin: 0.92em auto 0;
+    max-width: 43ch;
+  }
+  .fd-locator {
+    display: none;
+  }
+  .fd-action {
+    justify-content: center;
+  }
+  .field-words .fd-action {
+    margin-top: clamp(0.94rem, 2.55svh, 2rem);
+  }
+  .field-words .btn,
+  .field-words .fd-anchor {
+    font-size: clamp(0.91rem, 3.5vw, 1.13rem);
+  }
+  .field-controls {
+    width: min(88%, 550px);
+    left: 50%;
+    translate: -50% 0;
+    bottom: max(2.5svh, env(safe-area-inset-bottom));
+  }
+  .field-controls button {
+    font-size: clamp(0.88rem, 3.4vw, 1.04rem);
+    padding-block: 0.76rem;
+  }
+  .fd-work,
+  .fd-guide,
+  .fd-plan {
+    grid-template-columns: 100%;
+    gap: 2.35rem;
+  }
+  .fd-media {
+    min-height: 0;
+    aspect-ratio: 1.06;
+    width: min(100%, 470px);
+    margin-inline: auto;
+  }
+  .field-mexico .fd-media {
+    aspect-ratio: 1.45;
+    min-height: 0;
+  }
+  .fd-detail,
+  .fd-guide {
+    max-width: 36rem;
+  }
+  .field .fd-switch {
+    margin-bottom: 1.23rem;
+  }
+  .field :is(.fd-detail, .fd-guide, .fd-plan) h2 {
+    font-size: clamp(2.35rem, 8.6vw, 4rem);
+  }
+  .field :is(.fd-detail, .fd-guide, .fd-plan) p {
+    font-size: 1.05rem;
+    margin-top: 0.95rem;
+  }
+  .fd-plan {
+    gap: 1.35rem;
+  }
+  .fd-plan .fd-action {
+    justify-content: flex-start;
+  }
+  .fd-plan .fd-tag {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 740px) and (max-height: 745px) {
+  .field-flight {
+    --scene: min(74vw, 39svh);
+    --sy: calc(var(--head) + (100svh - var(--head)) * 0.208);
+  }
+  .field-words {
+    top: calc(var(--head) + (100svh - var(--head)) * 0.4);
+    bottom: calc(4svh + 39px);
+  }
+  .field .field-copy :is(h1, h2) {
+    font-size: clamp(1.95rem, min(9.4vw, 5.3svh), 2.7rem);
+  }
+  .field .field-copy p {
+    font-size: 1rem;
+    line-height: 1.26;
+    margin-top: 0.67rem;
+  }
+  .field .field-copy .fd-action {
+    margin-top: 0.72rem;
+  }
+  .field-controls {
+    bottom: 2.1svh;
+  }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 6/5) {
+  .field-flight {
+    --sx: 75%;
+    --sy: 54%;
+    --scene: min(47vw, 70svh);
+  }
+  .field-words {
+    top: 51%;
+    width: 48%;
+    left: 4.5%;
+    bottom: auto;
+    translate: 0 -50%;
+    text-align: left;
+  }
+  .fd-locator {
+    display: none;
+  }
+  .field .field-copy :is(h1, h2) {
+    font-size: min(4.7vw, 8.8svh);
+    margin: 0;
+  }
+  .field .field-copy p {
+    font-size: 1rem;
+    line-height: 1.27;
+    margin: 0.7em 0;
+  }
+  .field .field-copy .fd-action {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+  .field-controls {
+    bottom: 2%;
+    left: 4.5%;
+    width: 48%;
+    translate: 0;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .field .studio {
+    height: var(--length);
+  }
+  .field .studio .trip-pin {
+    height: 100svh;
+    top: 0;
+  }
+  .field-flight {
+    --sy: 55%;
+    --scene: min(42vw, 69svh);
+  }
+  .field .field-copy :is(h1, h2) {
+    font-size: min(4.5vw, 8svh);
+    text-align: left;
+  }
+  .field-words {
+    top: 52%;
+    width: 51%;
+    left: 4%;
+    bottom: auto;
+    translate: 0 -50%;
+    text-align: left;
+  }
+  .field .field-copy p {
+    font-size: 1rem;
+    line-height: 1.23;
+    margin: 0.57em 0;
+  }
+  .field .field-copy .fd-action {
+    margin-top: 0.5rem;
+    justify-content: flex-start;
+  }
+  .field-controls {
+    width: 51%;
+    bottom: 2%;
+    left: 4%;
+    translate: none;
+  }
+  .field-controls button {
+    font-size: 0.88rem;
+    padding-block: 0.5em;
+  }
+  .field-words :is(.btn, .fd-anchor) {
+    min-height: 38px;
+    font-size: 0.92rem;
+    padding-block: 0.62em;
+  }
+}
+@media (max-height: 355px),
+  (max-width: 700px) and (max-height: 540px),
+  (max-width: 350px) and (max-height: 610px) {
+  .field .studio {
+    --length: auto;
+    height: auto;
+  }
+  .field .studio .trip-pin {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 100svh;
+  }
+  .field-flight {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    --scene: min(73vw, 310px);
+    --sy: calc(var(--head) + var(--scene) * 0.54);
+    --sx: 50%;
+    padding: calc(var(--head) + var(--scene) * 1.1) 5% 2rem;
+  }
+  .field-controls,
+  .field-words {
+    width: 100%;
+    position: relative;
+    inset: auto;
+    translate: none;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .field .field-copy :is(h1, h2) {
+    font-size: 2.2rem;
+    max-width: 20ch;
+    margin: auto;
+  }
+  .field .field-copy p {
+    margin: 0.9rem auto;
+  }
+  .field .field-copy .fd-action {
+    justify-content: center;
+  }
+  .field-controls {
+    margin-top: 1.2rem;
+  }
+  .field .field-copy :is(h1, h2) {
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field .studio {
+    height: auto;
+  }
+  .field .studio .trip-pin {
+    position: relative;
+  }
+  .field .studio-dock {
+    margin: 0;
+  }
+}
+
+.field .studio.field-tall {
+  height: auto;
+}
+.field .field-tall .trip-pin {
+  position: relative;
+  top: 0;
+  min-height: 100svh;
+  height: auto;
+}
+.field-tall .field-flight {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  --scene: min(75vw, 360px);
+  --sy: calc(var(--head) + var(--scene) * 0.55);
+  --sx: 50%;
+  padding: calc(var(--head) + var(--scene) * 1.1) 5% 2rem;
+}
+.field-tall .field-controls,
+.field-tall .field-words {
+  width: 100%;
+  position: relative;
+  inset: auto;
+  translate: none;
+  margin-inline: auto;
+  text-align: center;
+}
+.field-tall .field-copy :is(h1, h2),
+.field-tall .field-copy p {
+  max-width: 42ch;
+  text-align: center;
+  margin-inline: auto;
+}
+.field-tall .field-controls {
+  margin-top: 1.2rem;
+}
+.field-tall .field-words .fd-action {
+  justify-content: center;
+}

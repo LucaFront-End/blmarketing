@@ -1,0 +1,1395 @@
+/* The anchors are in flow. Without the director each landmark has its
+   usual content height and both languages remain readable. */
+.act {
+  display: contents;
+}
+.dock,
+.cosmos,
+.atlas {
+  display: none;
+}
+.leg + .leg .point {
+  margin-top: 7vh;
+}
+:not(.directed) .services .leg {
+  position: relative;
+}
+html:not(.directed) .leg {
+  scroll-margin-top: 5px;
+}
+:root {
+  --aperture: min(32vw, 52svh, 815px);
+  --cy: 40.85svh;
+}
+#portada .intro {
+  background: #b0dcff;
+}
+#portada .sky {
+  background:
+    linear-gradient(#c9e6ff5c, #fff4),
+    url('/assets/cloud.webp') center bottom/cover;
+}
+#portada .opening {
+  display: block;
+  width: 100%;
+  padding: 0;
+  max-width: none;
+  height: max(100svh, 620px);
+  min-height: 0;
+}
+#portada .headline {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+#portada .universe {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+#portada .galaxy {
+  width: var(--aperture);
+  left: 50%;
+  top: var(--cy);
+  transform: translate(-50%, -50%);
+}
+#portada h1 {
+  display: contents;
+}
+#portada .line {
+  position: absolute;
+  top: var(--cy);
+  transform: translateY(-50%);
+  padding: 0;
+  margin: 0;
+  font-size: min(6.65vw, 14.6svh);
+  font-weight: 810;
+  letter-spacing: -0.081em;
+  line-height: 0.979;
+  word-spacing: 0.022em;
+  overflow: visible;
+}
+#portada .line:first-child {
+  right: 65.95%;
+}
+#portada .line:last-child {
+  left: 65.8%;
+}
+#portada .line span {
+  animation: none;
+  opacity: 1;
+  white-space: nowrap;
+}
+#portada .eyebrow {
+  position: absolute;
+  right: 65.95%;
+  top: calc(var(--cy) - min(5.6vw, 10.6svh) - 15px);
+  font-size: clamp(0.97rem, 1.2vw, 1.48rem);
+  letter-spacing: -0.02em;
+}
+#portada .lead {
+  position: absolute;
+  top: calc(var(--cy) + max(25svh, min(19vw, 29.4svh)));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.125rem, 1.49vw, 1.77rem);
+  max-width: 23em;
+  width: 85%;
+  text-wrap: balance;
+  font-weight: 520;
+  animation: none;
+}
+#portada .headline .actions {
+  position: absolute;
+  top: calc(var(--cy) + max(25svh, min(19vw, 29.4svh)) + clamp(69px, 5.53vw, 100px));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  animation: none;
+  white-space: nowrap;
+}
+#portada .footline {
+  position: absolute;
+  width: auto;
+  margin: 0;
+  left: 5.6%;
+  right: 5.6%;
+  bottom: 2.1svh;
+}
+#portada #journey {
+  position: static;
+  translate: none;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  backdrop-filter: none;
+  padding: 0;
+  gap: 8px;
+}
+#portada #journey .launch {
+  background: #fff9;
+  border: 1px solid #152e3536;
+}
+#portada #journey:hover .launch {
+  background: white;
+}
+#portada .projectbtn {
+  height: 3.05em;
+}
+#portada .playcircle {
+  box-shadow: 0 0 0 1px #fff;
+  background: #fffa;
+}
+#portada .flight-tools:before {
+  display: none;
+}
+#portada .pilot {
+  inset: 0;
+}
+#portada .astro {
+  transform: none;
+  width: 118.6%;
+  max-width: none;
+  position: absolute;
+  left: -9.3%;
+  top: -9.3%;
+}
+#portada .planet {
+  top: 0;
+  right: -31%;
+  width: 13%;
+}
+#portada .sat {
+  top: 12%;
+  left: -2%;
+}
+html.directed {
+  scroll-behavior: auto;
+  scroll-padding: 0;
+  overflow-anchor: none;
+}
+.directed body {
+  overflow-x: clip;
+}
+.directed header.fixed {
+  box-shadow: none;
+  background: none;
+  backdrop-filter: none;
+}
+.directed header.inside:not(.passing) {
+  background: linear-gradient(
+    to bottom,
+    var(--tone) 10%,
+    color-mix(in srgb, var(--tone) 75%, transparent) 72%,
+    transparent
+  );
+}
+.directed header .track {
+  display: none;
+}
+.directed .cosmos {
+  display: block;
+  min-height: 100svh;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(
+    180deg,
+    var(--sky-tone),
+    color-mix(in srgb, var(--sky-tone) 53%, white) 61%,
+    #fffdf8
+  );
+}
+.cosmos .upper-sky,
+.cosmos .starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cosmos .upper-sky {
+  background: linear-gradient(155deg, #4879cf92 0%, #7c9af944 47%, transparent 78%);
+  mask-image: linear-gradient(transparent, black calc(var(--head) * 1.55));
+  opacity: 0;
+}
+.cosmos .ice-moon,
+.cosmos .amber-planet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25vmin;
+  aspect-ratio: 1;
+  background: center / contain no-repeat url('/assets/ice-moon.svg');
+  opacity: 0;
+  will-change: transform;
+}
+.cosmos .amber-planet {
+  background-image: url('/assets/amber-planet.svg');
+}
+.cosmos .mist,
+.cosmos .cloud-bank {
+  position: absolute;
+  inset: -3% -12% -5%;
+  background:
+    linear-gradient(#ffffff26 45%, #ffffff80 100%),
+    var(--cloud-image, url('/assets/cloud.webp')) center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent 31%, #0002 52%, black 79%);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.cosmos .cloud-bank {
+  inset: auto auto -5% -18%;
+  width: 86%;
+  height: 55%;
+  mask-image: radial-gradient(ellipse 71% 70% at 100% 92%, black 19%, #0008 57%, transparent 100%);
+  background-position: right bottom;
+  opacity: 0;
+}
+@media (max-width: 740px) {
+  .cosmos {
+    --cloud-image: url('/assets/cloud-s.webp');
+  }
+  .cosmos .mist {
+    background-position: 65% bottom;
+  }
+  .cosmos .cloud-bank {
+    width: 107%;
+    height: 42%;
+  }
+}
+.pathway {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: var(--span);
+  opacity: var(--strength);
+  will-change: transform;
+}
+.meridian {
+  position: absolute;
+  left: -0.705em;
+  top: -0.211em;
+  width: 1.41em;
+  height: 0.422em;
+  border-radius: 100%;
+  border: 1.5px solid #ffffffd4;
+  transform: rotate(var(--spin));
+}
+.meridian.small {
+  left: -0.561em;
+  top: -0.293em;
+  width: 1.122em;
+  height: 0.586em;
+  border: 1.35px dashed #fffc;
+  transform: rotate(calc(var(--spin) - 24deg));
+}
+.cinder,
+.moonlet,
+.miniplanet {
+  border-radius: 50%;
+  position: absolute;
+  aspect-ratio: 1;
+}
+.cinder {
+  width: 0.064em;
+  top: calc(50% - 0.032em);
+  left: -0.032em;
+  background: radial-gradient(circle at 35% 14%, #fffae0 0%, #ffb773 14%, #ff8637 45%, #d54b12 76%, #ffbd8b);
+  box-shadow: 0 5px 16px #db5b2840;
+}
+.moonlet {
+  width: 0.04em;
+  top: calc(50% - 0.02em);
+  right: -0.02em;
+  background: radial-gradient(circle at 30% 17%, white 10%, #f7ffff 25%, #82a8c0 74%, #ecffff);
+}
+.miniplanet {
+  width: 0.085em;
+  left: 0.39em;
+  top: -0.375em;
+  transform: rotate(-27deg);
+  animation: floatPlanet 7s ease-in-out infinite alternate;
+}
+.miniplanet .hoop {
+  border-width: 0.008em 0.012em;
+}
+.orbshadow {
+  position: absolute;
+  left: -0.22em;
+  top: 0.362em;
+  width: 0.44em;
+  height: 0.095em;
+  background: radial-gradient(ellipse closest-side, #2d495122, transparent);
+  filter: blur(5px);
+  opacity: 0.72;
+}
+.directed .intro,
+.directed .lab,
+.directed .contact {
+  background: transparent !important;
+}
+.directed .intro:after,
+.directed .intro .sky,
+.directed .galaxy :is(.halo, .sat, .orbit, .planet) {
+  display: none;
+}
+.directed .leg {
+  display: block;
+  position: relative;
+  pointer-events: none;
+  padding: 0;
+  margin: 0;
+  scroll-margin: 0;
+  overflow-anchor: none;
+}
+.directed .leg > .act {
+  z-index: 4;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100dvh;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--head) + 3vh) 0 6vh;
+  pointer-events: none;
+  visibility: hidden;
+  --side: 1;
+  --sx: 25%;
+  --sy: 52%;
+  --size: min(49vw, 82svh, 975px);
+  --show: 0;
+  --read: 0;
+}
+.directed .act > .dock {
+  position: absolute;
+  display: block;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.directed .present > .act {
+  visibility: visible;
+}
+.directed .leg .act:not(.readable) * {
+  pointer-events: none !important;
+}
+.directed .present > .act.readable {
+  pointer-events: auto;
+}
+.directed .leg:not(.present) .act {
+  content-visibility: visible;
+}
+.directed .leg:not(.present) .act * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.directed #portada .act {
+  --size: calc(1.186 * var(--aperture));
+  --sx: 50%;
+  --sy: var(--cy);
+  padding: 0;
+  justify-content: start;
+}
+.directed #portada .intro {
+  opacity: var(--show);
+}
+.directed #portada .line:first-child {
+  translate: calc((var(--show) - 1) * 9vw) 0;
+}
+.directed #portada .line:last-child {
+  translate: calc((1 - var(--show)) * 9vw) 0;
+}
+.directed #portada :is(.lead, .headline .actions, .footline, .eyebrow) {
+  opacity: var(--read);
+  translate: 0 calc((1 - var(--read)) * 30px);
+}
+.directed .present:not(#portada) .act > :is(section, article, footer) {
+  opacity: var(--show);
+  translate: calc(var(--side) * (1 - var(--show)) * 5.2vw) 0;
+  transform: none;
+  transform-origin: center;
+}
+.directed
+  .present
+  :is(
+    .bodycopy,
+    .brief > a,
+    .outro .actions,
+    .caption,
+    .choose,
+    .examples,
+    .catalog,
+    .terms,
+    .questions > div,
+    .selection > .worklink
+  ) {
+  opacity: var(--read);
+  translate: 0 calc((1 - var(--read)) * 24px);
+}
+.directed
+  .leg
+  :is(
+    .workintro,
+    .chaptertop,
+    .agency h2,
+    .agency p,
+    .questions h2,
+    .flow dl,
+    .bodycopy,
+    .brief,
+    .headline2,
+    .outro
+  ) {
+  animation: none !important;
+  transition: none !important;
+}
+.directed .leg :is(.workintro, .chaptertop, .agency h2, .questions h2, .flow dl, .brief, .headline2, .outro) {
+  opacity: 1;
+  transform: none;
+}
+.directed .act > .chapter,
+.directed .act > .questions {
+  padding-block: 0;
+}
+.directed :is(.agency, .chapter, .questions, .service, .contact) .bodycopy {
+  font-size: clamp(1.11rem, 1.49vw, 1.65rem);
+}
+.directed .agency {
+  overflow: visible;
+  padding: 0;
+  text-align: left;
+}
+.directed .agency h2 {
+  font-size: clamp(2.7rem, min(5.45vw, 9.4vh), 7rem);
+  letter-spacing: -0.069em;
+  max-width: 9em;
+  margin: 0.36em 0 0.42em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+.directed .agency .eyebrow {
+  justify-content: start;
+}
+.directed .agency .bodycopy {
+  margin: 0;
+  max-width: 25em;
+  text-wrap: pretty;
+}
+.directed .services > .bounds {
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.directed .services .stack {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+.directed .services .point,
+.directed .service .art {
+  display: none;
+}
+.directed #serv-0 .act,
+.directed #serv-2 .act {
+  --sx: 79%;
+  --sy: 52%;
+  --side: -1;
+}
+.directed #serv-1 .act {
+  --sx: 20%;
+  --sy: 52%;
+  --size: min(44vw, 79svh, 960px);
+}
+.directed #serv-2 .act {
+  --size: min(43vw, 76svh, 970px);
+}
+.directed .leg .service {
+  display: block;
+  width: 100%;
+  position: relative;
+  inset: auto;
+  padding: 0;
+  margin: 0;
+  background: none;
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+}
+.directed .service .brief {
+  width: 42%;
+  margin-left: 7.4%;
+}
+.directed .ad .brief {
+  margin-left: 51.7%;
+}
+.directed .service h3 {
+  font-size: clamp(3.28rem, 8.04vw, 10.3rem);
+  margin: 0.18em -0.38em 0.26em -0.037em;
+  letter-spacing: -0.079em;
+}
+.directed .service.web h3 {
+  font-size: clamp(3.28rem, 7.04vw, 9rem);
+}
+.directed .service .bodycopy {
+  max-width: 24em;
+  line-height: 1.46;
+}
+.directed .discipline {
+  font-size: clamp(0.94rem, 1.15vw, 1.32rem);
+  word-spacing: 0.13em;
+  letter-spacing: -0.022em;
+}
+.directed .service .worklink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: white;
+  border-radius: 99px;
+  min-height: 3.16em;
+  box-shadow: none;
+  padding: 0.75em 1.6em;
+  font-size: clamp(1rem, 1.15vw, 1.26rem);
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+.directed .service .worklink:after {
+  display: none;
+}
+.directed .service .worklink:hover {
+  transform: translateY(-4px);
+  background: #126953;
+}
+
+/* The astronaut shares a plane with photos, controls and objects. */
+.directed #proyectos .act {
+  --sx: 21%;
+  --sy: 40%;
+  --size: min(32vw, 51svh);
+}
+.directed .folio {
+  grid-template-columns: 34% 53%;
+  align-items: center;
+  justify-content: space-between;
+}
+.directed .workintro {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.directed .workintro > .headline2 {
+  margin: 0 0 min(26vw, 40svh) -0.035em;
+  font-size: min(6.25vw, 9svh);
+}
+.directed .workintro > .bodycopy {
+  font-size: 1rem;
+  margin: 0 0 1em;
+}
+.directed .choose {
+  width: 100%;
+}
+.directed .choose button {
+  font-size: clamp(1.26rem, 1.8vw, 2.1rem);
+  padding-block: 0.42em;
+}
+.directed .caption {
+  margin-top: 1.2em;
+  grid-template-columns: 40% 1fr;
+}
+.directed .preview {
+  border: 5px solid #fffc;
+  box-shadow: 0 24px 50px -24px #653d3f4d;
+}
+.directed #ideas .act {
+  --sx: 80%;
+  --sy: 39%;
+  --size: min(33vw, 52svh);
+  --side: -1;
+}
+.directed .lab .bounds {
+  position: relative;
+}
+.directed .lab .chaptertop {
+  display: block;
+  margin-bottom: 1.6em;
+}
+.directed .lab .headline2 {
+  font-size: min(5.8vw, 9vh);
+  margin: 0.21em 0 0.37em -0.035em;
+}
+.directed .segmented {
+  background: #ffffff9c;
+}
+.directed .labview {
+  grid-template-columns: 53% 38%;
+  align-items: end;
+}
+.directed .labview .flow {
+  grid-row: 1;
+  grid-column: 1;
+  padding: 0;
+}
+.directed .labview .plate {
+  grid-row: 1;
+  grid-column: 2;
+  min-height: min(17vw, 28vh);
+  border: 5px solid white;
+  box-shadow: 0 12px 40px #81472025;
+  transform: rotate(3deg);
+}
+.directed .labview .flow h3 {
+  font-size: clamp(1.7rem, 2.8vw, 3.2rem);
+  max-width: 21em;
+}
+.directed .flow dl {
+  margin: 1.6em 0 0;
+}
+.directed .flow dl > div {
+  padding-block: 0.75em;
+  font-size: clamp(1rem, 1.28vw, 1.38rem);
+}
+.directed #planes .act {
+  --sx: 21%;
+  --sy: 55%;
+  --size: min(38vw, 64svh);
+}
+.directed .plans {
+  min-height: 70svh;
+  display: grid;
+  grid-template-columns: 35% 59%;
+  justify-content: space-between;
+  align-items: start;
+}
+.directed .plans .chaptertop {
+  display: block;
+  margin-bottom: 0;
+  grid-row: 1/3;
+}
+.directed .plans h2 {
+  font-size: clamp(3.3rem, 7vw, 9.4rem);
+}
+.directed .plans .chaptertop p {
+  margin-top: 0.56em;
+}
+.directed .plans .segmented {
+  margin-top: 1.4em;
+}
+.directed .plans .catalog,
+.directed .plans .terms {
+  grid-column: 2;
+  min-width: 0;
+}
+.directed .terms {
+  margin-top: 1.25em;
+  font-size: clamp(0.924rem, 1.04vw, 1.165rem);
+}
+.directed .plus {
+  background: #fff9;
+}
+.directed [open] .plus {
+  background: var(--ink);
+}
+.directed #preguntas .act {
+  --sx: 79%;
+  --sy: 52%;
+  --size: min(44vw, 71svh);
+  --side: -1;
+}
+.directed .questions {
+  display: block;
+  padding-right: 39vw;
+}
+.directed .questions h2 {
+  position: relative;
+  top: auto;
+  max-width: 9em;
+  font-size: clamp(3rem, 5.45vw, 7.5rem);
+  margin-bottom: 0.49em;
+}
+.directed .questions summary {
+  padding: 0.79em 0;
+}
+.directed #contacto .act {
+  --sx: 81%;
+  --sy: 34%;
+  --size: min(34vw, 56svh);
+  --side: -1;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+.directed .contact {
+  margin: auto 0;
+  overflow: visible;
+}
+.directed .contact .bounds {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 53% 46%;
+}
+.directed .contact .sculpture {
+  width: min(31vw, 53svh);
+  justify-self: center;
+  transform: translateY(22%);
+}
+.directed .contact h2 {
+  font-size: 8.14vw;
+}
+.directed .outro .actions {
+  flex-wrap: wrap;
+}
+.directed footer {
+  padding-block: 1.6rem;
+  border: 0;
+}
+.directed .atlas {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  right: 1.18vw;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 14;
+}
+.atlas button {
+  width: 32px;
+  height: clamp(25px, 3.5vh, 42px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.atlas button:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #18393950;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.atlas button[aria-current]:before {
+  background: var(--ink);
+  transform: scale(1.6);
+  box-shadow: 0 0 0 2px #fff9;
+}
+.atlas button span {
+  position: absolute;
+  right: 100%;
+  background: var(--ink);
+  color: white;
+  padding: 0.47em 1em;
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 570;
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.atlas button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.atlas button:hover:before {
+  background: var(--accent);
+  transform: scale(1.65);
+}
+.directed[data-landing='portada'] .atlas:not(:focus-within) {
+  visibility: hidden;
+}
+@media (min-width: 741px) and (max-height: 840px) {
+  #portada .footline {
+    bottom: 1.9svh;
+  }
+  #portada #journey {
+    position: absolute;
+    left: 0;
+    bottom: 88%;
+    font-size: 0.93em;
+  }
+  #portada .lead {
+    top: calc(var(--cy) + max(25svh, min(19vw, 29.4svh)));
+  }
+  .directed .leg > .act {
+    padding-top: calc(var(--head) + 15px);
+    padding-bottom: 4vh;
+  }
+  .directed #planes .act {
+    --sy: 61%;
+    --size: min(37vw, 58svh);
+  }
+  .directed .workintro > .bodycopy {
+    display: none;
+  }
+  .directed .workintro > .headline2 {
+    margin-bottom: min(24vw, 36svh);
+  }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  .directed .plans {
+    grid-template-columns: 33% 62%;
+  }
+  .directed .plans .chaptertop .segmented button {
+    padding: 0.69em 1em;
+  }
+  .directed .atlas {
+    right: 0;
+  }
+  .directed .questions {
+    padding-right: 35vw;
+  }
+  .directed #preguntas .act {
+    --size: 37vw;
+  }
+  .directed .act .service h3 {
+    font-size: 7.85vw;
+  }
+  .directed .act .service.web h3 {
+    font-size: 6.97vw;
+  }
+  .directed .choose {
+    display: flex;
+    flex-direction: column;
+  }
+  .directed .choose button {
+    width: 100%;
+    font-size: 1.3rem;
+  }
+  .directed .choose small {
+    display: none;
+  }
+  .directed .folio .caption {
+    display: block;
+  }
+  .directed .folio .caption p {
+    margin-top: 0.8em;
+  }
+  .directed .flow dl > div {
+    display: block;
+  }
+  .directed .flow dl dt {
+    margin-bottom: 6px;
+  }
+  .directed .lab .chaptertop {
+    max-width: 59%;
+  }
+}
+
+@media (max-width: 740px) {
+  :root {
+    --aperture: min(84vw, 39svh);
+    --cy: max(46.9svh, 306px);
+  }
+  #portada .opening {
+    height: max(665px, 100svh);
+  }
+  #portada .headline h1 {
+    position: absolute;
+    display: block;
+    top: max(84px, 10.3svh);
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-size: min(15vw, 8svh);
+  }
+  #portada .headline .line {
+    position: static;
+    display: block;
+    transform: none;
+    width: 100%;
+    font-size: inherit;
+    line-height: 0.935;
+    margin: 0;
+    padding: 0;
+  }
+  #portada .headline .eyebrow {
+    display: none;
+  }
+  #portada .headline .lead {
+    position: absolute;
+    top: calc(var(--cy) + var(--aperture) * 0.48);
+    font-size: clamp(1rem, 4.5vw, 1.29rem);
+    width: 91%;
+    line-height: 1.29;
+    max-width: 22em;
+  }
+  #portada .headline .actions {
+    top: calc(var(--cy) + var(--aperture) * 0.48 + max(3.58rem, 15.8vw));
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 98%;
+    font-size: clamp(0.915rem, 3.91vw, 1.09rem);
+  }
+  #portada .projectbtn {
+    padding-inline: 1.2em;
+  }
+  #portada .footline {
+    bottom: max(0.9rem, 2svh);
+    left: 6%;
+    right: 6%;
+    justify-content: space-between;
+  }
+  #portada #journey {
+    font-size: 0.919rem;
+    gap: 6px;
+  }
+  #portada .planet {
+    right: 5%;
+  }
+  .directed .atlas {
+    display: none;
+  }
+  .directed .cosmos .miniplanet {
+    left: 0.293em;
+    top: -0.293em;
+  }
+  .directed .cosmos .meridian {
+    width: 0.96em;
+    left: -0.48em;
+    max-height: 0.46em;
+  }
+  .directed .leg > .act {
+    --rise: min(44svh, 95vw);
+    --sx: 50%;
+    --size: var(--rise);
+    --sy: calc(var(--head) + var(--rise) * 0.45);
+    padding: calc(var(--head) + var(--rise) * 0.99) 0 5svh;
+    justify-content: start;
+  }
+  .directed #portada .act {
+    --sx: 50%;
+    --size: calc(1.186 * var(--aperture));
+    --sy: var(--cy);
+  }
+
+  .directed .leg .act .service {
+    padding: 0;
+  }
+  .directed .leg .act .brief {
+    width: 87%;
+    margin: auto;
+    text-align: left;
+  }
+  .directed .service .discipline {
+    font-size: 0.91rem;
+  }
+  .directed .land .brief .bodycopy,
+  .directed .leg .bodycopy {
+    font-size: clamp(1.02rem, 4.28vw, 1.26rem);
+    line-height: 1.4;
+  }
+  .directed .leg .act .service h3 {
+    font-size: min(15.65vw, 5.65rem);
+    margin: 0.136em 0 0.261em -0.038em;
+  }
+  .directed .leg .act .service.web h3 {
+    font-size: min(14.41vw, 5.4rem);
+  }
+  .directed .service .worklink {
+    margin-top: 1.44em;
+    min-height: 3em;
+  }
+  .directed #serv-0 .act,
+  .directed #serv-2 .act,
+  .directed #serv-1 .act {
+    --sx: 60%;
+    --sy: calc(var(--head) + var(--rise) * 0.495);
+  }
+  .directed #serv-1 .act {
+    --sx: 38%;
+    --size: calc(var(--rise) * 0.886);
+  }
+  .directed #serv-2 .act {
+    --sx: 62%;
+    --size: calc(var(--rise) * 0.87);
+  }
+  .directed .agency h2 {
+    font-size: min(11.46vw, 3.8rem);
+    margin: 0.23em 0 0.38em;
+  }
+  .directed #proyectos .act,
+  .directed #ideas .act,
+  .directed #planes .act,
+  .directed #preguntas .act {
+    --rise: clamp(135px, 44vw, 210px);
+    --size: var(--rise);
+    --sy: calc(var(--head) + var(--rise) * 0.53);
+    --sx: 76%;
+    padding-top: calc(var(--head) + var(--rise) * 0.2);
+  }
+  .directed .folio {
+    display: block;
+  }
+  .directed .workintro > .headline2,
+  .directed .plans h2,
+  .directed .questions h2,
+  .directed .lab .headline2 {
+    font-size: min(11vw, 3.8rem);
+    margin: 0 0 0.5em -0.034em;
+    max-width: 55%;
+  }
+  .directed .workintro > .bodycopy {
+    display: block;
+    max-width: 66%;
+    font-size: 0.95rem;
+    margin: 0 0 1.53rem;
+  }
+  .directed .choose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 1.3rem;
+  }
+  .directed .choose button {
+    font-size: 1.04rem;
+    padding-block: 0.75em;
+  }
+  .directed .choose button small {
+    display: none;
+  }
+  .directed .preview {
+    border-width: 3px;
+    aspect-ratio: 1.72;
+  }
+  .directed .caption {
+    display: block;
+    margin-top: 1.2rem;
+  }
+  .directed .caption > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .directed .caption strong {
+    font-size: 0.9rem;
+  }
+  .directed .caption p {
+    margin-top: 0.66em;
+  }
+  .directed .lab .chaptertop {
+    margin-bottom: 1.2em;
+  }
+  .directed .lab .headline2 {
+    font-size: min(9.7vw, 3.1rem);
+    max-width: 57%;
+    margin: 0.37em 0 0.68em;
+  }
+  .directed .lab .eyebrow {
+    font-size: 0.85rem;
+  }
+  .directed .lab .eyebrow svg {
+    display: none;
+  }
+  .directed .labview {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.48em;
+  }
+  .directed .labview .plate {
+    aspect-ratio: auto;
+    height: 34vw;
+    min-height: 34vw;
+    transform: none;
+    border: 0;
+  }
+  .directed .lab .flow dl {
+    margin: 0.76em 0 0;
+  }
+  .directed .lab .flow {
+    margin: 0;
+  }
+  .directed .lab .flow h3 {
+    font-size: 1.74rem;
+  }
+  .directed .flow dl > div {
+    font-size: 1rem;
+  }
+  .directed .plans {
+    display: block;
+    min-height: 0;
+  }
+  .directed .plans .chaptertop,
+  .directed .lab .chaptertop {
+    display: block;
+  }
+  .directed .plans .chaptertop p {
+    max-width: 50%;
+    font-size: 1rem;
+    margin-bottom: 2.25em;
+  }
+  .directed .plans .chaptertop {
+    margin-bottom: 1.26em;
+  }
+  .directed .plans .segmented {
+    margin-top: 0;
+  }
+  .directed .terms {
+    font-size: 0.905rem;
+  }
+  .directed .questions {
+    padding-right: 0;
+  }
+  .directed .questions h2 {
+    font-size: min(9.85vw, 3.75rem);
+    margin-bottom: 1.38em;
+  }
+  .directed .questions summary {
+    font-size: 1.12rem;
+  }
+  .directed #contacto .act {
+    --rise: min(37svh, 74vw);
+    --sy: calc(var(--head) + var(--rise) * 0.355);
+    --sx: 69%;
+    --size: calc(var(--rise) * 0.77);
+    padding-top: calc(var(--head) + 3vh);
+  }
+  .directed .contact .bounds {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 0.4rem;
+    padding: 0;
+  }
+  .directed .contact .sculpture {
+    height: var(--rise);
+    width: var(--rise);
+    transform: none;
+    margin: 0 auto 0 0;
+  }
+  .directed .contact .modelWrap {
+    inset: 5%;
+    translate: 0 0;
+  }
+  .directed .contact .outro {
+    display: block;
+    position: relative;
+    width: 100%;
+    transform: none;
+    text-align: center;
+  }
+  .directed .contact .outro .eyebrow {
+    display: none;
+  }
+  .directed .contact h2 {
+    font-size: 15vw;
+    margin: 0.15em auto 0.34em;
+  }
+  .directed .contact .outro .actions {
+    justify-content: center;
+  }
+  .directed .contact .bounds {
+    flex: none;
+  }
+  .directed .contact .outro p {
+    font-size: 1rem;
+  }
+  .directed #contacto footer .logo {
+    display: none;
+  }
+  .directed #contacto footer {
+    padding-block: 1rem;
+    gap: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .directed #contacto footer p {
+    white-space: normal;
+    text-align: left;
+    width: auto;
+    font-size: 0.82rem;
+  }
+  .directed #contacto footer a:last-child {
+    order: 0;
+    font-size: 0.86rem;
+  }
+  .directed .contact .outro .actions {
+    display: flex;
+    gap: 1rem;
+    flex-direction: row;
+    margin-top: 1.3em;
+  }
+  .directed .contact .outro .worklink {
+    font-size: 0.98rem;
+  }
+  .directed footer {
+    font-size: 0.86rem;
+  }
+}
+@media (max-height: 620px) and (min-width: 741px) {
+  :root {
+    --cy: 255px;
+    --aperture: 310px;
+  }
+  #portada .headline .lead {
+    top: 400px;
+  }
+  #portada .headline .actions {
+    top: 467px;
+  }
+}
+@media print {
+  .directed .leg {
+    height: auto !important;
+  }
+  .directed .leg .act,
+  .directed .leg .act * {
+    visibility: visible !important;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .directed .leg .act {
+    display: block;
+    position: relative;
+    min-height: 0;
+    padding: 2rem 0;
+  }
+  .directed :is(.cosmos, .atlas, .dock, header, #traveler, .footline) {
+    display: none !important;
+  }
+}
+
+.directed header.inside.passing {
+  background: color-mix(in srgb, var(--tone) 81%, white);
+  box-shadow: 0 1px #152e350e;
+}
+.directed .present > .act:not(.readable) * {
+  pointer-events: none !important;
+}
+.directed .present > .act:not(.readable) .dock {
+  visibility: hidden;
+}
+.directed .present > .act .dock {
+  visibility: hidden;
+}
+.directed .present > .act .headline .lead {
+  pointer-events: none;
+}
+.directed .miniplanet {
+  left: var(--sat-x, 0.38em);
+}
+@media (min-width: 741px) {
+  .directed #ideas .act {
+    --size: min(30vw, 48svh);
+  }
+  .directed #proyectos .act {
+    --size: min(28vw, 41svh);
+  }
+  .directed #planes .act {
+    --size: min(35vw, 51svh);
+  }
+  .directed #portada .intro {
+    overflow: visible;
+  }
+  .directed .act .service .brief {
+    width: 40%;
+  }
+  #portada #journey {
+    position: static;
+    translate: none;
+  }
+  #portada .footline {
+    bottom: 2svh;
+  }
+}
+@media (max-width: 740px) {
+  #portada .opening {
+    isolation: isolate;
+  }
+  #portada .headline .actions {
+    margin-top: 12px;
+  }
+  #portada .universe {
+    margin: 0;
+  }
+  #portada .footline {
+    left: 5.5%;
+    right: 5.5%;
+  }
+  .directed .intro .footline {
+    position: absolute;
+    top: auto;
+  }
+  .directed #portada .headline .lead {
+    top: calc(var(--cy) + var(--aperture) * 0.51);
+  }
+  .directed #portada .headline .actions {
+    top: calc(var(--cy) + var(--aperture) * 0.51 + max(3.66rem, 15.75vw));
+  }
+  .directed .act .service .brief {
+    margin: 0 auto;
+  }
+  .directed .cosmos .pathway .miniplanet {
+    left: 0.252em;
+  }
+  .directed .present .act .workintro > .bodycopy {
+    width: 61%;
+  }
+  .directed #portada .footline {
+    bottom: 2vh;
+  }
+}
+@media (min-width: 741px) and (max-height: 745px) {
+  :root {
+    --aperture: min(31vw, 47svh);
+    --cy: 40svh;
+  }
+  #portada .headline .lead {
+    top: calc(var(--cy) + min(20vw, 26svh));
+    font-size: 1.12rem;
+  }
+  #portada .headline .actions {
+    top: calc(var(--cy) + min(20vw, 26svh) + 64px);
+    font-size: 1rem;
+  }
+}
+@media (min-width: 741px) and (max-height: 635px) {
+  :root {
+    --cy: 245px;
+    --aperture: 280px;
+  }
+  #portada .headline .lead {
+    top: 407px;
+  }
+  #portada .headline .actions {
+    top: 464px;
+  }
+}
+@media (max-width: 740px) and (max-height: 745px) {
+  :root {
+    --aperture: min(74vw, 36svh);
+    --cy: max(303px, 45.7svh);
+  }
+  #portada .headline h1 {
+    font-size: min(14.6vw, 7.4svh);
+  }
+  #portada .headline .actions {
+    margin-top: 3px;
+  }
+  #portada .headline .lead {
+    font-size: 1rem;
+  }
+}
+
+.directed #servicios {
+  scroll-margin-top: 0;
+  pointer-events: none;
+}

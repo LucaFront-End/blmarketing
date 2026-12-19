@@ -1,0 +1,142 @@
+/* Outside the flight each discipline has its own reading order. */
+.sv-logbook {
+  margin-top: var(--sv-gap);
+  display: grid;
+  grid-template-columns: 37% 55%;
+  justify-content: space-between;
+  align-items: start;
+}
+.sv-logbook h2 {
+  font-size: clamp(36px, min(4.8vw, 8.4vh), 86px);
+  line-height: 0.98;
+  letter-spacing: -0.066em;
+  text-wrap: balance;
+}
+.sp-main .sv-logbook p {
+  margin: 1.2em 0;
+  line-height: 1.42;
+  font-size: var(--sp-font);
+  max-width: 47ch;
+}
+.sv-logbook details {
+  border-block-start: 1px solid #162e3236;
+}
+.sv-logbook details:last-child {
+  border-bottom: 1px solid #162e3236;
+}
+.sv-logbook summary {
+  display: flex;
+  cursor: pointer;
+  gap: 0.65em;
+  align-items: center;
+  font-size: clamp(21px, 2.25vw, 39px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  padding: 1em 0;
+}
+.sv-logbook summary::-webkit-details-marker {
+  display: none;
+}
+.sv-logbook summary .ico {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.sv-logbook summary span {
+  position: relative;
+  width: 0.73em;
+  aspect-ratio: 1;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.sv-logbook summary span:before,
+.sv-logbook summary span:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+.sv-logbook details:not([open]) span:before {
+  rotate: 90deg;
+}
+.sp-main .sv-logbook details p {
+  margin: 0 0 2em;
+}
+.sv-seo-detail .sv-logbook {
+  display: block;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+.sv-seo-detail .sv-logbook > div:first-child {
+  text-align: center;
+  margin-block: 4em;
+}
+.sv-seo-detail .sv-logbook > div:first-child p {
+  margin-inline: auto;
+}
+@media (min-width: 960px) {
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method {
+    display: block;
+  }
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method .sv-hand {
+    position: static;
+    display: grid;
+    grid-template-columns: 48% 46%;
+    column-gap: 6%;
+    align-items: center;
+  }
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method .sv-small {
+    grid-column: 1/-1;
+  }
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method ol {
+    display: flex;
+    gap: 3vw;
+    margin-top: 3em;
+  }
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method li {
+    flex: 1;
+    padding: 1.75em 0;
+    border-bottom: 0;
+  }
+  .sp-main :is(.sv-film-detail, .sv-social-detail) .sv-method li .ico {
+    position: static;
+    margin-bottom: 1em;
+  }
+  .sv-social-detail .sv-method li:nth-child(2) {
+    margin-top: 3.3vw;
+  }
+  .sv-social-detail .sv-method li:nth-child(3) {
+    margin-top: 6.6vw;
+  }
+  .sv-web-detail .sv-method .sv-hand {
+    grid-column: 2;
+  }
+  .sv-web-detail .sv-method ol {
+    grid-area: 1/1;
+  }
+}
+@media (max-width: 760px) {
+  .sv-logbook {
+    display: block;
+  }
+  .sv-logbook details {
+    margin-top: 0;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .studio .trip-pin {
+    height: 590px;
+    top: calc((100svh - 590px) * 0.5);
+  }
+  .studio {
+    height: max(1550px, var(--length));
+  }
+  .studio .trip-pin .cin-scene {
+    bottom: 6%;
+  }
+}

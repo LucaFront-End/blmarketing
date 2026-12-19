@@ -1,0 +1,60 @@
+.sig-dial {
+  position: absolute;
+  width: var(--dial);
+  overflow: visible;
+  left: 50%;
+  top: var(--mid);
+  translate: -50% -50%;
+  filter: drop-shadow(0 1.4svh 1.6svh #17285036);
+}
+.sig-elapsed {
+  stroke-dasharray: calc(0.5 * var(--s)) 1;
+  transform: rotate(180deg);
+}
+.sig-hour {
+  transform: rotate(calc(202.5deg + 15deg * var(--s)));
+}
+.sig-minute {
+  transform: rotate(var(--bearing));
+}
+
+.sig-steps {
+  position: absolute;
+  width: min(48vw, 69svh);
+  left: var(--stage);
+  bottom: 9%;
+  translate: -50%;
+  overflow: visible;
+}
+.sig-dancers {
+  transform-origin: 0 108px;
+  transform: skewX(calc(6deg * sin(calc(var(--s) * 1080deg))));
+}
+.sig-lead {
+  --join: clamp(0, (var(--s) - 0.16) * 5.4, 1);
+  opacity: var(--join);
+  transform: translateX(calc(-105px * (1 - var(--join))));
+}
+.sig-follow {
+  transform: translateX(calc(-65px * clamp(0, 1 - var(--s) * 3, 1)));
+}
+.sig-venue {
+  filter: drop-shadow(0 14px 35px #35776722);
+  width: min(103vw, 148svh);
+  max-width: none;
+  position: absolute;
+  top: 50%;
+  left: var(--pan);
+  translate: -50% -50%;
+  scale: var(--magnify);
+  rotate: calc(11deg * (1 - var(--s)));
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .sig-steps {
+    width: min(67vw, 53svh);
+  }
+  .sig-venue {
+    width: min(171vw, 103svh);
+    top: calc(63% - 30% * clamp(0, (var(--s) - 0.49) * 5.7, 1));
+  }
+}

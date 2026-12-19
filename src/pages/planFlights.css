@@ -1,0 +1,1055 @@
+.studio[data-studio='plans'] {
+  --length: 324svh;
+}
+.studio[data-studio='contenido'] {
+  --length: 348svh;
+}
+.studio[data-studio='captacion'] {
+  --length: 364svh;
+}
+.studio[data-studio='escala'] {
+  --length: 360svh;
+}
+
+.pf-dome,
+.pf-paper,
+.pf-tunnel,
+.pf-climb {
+  position: absolute;
+  inset: var(--head) 0 0;
+  isolation: isolate;
+  container-type: size;
+}
+:is(.pf-dome, .pf-paper, .pf-tunnel, .pf-climb)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--head)) 0 0;
+  z-index: -3;
+}
+:is(.pf-dome, .pf-paper, .pf-tunnel, .pf-climb) h2 {
+  font-weight: 830;
+  letter-spacing: -0.072em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+:is(.pf-answer, .pf-editor, .pf-subs, .pf-altitude) p {
+  font-size: clamp(1rem, min(1.68vw, 3.15cqh), 1.5rem);
+  font-weight: 510;
+  letter-spacing: -0.024em;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.pf-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.35em 0;
+  border-bottom: 1px solid;
+  font-weight: 720;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  letter-spacing: -0.025em;
+}
+.pf-next span {
+  transition: translate 0.2s;
+}
+.pf-next:hover span {
+  translate: 0 0.2em;
+}
+.pf-next:focus-visible {
+  outline-color: currentColor;
+}
+
+/* The three modules stay a third of a turn apart. The pilot crosses the
+   inner ellipse while the nearest module flies beneath the gloves. */
+.pf-dome {
+  --pf-shift: clamp(0, calc(3 * var(--flight) - 0.5), 2);
+  --pf-roll: calc(var(--pf-shift) * 1turn);
+  --pf-depth: cos(var(--pf-roll));
+  --pf-tint: #a3d6ff;
+}
+.studio[data-step='1'] .pf-dome {
+  --pf-tint: #97e7cd;
+}
+.studio[data-step='2'] .pf-dome {
+  --pf-tint: #c2b2ff;
+}
+.pf-dome::before {
+  background:
+    radial-gradient(1.5px 1.5px at 23px 23px, #fff 85%, transparent) 0 0 / 133px 97px,
+    radial-gradient(2px 2px at 74px 41px, #fff 80%, transparent) 0 0 / 207px 183px,
+    radial-gradient(ellipse at 50% 58%, #fffff8, #f7f9fa88 30%, transparent 72%),
+    linear-gradient(175deg, transparent 44%, #fafaf3 97%),
+    var(--pf-tint);
+  transition: background-color 0.45s;
+}
+.pf-dome h2 {
+  position: absolute;
+  top: 9%;
+  width: 100%;
+  translate: 0 -50%;
+  text-align: center;
+  font-size: clamp(2rem, min(7.1vw, 11cqh), 7.8rem);
+}
+.pf-rings {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 75%;
+  height: 37%;
+  translate: -50% -50%;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 5px #245da11c;
+}
+.pf-rings span {
+  position: absolute;
+  inset: -15% -10%;
+  border-radius: inherit;
+  border: 1px solid #ffffffdb;
+  rotate: calc(-5deg + 4deg * sin(var(--pf-roll)));
+}
+.pf-rings span:nth-child(2) {
+  inset: 9%;
+  rotate: 8deg;
+}
+.pf-rings span:nth-child(3) {
+  inset: 17% 16%;
+  border: 1px dashed #7394ac5c;
+  rotate: 0deg;
+}
+.pf-rings span::before,
+.pf-rings span::after {
+  content: '';
+  position: absolute;
+  width: min(2.3vw, 4cqh);
+  aspect-ratio: 1;
+  left: 15%;
+  top: 14%;
+  translate: -50% -50%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 36% 25%, white, #ffba85 23%, #ef6335 57%, #924528 80%, #fff);
+}
+.pf-rings span::after {
+  left: 85%;
+  top: 86%;
+  scale: 0.6;
+}
+.pf-rings span:nth-child(2)::before {
+  left: 85%;
+  background: url(/assets/ice-moon.svg) center/contain no-repeat;
+  scale: 1.9;
+}
+.pf-rings span:nth-child(3)::before {
+  top: 86%;
+  background: url(/assets/amber-planet.svg) center/contain no-repeat;
+  scale: 1.7;
+}
+.pf-object {
+  --pf-angle: calc(60deg + 120deg * (var(--pf-i) - var(--pf-shift)));
+  --pf-z: cos(var(--pf-angle));
+  position: absolute;
+  left: calc(50% + 37.5% * sin(var(--pf-angle)));
+  top: calc(44% + 18.5% * var(--pf-z));
+  width: min(17vw, 21cqh);
+  translate: -50% -50%;
+  scale: calc(0.8 + 0.34 * var(--pf-z));
+  opacity: calc(0.84 + 0.17 * var(--pf-z));
+  transition: filter 0.25s;
+}
+.pf-object img {
+  rotate: calc(15deg * sin(var(--pf-angle)));
+  filter: drop-shadow(0 0.75em 0.7em #2b46502b);
+  transition: transform 0.28s;
+}
+.pf-object:is(:hover, :focus-visible) img {
+  transform: translateY(-5%) scale(1.09);
+}
+.pf-object span {
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  top: 104%;
+  translate: -50%;
+  opacity: clamp(0, min(0.15 + var(--pf-z) * 2, 7.5 - 8 * var(--pf-z)), 1);
+  font-size: clamp(0.86rem, 1.32vw, 1.35rem);
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+.pf-object[data-lit='true'] {
+  filter: drop-shadow(0 0 1em #ffffffcf);
+}
+.pf-dome .studio-dock {
+  width: min(42vw, 52cqh);
+  left: calc(50% + 5.5% * sin(var(--pf-roll)));
+  top: calc(45% + 9.5% * var(--pf-depth));
+}
+.pf-answer {
+  position: absolute;
+  top: 75%;
+  width: min(88%, 42rem);
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(8px, 2cqh, 1.55rem);
+}
+.pf-answer p {
+  text-wrap: balance;
+}
+.pf-answer > a {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.7em 1.45em;
+  min-height: 44px;
+  background: var(--ink);
+  color: white;
+  font-size: clamp(1rem, 1.23vw, 1.24rem);
+  font-weight: 690;
+  border-radius: 30px;
+  transition: background 0.25s;
+}
+.pf-answer > a:hover {
+  background: var(--green);
+}
+
+/* A print table. Both the strip and the calendar are derived from the
+   same horizontal spacing so there's no jump between the two layouts. */
+.pf-paper {
+  --pf-cut: clamp(0, calc((var(--flight) - 0.09) * 3.15), 1);
+  --pf-file: clamp(0, calc((var(--flight) - 0.52) * 3.2), 1);
+  --pf-space: min(11vw, 16cqh);
+  --pf-origin: 34vw;
+  --pf-line: calc(32cqh + var(--pf-file) * 3cqh);
+  color: #43251f;
+}
+.pf-paper::before {
+  background:
+    radial-gradient(ellipse at 34% 55%, #fff5d7, transparent 76%),
+    repeating-linear-gradient(0deg, transparent 0 12px, #7841200d 12px 13px),
+    linear-gradient(158deg, #ffc495, #ffd5b7 75%, #ff955c);
+}
+.pf-table {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pf-print {
+  --pf-drop: clamp(0, calc((var(--flight) - 0.085 - 0.027 * var(--pf-i)) * 3.55), 1);
+  --pf-u: calc(var(--pf-drop) * var(--pf-drop) * (3 - 2 * var(--pf-drop)));
+  --pf-free: calc(1 - var(--pf-u));
+  --pf-swing: sin(calc(180deg * var(--pf-u)));
+  --pf-home: calc(var(--pf-origin) + (var(--pf-i) - 2) * var(--pf-space));
+  position: absolute;
+  width: calc(var(--pf-free) * min(24vw, 34cqh) + var(--pf-u) * var(--pf-space) * 0.91);
+  top: calc(var(--pf-free) * var(--pf-y) * 1% + var(--pf-u) * var(--pf-line) - var(--pf-swing) * 10%);
+  left: calc(var(--pf-free) * var(--pf-x) * 1% + var(--pf-u) * var(--pf-home));
+  translate: -50% -50%;
+  rotate: calc(var(--pf-free) * var(--pf-roll) - var(--pf-swing) * 13deg);
+  aspect-ratio: 1;
+  padding: calc(var(--pf-free) * 0.85cqh);
+  background: white;
+  box-shadow: 0 calc(1.4cqh * var(--pf-free)) calc(4cqh * var(--pf-free)) #5d201938;
+}
+.pf-print > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(8% * var(--pf-file));
+}
+.pf-print b,
+.pf-print > span {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 105%;
+  font-size: clamp(0.76rem, 1.17vw, 1.24rem);
+  font-weight: 730;
+  opacity: var(--pf-file);
+}
+.pf-print > span {
+  top: 108%;
+  bottom: auto;
+  color: #805246;
+}
+.pf-negative,
+.pf-agenda,
+.pf-focus {
+  position: absolute;
+  top: var(--pf-line);
+  left: var(--pf-origin);
+  translate: -50% -50%;
+  width: calc(5.36 * var(--pf-space));
+  height: calc(1.47 * var(--pf-space));
+}
+.pf-negative {
+  opacity: calc(var(--pf-cut) - var(--pf-file));
+  background:
+    linear-gradient(#212029 12%, transparent 12% 88%, #212029 88%) center / 100% 82% no-repeat,
+    repeating-linear-gradient(90deg, #212029 0 0.85em, transparent 0.85em 1.45em) center / auto 94%,
+    #f8e3c9;
+  border-block: 0.6cqh solid #212029;
+  transform: rotate(calc(18deg * (1 - var(--pf-cut))));
+}
+.pf-agenda {
+  height: calc(1.47 * var(--pf-space) + 11cqh);
+  top: calc(var(--pf-line) - 3cqh);
+  padding-top: 2cqh;
+  border-radius: 2.6cqh;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5em;
+  background: #fffdf9;
+  box-shadow: 0 2cqh 5cqh #65281921;
+  opacity: var(--pf-file);
+  transform: scaleY(calc(0.58 + 0.42 * var(--pf-file)));
+  font-weight: 760;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  letter-spacing: -0.04em;
+}
+.pf-agenda svg {
+  translate: 0 15%;
+  color: #de6030;
+}
+.pf-focus {
+  width: calc(1.04 * var(--pf-space));
+  height: calc(1.62 * var(--pf-space));
+  border: 0.55cqh solid #ff6429;
+  border-radius: 1.3cqh;
+  opacity: calc(var(--pf-cut) - var(--pf-file));
+  transform: translateX(calc((var(--flight) - 0.5) * 4 * var(--pf-space)));
+}
+.pf-paper .studio-dock {
+  width: min(42vw, 61cqh);
+  left: calc(43% + var(--pf-cut) * 34% + var(--pf-file) * 3%);
+  top: calc(31% + var(--pf-cut) * 12% + var(--pf-file) * 17% - 6% * sin(1turn * var(--flight)));
+}
+.pf-editor {
+  position: absolute;
+  left: 7%;
+  top: 63%;
+  width: 55%;
+}
+.pf-editor > span {
+  font-weight: 740;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(0.92rem, 1.35vw, 1.3rem);
+}
+.pf-editor > span::before {
+  content: '';
+  width: 0.68em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e63818;
+}
+.pf-editor h2 {
+  font-size: min(5.3vw, 9cqh);
+  margin: 0.11em 0 0.18em;
+}
+.pf-editor p {
+  max-width: 35em;
+}
+.pf-editor .pf-next {
+  margin-top: 1cqh;
+}
+
+/* Fly through the ad, past the landing page and into a conversation.
+   Each screen enters at the vanishing point and exits towards the lens. */
+.pf-tunnel {
+  --pf-in: clamp(0, calc(var(--beat) * 4.3), 1);
+  --pf-out: clamp(0, calc((var(--beat) - 0.74) * 4.1), 1);
+  --pf-turn: clamp(0, calc((var(--flight) - 0.287) * 10.8), 1);
+  --pf-back: clamp(0, calc((var(--flight) - 0.62) * 10.8), 1);
+  --pf-bank: calc(1 - 2 * (var(--pf-turn) - var(--pf-back)));
+  --pf-cut: calc(1 - var(--pf-in) + var(--pf-out));
+  --pf-depth: calc(0.32 + 0.64 * var(--pf-in) + 0.12 * var(--beat) + 0.31 * var(--pf-out));
+  color: #153d38;
+}
+.studio[data-step='0'] .pf-tunnel {
+  --pf-in: 1;
+}
+.studio[data-step='2'] .pf-tunnel {
+  --pf-out: 0;
+}
+.pf-tunnel::before {
+  background: radial-gradient(ellipse at 50% 45%, #8adcbf, #aeecda 19%, #d8f6ed 48%, #fafff5 78%), #0c333e;
+}
+.pf-vanish {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(#000 40%, #0005 71%, transparent 94%);
+}
+.pf-vanish span {
+  --pf-r: pow(1.32, calc(var(--pf-i) + var(--flight) * 6));
+  position: absolute;
+  width: 72%;
+  height: 79%;
+  left: calc(50% + 4% * var(--pf-bank));
+  top: 39%;
+  translate: -50% -50%;
+  transform: rotate(calc(3deg * var(--pf-i) + 47deg * var(--flight))) scale(min(2.4, var(--pf-r)));
+  border-radius: 15%;
+  border: 2px solid #ffffffbf;
+  box-shadow:
+    0 0 19px #a5f8e724,
+    inset 0 0 12px #c0f3df15;
+  opacity: clamp(0, min(var(--pf-r), 2.1 - var(--pf-r)), 1);
+}
+.pf-vanish span:nth-child(3n) {
+  border-color: #fff5ba88;
+}
+.pf-screen {
+  position: absolute;
+  width: min(44vw, 70cqh);
+  left: calc(50% - 18% * var(--pf-bank) * var(--pf-in));
+  top: 36%;
+  translate: -50% -50%;
+  opacity: clamp(0, calc(1.26 - var(--pf-cut) * 1.83), 1);
+  transform: perspective(1200px) scale(var(--pf-depth)) rotateY(calc(var(--pf-bank) * 14deg))
+    rotateZ(calc(var(--pf-bank) * (6deg * var(--beat) - 5deg)));
+  color: var(--ink);
+}
+.pf-ad,
+.pf-site,
+.pf-dialog {
+  font-size: clamp(0.94rem, min(1.3vw, 2.25cqh), 1.36rem);
+  margin: auto;
+  letter-spacing: -0.025em;
+}
+.pf-ad,
+.pf-site {
+  background: #fffefb;
+  border-radius: 1.1em;
+  box-shadow: 0 1.7em 3em -0.2em #07293457;
+}
+.pf-ad {
+  overflow: hidden;
+  width: min(100%, 42cqh);
+}
+.pf-ad > div:first-child {
+  display: grid;
+  align-items: center;
+  justify-content: start;
+  column-gap: 0.7em;
+  grid-template-columns: auto auto;
+  padding: 0.72em 1em;
+  line-height: 1.18;
+}
+.pf-ad b {
+  grid-row: span 2;
+  font:
+    1.38em/1 Georgia,
+    serif;
+  background: #1f2427;
+  color: #ffe4b4;
+  width: 1.62em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.pf-ad small {
+  color: #53626a;
+}
+.pf-ad > div:nth-child(2) {
+  position: relative;
+  aspect-ratio: 1.08;
+}
+.pf-ad > div:nth-child(2) > span:last-child {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2em 0.52em 0.57em;
+  color: white;
+  background: linear-gradient(transparent, #33251bd4);
+  font:
+    2.16em/0.98 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.pf-ad > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.88em 1.1em;
+  font-weight: 740;
+}
+.pf-site {
+  padding: 0.25em 0.32em 0.32em;
+}
+.pf-site > div {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  padding: 0.8em;
+}
+.pf-site i {
+  width: 0.55em;
+  aspect-ratio: 1;
+  background: #e46849;
+  border-radius: 100%;
+}
+.pf-site i:nth-child(2) {
+  background: #eda741;
+}
+.pf-site i:nth-child(3) {
+  background: #2cac88;
+}
+.pf-site > div > span {
+  flex: 1;
+  text-align: center;
+  margin-right: 2em;
+  font-weight: 680;
+}
+.pf-site img {
+  border-radius: 0 0 0.87em 0.87em;
+}
+.pf-site > span {
+  position: absolute;
+  right: -3%;
+  bottom: -6%;
+  background: #1cb67b;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 4em;
+  aspect-ratio: 1;
+  box-shadow: 0 6px 12px #061d1c44;
+  border: 0.22em solid;
+  border-radius: 50%;
+  transform: scale(calc(0.88 + var(--beat) * 0.45));
+}
+.pf-site svg {
+  width: 65%;
+  height: auto;
+}
+.pf-dialog {
+  width: 81%;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+}
+.pf-dialog > div,
+.pf-dialog > p {
+  position: relative;
+  width: 89%;
+  background: white;
+  border-radius: 1.1em 1.1em 0.15em 1.1em;
+  font-size: 1.55em;
+  box-shadow: 0 0.8em 1.8em #0436324a;
+}
+.pf-dialog > div {
+  margin-left: auto;
+  padding: 0.38em 0.45em 0.75em 0.72em;
+}
+.pf-dialog > div > div {
+  height: min(13vw, 21cqh);
+  position: relative;
+  margin: 0 -0.07em 0.46em -0.36em;
+  border-radius: 0.78em 0.78em 0.2em 0.2em;
+  overflow: hidden;
+}
+.pf-dialog > div > svg {
+  position: absolute;
+  bottom: 0.4em;
+  right: 0.5em;
+  width: 0.85em;
+  color: #2281bc;
+}
+.pf-dialog > p {
+  background: #c3f5ba;
+  border-radius: 1.1em 1.1em 1.1em 0.15em;
+  padding: 0.72em;
+  margin: 0.55em 0 0;
+  transform-origin: left bottom;
+  transform: scale(clamp(0, calc((var(--beat) - 0.28) * 4), 1));
+}
+.pf-subs {
+  position: absolute;
+  width: min(84%, 54rem);
+  left: 50%;
+  translate: -50% -50%;
+  top: 83%;
+  text-align: center;
+}
+.pf-subs h2 {
+  color: #0a624c;
+  font-size: min(4.4vw, 6.5cqh);
+  margin-bottom: 0.3em;
+}
+.pf-subs p {
+  text-wrap: balance;
+}
+.pf-subs .pf-next {
+  margin-top: 0.46em;
+}
+.pf-tunnel .studio-dock {
+  left: calc(50% + 21% * var(--pf-bank));
+  top: calc(38% - 9% * var(--pf-cut) + 5% * sin(var(--flight) * 2turn));
+  width: calc(min(46vw, 63cqh) * (1 - 0.38 * var(--pf-cut)));
+}
+
+/* An altitude map, with the sky, mountains, mist and path moving at
+   different speeds. The traveller writes the line on the way up. */
+.pf-climb {
+  --pf-east: clamp(0, calc((var(--flight) - 0.16) / 0.28), 1);
+  --pf-west: clamp(0, calc((var(--flight) - 0.56) / 0.27), 1);
+  --pf-a: calc(var(--pf-east) * var(--pf-east) * (3 - 2 * var(--pf-east)));
+  --pf-b: calc(var(--pf-west) * var(--pf-west) * (3 - 2 * var(--pf-west)));
+}
+.pf-climb::before {
+  background:
+    radial-gradient(2px 2px at 41px 52px, #fffe 72%, transparent) 0 0 / 197px 149px,
+    radial-gradient(1px 1px at 21px 67px, #fffc 75%, transparent) 0 0 / 113px 79px,
+    linear-gradient(#b6b8f9, #dbd7ff 22%, #a9c4fa 42%, #b7dfff 59%, #ffddcf 84%, #ffb280) center bottom / 100%
+      270%;
+  background-position:
+    0 calc(44cqh * var(--flight)),
+    0 calc(26cqh * var(--flight)),
+    50% calc(100% - 100% * var(--flight));
+}
+.pf-climb::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: calc(-1 * var(--head)) 0 0;
+  background: radial-gradient(ellipse at 15% 32%, #e6f6ffb8, transparent 60%);
+  opacity: var(--lift);
+}
+.studio[data-step='2'] .pf-climb::after {
+  opacity: 1;
+  background: radial-gradient(ellipse at 87% 80%, #ffffffc9, #ffffff70 37%, transparent 75%);
+}
+.pf-horizon {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(96% * var(--flight)));
+  z-index: -2;
+}
+.pf-sun {
+  position: absolute;
+  top: 19%;
+  left: 14%;
+  width: min(19vw, 30cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#ff7f5d, #ffab75);
+  box-shadow: 0 0 9cqh #ffd39d;
+}
+.pf-horizon svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 51%;
+}
+.pf-mist {
+  position: absolute;
+  inset: -85% 0 0;
+  background: url(/assets/cloud.webp) center bottom / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: calc(0.31 + 0.42 * var(--lift));
+  mask-image: linear-gradient(transparent 23%, #000 75%, transparent);
+  transform: translateY(calc(88% * var(--flight)));
+  z-index: -1;
+}
+.pf-course {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffffffb8;
+  stroke-width: 2;
+}
+.pf-course path {
+  vector-effect: non-scaling-stroke;
+}
+.pf-trace {
+  stroke: #fff9df;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dashoffset: calc(0.91 - 0.1 * var(--flight) - 0.36 * var(--pf-a) - 0.35 * var(--pf-b));
+}
+.pf-climb .studio-dock {
+  width: min(42vw, 53cqh);
+  left: calc(20% + 57% * var(--pf-a) - 54% * var(--pf-b));
+  top: calc(78% - 58% * var(--flight));
+}
+.pf-altitude {
+  position: absolute;
+  top: 7%;
+  left: 52%;
+  width: 40%;
+  max-width: 41rem;
+}
+.pf-altitude > span {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  font-size: clamp(1rem, 1.65vw, 1.58rem);
+  font-weight: 740;
+  letter-spacing: -0.03em;
+}
+.pf-altitude > span::before {
+  content: '';
+  width: 0.72em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f7743a;
+  box-shadow: 0 0 0 0.2em #fff9;
+}
+.pf-altitude h2 {
+  font-size: min(5.75vw, 9cqh);
+  margin: 0.2em 0 0.23em;
+}
+.pf-altitude p {
+  max-width: 26em;
+}
+.studio[data-step='1'] .pf-altitude {
+  left: 7%;
+  top: 10%;
+  width: 38%;
+}
+.studio[data-step='2'] .pf-altitude {
+  left: 53%;
+  top: calc(59% - 14% * clamp(0, var(--beat) * 3, 1));
+  color: var(--ink);
+  text-shadow: 0 1px 5px #21345f45;
+}
+.pf-altitude .pf-next {
+  margin-top: 0.72em;
+}
+.pf-query {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1.15em;
+  gap: 0.65em;
+  border-radius: 99px;
+  padding: 0.7em 1.18em;
+  font-size: clamp(0.92rem, 1.47vw, 1.42rem);
+  font-weight: 570;
+  color: var(--ink);
+  background: white;
+  letter-spacing: -0.024em;
+  box-shadow: 0 7px 30px #16234414;
+}
+.pf-query svg {
+  width: 1.21em;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 9/11) {
+  :is(.pf-answer, .pf-editor, .pf-subs, .pf-altitude) p {
+    font-size: clamp(0.99rem, 2.33cqh, 1.22rem);
+    line-height: 1.32;
+  }
+  .pf-dome h2 {
+    font-size: clamp(2rem, min(9.95vw, 6.8cqh), 4rem);
+    width: 88%;
+    left: 6%;
+    top: 11%;
+  }
+  .pf-rings {
+    width: 81%;
+    height: 36%;
+  }
+  .pf-rings span::before,
+  .pf-rings span::after {
+    width: 4vw;
+  }
+  .pf-object {
+    width: min(22vw, 17cqh);
+  }
+  .pf-dome .studio-dock {
+    width: min(63vw, 46cqh);
+  }
+  .pf-answer {
+    width: 89%;
+    top: 74%;
+  }
+
+  .pf-paper {
+    --pf-origin: 50vw;
+    --pf-line: calc(49cqh + var(--pf-file) * 2cqh);
+    --pf-space: min(17.4vw, 12.4cqh);
+  }
+  .pf-print {
+    width: calc(var(--pf-free) * min(40vw, 25cqh) + var(--pf-u) * var(--pf-space) * 0.91);
+    top: calc(var(--pf-free) * var(--pf-y) * 0.88% + var(--pf-u) * var(--pf-line) - var(--pf-swing) * 7%);
+  }
+  .pf-print > span {
+    font-size: clamp(0.68rem, 2.94vw, 0.87rem);
+  }
+  .pf-agenda {
+    font-size: 1rem;
+  }
+  .pf-paper .studio-dock {
+    left: calc(49% + 23% * var(--pf-cut) - 45% * var(--pf-file));
+    top: calc(33% - 14% * var(--pf-cut) - 2% * var(--pf-file));
+    width: min(71vw, calc(45cqh - 7cqh * var(--pf-cut)));
+  }
+  .pf-editor {
+    top: 65%;
+    left: 6%;
+    width: 88%;
+  }
+  .pf-editor h2 {
+    font-size: min(9.45vw, 6.5cqh);
+    margin: 0.14em 0 0.25em;
+  }
+
+  .pf-tunnel .studio-dock {
+    width: calc(min(51vw, 39cqh) * (1 - 0.36 * var(--pf-cut)));
+    top: calc(32% - 14% * (var(--pf-turn) - var(--pf-back)) - 6% * var(--pf-cut));
+    left: calc(50% + 27% * var(--pf-bank));
+  }
+  .pf-screen {
+    width: min(49vw, 31cqh);
+    left: calc(50% - 20% * var(--pf-bank) * var(--pf-in));
+    top: 33%;
+  }
+  .pf-ad,
+  .pf-site,
+  .pf-dialog {
+    font-size: clamp(0.78rem, 3.35vw, 1rem);
+  }
+  .pf-ad > div:nth-child(2) > span:last-child {
+    font-size: 1.8em;
+  }
+  .studio[data-step='1'] .pf-screen {
+    width: min(73vw, 50cqh);
+    left: 55%;
+    top: 44%;
+  }
+  .studio[data-step='1'] .pf-tunnel .studio-dock {
+    width: min(45vw, 32cqh);
+  }
+  .pf-site > span {
+    width: 3em;
+  }
+  .pf-dialog {
+    width: 100%;
+  }
+  .pf-dialog > div,
+  .pf-dialog > p {
+    width: 100%;
+    font-size: 1.31em;
+  }
+  .pf-dialog > div > div {
+    height: min(36vw, 22cqh);
+  }
+  .pf-subs {
+    top: 81%;
+    width: 89%;
+  }
+  .pf-subs h2 {
+    font-size: min(9vw, 6.2cqh);
+  }
+  .pf-subs p {
+    text-wrap: pretty;
+  }
+
+  .pf-climb {
+    --pf-west: clamp(0, calc((var(--flight) - 0.62) / 0.26), 1);
+  }
+  .pf-climb .studio-dock {
+    width: min(50vw, 37cqh);
+  }
+  .pf-horizon svg {
+    height: 43%;
+    width: 155%;
+    left: -19%;
+    max-width: none;
+  }
+  .pf-sun {
+    width: 29vw;
+    left: 14%;
+    top: 36%;
+  }
+  .pf-altitude {
+    top: 5%;
+    left: 7%;
+    width: 85%;
+  }
+  .pf-altitude h2 {
+    font-size: min(10.4vw, 6.8cqh);
+  }
+  .studio[data-step='1'] .pf-altitude {
+    top: 5%;
+    left: 6%;
+    width: 48%;
+  }
+  .studio[data-step='1'] .pf-altitude h2 {
+    font-size: min(9vw, 6cqh);
+  }
+  .studio[data-step='2'] .pf-altitude {
+    top: 54%;
+    left: 8%;
+    width: 84%;
+  }
+  .studio[data-step='2'] .pf-climb::after {
+    background: linear-gradient(transparent 26%, #f5f5ffd9 67%, #dddeffdc);
+  }
+  .pf-query {
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
+    gap: 0.5em;
+    padding: 0.68em 0.78em;
+  }
+  .pf-course {
+    mask-image: linear-gradient(transparent 15%, #0008 34%, #000 52%);
+  }
+  .studio[data-step='2'] .pf-course {
+    mask-image: linear-gradient(#000 30%, #0003 63%, #0002);
+  }
+}
+
+@media (max-height: 610px) {
+  :is(.pf-answer, .pf-editor, .pf-subs, .pf-altitude) p {
+    font-size: 0.94rem;
+    line-height: 1.22;
+  }
+  .pf-answer {
+    top: 71%;
+    gap: 1cqh;
+  }
+  .pf-editor {
+    top: 62%;
+  }
+  .pf-editor h2 {
+    font-size: min(8.6vw, 7.1cqh);
+  }
+  .pf-next {
+    font-size: 0.91rem;
+    padding: 0.16em 0;
+  }
+  .pf-altitude .pf-next,
+  .pf-editor .pf-next,
+  .pf-subs .pf-next {
+    margin-top: 0.25em;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .pf-dome h2 {
+    font-size: 8.6cqh;
+  }
+  .pf-object {
+    width: min(14vw, 15cqh);
+  }
+  .pf-object span {
+    display: none;
+  }
+  .pf-answer {
+    display: flex;
+    text-align: left;
+    gap: 3vw;
+    align-items: center;
+    top: 74%;
+  }
+  .pf-answer a {
+    flex: none;
+    min-height: 37px;
+    padding-block: 0.46em;
+  }
+  .pf-paper {
+    --pf-space: 13cqh;
+    --pf-line: 28cqh;
+    --pf-origin: 30vw;
+  }
+  .pf-paper .studio-dock {
+    left: calc(56% + var(--flight) * 24%);
+    top: 47%;
+    width: 70cqh;
+  }
+  .pf-editor {
+    top: 56%;
+    width: 55%;
+  }
+  .pf-editor > span,
+  .pf-query {
+    display: none;
+  }
+  .pf-editor h2 {
+    margin-block: 0 0.15em;
+  }
+  .pf-agenda {
+    font-size: 0.7rem;
+    padding-top: 1cqh;
+    height: 44cqh;
+    top: 26cqh;
+  }
+  .pf-agenda svg {
+    display: none;
+  }
+  .pf-print > span,
+  .pf-print > b {
+    font-size: 0.62rem;
+  }
+  .pf-screen {
+    top: 32%;
+    width: 66cqh;
+  }
+  .pf-tunnel .studio-dock {
+    top: 37%;
+    left: calc(50% + 21% * var(--pf-bank));
+    width: 64cqh;
+  }
+  .pf-ad,
+  .pf-site,
+  .pf-dialog {
+    font-size: 2.45cqh;
+  }
+  .studio[data-step='1'] .pf-screen {
+    top: 32%;
+    left: 68%;
+    width: 67cqh;
+  }
+  .pf-dialog > div > div {
+    height: 18cqh;
+  }
+  .pf-subs {
+    width: 93%;
+    top: 81%;
+  }
+  .pf-subs h2 {
+    display: none;
+  }
+  .pf-climb .studio-dock {
+    width: 51cqh;
+  }
+  .pf-altitude {
+    top: 6%;
+    left: 53%;
+    width: 43%;
+  }
+  .studio[data-step='1'] .pf-altitude {
+    top: 6%;
+    left: 4%;
+    width: 39%;
+  }
+  .studio[data-step='2'] .pf-altitude {
+    top: 40%;
+    left: 51%;
+    width: 45%;
+  }
+  .pf-altitude h2 {
+    font-size: 7cqh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-vanish span {
+    transform: scale(min(2.4, var(--pf-r)));
+  }
+  .pf-screen {
+    transform: none;
+    opacity: 1;
+  }
+  .pf-print {
+    rotate: 0deg;
+  }
+  .pf-object img {
+    rotate: 0deg;
+  }
+}

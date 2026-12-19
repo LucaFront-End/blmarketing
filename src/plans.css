@@ -1,0 +1,466 @@
+/* Let the visitor compare the same plan in either country without moving the rest of the scene. */
+.catalog {
+  container-type: inline-size;
+  min-width: 0;
+}
+.plan-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 clamp(14px, 3cqw, 28px);
+}
+.plan-picker::after {
+  content: '';
+  position: absolute;
+  height: 4px;
+  bottom: -2px;
+  background: var(--ink);
+  width: calc(100% / 3);
+  border-radius: 1em;
+  transform: translateX(calc(var(--selected) * 100%));
+  transition: transform 0.36s var(--ease);
+}
+.plan-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-block: 0.25rem 0.94rem;
+  color: #3c5a5a;
+  transition: color 0.22s;
+}
+.plan-picker strong {
+  font-weight: 670;
+  line-height: 1.2;
+  letter-spacing: -0.052em;
+  font-size: clamp(1.125rem, 4.12cqw, 2.3rem);
+}
+.plan-picker span {
+  font-size: clamp(0.9rem, 2.45cqw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+.plan-picker button[aria-selected='true'] {
+  color: var(--ink);
+}
+.plan-picker button[aria-selected='true'] strong {
+  font-weight: 805;
+}
+.plan-picker button:hover {
+  color: var(--green);
+}
+.plan-sheet {
+  --gutter: clamp(20px, 4.2cqw, 46px);
+  background: linear-gradient(148deg, #ffffffbf, #ffffff84);
+  border: 1px solid #ffffffbb;
+  border-radius: clamp(22px, 4.6cqw, 38px);
+  padding: calc(var(--gutter) * 0.84) var(--gutter);
+  font-size: clamp(1rem, 2.71cqw, 1.245rem);
+  line-height: 1.39;
+  letter-spacing: -0.015em;
+}
+html:not(.directed) .plan-sheet {
+  background: #e7f7f0;
+}
+.plan-sheet h3 {
+  font-size: clamp(1.46rem, 4.8cqw, 2.5rem);
+  letter-spacing: -0.053em;
+  line-height: 1.07;
+  font-weight: 750;
+}
+.plan-sheet h3 i {
+  font-style: normal;
+  color: #e58043;
+}
+.plan-sheet p,
+.plan-sheet dd {
+  color: #314951;
+}
+.plan-sheet > p {
+  margin-top: 0.43em;
+}
+.plan-sheet dl {
+  display: grid;
+  gap: clamp(0.84em, 2.45cqw, 1.25em);
+  margin: 1.02em 0 0;
+  padding-top: 1.02em;
+  border-top: 1px solid var(--line);
+}
+.plan-sheet dl > div {
+  position: relative;
+  padding-left: 2.05em;
+}
+.plan-sheet dt {
+  font-size: 1.065em;
+  line-height: 1.2;
+  font-weight: 740;
+  letter-spacing: -0.027em;
+}
+.plan-sheet dt .ico {
+  width: 1.24em;
+  height: 1.24em;
+  position: absolute;
+  left: 0;
+  top: -0.02em;
+  color: var(--green);
+}
+.plan-sheet dd {
+  margin: 0.18em 0 0;
+}
+.plan-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(18px, 4.6cqw, 44px);
+  row-gap: 12px;
+  margin-top: 1.28em;
+}
+.plan-actions .btn {
+  height: 3.07em;
+  font-size: 1em;
+}
+.plan-actions .worklink {
+  font-size: 1em;
+  line-height: 1.5;
+}
+.plans .local [role='tabpanel']:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 26px;
+}
+.plan-report {
+  width: min(93vw, 570px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  background: linear-gradient(155deg, #dcf7eb 0%, #fcfdf9 47%);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  letter-spacing: -0.018em;
+  line-height: 1.43;
+}
+.plan-report article {
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+}
+.plan-report .x {
+  background: white;
+  top: 15px;
+  right: 15px;
+}
+.plan-report .x:hover {
+  background: var(--mint);
+}
+.plan-report .report-source {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 40px;
+  color: var(--green);
+  font-weight: 740;
+  line-height: 1.23;
+}
+.report-source .ico {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+#report-note {
+  margin: 0.45em 0 0;
+  color: #47615c;
+  font-size: 0.91em;
+  font-weight: 535;
+}
+.plan-report h2 {
+  font-size: clamp(1.8rem, 4.3vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -0.054em;
+  margin: 0.7em 0 0.35em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.plan-report dl {
+  margin: 1.4em 0;
+  display: grid;
+  gap: 0.9em;
+}
+.plan-report dl > div {
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.plan-report dt {
+  font-weight: 590;
+}
+.plan-report dd {
+  margin: 0;
+  font-weight: 750;
+}
+.plan-report dl span {
+  display: block;
+  flex: 0 0 100%;
+  background: #e5eae6;
+  height: 10px;
+  border-radius: 12px;
+}
+.plan-report dl span:before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: calc(var(--portion) * 100%);
+  border-radius: inherit;
+  background: #208469;
+  transform-origin: left;
+}
+.plan-report dl > div + div span:before {
+  background: #f6a76b;
+}
+.report-recommendation {
+  border-top: 1px solid var(--line);
+  margin-top: 1.3em;
+  padding-top: 1.12em;
+}
+.report-recommendation h3 {
+  font-size: 1.16em;
+  line-height: 1.2;
+  margin-bottom: 0.35em;
+  letter-spacing: -0.03em;
+  color: var(--green);
+}
+@container (min-width:600px) {
+  .plan-sheet {
+    font-size: clamp(1rem, 2.4cqw, 1.21rem);
+  }
+  .plan-sheet dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.12em 1.55em;
+  }
+  .plan-sheet dt {
+    padding-left: 1.7em;
+  }
+  .plan-sheet dl > div {
+    padding-left: 0;
+  }
+  .plan-sheet dd {
+    margin-top: 0.35em;
+  }
+}
+@media (min-width: 960px) and (max-height: 800px) {
+  .plan-picker button {
+    padding-block: 0.1em 0.57em;
+  }
+  .plan-picker {
+    margin-bottom: 14px;
+  }
+  .plan-sheet {
+    --gutter: clamp(20px, 3.3cqw, 32px);
+    line-height: 1.33;
+    font-size: 1rem;
+  }
+  .plan-sheet dl {
+    padding-top: 0.8em;
+    margin-top: 0.8em;
+    row-gap: 0.92em;
+  }
+  .plan-actions {
+    margin-top: 1em;
+  }
+  .directed .plans .terms {
+    margin-top: 0.85em;
+  }
+}
+@container (max-width:470px) {
+  .plan-picker span {
+    display: none;
+  }
+  .plan-picker button {
+    padding-block: 0.55em 0.75em;
+  }
+  .plan-picker strong {
+    font-size: clamp(1rem, 5.1cqw, 1.35rem);
+  }
+  .plan-sheet {
+    --gutter: clamp(15px, 5.75cqw, 22px);
+  }
+  .plan-sheet dl > div {
+    padding-left: 0;
+  }
+  .plan-sheet dt {
+    padding-left: 1.7em;
+  }
+  .plan-sheet dd {
+    margin-top: 0.4em;
+  }
+  .plan-actions {
+    flex-direction: column;
+  }
+  .plan-actions .btn {
+    width: 100%;
+  }
+  .plan-actions .worklink {
+    padding: 0.5em 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-sheet {
+    animation: fadein 0.3s var(--ease);
+  }
+  .plan-report[open] dl span:before {
+    animation: report-grow 0.6s var(--ease) both;
+  }
+}
+@keyframes report-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-picker::after {
+    transition: none;
+  }
+}
+.launch-plan {
+  display: none;
+}
+.directed.has-instruments .launch-plan {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: var(--scene-x);
+  top: var(--scene-y);
+  translate: -39% -50%;
+  width: calc(1.06 * var(--scene-size));
+  height: calc(0.84 * var(--scene-size));
+  border-radius: 45%;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.launch-plan:disabled {
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  .directed.has-instruments .launch-plan {
+    width: var(--scene-size);
+    height: calc(0.76 * var(--scene-size));
+  }
+}
+/* The plan picker shares the palette of the miniature launched from the glove. */
+.catalog[data-mission='satellite'] {
+  --emblem: #34659b;
+  --shine: #cde5ff;
+}
+.catalog[data-mission='rocket'] {
+  --emblem: #117258;
+  --shine: #bcefd8;
+}
+.catalog[data-mission='system'] {
+  --emblem: #6052a2;
+  --shine: #d8d4ff;
+}
+.plan-picker {
+  border-bottom: 0;
+  margin-bottom: clamp(12px, 2.4cqw, 20px);
+  isolation: isolate;
+  align-items: stretch;
+}
+.plan-picker::after {
+  inset: 0 auto 0 0;
+  height: auto;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.73);
+  border: 1px solid #ffffffb5;
+  border-radius: clamp(16px, 3.5cqw, 27px);
+  box-shadow:
+    0 8px 24px #193b3e0b,
+    inset 0 1px 2px #fff;
+}
+.plan-picker button {
+  gap: 5px;
+  padding: 0.59em 0;
+  justify-content: center;
+  min-height: 63px;
+  border-radius: 20px;
+}
+.plan-picker strong {
+  font-size: clamp(1.125rem, 4cqw, 2.1rem);
+}
+.plan-picker .best-plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  background: #ffcf9e;
+  color: #62331a;
+  border-radius: 50px;
+  font-weight: 745;
+  font-size: clamp(0.8rem, 2.17cqw, 0.99rem);
+  line-height: 1.36;
+  padding: 0.13em 0.72em;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.best-plan svg {
+  width: 1em;
+  height: 1em;
+  color: #a04b11;
+}
+.plan-sheet {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 17px 44px -26px #19363621;
+  background: linear-gradient(145deg, #ffffffde, #ffffffa6);
+}
+.plan-sheet dt .ico {
+  color: var(--emblem);
+}
+.plan-sheet h3 i {
+  color: var(--emblem);
+}
+.catalog[data-mission='rocket'] .plan-sheet h3 i {
+  color: #ee7e37;
+}
+@container (max-width:470px) {
+  .plan-picker button {
+    padding: 0.52em 0;
+    min-height: 64px;
+  }
+  .plan-picker strong {
+    font-size: clamp(0.96rem, 4.94cqw, 1.32rem);
+  }
+  .plan-picker .best-plan {
+    display: inline-flex;
+    font-size: clamp(0.705rem, 3.55cqw, 0.81rem);
+    gap: 0.18em;
+    padding: 0.13em 0.46em;
+  }
+}
+@container (max-width:307px) {
+  .best-plan svg {
+    display: none;
+  }
+  .plan-picker .best-plan {
+    font-size: 0.69rem;
+  }
+}
+@media (min-width: 741px) and (max-height: 800px) {
+  .plan-picker button {
+    padding: 0.36em 0;
+  }
+  .plan-picker {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .directed .plans .chaptertop p {
+    max-width: min(43%, 168px);
+    margin-top: 0.5em;
+    margin-bottom: 2.05em;
+  }
+  .directed .plans .chaptertop {
+    margin-bottom: 1em;
+  }
+  .directed .plans .segmented {
+    position: relative;
+    z-index: 2;
+  }
+}

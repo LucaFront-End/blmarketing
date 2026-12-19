@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="edge"><circle cx="128" cy="128" r="125"/></clipPath>
+    <radialGradient id="light" cx=".27" cy=".18" r=".85">
+      <stop stop-color="#fffef6"/>
+      <stop offset=".25" stop-color="#fff3cf" stop-opacity=".76"/>
+      <stop offset=".58" stop-color="#ffaf83" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#dd6049" stop-opacity=".23"/>
+      <stop offset=".94" stop-color="#934263" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#ffb094" stop-opacity=".4"/>
+    </radialGradient>
+    <radialGradient id="air">
+      <stop offset=".83" stop-color="#fff3ed" stop-opacity="0"/>
+      <stop offset=".97" stop-color="#ffe8ce" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#fff9ed" stop-opacity=".9"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="#ffae85" d="M0 0h256v256H0z"/>
+    <g transform="rotate(-24 128 128)">
+      <path fill="#ffe5af" d="M0 10h256v45Q133 104 0 55Z"/>
+      <path fill="#ff955e" d="M0 46C50 75 187 76 256 43V34Q133 74 0 27Z"/>
+      <path fill="#fff9de" d="M0 69C45 89 77 96 112 91S217 92 256 65V85Q151 125 0 88Z"/>
+      <path fill="#ff9358" d="M0 94Q118 132 256 90V132Q119 163 0 126Z"/>
+      <path fill="#ffc594" d="M0 104Q74 126 120 115T193 114Q226 115 256 98V114Q233 125 216 122C190 116 146 144 109 132S46 138 0 113Z"/>
+      <path fill="#fff1c6" d="M0 135Q106 163 256 142V172Q111 186 0 158Z"/>
+      <path fill="#fff8df" d="M0 166Q88 188 256 179V182Q102 194 0 171Z"/>
+      <path fill="#f98162" d="M0 182Q62 203 139 205T256 201V226Q127 219 0 220Z"/>
+      <path fill="#ffdf97" d="M0 215Q121 227 256 226V260H0Z"/>
+    </g>
+    <circle cx="128" cy="128" r="125" fill="url(#light)"/>
+    <circle cx="128" cy="128" r="125" fill="url(#air)"/>
+  </g>
+</svg>

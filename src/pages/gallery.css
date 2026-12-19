@@ -1,0 +1,242 @@
+.gl-trip {
+  height: 308svh;
+  --gl: 0;
+}
+.gl-gallery {
+  --tone: #ffe2de;
+  --light: #fff1cf;
+  --shade: 0 1.4rem 3rem #49373928;
+  --p: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+}
+[data-project='gao'] .gl-gallery {
+  --tone: #ffce8d;
+  --light: #ffefd8;
+}
+[data-project='vel'] .gl-gallery {
+  --tone: #c2ebcf;
+  --light: #f3f4e0;
+}
+[data-project='rut'] .gl-gallery {
+  --tone: #b0d9ff;
+  --light: #f4deff;
+}
+.gl-copy {
+  position: absolute;
+  top: 45%;
+  translate: 0 -50%;
+  left: 6%;
+  width: 46%;
+  z-index: 1;
+}
+.gl-copy h1 {
+  font-size: min(10.2vw, 15svh);
+  letter-spacing: -0.078em;
+  line-height: 1;
+  font-weight: 800;
+}
+.gl-text {
+  margin-top: 5vh;
+  animation: jl-in 0.44s var(--ease) both;
+}
+.gl-text h2 {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.061em;
+}
+.sp-main .gl-text p {
+  font-size: clamp(1.03rem, 1.45vw, 1.5rem);
+  margin: 0.53em 0 1.33em;
+  letter-spacing: -0.03em;
+  max-width: 21em;
+}
+.gl-collage {
+  position: absolute;
+  left: 53%;
+  width: min(46vw, 76svh);
+  aspect-ratio: 1;
+  top: 45%;
+  translate: 0 -50%;
+  --size: 82%;
+  --x: 28%;
+  --y: 64%;
+}
+.gl-window {
+  position: absolute;
+  inset: 9% 11% 10% 29%;
+  rotate: calc(6deg + var(--gl) * 4deg);
+  border-radius: 46% 46% 12% 12% / 36% 36% 9% 9%;
+  overflow: hidden;
+  border: 8px solid white;
+  box-shadow: 0 3vh 5vh #4d392d26;
+  animation: jl-in 0.62s both var(--ease);
+}
+.gl-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 11svh;
+  left: 50%;
+  translate: -50%;
+  background: #fff9;
+  box-shadow: var(--shade);
+  padding: 6px;
+  border-radius: 99px;
+  gap: 0.38em;
+}
+.gl-tray button {
+  display: flex;
+  align-items: center;
+  padding: 0.42em 1em 0.42em 0.42em;
+  font-weight: 675;
+  letter-spacing: -0.019em;
+  font-size: clamp(0.9rem, 1.16vw, 1.15rem);
+  gap: 0.62em;
+  white-space: nowrap;
+  border-radius: 66px;
+  transition:
+    background 0.32s,
+    color 0.32s;
+}
+.gl-tray button > span {
+  width: 2.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+.gl-tray button:hover {
+  background: white;
+}
+.gl-tray button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.gl-explore {
+  font-size: 1rem;
+  letter-spacing: -0.024em;
+  font-weight: 620;
+  position: absolute;
+  bottom: 4svh;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  gap: 1.75em;
+  white-space: nowrap;
+}
+.gl-explore a {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  padding-block: 0.4rem;
+}
+.gl-explore a:hover {
+  color: var(--green);
+}
+.px-why {
+  font-size: clamp(1rem, 1.4vw, 1.36rem);
+  max-width: 40em;
+  margin: 0 0 2.5em !important;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 740px) {
+  .gl-copy {
+    top: 0;
+    left: 0;
+    translate: none;
+    width: 100%;
+    text-align: center;
+    height: 100%;
+    pointer-events: none;
+  }
+  .gl-copy h1 {
+    position: absolute;
+    top: max(12svh, 82px);
+    width: 100%;
+    font-size: min(18vw, 10svh);
+  }
+  .gl-text {
+    position: absolute;
+    top: 59%;
+    width: 100%;
+    margin: 0;
+  }
+  .sp-main .gl-text p {
+    margin: 0.45em auto 0.83em;
+    line-height: 1.2;
+    max-width: 92%;
+  }
+  .gl-text a {
+    pointer-events: auto;
+  }
+  .gl-collage {
+    top: 39%;
+    left: 53%;
+    translate: -50% -50%;
+    width: min(83vw, 38svh);
+    --size: 90%;
+    --x: 23%;
+    --y: 58%;
+  }
+  .gl-tray {
+    bottom: 8svh;
+    gap: 0.16em;
+  }
+  .gl-tray button {
+    font-size: 0;
+    padding: 4px;
+  }
+  .gl-tray button > span {
+    width: clamp(42px, 6svh, 62px);
+  }
+  .gl-explore {
+    bottom: 2.55svh;
+    font-size: 0.93rem;
+  }
+}
+@media (max-height: 720px) and (max-width: 740px) {
+  .gl-collage {
+    top: 39%;
+    width: min(73vw, 33svh);
+  }
+  .gl-text {
+    top: 56%;
+  }
+  .sp-main .gl-text p {
+    font-size: 0.96rem;
+  }
+  .gl-tray {
+    bottom: 7.4svh;
+  }
+  .gl-explore {
+    bottom: 1.5svh;
+  }
+}
+@media (max-height: 649px) {
+  .gl-trip {
+    height: auto;
+  }
+  .gl-gallery {
+    height: 730px;
+    position: relative;
+  }
+  .gl-window {
+    rotate: 6deg;
+  }
+  .gl-tray {
+    bottom: 70px;
+  }
+  .gl-explore {
+    bottom: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-trip * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

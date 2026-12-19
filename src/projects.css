@@ -1,0 +1,607 @@
+.project-stage,
+.compact-caption,
+.compact-credit,
+.choose .case-print {
+  display: none;
+}
+.directed #proyectos .act {
+  padding: calc(var(--head) + 2svh) 0 4svh;
+}
+.directed #proyectos .folio {
+  display: grid;
+  grid-template-columns: 46% 50%;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: 'title work' 'intro work' 'model work' 'selector selector';
+  align-items: start;
+  justify-content: space-between;
+  height: clamp(500px, calc(92svh - var(--head)), 1070px);
+}
+.directed #proyectos .workintro {
+  display: contents;
+}
+.directed #proyectos .headline2 {
+  grid-area: title;
+  margin: 0 0 0.16em -0.036em;
+  max-width: none;
+  font-size: min(6.4vw, 10svh, 8.2rem);
+}
+.directed #proyectos .workintro > .bodycopy {
+  grid-area: intro;
+  display: block;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.44rem);
+  width: 92%;
+  max-width: 25em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.directed .project-stage {
+  display: block;
+  grid-area: model;
+  place-self: stretch;
+  position: relative;
+  border-radius: 2rem;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.directed .project-stage:active {
+  cursor: grabbing;
+}
+.project-stage span {
+  position: absolute;
+  pointer-events: none;
+  bottom: 5%;
+  right: 1%;
+  width: 38%;
+  max-width: 11rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  border-radius: 1.3rem;
+  padding: 0.6em 0.5em;
+  background: #fffc;
+  font-size: 0.89rem;
+  font-weight: 580;
+  opacity: 0;
+  translate: 0 5px;
+  transition:
+    opacity 0.28s,
+    translate 0.28s;
+}
+@media (hover: hover) {
+  .project-stage:hover span {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.project-stage:focus-visible span {
+  opacity: 1;
+  translate: 0 0;
+}
+.directed #proyectos .workstage {
+  grid-area: work;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  align-self: center;
+  justify-self: center;
+  max-width: min(100%, 82svh);
+  perspective: 1400px;
+}
+.directed #proyectos .selection {
+  animation: none;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+/* Reserve the tallest caption across all four projects. The glove and
+   selector stay still when another language wraps an extra line. */
+.directed #proyectos .selection[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.directed #proyectos .preview {
+  display: block;
+  border: none;
+  aspect-ratio: 1.76;
+  max-height: 43svh;
+  overflow: visible;
+  border-radius: 1.5rem;
+  box-shadow: none;
+  isolation: isolate;
+}
+.directed #proyectos .preview > :first-child {
+  background: transparent;
+  overflow: visible;
+  gap: 1.7%;
+}
+.directed #proyectos .tile {
+  width: 30.5%;
+  border: clamp(3px, 0.33vw, 6px) solid #fff;
+  border-radius: clamp(14px, 1.6vw, 32px);
+  transform: translateY(4%) rotate(-8deg);
+  box-shadow:
+    0 22px 31px -16px #442d4166,
+    0 4px 12px #32122c0b;
+}
+.directed #proyectos .tile:nth-child(2) {
+  transform: translateY(-5%) scale(1.13);
+}
+.directed #proyectos .tile:last-child {
+  transform: translateY(4%) rotate(8deg);
+}
+.directed #proyectos .browser {
+  width: 79%;
+  border-radius: clamp(12px, 1.7vw, 24px);
+  box-shadow: 0 25px 48px -18px #21444e57;
+  transform: perspective(1250px) rotateY(-9deg) rotateZ(-3deg);
+}
+.directed #proyectos .rut .browser {
+  transform: perspective(1250px) rotateY(-9deg) rotateZ(3deg);
+}
+.directed #proyectos .caption {
+  margin: clamp(10px, 1.8svh, 24px) 0 0;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 4%;
+  font-size: clamp(1rem, 1.23vw, 1.35rem);
+  line-height: 1.36;
+}
+.directed #proyectos .caption strong {
+  font-size: max(0.925rem, 0.93em);
+}
+.directed #proyectos .caption h3 {
+  font-size: clamp(1.45rem, 2.25vw, 2.65rem);
+}
+.directed #proyectos .caption p {
+  margin: 0;
+}
+.directed #proyectos .selection > .worklink {
+  margin-top: 0.88em;
+  padding: 0.78em 1.35em;
+  line-height: 1.15;
+  border-radius: 3rem;
+  background: var(--ink);
+  color: white;
+  font-size: clamp(0.95rem, 1.12vw, 1.22rem);
+  transition: background 0.2s;
+}
+.directed #proyectos .selection > .worklink:hover {
+  background: var(--green);
+}
+.directed #proyectos .selection > .worklink:after {
+  display: none;
+}
+.directed #proyectos .choose {
+  grid-area: selector;
+  display: grid;
+  align-self: end;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  border-radius: 1.9rem;
+  background: #ffffff66;
+  padding: 0.42rem;
+  border: 1px solid #fffe;
+  margin: clamp(12px, 2.8svh, 36px) 0 0;
+  box-shadow: 0 16px 38px -22px #49394032;
+}
+.directed #proyectos .choose button {
+  display: grid;
+  grid-template-areas: 'photo name' 'photo country';
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: start;
+  gap: 0.08em 0.84em;
+  padding: 0.55em 0.86em;
+  font-size: clamp(1rem, 1.38vw, 1.65rem);
+  border: none;
+  border-radius: 1.5rem;
+  color: var(--ink);
+  transition:
+    color 0.25s,
+    background 0.3s;
+}
+.directed #proyectos .choose button:before {
+  display: none;
+}
+.directed #proyectos .choose button::after {
+  content: '';
+  position: absolute;
+  inset: auto 13% 0.18rem;
+  height: 3px;
+  border-radius: 6px;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(var(--through, 0));
+  opacity: 0;
+}
+.directed #proyectos .choose button[aria-pressed='true']::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directed #proyectos .choose button::after {
+    transition:
+      transform 0.12s linear,
+      opacity 0.19s;
+  }
+  .directed #proyectos.present .selection:not([hidden]) :is(.caption, .worklink) {
+    animation: revealCaption 0.46s var(--ease);
+  }
+}
+@keyframes revealCaption {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+}
+.directed #proyectos .case-print {
+  display: block;
+  grid-area: photo;
+  width: clamp(40px, 3.5vw, 68px);
+  border-radius: 30%;
+  rotate: -4deg;
+  transition: rotate 0.45s var(--ease);
+}
+.directed #proyectos .case-name {
+  grid-area: name;
+  align-self: end;
+}
+.directed #proyectos .choose small {
+  grid-area: country;
+  font-size: max(0.875rem, 0.78em);
+  display: block;
+  align-self: start;
+  opacity: 0.82;
+}
+.directed #proyectos .choose button:hover {
+  background: #fff9;
+}
+.directed #proyectos .choose button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+.directed #proyectos .choose button:is([aria-pressed='true'], :hover) .case-print {
+  rotate: 0deg;
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  .directed #proyectos .choose {
+    gap: 0.1rem;
+  }
+  .directed #proyectos .choose button {
+    padding: 0.55em;
+    column-gap: 0.48em;
+  }
+  .directed #proyectos .case-print {
+    width: 35px;
+  }
+  .directed #proyectos .caption {
+    display: block;
+  }
+  .directed #proyectos .caption > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .directed #proyectos .caption p {
+    margin-top: 0.5rem;
+  }
+}
+@media (min-width: 741px) and (max-height: 690px) {
+  .directed #proyectos .choose button {
+    font-size: 1rem;
+  }
+  .directed #proyectos .case-print {
+    width: 35px;
+  }
+  .directed #proyectos .caption {
+    font-size: 1rem;
+  }
+  .directed #proyectos .headline2 {
+    font-size: min(5.7vw, 9svh);
+  }
+}
+@media (max-width: 740px) {
+  .directed #proyectos .act {
+    padding: calc(var(--head) + 0.7rem) 0 max(1rem, env(safe-area-inset-bottom));
+  }
+  .directed #proyectos .folio {
+    width: min(89.5%, 475px);
+    height: auto;
+    grid-template-areas: 'title' 'intro' 'model' 'selector' 'work';
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto clamp(178px, min(27svh, 60vw), 292px) auto auto;
+  }
+  .directed #proyectos .headline2 {
+    font-size: clamp(2.5rem, 10.5vw, 3.25rem);
+    text-align: center;
+    margin: 0 0 0.17em;
+  }
+  .directed #proyectos .workintro > .bodycopy {
+    font-size: 0.96rem;
+    width: 100%;
+    text-align: center;
+    justify-self: center;
+    max-width: 23em;
+    line-height: 1.26;
+  }
+  .directed #proyectos .choose {
+    width: 100%;
+    justify-self: center;
+    margin: 0 auto 0.62rem;
+    padding: 0.28rem;
+    gap: 3px;
+    border-radius: 1.14rem;
+  }
+  .directed #proyectos .choose button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.38rem 0 0.55rem;
+    border-radius: 0.9rem;
+    gap: 0.28rem;
+  }
+  .directed #proyectos .case-print {
+    width: 34px;
+  }
+  .directed #proyectos .choose small {
+    display: none;
+  }
+  .directed #proyectos .case-name {
+    align-self: center;
+    font-size: 0.9rem;
+    letter-spacing: -0.04em;
+  }
+  .directed #proyectos .case-name span {
+    display: none;
+  }
+  .directed #proyectos .workstage {
+    max-width: 100%;
+  }
+  .directed #proyectos .preview {
+    margin-inline: auto;
+    width: min(100%, 42svh);
+    aspect-ratio: 2.05;
+    max-height: none;
+  }
+  .directed #proyectos .preview .tile {
+    width: 29%;
+  }
+  .directed #proyectos .browser {
+    width: 69%;
+  }
+  .directed #proyectos .caption {
+    display: block;
+    margin-top: 0.65rem;
+    font-size: 1rem;
+  }
+  .directed #proyectos .caption > div {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .directed #proyectos .caption h3 {
+    font-size: 1.45rem;
+  }
+  .directed #proyectos .caption strong {
+    font-size: 0.9rem;
+    text-align: right;
+  }
+  .directed #proyectos .caption p {
+    margin-top: 0.44rem;
+    line-height: 1.27;
+  }
+  .directed #proyectos .selection > .worklink {
+    margin-top: 0.66rem;
+  }
+  .project-stage span {
+    display: none;
+  }
+}
+@media (max-width: 740px) and (max-height: 817px) {
+  .directed #proyectos .act {
+    padding: calc(var(--head) + 0.25rem) 0 max(0.65rem, env(safe-area-inset-bottom));
+  }
+  .directed #proyectos .folio {
+    grid-template-rows: auto auto clamp(144px, 25.5svh, 208px) auto auto;
+  }
+  .directed #proyectos .headline2 {
+    font-size: clamp(2rem, 5svh, 2.55rem);
+  }
+  .directed #proyectos .compact-credit {
+    display: inline;
+  }
+  .directed #proyectos .full-credit {
+    display: none;
+  }
+  .directed #proyectos .choose {
+    margin-bottom: 0.48rem;
+    padding: 0.22rem;
+  }
+  .directed #proyectos .choose button {
+    padding: 0.25rem 0 0.5rem;
+    gap: 0.12rem;
+  }
+  .directed #proyectos .case-print {
+    width: 28px;
+  }
+  .directed #proyectos .caption {
+    margin-top: 0.46rem;
+  }
+  .directed #proyectos .caption p {
+    margin-top: 0.25rem;
+  }
+  .directed #proyectos .caption strong {
+    margin: 0;
+  }
+  .directed #proyectos .selection > .worklink {
+    margin-top: 0.45rem;
+  }
+}
+@media (max-width: 740px) and (max-height: 690px) {
+  .directed #proyectos .folio {
+    grid-template-rows: auto auto clamp(132px, 25svh, 171px) auto auto;
+  }
+  .directed #proyectos .choose button {
+    min-height: 42px;
+  }
+  .directed #proyectos .case-print {
+    display: none;
+  }
+  .directed #proyectos .caption h3 {
+    font-size: 1.24rem;
+  }
+  .directed #proyectos .preview {
+    width: min(100%, 37svh);
+  }
+}
+@media (max-height: 640px) {
+  .directed #proyectos .compact-caption,
+  .directed #proyectos .compact-credit {
+    display: inline;
+  }
+  .directed #proyectos .full-caption,
+  .directed #proyectos .full-credit {
+    display: none;
+  }
+  .directed #proyectos .caption {
+    margin-top: 0.32rem;
+  }
+  .directed #proyectos .caption p {
+    line-height: 1.19;
+  }
+}
+@media (max-width: 740px) and (max-height: 610px) {
+  .directed #proyectos .folio {
+    grid-template-rows: auto auto clamp(128px, 23svh, 141px) auto auto;
+    width: 92%;
+  }
+  .directed #proyectos .caption {
+    font-size: 1rem;
+  }
+  .directed #proyectos .preview {
+    width: min(100%, 34svh);
+  }
+}
+/* Landscape phones keep the pilot, selector and case visible together. */
+@media (min-width: 530px) and (max-height: 545px), (min-width: 741px) and (max-height: 640px) {
+  .directed #proyectos .act {
+    padding: var(--head) 0 max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .directed #proyectos .folio {
+    width: min(90%, 1260px);
+    height: auto;
+    min-height: calc(96svh - var(--head));
+    grid-template-areas: 'title work' 'intro work' 'model work' 'selector work';
+    grid-template-columns: 45% 51%;
+    grid-template-rows: auto auto minmax(125px, 1fr) auto;
+  }
+  .directed #proyectos .headline2 {
+    font-size: clamp(1.7rem, 8svh, 3.1rem);
+    margin: 0 0 0.14em;
+    text-align: center;
+  }
+  .directed #proyectos .workintro > .bodycopy {
+    width: 100%;
+    text-align: center;
+    justify-self: center;
+    font-size: 0.95rem;
+  }
+  .directed #proyectos .choose {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr 1.3fr;
+    padding: 0.17rem;
+    margin: 0;
+    gap: 0;
+    border-radius: 1rem;
+  }
+  .directed #proyectos .choose button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    border-radius: 0.8rem;
+    padding: 0.2rem 0 0.36rem;
+    font-size: 0.88rem;
+  }
+  .directed #proyectos .choose .case-name {
+    align-self: center;
+    font-size: inherit;
+    letter-spacing: -0.035em;
+  }
+  .directed #proyectos :is(.case-print, .choose small, .case-name span, .project-stage span) {
+    display: none;
+  }
+  .directed #proyectos .workstage {
+    max-width: min(100%, 490px);
+  }
+  .directed #proyectos .preview {
+    width: min(95%, calc((100svh - 226px) * 2.05));
+    aspect-ratio: 2.05;
+    margin-inline: auto;
+    max-height: none;
+  }
+  .directed #proyectos .browser {
+    width: 69%;
+  }
+  .directed #proyectos .caption {
+    display: block;
+    font-size: 1rem;
+    margin: 0.5rem 0 0;
+  }
+  .directed #proyectos .caption > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .directed #proyectos .caption h3 {
+    font-size: 1.23rem;
+  }
+  .directed #proyectos .caption strong {
+    font-size: 0.88rem;
+    margin: 0;
+    text-align: right;
+  }
+  .directed #proyectos .caption p {
+    margin: 0.25rem 0 0;
+  }
+  .directed #proyectos .selection > .worklink {
+    margin-top: 0.47rem;
+    font-size: 0.94rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directed #proyectos.present .selection:not([hidden]) .preview {
+    animation: showPrints 0.86s cubic-bezier(0.15, 0.78, 0.26, 1) both;
+    transform-origin: 0 65%;
+  }
+  .directed #proyectos.present .selection:not([hidden]) .tile,
+  .directed #proyectos.present .selection:not([hidden]) .browser {
+    animation: openPrint 0.78s var(--ease) both !important;
+  }
+  .directed #proyectos.present .selection:not([hidden]) .tile:first-child {
+    animation-delay: 0.08s !important;
+  }
+  .directed #proyectos.present .selection:not([hidden]) .tile:last-child {
+    animation-delay: 0.14s !important;
+  }
+}
+@keyframes openPrint {
+  from {
+    translate: 0 18%;
+    rotate: -6deg;
+    opacity: 0;
+  }
+}
+@keyframes showPrints {
+  from {
+    opacity: 0.15;
+    scale: 0.88;
+    rotate: y -20deg;
+  }
+}

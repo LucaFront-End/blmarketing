@@ -1,0 +1,478 @@
+{
+  "alma": [
+    [
+      "Café de barrio",
+      "Neighbourhood coffee"
+    ],
+    [
+      "La roseta",
+      "The rosetta"
+    ],
+    [
+      "A la mesa",
+      "Back to the table"
+    ]
+  ],
+  "malbicho": [
+    [
+      "Hielo y menta",
+      "Ice and mint"
+    ],
+    [
+      "Una vuelta",
+      "A quick stir"
+    ],
+    [
+      "¡Salud!",
+      "Cheers!"
+    ]
+  ],
+  "tarento": [
+    [
+      "El cucurucho",
+      "The cone"
+    ],
+    [
+      "Tres gustos en órbita",
+      "Three flavours in orbit"
+    ],
+    [
+      "La última bocha",
+      "The last scoop"
+    ]
+  ],
+  "varvarco": [
+    [
+      "A la caja",
+      "Box it up"
+    ],
+    [
+      "Abrí la picada",
+      "Open the box"
+    ],
+    [
+      "Elegí tu bocado",
+      "Pick your bite"
+    ]
+  ],
+  "estacion": [
+    [
+      "Se abre el toldo",
+      "Awning out"
+    ],
+    [
+      "Puertas abiertas",
+      "Doors open"
+    ],
+    [
+      "Hasta mañana",
+      "See you tomorrow"
+    ]
+  ],
+  "navegante": [
+    [
+      "La milanesa",
+      "The milanesa"
+    ],
+    [
+      "Unas gotas de limón",
+      "A squeeze of lemon"
+    ],
+    [
+      "A compartir",
+      "Ready to share"
+    ]
+  ],
+  "charly": [
+    [
+      "El primer corte",
+      "The first cut"
+    ],
+    [
+      "Trucha a la vista",
+      "Trout in sight"
+    ],
+    [
+      "Vuelve al plato",
+      "Back to the plate"
+    ]
+  ],
+  "distrito": [
+    [
+      "Pan abierto",
+      "Lift the bun"
+    ],
+    [
+      "Capa por capa",
+      "Layer by layer"
+    ],
+    [
+      "Último toque",
+      "Finishing touch"
+    ]
+  ],
+  "pitburger": [
+    [
+      "Orejas arriba",
+      "Ears up"
+    ],
+    [
+      "Un guiño",
+      "A wink"
+    ],
+    [
+      "¿Y las papas?",
+      "Where are the fries?"
+    ]
+  ],
+  "delva": [
+    [
+      "Pizza entera",
+      "A whole pizza"
+    ],
+    [
+      "Se estira la muzza",
+      "Cheese pull"
+    ],
+    [
+      "Vuelve la porción",
+      "Slice slides back"
+    ]
+  ],
+  "tredici": [
+    [
+      "Un tinto",
+      "A bottle of red"
+    ],
+    [
+      "Se sirve el vino",
+      "The pour"
+    ],
+    [
+      "Un brindis",
+      "A toast"
+    ]
+  ],
+  "cool": [
+    [
+      "Las agujas",
+      "The needles"
+    ],
+    [
+      "Gira el ovillo",
+      "The ball rolls"
+    ],
+    [
+      "Se suelta el hilo",
+      "The yarn unwinds"
+    ]
+  ],
+  "atelier": [
+    [
+      "Los anteojos",
+      "The sunglasses"
+    ],
+    [
+      "Se abren las patillas",
+      "The temples unfold"
+    ],
+    [
+      "Un reflejo de sol",
+      "A glint of sun"
+    ]
+  ],
+  "valencio": [
+    [
+      "Azul de noche",
+      "Midnight blue"
+    ],
+    [
+      "El vuelo de la falda",
+      "The skirt flares"
+    ],
+    [
+      "Un giro al bordó",
+      "A turn to burgundy"
+    ]
+  ],
+  "gatti": [
+    [
+      "El bastidor",
+      "The hoop"
+    ],
+    [
+      "Pétalo por pétalo",
+      "Petal by petal"
+    ],
+    [
+      "La última puntada",
+      "The final stitch"
+    ]
+  ],
+  "trillini": [
+    [
+      "La bici arranca",
+      "The bike rolls"
+    ],
+    [
+      "Giran los pedales",
+      "The pedals turn"
+    ],
+    [
+      "Florece el canasto",
+      "The basket blooms"
+    ]
+  ],
+  "bee": [
+    [
+      "El frasco de miel",
+      "The honey pot"
+    ],
+    [
+      "Un hilo de miel",
+      "A strand of honey"
+    ],
+    [
+      "Vuelve la abeja",
+      "The bee returns"
+    ]
+  ],
+  "fiambres": [
+    [
+      "La pieza entera",
+      "The whole cut"
+    ],
+    [
+      "Feta por feta",
+      "Slice by slice"
+    ],
+    [
+      "La tabla servida",
+      "Ready to serve"
+    ]
+  ],
+  "vespucio": [
+    [
+      "Sale el reparto",
+      "Out for delivery"
+    ],
+    [
+      "Se abre el techo",
+      "The roof opens"
+    ],
+    [
+      "El queso vuelve a bordo",
+      "Cheese back on board"
+    ]
+  ],
+  "nrg": [
+    [
+      "Luces de tocador",
+      "Vanity lights"
+    ],
+    [
+      "Pasa la brocha",
+      "The brush sweeps"
+    ],
+    [
+      "Brilla el espejo",
+      "The mirror shines"
+    ]
+  ],
+  "laura": [
+    [
+      "El capullo",
+      "The bud"
+    ],
+    [
+      "Se abre la flor",
+      "The flower opens"
+    ],
+    [
+      "Destellos dorados",
+      "Golden glints"
+    ]
+  ],
+  "nazaret": [
+    [
+      "Sube la mesada",
+      "Worktop lifts"
+    ],
+    [
+      "Gira la grifería",
+      "Tap turns"
+    ],
+    [
+      "Cajones en movimiento",
+      "Drawers in motion"
+    ]
+  ],
+  "sanjose": [
+    [
+      "Las primeras vetas",
+      "First stone veins"
+    ],
+    [
+      "El abanico abierto",
+      "Samples fan out"
+    ],
+    [
+      "Cierra el muestrario",
+      "Samples fold together"
+    ]
+  ],
+  "vidriero": [
+    [
+      "Cede la primera hoja",
+      "First pane folds"
+    ],
+    [
+      "Aparece el jardín",
+      "Garden revealed"
+    ],
+    [
+      "Se cierra la galería",
+      "Panels close"
+    ]
+  ],
+  "ecogom": [
+    [
+      "Arriba la mancuerna",
+      "Lift the weight"
+    ],
+    [
+      "Giro en el aire",
+      "Midair spin"
+    ],
+    [
+      "El rebote",
+      "The rebound"
+    ]
+  ],
+  "calafate": [
+    [
+      "Se eleva el techo",
+      "Roof lifts"
+    ],
+    [
+      "Avanza la galería",
+      "Porch extends"
+    ],
+    [
+      "Se abre la puerta",
+      "Door opens"
+    ]
+  ],
+  "yestravel": [
+    [
+      "Despegue",
+      "Takeoff"
+    ],
+    [
+      "Entre las nubes",
+      "Above the clouds"
+    ],
+    [
+      "Aproximación",
+      "Final approach"
+    ]
+  ],
+  "miguel": [
+    [
+      "La llave",
+      "The key"
+    ],
+    [
+      "Media vuelta",
+      "Half a turn"
+    ],
+    [
+      "El llavero oscila",
+      "A swinging keyring"
+    ]
+  ],
+  "envios": [
+    [
+      "Se abre la caja",
+      "Box opens"
+    ],
+    [
+      "Sale la etiqueta",
+      "Label rises"
+    ],
+    [
+      "Listo para despachar",
+      "Ready to ship"
+    ]
+  ],
+  "logistica": [
+    [
+      "Llega el furgón",
+      "Van arrives"
+    ],
+    [
+      "Abren las puertas",
+      "Doors open"
+    ],
+    [
+      "Vuelve al reparto",
+      "Back on the road"
+    ]
+  ],
+  "lourdes": [
+    [
+      "En el tobogán",
+      "On the slide"
+    ],
+    [
+      "La pelota baja",
+      "Ball rolls down"
+    ],
+    [
+      "Rebote y vuelta",
+      "Bounce and return"
+    ]
+  ],
+  "loyola": [
+    [
+      "Se enciende la luz",
+      "Lamp lights up"
+    ],
+    [
+      "Gira el sillón",
+      "Chair turns"
+    ],
+    [
+      "Cae el almohadón",
+      "Cushion settles"
+    ]
+  ],
+  "cardios": [
+    [
+      "Primer latido",
+      "First beat"
+    ],
+    [
+      "Seguí el pulso",
+      "Follow the pulse"
+    ],
+    [
+      "Otro latido",
+      "Another beat"
+    ]
+  ],
+  "forklift": [
+    [
+      "Al pie del mástil",
+      "At the mast"
+    ],
+    [
+      "Sube la carga",
+      "Lifting the load"
+    ],
+    [
+      "La vista del patio",
+      "Across the yard"
+    ]
+  ]
+}

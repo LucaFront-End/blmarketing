@@ -1,0 +1,794 @@
+.studio[data-studio='google'] {
+  --length: 310svh;
+}
+.studio[data-studio='meta'] {
+  --length: 305svh;
+}
+.studio[data-studio='seo'] {
+  --length: 325svh;
+}
+.studio[data-studio='contact'] {
+  --length: 205svh;
+}
+
+.sig-scene {
+  --s: var(--flight, 0);
+  --wave: sin(calc(180deg * var(--s)));
+  --ease-s: calc(0.5 - 0.5 * cos(calc(var(--s) * 180deg)));
+  --room: calc(100svh - var(--head));
+  position: absolute;
+  inset: var(--head) 0 0;
+  isolation: isolate;
+  letter-spacing: -0.025em;
+}
+.sig-scene::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--head)) 0 0;
+  z-index: -2;
+}
+.sig-scene h2 {
+  font-size: clamp(36px, min(5.5vw, 8.7svh), 96px);
+  letter-spacing: -0.067em;
+  text-wrap: balance;
+  line-height: 0.97;
+  font-weight: 840;
+}
+.sig-scene p {
+  text-wrap: pretty;
+  font-size: clamp(17px, min(1.65vw, 2.9svh), 26px);
+  line-height: 1.32;
+  font-weight: 480;
+}
+.sig-scene strong {
+  display: block;
+  font-weight: 760;
+  font-size: clamp(14px, min(1.3vw, 2.4svh), 22px);
+  margin-bottom: 0.65em;
+}
+.sig-enter {
+  animation: sig-arrive 0.36s ease-out both;
+}
+@keyframes sig-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+/* One half turn takes a cyclist across the neighbourhood, from 6:45 to 7:15. */
+.sig-dusk {
+  --dial: min(75vw, var(--room) * 0.515);
+  --bearing: calc(-90deg + 180deg * var(--s));
+  --mid: 46.4%;
+}
+.sig-dusk::before {
+  background: linear-gradient(#87c4fc 14%, #ffe3ba 59%, #fc9968);
+}
+.sig-city,
+.sig-night {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sig-city {
+  top: calc(-1 * var(--head));
+  bottom: 25%;
+}
+.sig-night {
+  background: linear-gradient(#acb9ee, #f1b7c8 57%, #ffd5ac);
+  opacity: var(--s);
+}
+.sig-night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1.6px 1.6px at 27% 18%, white, transparent) 0 0 / 181px 167px,
+    radial-gradient(ellipse 1px 1px at 81% 52%, white, transparent) 0 0 / 119px 94px;
+  opacity: var(--ease-s);
+}
+.sig-sun {
+  position: absolute;
+  background: #fff8ce;
+  box-shadow:
+    0 0 7vw #ffe08f,
+    0 0 0 2vw #fff9d733,
+    0 0 0 4vw #fff9d722;
+  width: min(12vw, 20svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: calc(8% + 18% * var(--s));
+  top: calc(25% + 62% * var(--s));
+}
+.sig-horizon {
+  position: absolute;
+  bottom: -2px;
+  width: 100%;
+  height: min(26vw, 34svh);
+}
+.sig-skyline {
+  transform: translateX(calc(54px - 89px * var(--s)));
+}
+.sig-lit {
+  opacity: calc(0.045 + 0.6 * var(--s));
+}
+.sig-rider {
+  position: absolute;
+  left: calc(4% + 89% * var(--s));
+  translate: -50%;
+  width: min(8vw, 10svh);
+  bottom: 0;
+}
+.sig-query {
+  position: absolute;
+  left: 50%;
+  top: 7.1%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(84vw, 22em);
+  height: 2.65em;
+  background: #fff;
+  gap: 0.85em;
+  color: #173556;
+  font-weight: 690;
+  font-size: clamp(16px, min(2vw, 3.15svh), 32px);
+  border-radius: 3em;
+  box-shadow: 0 0.45em 1.5em #253f652a;
+}
+.sig-query svg {
+  width: 1.17em;
+  color: #196baf;
+}
+.sig-dusk .studio-dock {
+  left: calc(50% + var(--dial) * 0.41 * sin(var(--bearing)));
+  top: calc(var(--mid) - var(--dial) * 0.41 * cos(var(--bearing)));
+  width: calc(var(--dial) * (0.84 - 0.26 * var(--wave)));
+}
+.sig-curb {
+  position: absolute;
+  inset: 74.6% 0 0;
+  color: #173556;
+  background: #fff9ec;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.sig-curb h2 {
+  font-size: clamp(30px, min(4.4vw, 6.5svh), 80px);
+  color: #173556;
+}
+.sp-main .sig-curb p {
+  margin: 0.55em auto 0;
+  max-width: min(87vw, 61ch);
+  text-wrap: balance;
+}
+
+/* The stage follows the lead dancer. The horn's sound fronts originate on
+   the same path as the pilot, and the poster becomes a perforated ticket. */
+.sig-salsa {
+  --px: calc(20% + var(--ease-s) * 56%);
+  --py: calc(63% + var(--wave) * 17% - var(--s) * 5%);
+  --size: calc(min(38vw, 55svh) * (1 - 0.42 * var(--wave)));
+  --stage: calc(74% - 49% * var(--ease-s));
+  --purple: #402169;
+  color: var(--purple);
+}
+.sig-salsa::before {
+  background:
+    radial-gradient(ellipse at var(--stage) 73%, #ffdb81, transparent 50%),
+    linear-gradient(145deg, #bda7ff 5%, #ffb7b4 70%, #fb8271);
+}
+.sig-lights {
+  position: absolute;
+  inset: -40% -10% 12%;
+  background: linear-gradient(#ffffffad, #fff9d78c);
+  clip-path: polygon(
+    calc(12% + var(--s) * 77%) 0,
+    calc(16% + var(--s) * 77%) 0,
+    calc(var(--stage) + 17%) 100%,
+    calc(var(--stage) - 15%) 100%
+  );
+}
+.sig-floor {
+  position: absolute;
+  inset: 85% -20% -17%;
+  background: repeating-conic-gradient(#ffde96 0 25%, #ef8c7f 25% 50%) 0 0 / 12vw 12vw;
+  background-position: calc(-50vw * var(--s)) 0;
+  border-top: 4px solid #803050;
+  transform: perspective(26svh) rotateX(58deg);
+  transform-origin: 50% 0;
+}
+.sig-salsa .studio-dock {
+  width: var(--size);
+  top: var(--py);
+  left: var(--px);
+}
+.sig-beams {
+  position: absolute;
+  left: calc(var(--px) + 0.22 * var(--size));
+  top: calc(var(--py) - 0.04 * var(--size));
+  transform: rotate(calc(-17deg + 24deg * var(--s)));
+  color: #7c4095;
+}
+.sig-beams i {
+  color: inherit;
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  width: calc((var(--n) + 1 + var(--s) * 1.3) * 15vw);
+  border-radius: 50%;
+  border: clamp(3px, 0.42vw, 9px) solid currentColor;
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+  opacity: calc(0.66 - var(--n) * 0.07);
+  animation: sig-echo 2.4s ease-in-out infinite alternate;
+  animation-delay: calc(-0.28s * var(--n));
+}
+@keyframes sig-echo {
+  100% {
+    scale: 1.09;
+    opacity: 0.16;
+  }
+}
+.sig-music span {
+  position: absolute;
+  color: #54247e;
+  font:
+    800 clamp(28px, 5vw, 85px) / 1 'Arial',
+    sans-serif;
+  left: calc(5% + var(--n) * 17% + 3% * cos(calc(var(--s) * 360deg)));
+  top: calc(59% + 15% * sin(calc((var(--s) * 6 + var(--n)) * 76deg)));
+  rotate: calc((var(--n) - var(--s) * 7) * 18deg);
+}
+.sig-music span:nth-child(even) {
+  color: #fffbe5;
+}
+.sig-boxoffice {
+  position: absolute;
+  inset: 2% 5% 63%;
+  display: grid;
+  align-items: center;
+}
+.sig-print {
+  width: min(86vw, 1440px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 56% 40%;
+  align-items: center;
+  justify-content: space-between;
+  animation: sig-stamp 0.4s cubic-bezier(0.21, 0.92, 0.37, 1.1) both;
+}
+@keyframes sig-stamp {
+  from {
+    transform: translateY(-14%) scale(1.14);
+    opacity: 0;
+  }
+}
+.sig-print h2 {
+  font-style: italic;
+}
+.sig-print p {
+  font-weight: 590;
+}
+.studio[data-step='0'] .sig-print > div {
+  position: relative;
+  background: #fffaf2;
+  padding: 3.5% 7%;
+  border-radius: 3svh;
+  box-shadow: 0.6vh 0.8vh 0 #66357c;
+  rotate: -3deg;
+}
+.studio[data-step='0'] .sig-print > div::after {
+  content: '';
+  position: absolute;
+  top: 99%;
+  left: 21%;
+  width: 3vw;
+  height: 3.6svh;
+  background: #fffaf2;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.studio[data-step='1'] .sig-print {
+  background: #482374;
+  color: white;
+  width: 106vw;
+  margin-left: -8vw;
+  padding: 2.5svh 10vw;
+  rotate: 3deg;
+}
+.studio[data-step='1'] .sig-print h2 {
+  color: #ffdb84;
+}
+.studio[data-step='2'] .sig-print {
+  background: #fff5b7;
+  padding: 2svh 4vw;
+  box-shadow: 0.65svh 0.8svh 0 #673680;
+  rotate: -2deg;
+  border-radius: 8px;
+}
+.studio[data-step='2'] .sig-print p {
+  border-left: 3px dashed #57236c66;
+  padding: 1em 0 1em 2vw;
+}
+
+/* A moving inspection light pulls back to show the counted places. */
+.sig-scan {
+  --focus-x: calc(76% - 58% * var(--ease-s));
+  --focus-y: calc(32% + 43% * var(--wave) + 2% * var(--s));
+  --magnify: calc(1 + 0.65 * var(--wave));
+  --pan: calc(63% - var(--ease-s) * 31%);
+  color: #f4fff7;
+}
+.sig-scan::before {
+  background:
+    linear-gradient(90deg, #16805c20 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(#16805c20 1px, transparent 1px) center / 32px 32px,
+    #d8f4e9;
+}
+.sig-scan .studio-dock {
+  left: var(--focus-x);
+  top: var(--focus-y);
+  width: calc(min(36vw, 53svh) * (1 - var(--wave) * 0.48));
+}
+.sig-survey {
+  position: absolute;
+  inset: 0;
+}
+.sig-shadow {
+  position: absolute;
+  inset: calc(-1 * var(--head)) 0 0;
+  background: radial-gradient(
+    circle closest-corner at var(--focus-x) var(--focus-y),
+    transparent,
+    transparent 38%,
+    #fbfff7db 82%
+  );
+  opacity: calc(0.94 - 0.71 * var(--s));
+}
+.sig-rain {
+  position: absolute;
+  inset: -60% -50%;
+  background:
+    linear-gradient(#94e5eeaa, transparent 46%, transparent) 0 0/1px 52px repeat-y,
+    radial-gradient(ellipse 0.8px 15px, #d2fffd, transparent) 6px 2px/47px 92px,
+    radial-gradient(ellipse 0.8px 12px, #8bdcd4, transparent) 23px 7px/62px 89px;
+  opacity: clamp(0, 0.64 - 1.8 * var(--s), 0.64);
+  transform: rotate(19deg) translateY(calc(79svh * var(--s)));
+}
+.sig-laser {
+  position: absolute;
+  inset: 0 0 0 auto;
+  right: calc(100% - 117% * var(--s));
+  width: 15%;
+  border-right: solid 2px #c4fff0;
+  box-shadow: 8px 0 11px -9px #adff87;
+  background: linear-gradient(90deg, transparent, #56ffb474);
+}
+.sig-crosshair {
+  position: absolute;
+  width: calc(min(42vw, 52svh) * (1 - 0.28 * var(--wave)));
+  aspect-ratio: 1;
+  top: var(--focus-y);
+  left: var(--focus-x);
+  translate: -50% -50%;
+  color: #95ffcb;
+}
+.sig-crosshair i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 13%;
+  height: 13%;
+  border-top: 3px solid;
+  border-left: 3px solid;
+}
+.sig-crosshair i:nth-child(2) {
+  left: auto;
+  right: 0;
+  rotate: 90deg;
+}
+.sig-crosshair i:nth-child(3) {
+  inset: auto auto 0 0;
+  rotate: -90deg;
+}
+.sig-crosshair i:nth-child(4) {
+  inset: auto 0 0 auto;
+  rotate: 180deg;
+}
+.sig-annotation {
+  position: absolute;
+  top: 9%;
+  left: 6%;
+  width: min(37vw, 610px);
+  color: #143636;
+  text-shadow: 0 1px 6px #fff;
+}
+.sig-annotation strong {
+  color: #126953;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-family: ui-monospace, monospace;
+}
+.sig-annotation h2 {
+  font-size: clamp(34px, min(5.3vw, 8svh), 88px);
+}
+.sp-main .sig-annotation p {
+  margin-top: 0.9em;
+}
+.studio[data-step='1'] .sig-annotation,
+.studio[data-step='2'] .sig-annotation {
+  left: auto;
+  right: 6%;
+  top: 5%;
+  padding: min(3.4svh, 2.5vw);
+  background: #f6fff5f7;
+  border-left: 0.4em solid #8affcd;
+}
+.studio[data-step='2'] .sig-annotation {
+  top: auto;
+  bottom: 9%;
+  width: min(43%, 660px);
+  color: #163c41;
+  background: #f6fff5;
+  text-shadow: none;
+  border-radius: 1.7em;
+  border: none;
+  box-shadow: 0 1em 3em #001f3066;
+}
+.studio[data-step='2'] .sig-annotation strong {
+  color: #107766;
+}
+
+/* Fold the letter into its pocket before the page turns into a paper dart. */
+.sig-mail {
+  --tuck: clamp(0, (var(--s) - 0.22) * 4, 1);
+  --close: clamp(0, (var(--s) - 0.46) * 8, 1);
+  --takeoff: clamp(0, (var(--s) - 0.58) * 2.5, 1);
+  --switch: clamp(0, (var(--s) - 0.48) * 5.7, 1);
+  --letter: min(51vw, var(--room) * 0.91);
+  --post-x: 41%;
+  color: #612637;
+}
+.sig-mail::before {
+  background:
+    radial-gradient(circle 1px, #a3425929 1px, transparent 1.5px) 0 0 / 24px 24px,
+    linear-gradient(137deg, #fff2d4, #ffccbe 42%, #fcbace);
+}
+.sig-postmark {
+  position: absolute;
+  width: min(24vw, 37svh);
+  top: 9%;
+  left: 3%;
+  opacity: 0.29;
+  rotate: -28deg;
+}
+.sig-mail .studio-dock {
+  width: calc(min(38vw, 58svh) * (1 - 0.46 * var(--wave)));
+  left: calc(78% - 56% * var(--switch));
+  top: calc(51% - 31% * var(--wave) + 5% * var(--s));
+}
+.sig-envelope {
+  width: var(--letter);
+  aspect-ratio: 1;
+  position: absolute;
+  left: var(--post-x);
+  top: calc(44% - 9% * var(--tuck));
+  translate: -50% -50%;
+  rotate: calc(-5deg + 11deg * var(--s));
+  scale: calc(0.94 - 0.55 * var(--takeoff));
+  opacity: clamp(0, 1 - var(--takeoff) * 4, 1);
+  container-type: inline-size;
+  filter: drop-shadow(0 0.9em 1em #75223126);
+}
+.sig-back,
+.sig-front,
+.sig-flap {
+  position: absolute;
+  inset: 46% 4% 6%;
+  background: #ca5541;
+  border-radius: 1.5%;
+}
+.sig-back::before {
+  content: '';
+  position: absolute;
+  inset: -69% 0 97%;
+  background: #ce5847;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.sig-note {
+  position: absolute;
+  inset: 8% 11% 8%;
+  padding: 5.4cqw;
+  background: linear-gradient(#fffdf1, #fff6e1);
+  border-radius: 0.65cqw;
+  box-shadow: 0 0.6cqw 2cqw #75223130;
+  transform: translateY(calc(46% * var(--tuck)));
+  clip-path: inset(0 0 calc(46% * var(--tuck)) 0);
+}
+.sig-note strong {
+  color: #ae4435;
+  font-size: 3.6cqw;
+  line-height: 1;
+}
+.sig-note h2 {
+  font-size: 9cqw;
+  font-style: italic;
+}
+.sp-main .sig-note p {
+  margin-top: 0.6em;
+  font-size: 4.6cqw;
+  line-height: 1.21;
+}
+.sig-front {
+  background: conic-gradient(
+    from 0turn at 50% 55%,
+    transparent 0turn 0.165turn,
+    #ff8963 0.165turn 0.34turn,
+    #ffae7f 0.34turn 0.66turn,
+    #ff9571 0.66turn 0.835turn,
+    transparent 0.835turn 1turn
+  );
+}
+.sig-flap {
+  inset: 46% 4% 20%;
+  background: linear-gradient(#ffac72, #ff7d5f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: perspective(95cqw) rotateX(calc((1 - var(--close)) * 180deg));
+  backface-visibility: hidden;
+}
+.sig-glider {
+  position: absolute;
+  width: calc(var(--letter) * 0.46);
+  left: calc(var(--post-x) + var(--takeoff) * 68%);
+  top: calc(53% - 39% * clamp(0, var(--takeoff) * 4.5, 1));
+  translate: -50% -50%;
+  rotate: calc(14deg - 33deg * var(--takeoff));
+  scale: calc(1 - 0.56 * var(--takeoff));
+  opacity: clamp(0, var(--takeoff) * 4, 1);
+  filter: drop-shadow(0 0.6em 0.7em #75223138);
+}
+.sig-sent {
+  position: absolute;
+  width: min(52vw, 800px);
+  left: 39%;
+  top: 49%;
+  translate: 0 -50%;
+}
+.sp-main .sig-sent p {
+  margin-top: 0.7em;
+  max-width: 39ch;
+}
+.sig-write {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 4.5%;
+  border-radius: 3em;
+  padding: 0.66em 1.45em;
+  background: #5d253d;
+  color: #fff;
+  font-size: clamp(17px, min(2.1vw, 2.6svh), 26px);
+  font-weight: 720;
+  white-space: nowrap;
+}
+.sig-write:hover {
+  background: #8e3151;
+}
+.sig-write span {
+  margin-left: 0.55em;
+}
+
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .sig-scene h2 {
+    font-size: clamp(30px, min(9.6vw, 5.8svh), 56px);
+  }
+  .sig-scene p {
+    font-size: clamp(16px, min(4.4vw, 2.43svh), 23px);
+  }
+  .sig-scene strong {
+    font-size: clamp(13px, 3.6vw, 17px);
+    margin-bottom: 0.4em;
+  }
+  .sig-dusk {
+    --dial: min(71vw, var(--room) * 0.485);
+    --mid: 44%;
+  }
+  .sig-horizon {
+    height: 18svh;
+  }
+  .sig-rider {
+    width: 14vw;
+  }
+  .sig-sun {
+    width: 21vw;
+  }
+  .sig-query {
+    top: 7.5%;
+    font-size: min(4.3vw, 2.7svh);
+  }
+  .sig-curb {
+    inset: 72% 0 0;
+  }
+  .sig-city {
+    bottom: 27%;
+  }
+  .sig-curb h2 {
+    font-size: clamp(27px, min(8.25vw, 4.8svh), 48px);
+  }
+  .sp-main .sig-curb p {
+    max-width: 90vw;
+    line-height: 1.26;
+  }
+  .sig-dusk .studio-dock {
+    width: calc(var(--dial) * (0.69 - 0.14 * var(--wave)));
+  }
+
+  .sig-salsa {
+    --px: calc(22% + var(--ease-s) * 54%);
+    --py: calc(64% + var(--wave) * 14%);
+    --size: calc(min(59vw, 39svh) * (1 - 0.39 * var(--wave)));
+    --stage: calc(73% - 45% * var(--ease-s));
+  }
+  .sig-music span {
+    font-size: 8vw;
+  }
+  .sig-floor {
+    background-size: 27vw 27vw;
+  }
+  .sig-boxoffice {
+    inset: 2% 6% 60%;
+  }
+  .sig-print {
+    display: block;
+    width: 88vw;
+  }
+  .sig-print h2 {
+    font-size: min(9.3vw, 5.34svh);
+  }
+  .sig-print p {
+    line-height: 1.23;
+  }
+  .sp-main .sig-print p {
+    margin-top: 1.6svh;
+  }
+  .studio[data-step='0'] .sig-print > div {
+    padding: 1.7svh 6vw;
+  }
+  .studio[data-step='0'] .sig-print > div::after {
+    left: 10%;
+    width: 5vw;
+    height: 2.2svh;
+  }
+  .studio[data-step='0'] .sig-print p {
+    margin: 3.15svh 0 0 3vw;
+  }
+  .studio[data-step='1'] .sig-print {
+    margin-left: -9vw;
+  }
+  .studio[data-step='2'] .sig-print {
+    width: 86vw;
+    padding: 2.6svh 5vw;
+  }
+  .studio[data-step='2'] .sig-print p {
+    border-left: none;
+    border-top: 2px dashed #57236c66;
+    padding: 1.45svh 0 0;
+  }
+
+  .sig-scan {
+    --focus-x: calc(68% - 39% * var(--ease-s));
+    --focus-y: calc(57% + 14% * var(--wave) - 37% * clamp(0, (var(--s) - 0.5) * 3.9, 1));
+    --reframe: clamp(0, 1 - max(var(--s) - 0.667, 0.667 - var(--s)) * 9, 1);
+    --pan: 50%;
+    --magnify: calc(1 + 0.32 * var(--wave));
+  }
+  .sig-scan .studio-dock {
+    width: calc(min(65vw, 36svh) * (1 - 0.2 * var(--wave) - 0.21 * var(--reframe)));
+  }
+  .sig-crosshair {
+    width: min(59vw, 32svh);
+  }
+  .sig-annotation,
+  .studio[data-step='1'] .sig-annotation,
+  .studio[data-step='2'] .sig-annotation {
+    left: 6%;
+    width: 88%;
+  }
+  .sig-annotation {
+    top: 6%;
+  }
+  .studio[data-step='1'] .sig-annotation,
+  .studio[data-step='2'] .sig-annotation {
+    padding: 2.8svh 5vw;
+  }
+  .studio[data-step='2'] .sig-annotation {
+    bottom: 5%;
+  }
+  .sp-main .sig-annotation p {
+    margin-top: 0.6em;
+  }
+
+  .sig-mail {
+    --letter: min(98vw, var(--room) * 0.645);
+    --post-x: 50%;
+  }
+  .sig-envelope {
+    top: calc(55% - var(--tuck) * 6%);
+  }
+  .sig-mail .studio-dock {
+    left: calc(69% - 38% * var(--switch));
+    top: calc(16% + 2% * var(--wave) + 8% * var(--switch));
+    width: calc(min(56vw, 33svh) * (1 - 0.21 * var(--wave)));
+  }
+  .sig-postmark {
+    width: 35vw;
+  }
+  .sig-note strong {
+    font-size: 3.7cqw;
+  }
+  .sig-note h2 {
+    font-size: 9cqw;
+  }
+  .sig-sent {
+    top: 61%;
+    left: 7%;
+    width: 86%;
+    text-align: center;
+  }
+  .sig-sent h2 {
+    font-size: min(11.6vw, 7svh);
+  }
+  .sig-sent p {
+    text-wrap: balance;
+  }
+  .sig-write {
+    bottom: 5.5%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .sig-scene p {
+    font-size: 13px;
+    line-height: 1.16;
+  }
+  .sig-scene h2 {
+    font-size: 5.3svh;
+  }
+  .sig-scene strong {
+    font-size: 12px;
+  }
+  .sig-note h2 {
+    font-size: 9cqw;
+  }
+  .sig-note strong {
+    font-size: 3.5cqw;
+  }
+  .sig-curb p {
+    max-width: 90vw;
+  }
+  .sig-write {
+    font-size: 13px;
+    bottom: 3%;
+  }
+  .sig-query {
+    font-size: min(3.2svh, 15px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-scene {
+    --s: 0;
+  }
+  .studio[data-step='1'] .sig-scene {
+    --s: 0.5;
+  }
+  .studio[data-step='2'] .sig-scene {
+    --s: 1;
+  }
+  .sig-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

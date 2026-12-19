@@ -1,0 +1,133 @@
+import { resolvePath } from '../pages/routes.js'
+import { crossTo, settleTravel } from './voyage.js'
+
+export function destination(event, link, here) {
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    event.metaKey ||
+    link.hasAttribute('download') ||
+    (link.target && link.target.toLowerCase() !== '_self') ||
+    link.relList?.contains('external')
+  )
+    return
+  const url = new URL(link.href, here)
+  if (url.origin !== here.origin || !/^https?:$/.test(url.protocol)) return
+  const route = resolvePath(url.pathname)
+  if (route.id === 'missing') return
+  // Let native in-document anchors keep their normal focus and scroll.
+  if (here.pathname === url.pathname && here.search === url.search && url.hash) return
+  return { ...route, url }
+}
+
+function anchor(url) {
+  if (!url.hash) return null
+  try {
+    return document.getElementById(decodeURIComponent(url.hash.slice(1)))
+  } catch {
+    return null
+  }
+}
+
+export function connectRoutes(render) {
+  const offsets = new Map()
+  const key = () => crypto.randomUUID?.() ?? performance.now().toString(36)
+  const entry = () => {
+    if (!history.state?.blVisit) history.replaceState({ ...history.state, blVisit: key() }, '')
+    return history.state.blVisit
+  }
+  const order = new Map()
+  let index = 0
+  let last = entry(),
+    mounted = location.pathname,
+    pending = false
+  order.set(last, index)
+  history.scrollRestoration = 'manual'
+  // On a hard refresh the browser can skip the initial fragment jump when
+  // restoration is manual. Restore the portfolio and agency wall on first load.
+  if (
+    ['#marcas', '#campanas', '#piezas', '#tienda'].includes(location.hash) ||
+    (document.getElementById('reels') &&
+      ['#reels', '#clientes', '#sitios-web', '#publicaciones'].includes(location.hash))
+  ) {
+    const fragment = location.hash
+    const target = document.getElementById(fragment === '#publicaciones' ? 'reels' : fragment.slice(1))
+    requestAnimationFrame(() => {
+      if (scrollY === 0 && location.hash === fragment && target?.isConnected)
+        target.scrollIntoView({ behavior: 'instant' })
+    })
+  }
+  const remember = () => {
+    if (!pending) offsets.set(last, scrollY)
+  }
+  remember()
+  window.addEventListener('scroll', remember, { passive: true })
+
+  function travel({ id, en, url }, back, restore) {
+    pending = true
+    crossTo(id, back, () => {
+      // The URL is already final here so query-dependent contact/market
+      // controls see it on their first effect, including Back and Forward.
+      mounted = url.pathname
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      render(id, en, restore ?? false)
+      const main = document.querySelector('main')
+      main?.setAttribute('tabindex', '-1')
+      main?.focus({ preventScroll: true })
+      const target = anchor(url)
+      if (target && restore === undefined) target.scrollIntoView({ behavior: 'instant' })
+      else window.scrollTo({ top: restore ?? 0, behavior: 'instant' })
+      pending = false
+      remember()
+    })
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.composedPath().find((n) => n.matches?.('a[href]'))
+    if (link && !(link instanceof HTMLAnchorElement)) return
+    const next = destination(event, link, location)
+    if (!next) return
+    event.preventDefault()
+    if (!pending && next.url.href === location.href) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    remember()
+    const visit = key()
+    try {
+      history.pushState({ blVisit: visit }, '', next.url)
+    } catch {
+      location.assign(next.url)
+      return
+    }
+    last = visit
+    order.set(visit, ++index)
+    travel(next, false)
+  })
+  window.addEventListener('popstate', () => {
+    const url = new URL(location.href)
+    const route = resolvePath(url.pathname)
+    if (route.id === 'missing') return
+    last = entry()
+    const back = order.has(last) && order.get(last) < index
+    index = order.get(last) ?? index + 1
+    order.set(last, index)
+    const restore = offsets.get(last)
+    if (!pending && url.pathname === mounted) {
+      if (restore !== undefined) window.scrollTo({ top: restore, behavior: 'instant' })
+      return
+    }
+    travel({ ...route, url }, back, restore)
+  })
+  window.addEventListener('hashchange', () => {
+    last = entry()
+    remember()
+  })
+  window.addEventListener('pagehide', settleTravel)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) settleTravel()
+  })
+}

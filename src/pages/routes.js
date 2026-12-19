@@ -1,0 +1,243 @@
+import { campaigns, campaignRoutes } from './campaignData.js'
+import { webProjects, webRoutes } from './webWork.js'
+import { productionIDs, productionRoutes, previewText } from './productionRoutes.js'
+// One route table for the browser, the static build, the sitemap and language links.
+export const fieldIDs = ['pilar', 'sanMiguel', 'gastro', 'mexico']
+export const serviceIDs = ['social', 'film', 'meta', 'google', 'web', 'seo']
+export const caseIDs = ['cho', 'gao', 'vel', 'rut']
+export const packageIDs = ['contenido', 'captacion', 'escala']
+export const isCasePage = (id) =>
+  !!campaigns[id] || caseIDs.includes(id) || productionIDs.includes(id) || !!webProjects[id]
+export const routes = {
+  ...productionRoutes,
+  ...campaignRoutes,
+  ...webRoutes,
+  measure: [
+    'guias/medir-consultas-whatsapp',
+    'guides/track-whatsapp-enquiries',
+    'Medición de WhatsApp',
+    'WhatsApp tracking',
+  ],
+  pilar: ['zonas/pilar', 'areas/pilar', 'Pilar', 'Pilar'],
+  sanMiguel: ['zonas/san-miguel', 'areas/san-miguel', 'San Miguel y Muñiz', 'San Miguel and Muñiz'],
+  gastro: [
+    'sectores/marketing-gastronomico',
+    'industries/restaurant-marketing',
+    'Gastronomía',
+    'Restaurants',
+  ],
+  mexico: ['mexico', 'mexico', 'México', 'Mexico'],
+  home: ['', '', 'Inicio', 'Home'],
+  about: ['nosotros', 'about', 'Nosotros', 'About us'],
+  services: ['servicios', 'services', 'Servicios', 'Services'],
+  social: ['servicios/redes-sociales', 'services/social-media', 'Redes sociales', 'Social media'],
+  film: [
+    'servicios/produccion-audiovisual',
+    'services/video-production',
+    'Producción audiovisual',
+    'Video production',
+  ],
+  meta: ['servicios/meta-ads', 'services/meta-ads', 'Meta Ads', 'Meta Ads'],
+  google: ['servicios/google-ads', 'services/google-ads', 'Google Ads', 'Google Ads'],
+  web: ['servicios/diseno-web', 'services/web-design', 'Diseño web', 'Web design'],
+  seo: ['servicios/seo-geo', 'services/seo-geo', 'SEO y GEO', 'SEO & GEO'],
+  work: ['portafolio', 'portfolio', 'Portafolio', 'Portfolio'],
+  cho: ['portafolio/cholita-cafe', 'portfolio/cholita-cafe', 'Cholita Café', 'Cholita Café'],
+  gao: ['portafolio/gaori-sushi', 'portfolio/gaori-sushi', 'Gaori Sushi', 'Gaori Sushi'],
+  vel: [
+    'portafolio/velvet-interiores',
+    'portfolio/velvet-interiores',
+    'Velvet Interiores',
+    'Velvet Interiores',
+  ],
+  rut: ['portafolio/rutaxasia', 'portfolio/rutaxasia', 'RutaXAsia', 'RutaXAsia'],
+  plans: ['paquetes', 'plans', 'Paquetes', 'Plans'],
+  contenido: ['paquetes/contenido', 'plans/contenido', 'Contenido', 'Contenido'],
+  captacion: ['paquetes/captacion', 'plans/captacion', 'Captación', 'Captación'],
+  escala: ['paquetes/escala', 'plans/escala', 'Escala', 'Escala'],
+  contact: ['contacto', 'contact', 'Contacto', 'Contact'],
+}
+export const groupOf = (id) =>
+  serviceIDs.includes(id) || fieldIDs.includes(id)
+    ? 'services'
+    : isCasePage(id)
+      ? 'work'
+      : packageIDs.includes(id)
+        ? 'plans'
+        : id
+export function enquiryHref(en, id, mx = false) {
+  const params = new URLSearchParams()
+  if (serviceIDs.includes(id) || packageIDs.includes(id)) params.set('servicio', id)
+  if (fieldIDs.includes(id)) params.set('proyecto', id)
+  if (mx || id === 'mexico') params.set('pais', 'mx')
+  return href('contact', en) + (params.size ? '?' + params : '')
+}
+export function href(id, en = false) {
+  if (!Object.hasOwn(routes, id)) throw new Error('Unknown BL page ' + id)
+  const slug = routes[id][en ? 1 : 0]
+  return (en ? '/en/' : '/') + (slug ? slug + '/' : '')
+}
+export const label = (id, en = false) => routes[id][en ? 3 : 2]
+export function resolvePath(path) {
+  const clean = path.replace(/index\.html$/, '').replace(/\/+$/, '') + '/'
+  const en = clean.startsWith('/en/')
+  return { en, id: Object.keys(routes).find((id) => href(id, en) === clean) ?? 'missing' }
+}
+
+const intros = {
+  measure: [
+    'Aprendé a distinguir los clics de las consultas recibidas por WhatsApp. Calculá tus tasas de conversión y descargá una planilla de seguimiento.',
+    'Learn how to distinguish clicks from real WhatsApp enquiries. Calculate conversion rates and download a free tracking spreadsheet.',
+  ],
+  pilar: [
+    'Agencia de marketing digital con base en Pilar. Filmamos en tu negocio, gestionamos tus redes y conectamos tus anuncios con una web para recibir consultas.',
+    'A digital agency based in Pilar, Buenos Aires. We film at your business and bring social media, ads and web design together to help customers get in touch.',
+  ],
+  sanMiguel: [
+    'Visitamos negocios en San Miguel y Muñiz, Buenos Aires. Conocé cómo conectamos reels, publicidad y diseño web con el local que busca tu cliente.',
+    'On-site filming, social media, ads and websites for businesses in San Miguel and Muñiz, Buenos Aires. See what a customer journey looks like across branches.',
+  ],
+  gastro: [
+    'Marketing gastronómico para restaurantes, cafés y heladerías. Mirá los reels de Cholita, Gaori y Tarento y cómo llevar una visita al menú, la reserva o el pedido.',
+    'Marketing for restaurants, cafés and ice cream shops. Watch our work for Cholita, Gaori and Tarento and explore how to turn a view into an order or booking.',
+  ],
+  mexico: [
+    'Marketing digital a distancia para empresas en México. Descubre cómo producimos videos con tu equipo, administramos campañas y diseñamos sitios web como Jasman.',
+    'Remote digital marketing for companies in Mexico. See how we direct video shoots with your team, manage campaigns and build websites like Jasman.',
+  ],
+  about: [
+    'Somos una agencia de marketing digital que trabaja con marcas de Argentina y México. Planificamos, filmamos, diseñamos y medimos con vos.',
+    'We’re a digital marketing agency working with brands in Argentina and Mexico. We plan, shoot and design, then review the results with you.',
+  ],
+  services: [
+    'Desde el primer reel hasta la búsqueda en Google. Elegí dónde querés crecer y mirá qué podemos hacer por tu marca.',
+    'From a first reel to a search on Google. Choose where you want to grow and explore what we can do for your brand.',
+  ],
+  social: [
+    'Gestionamos redes sociales para empresas. Armamos el calendario con tus preguntas frecuentes, editamos reels y te pasamos las piezas para aprobar.',
+    'We turn everyday customer questions into stories, reels and posts. You approve the calendar before anything goes live.',
+  ],
+  film: [
+    'Filmamos reels en Pilar, San Miguel y Zona Norte. Preparamos el guion, dirigimos la jornada en tu local y editamos cada versión para su canal.',
+    'Your business deserves a close-up. We script each shoot, direct the footage and tailor each edit to its channel.',
+  ],
+  meta: [
+    'Probamos anuncios en Instagram y Facebook y seguimos las consultas hasta el presupuesto, la reserva o la venta.',
+    'We test ads on Instagram and Facebook, then follow enquiries through to quotes, bookings and sales.',
+  ],
+  google: [
+    'Gestionamos campañas de Google Ads para empresas. Conectamos cada búsqueda con la página indicada y revisamos cuáles generan consultas y ventas.',
+    'We focus on searches that signal buying intent and send each visitor to a page that answers their question.',
+  ],
+  web: [
+    'Diseñamos páginas rápidas para que tus clientes puedan conocer tu trabajo, comparar opciones y contactarte desde el celular.',
+    'We build fast websites that help customers explore your work, compare options and get in touch from their phones.',
+  ],
+  seo: [
+    'Trabajamos el posicionamiento de tu web en Google. Revisamos la estructura, los textos y las señales que ayudan a buscadores y asistentes de IA a interpretarla.',
+    'We organise your site so customers can find clear answers and search engines and AI assistants can interpret them.',
+  ],
+  work: [
+    'Explorá 35 marcas con las que trabajó nuestro equipo en redes sociales y conocé casos de producción audiovisual y diseño web de Argentina y México.',
+    'Browse 35 brands our team has worked with on social media and explore video production and web design projects from Argentina and Mexico.',
+  ],
+  cho: [
+    'Cómo mostramos el café y la pastelería de Cholita en Instagram. Mirá el reel original y las piezas de la marca.',
+    'See how we filmed Cholita’s coffee and pastries for Instagram, with the original reel and posts.',
+  ],
+  gao: [
+    'Producción de reels, redes y publicidad para Gaori Sushi. Conocé las piezas y cómo ayudamos a elegir qué pedir.',
+    'Social media, advertising and video for Gaori Sushi. Explore the reels and how they help people choose an order.',
+  ],
+  vel: [
+    'Diseño web para Velvet Interiores en México. Del primer vistazo al mueble al pedido de presupuesto de tapicería.',
+    'Website for Velvet Interiores in Mexico. From exploring the furniture to requesting an upholstery quote.',
+  ],
+  rut: [
+    'Diseño web para RutaXAsia. Cómo organizamos los itinerarios, las fechas y las consultas para viajes a Japón.',
+    'A travel website for RutaXAsia. How we organised dates, itineraries and enquiries for trips to Japan.',
+  ],
+  plans: [
+    'Compará qué publicamos, qué campañas gestionamos y qué recibís cada mes. Elegí Argentina o México para ver cómo producimos el contenido.',
+    'Compare what we publish, which ads we manage and what you receive each month. Select Argentina or Mexico to see how production works.',
+  ],
+  contenido: [
+    'Vos nos pasás tus fotos y videos. Nosotros organizamos el mes, diseñamos las piezas y publicamos en Instagram y Facebook.',
+    'Send us your photos and footage. We plan the month, turn your material into posts and publish on Instagram and Facebook.',
+  ],
+  captacion: [
+    'Producción de contenido, redes, campañas en Meta y una web gratis de hasta tres páginas. Cada semana revisamos cómo avanzan las consultas.',
+    'Content production, social media, Meta ads and a free website of up to three pages. We review how your enquiries progress every week.',
+  ],
+  escala: [
+    'Unimos redes, producción, Meta Ads y Google Ads con una web incluida. Medimos qué canal acerca a cada cliente y dónde conviene invertir.',
+    'We combine social media, production, Meta Ads and Google Ads with an included website, and track which channels bring in customers.',
+  ],
+  contact: [
+    'Coordiná una charla de 20 minutos sin cargo. Estamos en Pilar, visitamos San Miguel y Zona Norte y trabajamos a distancia con empresas de México.',
+    'Tell us what you do and what you want to achieve. We’ll arrange a free 20-minute introductory call.',
+  ],
+  home: [
+    'Agencia de marketing digital en Argentina, con base en Pilar. Redes sociales, producción de reels, Meta Ads, Google Ads y diseño web para Argentina y México.',
+    'Social content, Meta and Google Ads and web design with SEO for brands in Argentina and Mexico.',
+  ],
+}
+export const intro = (id, en) =>
+  campaigns[id]
+    ? campaigns[id].summary[+en]
+    : webProjects[id]
+      ? webProjects[id].lead[+en]
+      : productionIDs.includes(id)
+        ? previewText(id, en)
+        : intros[id][en ? 1 : 0]
+const searchTitles = {
+  measure: ['Cómo medir consultas y ventas por WhatsApp', 'How to track WhatsApp enquiries and sales'],
+  pilar: ['Agencia de marketing digital en Pilar', 'Digital marketing agency in Pilar'],
+  sanMiguel: ['Agencia de marketing en San Miguel y Muñiz', 'Digital marketing in San Miguel and Muñiz'],
+  gastro: ['Marketing gastronómico para restaurantes y cafés', 'Restaurant and café marketing'],
+  mexico: ['Agencia de marketing digital para México', 'Digital marketing agency for Mexico'],
+  social: ['Gestión de redes sociales para empresas', 'Social media management for businesses'],
+  film: ['Producción de reels para empresas en Zona Norte', 'On-location video production in Buenos Aires'],
+  web: ['Diseño de páginas web para empresas', 'Website design for businesses'],
+  meta: ['Agencia de Meta Ads en Argentina', 'Meta Ads agency in Argentina'],
+  google: ['Agencia de Google Ads en Argentina', 'Google Ads agency in Argentina'],
+  seo: ['Agencia SEO en Argentina y búsqueda con IA', 'SEO and AI search in Argentina'],
+  plans: ['Planes de marketing digital para empresas', 'Digital marketing plans for businesses'],
+  contenido: ['Contenido para Instagram y Facebook', 'Content for Instagram and Facebook'],
+  captacion: [
+    'Captación con redes, Meta Ads y web incluida',
+    'Captación with social media, Meta Ads and a website',
+  ],
+  escala: ['Escala con Meta Ads, Google Ads y sitio web', 'Escala with Meta Ads, Google Ads and a website'],
+}
+export const title = (id, en) => {
+  if (searchTitles[id]) return searchTitles[id][en ? 1 : 0] + ' | BL Marketing'
+  const name = label(id, en)
+  if (id === 'home')
+    return en
+      ? 'BL Marketing | Digital agency in Argentina and Mexico'
+      : 'BL Marketing | Agencia de marketing digital en Argentina y México'
+  if (webProjects[id]) return name + (en ? ' · Web design' : ' · Diseño web') + ' | BL Marketing'
+  const key = groupOf(id)
+  const context =
+    key === 'plans' && id !== key
+      ? en
+        ? name + ' plan'
+        : 'Plan ' + name
+      : key === 'work' && id !== key
+        ? name + (en ? ' case study' : ' · Caso de éxito')
+        : id === 'services'
+          ? en
+            ? 'Digital marketing services'
+            : 'Servicios de marketing digital'
+          : id === 'plans'
+            ? en
+              ? 'Monthly marketing plans'
+              : 'Paquetes de marketing'
+            : id === 'work'
+              ? en
+                ? 'Portfolio and case studies'
+                : 'Portafolio y casos de éxito'
+              : name
+  return context + ' | BL Marketing'
+}

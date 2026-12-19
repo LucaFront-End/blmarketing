@@ -1,0 +1,209 @@
+/* Keep the field of view filled at every point, including on rotation.
+   The distant background only moves within the extra area of the zoom. */
+html[data-sailing] {
+  scroll-behavior: auto !important;
+  --flow: 1;
+  --start-edge: 100%;
+  --end-edge: 0%;
+  --drift: 1;
+  --lift: 1;
+  --haze: 0.87;
+  --zoom: 1.13;
+  --cross-time: 1100ms;
+}
+html[data-sailing][data-bearing='back'] {
+  --flow: -1;
+  --start-edge: 0%;
+  --end-edge: 100%;
+}
+[data-sailing] :is(.pp-poster, .astro, .studio-still, .home-fallback) {
+  visibility: hidden !important;
+  transition: none !important;
+}
+[data-sailing] :is(#traveler, .studio-ship) {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 60 !important;
+}
+[data-sailing] :is(#traveler, .studio-ship, .bl-flight-image) {
+  view-transition-name: bl-pilot;
+}
+[data-sailing='poster'] :is(#traveler, .studio-ship) {
+  visibility: hidden !important;
+}
+.bl-flight-image {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+.bl-flight-image img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  display: block;
+  will-change: transform;
+}
+#home[tabindex='-1']:focus {
+  outline: none;
+}
+#traveler:has(+ .home-fallback) {
+  display: none;
+}
+
+/* The new environment always covers the viewport behind the old one.
+   Both textures have matching velocity where the light blends. */
+@keyframes bl-depart {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(var(--zoom));
+    opacity: 0;
+  }
+}
+@keyframes bl-enter {
+  0% {
+    transform: scale(var(--zoom));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* A scene is a collection of independent planes, never a framed panel.
+   The new objects follow the same curves in reverse, from the far side. */
+@keyframes bl-type {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.46, 0, 0.77, 0.51);
+  }
+  49% {
+    transform: translate3d(
+      calc(-51vw * var(--flow) * var(--heading) * var(--drift)),
+      calc(3vh * var(--lift)),
+      0
+    );
+    opacity: var(--haze);
+    animation-timing-function: cubic-bezier(0.24, 0.57, 0.53, 1);
+  }
+  81%,
+  100% {
+    transform: translate3d(
+      calc(-105vw * var(--flow) * var(--heading) * var(--drift)),
+      calc(6vh * var(--lift)),
+      0
+    );
+    opacity: 0;
+  }
+}
+@keyframes bl-image {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.46, 0, 0.76, 0.47);
+  }
+  51% {
+    transform: translate3d(
+        calc(-42vw * var(--flow) * var(--heading) * var(--drift)),
+        calc(-4vh * var(--lift)),
+        0
+      )
+      scale(1.046);
+    opacity: var(--haze);
+    animation-timing-function: cubic-bezier(0.23, 0.57, 0.53, 1);
+  }
+  89%,
+  100% {
+    transform: translate3d(
+        calc(-102vw * var(--flow) * var(--heading) * var(--drift)),
+        calc(-8vh * var(--lift)),
+        0
+      )
+      scale(1.09);
+    opacity: 0;
+  }
+}
+@keyframes bl-sky {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate3d(
+      calc(-15vw * var(--flow) * var(--heading) * var(--drift)),
+      calc(2.6vh * var(--lift)),
+      0
+    );
+    opacity: 0.54;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translate3d(
+      calc(-31vw * var(--flow) * var(--heading) * var(--drift)),
+      calc(5vh * var(--lift)),
+      0
+    );
+    opacity: 0;
+  }
+}
+html[data-sailing]::view-transition {
+  pointer-events: none;
+  background: var(--paper);
+}
+html[data-sailing]::view-transition-group(*),
+html[data-sailing]::view-transition-image-pair(*),
+html[data-sailing]::view-transition-old(*),
+html[data-sailing]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+html[data-sailing]::view-transition-group(root) {
+  z-index: 0;
+}
+html[data-sailing]::view-transition-group(bl-pilot) {
+  z-index: 20;
+}
+html[data-sailing]::view-transition-group(navigation) {
+  z-index: 21;
+}
+html[data-sailing]::view-transition-old(navigation),
+html[data-sailing]::view-transition-old(bl-pilot) {
+  opacity: 0;
+}
+html[data-sailing]::view-transition-new(navigation),
+html[data-sailing]::view-transition-new(bl-pilot) {
+  opacity: 1;
+}
+html[data-sailing]::view-transition-old(root) {
+  z-index: 2;
+  transform-origin: var(--start-edge) 41%;
+  animation: bl-depart var(--cross-time) cubic-bezier(0.39, 0, 0.53, 1) both;
+}
+html[data-sailing]::view-transition-new(root) {
+  z-index: 1;
+  transform-origin: var(--end-edge) 62%;
+  animation: bl-enter var(--cross-time) cubic-bezier(0.41, 0, 0.56, 1) both;
+}
+html[data-sailing] .bl-departure {
+  transform-origin: var(--start-edge) 41%;
+  animation: bl-depart var(--cross-time) cubic-bezier(0.39, 0, 0.53, 1) both !important;
+}
+html[data-sailing] .bl-arrival {
+  transform-origin: var(--end-edge) 62%;
+  animation: bl-enter var(--cross-time) cubic-bezier(0.41, 0, 0.56, 1) both !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sailing] {
+    --zoom: 1.022;
+    --drift: 0.16;
+    --haze: 0;
+    --lift: 0.12;
+  }
+}

@@ -1,0 +1,78 @@
+.studio-ship {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  visibility: hidden;
+  display: block;
+  max-width: none;
+  z-index: 6;
+}
+.studio {
+  --length: 300svh;
+  --flight: 0;
+  --step: 0;
+  --beat: 0;
+  --entry: 1;
+  --unfold: 0;
+  --land: 0;
+  --lift: 0;
+  --cross: 0;
+  --accent: #f7743a;
+  position: relative;
+  scroll-margin-top: calc(-1 * var(--head));
+  height: var(--length);
+  color: var(--ink);
+}
+.trip-pin {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: clip;
+  height: 100svh;
+}
+.studio-dock {
+  position: absolute;
+  aspect-ratio: 1;
+  width: 37%;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 5;
+}
+.studio-dock .pp-replay {
+  pointer-events: auto;
+  clip-path: ellipse(32% 39% at 50% 50%);
+}
+.studio-still {
+  display: block;
+  width: 100%;
+  opacity: var(--entry);
+}
+.sp-main:has(.pp-space[data-ready='true']) .studio-still {
+  visibility: hidden;
+}
+.studio-action {
+  display: none;
+  position: absolute;
+  inset: 11% 20%;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50%;
+}
+.sp-main:has(.pp-space[data-ready='true']) .studio-action {
+  display: block;
+}
+.sp-main .bk-page .bk-story > div:first-child {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio *,
+  .studio *::before,
+  .studio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

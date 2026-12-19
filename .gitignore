@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.ssr/
+.vite/
+.vercel/
+.openai/
+.env*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,830 @@
+{
+  "services": {
+    "es": [
+      [
+        "Contenido",
+        "El plato que abre la conversación",
+        "Imaginá que querés llenar las mesas del mediodía. Filmamos una opción para compartir y mostramos el tamaño de la porción y el horario."
+      ],
+      [
+        "Pauta",
+        "A unas cuadras",
+        "Probamos el video en un anuncio para la zona. Al tocarlo, la persona llega al menú del mediodía y puede elegir día y horario."
+      ],
+      [
+        "Web",
+        "De la reserva a la mesa",
+        "Registramos las solicitudes de la web. Con el dato de quiénes vinieron, podemos comparar qué anuncios trajeron comensales."
+      ]
+    ],
+    "en": [
+      [
+        "Content",
+        "Lunch in the spotlight",
+        "Say you want more people at lunch. We film the daily special, show the portion size and make serving hours easy to find."
+      ],
+      [
+        "Ads",
+        "Just around the corner",
+        "We test the video with people nearby. A tap takes them to the lunch menu where they can pick a day and time."
+      ],
+      [
+        "Website",
+        "From booking to table",
+        "We track booking requests on the site. With your attendance records, we can compare which ads brought people in."
+      ]
+    ]
+  },
+  "social": {
+    "es": [
+      [
+        "Pregunta",
+        "¿Qué pedimos para dos?",
+        "Una pregunta del mostrador puede sostener una semana de contenido. Para una cafetería, empezaríamos por mostrar una mesa para compartir."
+      ],
+      [
+        "Carrusel",
+        "Un menú para guardar",
+        "En la primera foto, la mesa completa. En las siguientes, cada plato con su nombre y lo que incluye. Así se puede elegir antes de llegar."
+      ],
+      [
+        "Historias",
+        "¿Dulce o salado?",
+        "Usamos una encuesta para elegir el próximo reel. Después comparamos los guardados con los de otras publicaciones de alcance similar."
+      ]
+    ],
+    "en": [
+      [
+        "Question",
+        "Enough for two?",
+        "A question from the counter can shape a week of content. For a café, we’d open with a table set for two."
+      ],
+      [
+        "Carousel",
+        "A menu worth saving",
+        "The full table first, then a photo of each dish with its name and ingredients. Customers can decide what to order before they arrive."
+      ],
+      [
+        "Stories",
+        "Sweet or savoury?",
+        "We let a poll decide the next reel. Afterwards we compare saves with posts that reached a similar number of people."
+      ]
+    ]
+  },
+  "film": {
+    "es": [
+      [
+        "Guion",
+        "Primero, el antojo",
+        "Para filmar sushi, arrancamos con una pregunta. ¿Qué se tiene que ver en el primer segundo para que alguien quiera probarlo?"
+      ],
+      [
+        "Rodaje",
+        "La caja entra en cuadro",
+        "Para ver la variedad, abrimos el plano. Al mirar el combinado desde arriba, distinguís las filas de rolls y el espacio que ocupa cada pieza."
+      ],
+      [
+        "Edición",
+        "Probalo sin sonido",
+        "Revisamos el reel como se ve en el celular. Si el producto se pierde detrás de los botones de Instagram, ajustamos el encuadre antes de publicar."
+      ]
+    ],
+    "en": [
+      [
+        "Script",
+        "Start with appetite",
+        "Before filming sushi, we ask one question. What should someone see in the first second to want a bite?"
+      ],
+      [
+        "Shoot",
+        "Inside the box",
+        "We widen the shot to show the variety. The overhead view lets you see the rows of rolls and the size of each piece."
+      ],
+      [
+        "Edit",
+        "Try it on mute",
+        "We review the reel on a phone. If the product gets lost behind Instagram’s controls, we reframe the shot before publishing."
+      ]
+    ]
+  },
+  "meta": {
+    "es": [
+      [
+        "Público",
+        "¿Puedo ir sin pareja?",
+        "Si das clases de salsa para principiantes, fijate cuántas personas hacen esa pregunta y dejan la charla ahí."
+      ],
+      [
+        "Anuncio",
+        "Vení por tu cuenta",
+        "Si en tu clase cambian de pareja en cada canción, contalo en la primera línea. Probá esa versión con el mismo público en Instagram."
+      ],
+      [
+        "Asistencia",
+        "En la pista",
+        "Anotá qué anuncio trajo a cada alumno nuevo. Con la misma inversión en ambas versiones, ¿cuál llevó a más gente a bailar?"
+      ]
+    ],
+    "en": [
+      [
+        "Audience",
+        "Can I come alone?",
+        "If you teach beginner salsa, check how many people ask whether they need a partner and leave the conversation there."
+      ],
+      [
+        "Ad copy",
+        "Come on your own",
+        "If dancers switch partners after every song, say so in the first line of your ad. Test that version with the same Instagram audience."
+      ],
+      [
+        "Attendance",
+        "On the dance floor",
+        "At check-in, note which ad brought each new dancer in. With equal spend on each version, which one got more people dancing?"
+      ]
+    ]
+  },
+  "google": {
+    "es": [
+      [
+        "Horario",
+        "La bici pinchada",
+        "Buscá «arreglo de bicicletas abierto ahora». Si son las siete de la tarde, ¿todavía podés recibir otra bici en tu taller?"
+      ],
+      [
+        "Campaña",
+        "La última reparación",
+        "Para decidir a qué hora apagar el anuncio de urgencias, descontá del horario de cierre el tiempo de viaje y el del arreglo."
+      ],
+      [
+        "Mostrador",
+        "¿Llegaron a tiempo?",
+        "Revisá las llamadas del anuncio en la última hora. Si muchos ciclistas llegan después del cierre, probá cortar la pauta antes."
+      ]
+    ],
+    "en": [
+      [
+        "Hours",
+        "A flat tyre",
+        "Try searching for “bike repairs open now”. If it’s seven in the evening, could your workshop still take another bike?"
+      ],
+      [
+        "Campaign",
+        "The last repair",
+        "Work backwards from closing time. Allow time for the trip to the shop and the repair when deciding when to stop your emergency ads."
+      ],
+      [
+        "At the shop",
+        "Did they make it?",
+        "Check calls from the ad in the last hour. If riders often reach the shop after closing time, try stopping your ads earlier."
+      ]
+    ]
+  },
+  "web": {
+    "es": [
+      [
+        "Portada",
+        "Imaginate ese sillón",
+        "En Velvet Interiores la primera imagen muestra la pieza terminada en un ambiente real. El visitante puede imaginarla en su casa."
+      ],
+      [
+        "Recorrido",
+        "Dos caminos",
+        "Quien busca referencias puede recorrer los proyectos del taller. Quien ya eligió una tela tiene a mano el acceso a WhatsApp."
+      ],
+      [
+        "Prueba",
+        "Del pulgar al chat",
+        "Antes de publicar, recorremos el sitio en un teléfono. Probamos los enlaces y revisamos que se pueda leer, tocar y consultar con una mano."
+      ]
+    ],
+    "en": [
+      [
+        "Homepage",
+        "Picture that chair",
+        "On Velvet Interiores the first photo shows the finished chair in a real room. Visitors can imagine it in their own homes."
+      ],
+      [
+        "Navigation",
+        "Two ways in",
+        "Visitors looking for inspiration can browse the workshop’s projects. Those who already have a fabric in mind can jump straight to WhatsApp."
+      ],
+      [
+        "Testing",
+        "One thumb away",
+        "Before launch, we walk through the site on a phone. We check links and make sure it’s easy to read, tap and enquire with one hand."
+      ]
+    ]
+  },
+  "seo": {
+    "es": [
+      [
+        "Búsqueda",
+        "¿Y si llueve?",
+        "Para una boda al aire libre, saber cuántas personas entran bajo techo puede definir si una pareja visita tu salón."
+      ],
+      [
+        "Capacidad",
+        "Con pista de baile",
+        "Publicá la capacidad del salón con mesas y pista. Aclará qué cambia si la ceremonia también pasa al interior y enlazá el plano."
+      ],
+      [
+        "Verificación",
+        "Probá la pregunta",
+        "Preguntale a un asistente de IA cuánta gente entra en tu salón si llueve. Revisá si distingue las opciones y qué fuente cita."
+      ]
+    ],
+    "en": [
+      [
+        "Search",
+        "What if it rains?",
+        "For couples planning an outdoor wedding, indoor capacity could be the deciding factor in whether they tour your venue."
+      ],
+      [
+        "Capacity",
+        "Room to dance",
+        "List indoor capacity with tables and a dance floor. Explain what changes if the ceremony moves inside too and link the floor plan."
+      ],
+      [
+        "Verification",
+        "Try the question",
+        "Ask an AI assistant how many guests your venue can hold if it rains. Check whether it distinguishes the layouts and which source it cites."
+      ]
+    ]
+  },
+  "plans": {
+    "es": [
+      [
+        "Contenido",
+        "Ya tenés las fotos",
+        "Si tu equipo genera material y se acumula en el celular, empezá por darle un calendario. Editamos y publicamos dos posteos por semana."
+      ],
+      [
+        "Captación",
+        "Buscás más consultas",
+        "A la gestión de redes le sumamos producción, hasta dos campañas en Meta y una web gratis de hasta tres páginas al empezar."
+      ],
+      [
+        "Escala",
+        "Te buscan en Google",
+        "Si querés combinar esa demanda con Meta, gestionamos hasta cuatro campañas entre ambos canales e incluimos una web gratis de hasta cinco páginas al empezar."
+      ]
+    ],
+    "en": [
+      [
+        "Contenido",
+        "You have the photos",
+        "If your camera roll keeps growing, start with a calendar. We edit the material and publish two posts a week."
+      ],
+      [
+        "Captación",
+        "You want enquiries",
+        "Alongside social media, get production, up to two Meta campaigns and a free website of up to three pages when you sign up."
+      ],
+      [
+        "Escala",
+        "People search for you",
+        "To reach them on Google and Meta, we manage up to four campaigns across both channels and include a free website of up to five pages at signup."
+      ]
+    ]
+  },
+  "contenido": {
+    "es": [
+      [
+        "Material",
+        "Abrí tu galería",
+        "Mandanos las fotos y los clips que ya tenés. Si vendés comida, buscamos tres momentos distintos entre la preparación, el plato y la mesa."
+      ],
+      [
+        "Edición",
+        "El corte justo",
+        "De un clip vertical sacamos un reel. Con fotos del mismo producto armamos una historia que responda una pregunta del mostrador."
+      ],
+      [
+        "Agenda",
+        "Tu semana a la vista",
+        "Revisás el calendario antes de publicar. Los dos reels del mes cuentan dentro de los dos posteos semanales, así sabés qué sale cada día."
+      ]
+    ],
+    "en": [
+      [
+        "Footage",
+        "Open your camera roll",
+        "Send us your photos and clips. For a restaurant, we’d look for three different moments across preparation, plating and serving."
+      ],
+      [
+        "Edit",
+        "The right cut",
+        "A vertical clip becomes a reel. Photos of the same product become a story that answers a question from the counter."
+      ],
+      [
+        "Calendar",
+        "Your week at a glance",
+        "Review the calendar before we post. Your two monthly reels count towards the two weekly posts, so you can see exactly what goes out when."
+      ]
+    ]
+  },
+  "captacion": {
+    "es": [
+      [
+        "Anuncio",
+        "Una consulta concreta",
+        "Pensemos en una tapicería. Mostramos el sillón terminado y proponemos cotizar el propio con una foto. La persona ya sabe qué mandar."
+      ],
+      [
+        "Web incluida",
+        "El paso entre ver y pedir",
+        "La web gratis de hasta tres páginas puede reunir trabajos, telas disponibles y un acceso directo al taller. Se incluye una vez por marca."
+      ],
+      [
+        "Seguimiento",
+        "¿Llegó la foto?",
+        "Separamos los clics de las consultas que el taller pudo cotizar. En la revisión semanal decidimos qué anuncio conviene sostener."
+      ]
+    ],
+    "en": [
+      [
+        "Ad",
+        "A specific request",
+        "Take an upholstery studio. We show a finished chair and invite customers to send a photo of their own for a quote. They know what to send."
+      ],
+      [
+        "Website",
+        "A closer look",
+        "The free site of up to three pages can bring together past work, available fabrics and a direct link to the workshop. Included once per brand."
+      ],
+      [
+        "Follow-up",
+        "Did the photo arrive?",
+        "We separate clicks from enquiries the workshop could quote. At the weekly review we decide which ad to keep running."
+      ]
+    ]
+  },
+  "escala": {
+    "es": [
+      [
+        "Meta",
+        "El primer vistazo",
+        "Imaginá una agencia de viajes. Un reel de Japón despierta interés meses antes de que alguien esté listo para elegir la fecha."
+      ],
+      [
+        "Google",
+        "Ya hay una fecha",
+        "Cuando busca un viaje a Japón en abril, el anuncio puede llevarlo al itinerario de esa salida en la web incluida de hasta cinco páginas."
+      ],
+      [
+        "Ventas",
+        "Un solo viajero",
+        "Si alguien consultó por dos canales y reservó una vez, contamos una venta. Cruzamos tus reservas con las consultas para ajustar la inversión."
+      ]
+    ],
+    "en": [
+      [
+        "Meta",
+        "A first glimpse",
+        "Imagine a travel agency. A reel about Japan can spark interest months before someone is ready to pick a date."
+      ],
+      [
+        "Google",
+        "A date in mind",
+        "When someone searches for Japan trips in April, the ad can take them to that specific itinerary on the included site of up to five pages."
+      ],
+      [
+        "Sales",
+        "One traveller",
+        "If someone enquired through two channels and booked once, we count one sale. We match your bookings to enquiries to adjust ad spend."
+      ]
+    ]
+  },
+  "about": {
+    "es": [
+      [
+        "Gastronomía",
+        "Un café con firma",
+        "En Cholita, seguimos el verde de los platos de una foto a la siguiente. Así se puede reconocer la cafetería incluso con el logo fuera de cuadro."
+      ],
+      [
+        "Interiores",
+        "Una tela, otra luz",
+        "En Velvet, el sillón se ve dentro de una habitación. A quien está por retapizar el suyo le sirve ver cómo se lleva esa tela con la madera y la luz."
+      ],
+      [
+        "Turismo",
+        "¿Me dan los días?",
+        "En RutaXAsia, las fechas y la duración del viaje se leen juntas. Una decisión de diseño que parte de cómo alguien organiza sus vacaciones."
+      ]
+    ],
+    "en": [
+      [
+        "Food & drink",
+        "A signature colour",
+        "At Cholita, the same green plates reappear from one photo to the next. You can recognise the café even with its logo out of frame."
+      ],
+      [
+        "Interiors",
+        "Fabric in context",
+        "Velvet shows a chair in a furnished room. Someone considering new upholstery can see how the fabric looks alongside wood and natural light."
+      ],
+      [
+        "Travel",
+        "Can I fit it in?",
+        "On RutaXAsia, departure dates sit beside trip length. A design choice that starts with how people actually plan their time off."
+      ]
+    ]
+  },
+  "contact": {
+    "es": [
+      [
+        "Proyecto",
+        "¿Qué estás por abrir?",
+        "Si estás por abrir un taller de cerámica, empezá el mensaje con el barrio, la fecha de apertura y las clases que vas a dar."
+      ],
+      [
+        "Prioridad",
+        "La clase de la mañana",
+        "Contanos qué turno te interesa llenar primero. Si ya hay lista de espera para la tarde, ese dato también nos sirve."
+      ],
+      [
+        "Referencia",
+        "Un enlace alcanza",
+        "Sumá el enlace donde hoy la gente se anota. En la primera charla podemos revisar juntos qué ve alguien que quiere reservar un torno."
+      ]
+    ],
+    "en": [
+      [
+        "Project",
+        "What’s opening soon?",
+        "If you’re opening a pottery studio, start your message with the neighbourhood, opening date and classes you’ll offer."
+      ],
+      [
+        "Priority",
+        "The morning class",
+        "Tell us which class you’d like to fill first. If you already have a waiting list for the afternoon, that’s useful to know too."
+      ],
+      [
+        "Reference",
+        "One link is enough",
+        "Add a link to the page where people sign up. On our first call we can walk through what someone sees when they try to book a wheel."
+      ]
+    ]
+  },
+  "cho": {
+    "es": [
+      [
+        "Primer plano",
+        "Rosa sobre verde",
+        "Mirá cómo la luz marca cada pliegue de la crema. El borde verde del plato te da la primera pista de que estás en Cholita."
+      ],
+      [
+        "Desde arriba",
+        "Buscá la misma torta",
+        "La encontrás abajo a la derecha. Al abrir el plano, el verde de un solo plato se repite en los tres postres de la mesa."
+      ],
+      [
+        "El brunch",
+        "El rosa cambia de lugar",
+        "Fijate dónde aparece ahora el rosa. Pasó de la crema a los platos y a los macarons. Cambia el menú y reconocés la misma mesa."
+      ]
+    ],
+    "en": [
+      [
+        "Close-up",
+        "Pink on green",
+        "See how the light catches each fold of cream. The green rim of the plate is your first clue that you’re at Cholita."
+      ],
+      [
+        "Overhead",
+        "Find the same cake",
+        "There it is in the bottom right. As the shot widens, you can see the same green plate under each of the three desserts."
+      ],
+      [
+        "Brunch",
+        "Where did the pink go?",
+        "Look for the pink again. This time it’s the plates and the macarons. Even with a different menu, you recognise the table."
+      ]
+    ]
+  },
+  "gao": {
+    "es": [
+      [
+        "El pedido",
+        "Al abrir la caja",
+        "Recorré las filas de sushi de punta a punta. Antes de acercarnos a una sola pieza, te mostramos cómo viene armado el combinado."
+      ],
+      [
+        "Primer plano",
+        "La pieza de adelante",
+        "Mirá el primer roll de frente. Podés ver el salmón en el centro y seguir la curva de la palta en las piezas de atrás."
+      ],
+      [
+        "Tipografía",
+        "Medio roll, cuatro sílabas",
+        "Leé «deleitate» de arriba abajo. Cada sílaba ocupa una línea y el corte del roll marca el margen derecho del texto."
+      ]
+    ],
+    "en": [
+      [
+        "The order",
+        "Inside the box",
+        "Follow the rows of sushi from end to end. Before we move in on a single piece, you can see how the whole order fits together."
+      ],
+      [
+        "Close-up",
+        "The first piece",
+        "Look straight at the first roll. You can see the salmon inside and trace the curve of the avocado over the pieces behind it."
+      ],
+      [
+        "Typography",
+        "Four syllables, half a roll",
+        "Read “deleitate” from top to bottom. Each syllable gets a line, and the straight edge of the roll sets the right margin."
+      ]
+    ]
+  },
+  "vel": {
+    "es": [
+      [
+        "Portada",
+        "Un sillón en contexto",
+        "Mirá el color del almohadón junto a la tela del sillón. Al verlos con la luz de la habitación, podés imaginar cómo quedaría esa combinación en tu casa."
+      ],
+      [
+        "Servicios",
+        "Tres fotos en arco",
+        "Seguí los arcos de izquierda a derecha. El sillón, la cortina y el muestrario te anticipan los tres servicios del taller."
+      ],
+      [
+        "Navegación",
+        "Dos maneras de empezar",
+        "Si buscás ideas, tenés «Ver proyectos». Si ya sabés qué querés retapizar, el botón verde te lleva directo a WhatsApp."
+      ]
+    ],
+    "en": [
+      [
+        "Homepage",
+        "An armchair in context",
+        "Notice the cushion against the upholstered chair. Seeing both in the light of the room helps you imagine the combination in your home."
+      ],
+      [
+        "Services",
+        "Three arched photos",
+        "Follow the arches from left to right. The sofa, the curtain and the fabric samples give you a preview of each service."
+      ],
+      [
+        "Navigation",
+        "Two ways to start",
+        "Looking for ideas? Choose “Ver proyectos” to browse the work. If you have a piece in mind, the green button opens WhatsApp."
+      ]
+    ]
+  },
+  "rut": {
+    "es": [
+      [
+        "Destinos",
+        "Una postal con nombre",
+        "Seguí la hilera de pórticos rojos. Justo arriba de la foto leés «Fushimi Inari, Kioto» y ya sabés qué lugar sumar a tu viaje."
+      ],
+      [
+        "Calendario",
+        "¿Te dan los días?",
+        "Compará las dos salidas de Sakura. Juntamos fechas y duración para que veas si el viaje de doce días entra en tus vacaciones."
+      ],
+      [
+        "A medida",
+        "Japón según la estación",
+        "¿Cerezos en flor o festivales de verano? En Japón a la Carta, elegí la temporada según lo que quieras ver en el viaje."
+      ]
+    ],
+    "en": [
+      [
+        "Destinations",
+        "A place to remember",
+        "Follow the row of red gates. The caption above the photo names the spot, Fushimi Inari in Kyoto, so you can add it to your trip."
+      ],
+      [
+        "Calendar",
+        "Do the dates work?",
+        "Compare the two Sakura departures. With the dates and duration side by side, you can see if a twelve-day tour fits your holiday."
+      ],
+      [
+        "Custom trips",
+        "Japan by season",
+        "Cherry blossoms or summer festivals? In Japón a la Carta, pick a season based on what you’d like to see on your trip."
+      ]
+    ]
+  },
+  "work": {
+    "es": [
+      [
+        "Redes",
+        "¿Qué hay alrededor?",
+        "Compará los platos verdes de Cholita con el fondo negro de Gaori. Lo que rodea la comida te ayuda a reconocer cada marca."
+      ],
+      [
+        "Video",
+        "Una mano en cuadro",
+        "La mano que sostiene el vaso en Cholita te da una idea de su tamaño. Fijate cómo los palitos hacen lo mismo en Gaori."
+      ],
+      [
+        "Diseño web",
+        "¿Qué querés saber primero?",
+        "En Velvet podés ver cómo queda un tapizado en una habitación. En RutaXAsia, una postal te ubica en el recorrido por Japón."
+      ]
+    ],
+    "en": [
+      [
+        "Social media",
+        "Around the food",
+        "Compare Cholita’s green plates with Gaori’s black backdrop. What surrounds the food helps you recognise each brand."
+      ],
+      [
+        "Video",
+        "A hand in the shot",
+        "Compare the glass at Cholita with the hand holding it. At Gaori, a pair of chopsticks helps you judge the size of a roll."
+      ],
+      [
+        "Web design",
+        "What comes first?",
+        "At Velvet, you can see how the upholstery looks in a bedroom. On RutaXAsia, a postcard shows you a stop on a tour of Japan."
+      ]
+    ]
+  },
+  "pilar": {
+    "es": [
+      [
+        "Rodaje",
+        "Marketing digital en Pilar",
+        "Trabajamos desde Pilar. Vamos a tu negocio, filmamos lo que hacés y conectamos tus redes y anuncios con una web donde pedir un turno."
+      ],
+      [
+        "Edición",
+        "Una cara conocida",
+        "¿Cómo presentar un consultorio sin mostrar a sus pacientes? En el perfil de Laura Ybarra, un retrato y un saludo a cámara acercan a la profesional."
+      ],
+      [
+        "Campaña",
+        "Del reel al turno",
+        "Elegimos una pregunta frecuente, la respondemos en video y llevamos al público al servicio que le interesa. Después revisamos qué consultas se convirtieron en turnos."
+      ]
+    ],
+    "en": [
+      [
+        "Shoot",
+        "Digital marketing in Pilar",
+        "Based in Pilar, we come to your business to film your work. We connect your social posts and ads to a website where customers can book."
+      ],
+      [
+        "Edit",
+        "A familiar face",
+        "How do you introduce a practice without showing patients? A portrait and an on-camera greeting introduce Laura Ybarra before a first visit."
+      ],
+      [
+        "Campaign",
+        "From reel to booking",
+        "We answer a common question on video and point viewers to the right service. Together we check which enquiries turned into appointments."
+      ]
+    ]
+  },
+  "sanMiguel": {
+    "es": [
+      [
+        "Zona Norte",
+        "Marketing en San Miguel y Muñiz",
+        "Visitamos negocios de San Miguel y Muñiz, Buenos Aires. Filmamos en tu local y hacemos que tus clientes encuentren la sucursal, el horario y el WhatsApp correctos."
+      ],
+      [
+        "San Miguel",
+        "Una mañana de café",
+        "En Alma de Barrio, la cámara se queda detrás de la barra mientras sale una taza. Para una visita espontánea, mostraríamos cómo llegar al local."
+      ],
+      [
+        "Muñiz",
+        "Una mesa en el patio",
+        "La misma marca, otra ocasión. Para quien quiere organizar una merienda, proponemos mostrar la carta y abrir una consulta con la sucursal ya elegida."
+      ]
+    ],
+    "en": [
+      [
+        "Buenos Aires",
+        "Marketing in San Miguel and Muñiz",
+        "We visit your business in northern Buenos Aires to film on location. We help customers find the right branch, opening hours and WhatsApp number."
+      ],
+      [
+        "San Miguel",
+        "A morning coffee",
+        "At Alma de Barrio, the camera stays behind the bar as a coffee is poured. For a spontaneous visit, we’d show directions to the café."
+      ],
+      [
+        "Muñiz",
+        "A table outside",
+        "Same brand, different occasion. For someone organising a get-together, we’d show the menu and start a chat with the right branch selected."
+      ]
+    ]
+  },
+  "gastro": {
+    "es": [
+      [
+        "Cholita Café",
+        "Marketing gastronómico",
+        "Filmamos en restaurantes, cafés y heladerías. En Cholita, el plato verde se repite entre tortas y cafés para que reconozcas el lugar antes de leer el nombre."
+      ],
+      [
+        "Gaori Sushi",
+        "¿Qué trae la caja?",
+        "Primero abrimos el combinado. Después acercamos la cámara a cada pieza. Así se pueden comparar porciones e ingredientes antes de hacer el pedido."
+      ],
+      [
+        "Tarento",
+        "¿Qué gusto elegís?",
+        "Una pasada de cuchara conecta un sabor con el siguiente. El movimiento se mantiene y la textura cambia en cada corte del reel de Tarento."
+      ]
+    ],
+    "en": [
+      [
+        "Cholita Café",
+        "Restaurant marketing",
+        "We film in restaurants, cafés and ice cream shops. At Cholita, a signature green plate makes the café recognisable even before you see the name."
+      ],
+      [
+        "Gaori Sushi",
+        "Inside the box",
+        "First we open the full sushi box, then we move in on each piece. Viewers can compare portions and ingredients before ordering."
+      ],
+      [
+        "Tarento",
+        "Pick a flavour",
+        "A single scooping motion carries us from one flavour to the next. The movement stays the same as textures change in Tarento’s reel."
+      ]
+    ]
+  },
+  "mexico": {
+    "es": [
+      [
+        "A distancia",
+        "Marketing digital para México",
+        "Desde Argentina dirigimos tus grabaciones, editamos tus videos y diseñamos campañas y sitios web para empresas en México."
+      ],
+      [
+        "Contenido",
+        "Tu equipo graba",
+        "Te enviamos una guía de encuadres, luz y sonido. Revisamos una toma de prueba antes de grabar el resto y adaptamos la edición a cada canal."
+      ],
+      [
+        "Diseño web",
+        "Dos formas de buscar",
+        "En la web de Jasman puedes buscar una llanta por medida o encontrar un taller cercano. El sitio se adapta a lo que ya sabes antes de entrar."
+      ]
+    ],
+    "en": [
+      [
+        "Remote team",
+        "Digital marketing for Mexico",
+        "From Argentina we direct shoots remotely, edit footage and design campaigns and websites for businesses in Mexico."
+      ],
+      [
+        "Production",
+        "Your team films",
+        "We send a shot list with framing, lighting and audio cues. We review a test shot before you record the rest and edit the footage for each channel."
+      ],
+      [
+        "Web design",
+        "Two ways to search",
+        "On the Jasman site, visitors can look for a tyre by size or find a local workshop. The starting point depends on what they already know."
+      ]
+    ]
+  },
+  "measure": {
+    "es": [
+      [
+        "Clics",
+        "100",
+        "Ejemplo de campaña. Cien personas tocaron el botón de WhatsApp."
+      ],
+      [
+        "Chats",
+        "34",
+        "De esas personas, 34 enviaron un mensaje que recibió el negocio."
+      ],
+      [
+        "Ventas",
+        "8",
+        "El equipo confirmó ocho ventas de esas conversaciones."
+      ]
+    ],
+    "en": [
+      [
+        "Clicks",
+        "100",
+        "Example campaign. One hundred people tapped the WhatsApp button."
+      ],
+      [
+        "Chats",
+        "34",
+        "Of those people, 34 sent a message received by the business."
+      ],
+      [
+        "Sales",
+        "8",
+        "The team confirmed eight sales from those conversations."
+      ]
+    ]
+  }
+}

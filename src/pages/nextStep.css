@@ -1,0 +1,85 @@
+.br-context,
+.br-prose {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3.25rem, 7vw, 8rem);
+  position: relative;
+}
+.br-context {
+  display: grid;
+  grid-template-columns: 42% 51%;
+  justify-content: space-between;
+}
+.br-context h2 {
+  font-size: clamp(2rem, 3.7vw, 4.2rem);
+  font-weight: 670;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.br-context p {
+  font-size: var(--sp-font);
+  max-width: 52ch;
+  line-height: 1.54;
+}
+.br-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.br-links a {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--green);
+  background: #e6f3ed;
+  border-radius: 2em;
+  padding: 0.7em 1.05em;
+  transition: background 0.2s;
+}
+.br-links a:hover {
+  background: var(--mint);
+}
+.sp-map .br-links {
+  max-width: 20rem;
+  gap: 4px;
+  margin-top: 0;
+}
+.sp-map .br-links a {
+  background: none;
+  font-size: 0.94rem;
+  padding: 0.15em 0.5em 0.2em 0;
+}
+.br-prose p {
+  max-width: 46ch;
+  font-size: clamp(1.4rem, 2.35vw, 2.65rem);
+  letter-spacing: -0.035em;
+  line-height: 1.29;
+  text-wrap: pretty;
+}
+.br-prose a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 0.06em;
+}
+.br-prose a:hover {
+  text-decoration-color: var(--orange);
+}
+.br-prose > a {
+  display: inline-block;
+  font-size: 1.02rem;
+  margin-top: 1.6rem;
+  font-weight: 620;
+}
+@media (max-width: 740px) {
+  .br-context {
+    display: block;
+  }
+  .br-context p {
+    margin-top: 1.3rem;
+  }
+  .br-links a {
+    font-size: 0.96rem;
+  }
+}

@@ -1,0 +1,836 @@
+.kinetic {
+  --tint: color-mix(in srgb, var(--glow) 39%, white);
+  --base: color-mix(in srgb, var(--glow) 10%, #fdfefe);
+}
+.pc-page.kinetic .studio {
+  --length: var(--rhythm);
+  scroll-margin-top: 0;
+}
+.kinetic .studio .trip-pin {
+  background: linear-gradient(153deg, #fbfdfc 21%, var(--base) 88%);
+  height: 100svh;
+}
+.km {
+  --a: clamp(0, (var(--flight) - 0.2) * 4.4, 1);
+  --b: clamp(0, (var(--flight) - 0.55) * 4.1, 1);
+  --first: clamp(0, (var(--flight) - 0.125) * 7, 1);
+  --midway: clamp(0, (var(--flight) - 0.325) * 8, 1);
+  --late: clamp(0, (var(--flight) - 0.66) * 7, 1);
+  --travel: calc(
+    var(--start) + (var(--mid) - var(--start)) * var(--a) + (var(--end) - var(--mid)) * var(--b)
+  );
+  --safe: calc(var(--head) + 1.5svh);
+  --gutter: clamp(25px, 5.5vw, 138px);
+  --cam: calc(0.15 * var(--lift) + 0.09 * var(--cross));
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: clip;
+}
+.km-bar,
+.km-guide {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 5;
+}
+.km-bar {
+  top: var(--safe);
+}
+.km-bar > span {
+  color: var(--pc-ink);
+  font-size: clamp(0.89rem, 1.1vw, 1.25rem);
+  letter-spacing: -0.025em;
+  font-weight: 640;
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+}
+.km-bar > span:before {
+  content: '';
+  background: var(--pc-ink);
+  width: 0.54em;
+  height: 0.54em;
+  border-radius: 50%;
+}
+.km-field {
+  position: absolute;
+  top: 54%;
+  left: calc(var(--travel) * 1%);
+  width: min(46vw, 71svh, 880px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.pc-page.kinetic .km .studio-dock {
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: none;
+  transform: none;
+}
+.pc-page.kinetic .km .pp-replay {
+  clip-path: ellipse(49% 37% at 49% 50%);
+  pointer-events: auto;
+}
+.km-art {
+  display: block;
+  position: absolute;
+  inset: -1%;
+  width: 102%;
+  height: 102%;
+  overflow: visible;
+  opacity: calc(1 - var(--first) * 0.26);
+  scale: calc(0.96 - 0.2 * var(--lift) + 0.05 * var(--land));
+}
+.km-mast {
+  translate: 0 calc(-94px * var(--flight));
+}
+.km-rise {
+  translate: 0 calc(56px - 118px * var(--flight));
+}
+.km-turn {
+  rotate: calc(-15deg + var(--flight) * 123deg);
+}
+.km-orbit {
+  rotate: calc(206deg * var(--flight));
+  scale: calc(1 + 0.14 * var(--lift));
+}
+.km-sway {
+  rotate: calc(-12deg + 27deg * var(--flight));
+}
+.km-drift {
+  translate: calc(70px - 154px * var(--flight)) 0;
+}
+.km-route {
+  stroke-dashoffset: calc(-1300 * var(--flight));
+}
+.km-head {
+  position: absolute;
+  left: var(--gutter);
+  top: 54%;
+  width: 42%;
+  translate: 0 -50%;
+  opacity: calc(1 - var(--first));
+  transform: translateY(calc(-10svh * var(--first))) scale(calc(1 - 0.12 * var(--first)));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.km[data-run='L'] .km-head {
+  left: 52%;
+  transform: translateX(calc(13vw * var(--first)));
+}
+.pc-page .km h1 {
+  font-weight: 790;
+  line-height: 0.92;
+  font-size: min(calc(var(--title) * 1vw), 15svh, calc(var(--title) * 18px));
+  letter-spacing: -0.083em;
+}
+.km h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.km h1 span:last-of-type {
+  display: inline;
+}
+.km h1 i {
+  font-style: normal;
+}
+.km-head p,
+.km-lead {
+  max-width: 29em;
+  padding-top: clamp(1.2rem, 3.7svh, 3rem);
+  font-size: clamp(1.04rem, min(1.49vw, 2.65svh), 1.65rem);
+  letter-spacing: -0.027em;
+  line-height: 1.43;
+  text-wrap: pretty;
+  font-weight: 470;
+  color: #345057;
+}
+.km[data-run='C'] .km-head {
+  top: calc(var(--safe) + 7svh);
+  width: 94%;
+  left: 3%;
+  translate: 0;
+  transform: translateY(calc(-18svh * var(--first)));
+  text-align: center;
+}
+.km[data-run='C'] .km-head p {
+  display: none;
+}
+.pc-page .km[data-run='C'] h1 {
+  font-size: min(calc(var(--total) * 1vw), 15svh);
+}
+.km[data-run='C'] .km-field {
+  top: calc(62% - 8% * var(--a));
+  width: min(50vw, calc(60svh + 11svh * var(--a)), 835px);
+}
+.km-lead {
+  font-size: clamp(1.65rem, 3.1vw, 3.9rem);
+  padding-top: clamp(4rem, 9svh, 10rem);
+  text-wrap: balance;
+  line-height: 1.14;
+  letter-spacing: -0.056em;
+  color: var(--ink);
+}
+.km-guide {
+  bottom: 4svh;
+  gap: 12px;
+}
+.km-chapters {
+  display: flex;
+  align-items: center;
+}
+.km-chapters button {
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.km-chapters button span {
+  display: block;
+  width: clamp(32px, 3.1vw, 64px);
+  height: 5px;
+  border-radius: 2em;
+  background: color-mix(in srgb, var(--pc-ink) 19%, white);
+  overflow: hidden;
+}
+.km-chapters button span:after {
+  content: '';
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--pc-ink);
+  scale: clamp(0, var(--fill), 1) 1;
+}
+.km-chapters button:first-child {
+  --fill: calc(0.15 + var(--flight) * 3);
+}
+.km-chapters button:nth-child(2) {
+  --fill: calc(var(--flight) * 3 - 1);
+}
+.km-chapters button:nth-child(3) {
+  --fill: calc(var(--flight) * 3 - 2);
+}
+.km-chapters button:hover span {
+  background: var(--glow);
+}
+.km-chapters b {
+  animation: pc-in 0.48s var(--pc-ease) both;
+  margin-left: 1.15rem;
+  font-size: clamp(0.96rem, 1.13vw, 1.3rem);
+  letter-spacing: -0.03em;
+  font-weight: 620;
+}
+.km-see {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.46em 1.22em 0.46em 0.51em;
+  background: var(--ink);
+  color: white;
+  gap: 0.86em;
+  font-size: clamp(0.96rem, 1.18vw, 1.4rem);
+  letter-spacing: -0.026em;
+  border-radius: 9em;
+  font-weight: 620;
+  transition:
+    transform 0.3s,
+    background 0.32s;
+  min-height: 52px;
+  white-space: nowrap;
+}
+.km-see:not(:has(img)) {
+  padding-left: 1.3em;
+}
+.km-see img {
+  width: 2.8em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.km-see span {
+  font-size: 1.27em;
+}
+.km-see:hover {
+  background: var(--pc-ink);
+  transform: translateY(-3px);
+}
+.km-content {
+  scroll-margin-top: 0;
+}
+.km-panel {
+  --dir: 1;
+  --in: var(--midway);
+  --out: clamp(0, (var(--flight) - 0.56) * 8, 1);
+  --phase: calc(1 - var(--in) - var(--out));
+  position: absolute;
+  left: var(--gutter);
+  top: 53%;
+  translate: 0 -50%;
+  width: 40%;
+  opacity: calc(var(--in) * (1 - var(--out)));
+  pointer-events: none;
+}
+.km-panel[data-n='1'] {
+  --in: var(--late);
+  --out: 0;
+  --dir: -1;
+}
+.km-panel[data-side='L'] {
+  left: auto;
+  right: var(--gutter);
+}
+.km-window {
+  position: relative;
+  width: 100%;
+  height: min(46svh, 44vw);
+  max-height: 720px;
+  border-radius: 2.4vw;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -25px #14302d3d;
+  transform: translateY(calc(35% * var(--phase)));
+}
+.km-window > img.rf-still {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transform: scale(calc(1.13 + 0.09 * var(--cross))) translateY(calc(-2.4% * var(--cross)));
+}
+.km[data-reveal='lift'] .km-window {
+  border-radius: 1vw;
+  transform: translateY(calc(79% * var(--phase)));
+}
+.km[data-reveal='spiral'] .km-window,
+.km[data-reveal='plate'] .km-window {
+  border-radius: 50%;
+  width: min(37vw, 47svh);
+  height: auto;
+  aspect-ratio: 1;
+  transform: rotate(calc(var(--phase) * 108deg + 18deg * var(--cross)));
+}
+.km[data-reveal='plate'] .km-window {
+  outline: 10px solid white;
+  outline-offset: -2px;
+}
+.km[data-reveal='pop'] .km-window {
+  transform: scale(calc(1 - 0.53 * var(--phase))) rotate(calc(6deg * var(--dir) + 40deg * var(--phase)));
+  border: 6px solid white;
+}
+.km[data-reveal='doors'] .km-window {
+  transform: perspective(1300px) rotateY(calc(84deg * var(--phase) * var(--dir)));
+  transform-origin: right;
+  border-radius: 50% 50% 5% 5%;
+}
+.km[data-reveal='leaf'] .km-window {
+  transform: translateX(calc(36% * var(--phase)));
+  border-radius: 55% 5%;
+}
+.km[data-reveal='fan'] .km-window {
+  transform-origin: bottom;
+  transform: rotate(calc(-48deg * var(--phase) + 6deg * var(--cross)));
+}
+.km[data-reveal='sail'] .km-window {
+  border-radius: 4px;
+  border: 9px solid white;
+  transform: translateX(calc(70% * var(--phase))) rotate(calc(-8deg * var(--cross)));
+}
+.km[data-reveal='pour'] .km-window {
+  clip-path: inset(calc(max(0, var(--phase)) * 100%) 0 0 0 round 3vw);
+}
+.km-caption {
+  margin-top: 3svh;
+  transform: translateX(calc(var(--phase) * 14%));
+}
+.km-caption small {
+  color: var(--pc-ink);
+  font-weight: 625;
+  font-size: clamp(1rem, 1.3vw, 1.4rem);
+}
+.kinetic .km-caption h2 {
+  font-size: clamp(2rem, min(4.3vw, 6svh), 5.6rem);
+  margin-top: 0.2em;
+  line-height: 1.03;
+}
+.km-letter {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  display: grid;
+  align-content: space-evenly;
+  background: #ddf8d5;
+}
+.km-letter strong {
+  font-size: min(4vw, 5svh);
+}
+.km-letter .pc-seal {
+  max-width: 6em;
+}
+.km[data-world='gantry'],
+.km[data-world='axon'],
+.km[data-world='roof'] {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pc-ink) 14%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: 25px 25px;
+  background-position: 0 calc(-50px * var(--flight));
+}
+.km[data-world='runway'] h1,
+.km[data-world='vintage'] h1,
+.km[data-world='lace'] h1,
+.km[data-world='sun'] h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.065em;
+}
+.km:is([data-world='tower'], [data-world='check'], [data-world='rubber']) h1 {
+  font-weight: 860;
+  rotate: -5deg;
+  transform: skew(-8deg);
+  color: var(--pc-ink);
+}
+.km[data-world='tickets'] .km-art {
+  rotate: calc(-25deg + 46deg * var(--flight));
+}
+.km[data-world='pulse'] .km-art {
+  scale: calc(0.95 + 0.07 * sin(1440deg * var(--flight)));
+}
+.km[data-world='runway'] .km-art {
+  scale: calc(0.82 + 0.24 * var(--lift));
+}
+
+@media (max-width: 760px), (max-width: 970px) and (orientation: portrait) {
+  .pc-page.kinetic .studio {
+    --length: calc(var(--rhythm) - 34svh);
+  }
+  .km {
+    --safe: calc(var(--head) + 0.25svh);
+    --gutter: 5.8vw;
+  }
+  .km-bar .pc-back,
+  .km-bar > span {
+    font-size: clamp(0.82rem, 2.8vw, 1rem);
+  }
+  .km-bar > span {
+    max-width: 53%;
+    text-align: right;
+    line-height: 1.12;
+  }
+  .km .km-head,
+  .km[data-run] .km-head {
+    left: var(--gutter);
+    top: calc(var(--safe) + 7svh);
+    width: calc(100% - var(--gutter) * 2);
+    translate: 0;
+    transform: translateY(calc(-6svh * var(--first)));
+  }
+  .pc-page .km[data-run] h1 {
+    font-size: min(calc(var(--title) * 2vw), 8.3svh);
+    text-align: center;
+  }
+  .pc-page .km[data-run='C'] h1 {
+    font-size: min(calc(var(--title) * 2.02vw), 8.8svh);
+  }
+  .km-head p {
+    display: none;
+  }
+  .kinetic .km[data-run] .km-field {
+    left: calc(52.5% + (var(--travel) - 50) * 0.075%);
+    top: calc(63% + 4% * var(--a));
+    width: min(85vw, 50svh);
+    scale: calc(1 - 0.15 * var(--a));
+  }
+  .kinetic .km[data-run='C'] .km-field {
+    top: calc(59% + 8% * var(--a));
+    width: min(85vw, 54svh);
+  }
+  .km-panel,
+  .km-panel[data-side='L'] {
+    left: var(--gutter);
+    right: auto;
+    top: calc(var(--safe) + 7svh);
+    translate: none;
+    width: calc(100% - 2 * var(--gutter));
+    height: 28svh;
+    display: grid;
+    grid-template-columns: 47% 47%;
+    align-items: center;
+    gap: 6%;
+  }
+  .km .km-panel[data-n='1'] .km-window {
+    grid-area: 1/2;
+  }
+  .km .km-panel[data-n='1'] .km-caption {
+    grid-area: 1/1;
+  }
+  .km .km-panel .km-window {
+    width: 100%;
+    max-height: 27svh;
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .km:is([data-reveal='plate'], [data-reveal='spiral']) .km-window {
+    aspect-ratio: 1;
+  }
+  .km .km-caption {
+    margin: 0;
+  }
+  .km-caption small {
+    display: block;
+    line-height: 1.15;
+    font-size: clamp(0.82rem, 1.92vw, 1.1rem);
+  }
+  .kinetic .km-caption h2 {
+    font-size: clamp(1.37rem, min(6.5vw, 4svh), 3rem);
+    overflow-wrap: anywhere;
+    line-height: 1.02;
+  }
+  .km-guide {
+    bottom: max(2.8svh, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .km-chapters {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    position: relative;
+    padding-bottom: 1.4rem;
+    align-self: flex-end;
+  }
+  .km-chapters b {
+    font-size: clamp(0.78rem, 3.02vw, 1.08rem);
+    margin: 0;
+    line-height: 1.04;
+    position: absolute;
+    left: 2px;
+    top: 65%;
+    width: 100%;
+  }
+  .km-chapters button {
+    padding: 0 2px;
+    min-height: 38px;
+  }
+  .km-chapters button span {
+    width: clamp(34px, 10vw, 60px);
+  }
+  .km-see {
+    font-size: clamp(0.84rem, 2.7vw, 1.11rem);
+    gap: 0.5rem;
+    padding-right: 0.91rem;
+    min-height: 46px;
+  }
+  .km-see img {
+    width: 2.45em;
+  }
+  .km-letter .pc-seal {
+    width: 9vw;
+  }
+  .km-lead.is-mobile {
+    display: block;
+  }
+}
+@media (min-width: 761px) and (orientation: landscape), (min-width: 971px) {
+  .km-lead.is-mobile {
+    display: none;
+  }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .pc-page.kinetic .studio {
+    height: 280svh;
+  }
+  .kinetic .studio .trip-pin {
+    position: sticky;
+    height: 100svh;
+    top: 0;
+  }
+  .km-bar,
+  .km-head p {
+    display: none;
+  }
+  .km .km-head,
+  .km[data-run] .km-head {
+    top: 50%;
+    translate: 0 -50%;
+    text-align: left;
+    width: 43%;
+    left: 5vw;
+  }
+  .pc-page .km[data-run] h1 {
+    font-size: min(calc(var(--title) * 1vw), 14svh);
+    text-align: left;
+  }
+  .km[data-run='L'] .km-head {
+    left: 52vw;
+  }
+  .kinetic .km[data-run] .km-field {
+    scale: 0.85;
+    width: min(48vw, 77svh);
+    left: calc(var(--travel) * 1%);
+    top: 50%;
+  }
+  .kinetic .km[data-run='C'] .km-field {
+    left: calc(74% + (var(--mid) - 74) * var(--a) * 1% + (var(--end) - var(--mid)) * var(--b) * 1%);
+  }
+  .km-guide {
+    bottom: 1svh;
+  }
+  .km-see {
+    min-height: 40px;
+    font-size: 0.86rem;
+  }
+  .km-see img {
+    width: 2.1em;
+  }
+  .km .km-panel,
+  .km .km-panel[data-side] {
+    width: 38%;
+    height: 58%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    top: 50%;
+    translate: 0 -50%;
+    gap: 0.7rem;
+  }
+  .km .km-panel[data-side='L'] {
+    left: 56%;
+  }
+  .km .km-panel .km-window {
+    max-height: 37svh;
+    width: 85%;
+  }
+  .km .km-caption {
+    margin: 0;
+  }
+  .km-caption small {
+    display: none;
+  }
+  .kinetic .km-caption h2 {
+    font-size: 5.4svh;
+  }
+  .km-chapters b {
+    position: static;
+    margin: 0 0.5rem;
+    font-size: 0.9rem;
+  }
+  .km-chapters {
+    padding: 0;
+    flex-wrap: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic .km :is(.km-head, .km-window, .km-window img, .km-caption) {
+    transform: none !important;
+  }
+  .km :is(.km-turn, .km-sway, .km-orbit, .km-art) {
+    rotate: none !important;
+    scale: 1 !important;
+  }
+  .km-field {
+    transition: none;
+  }
+  .km :is(.km-mast, .km-rise, .km-drift) {
+    translate: 0;
+  }
+}
+
+.kinetic .km-lead {
+  margin-inline: auto;
+}
+.km-sub {
+  display: none;
+}
+@media (min-width: 761px) and (orientation: landscape), (min-width: 971px) {
+  .km[data-run='C'] h1 span {
+    display: inline;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 970px) and (orientation: portrait) {
+  .km .km-sub {
+    display: block;
+    letter-spacing: -0.03em;
+    font-size: clamp(0.98rem, 2svh, 1.42rem);
+    color: var(--pc-ink);
+    margin-top: 1.5svh;
+    text-align: center;
+    text-wrap: balance;
+    font-weight: 560;
+  }
+  .km[data-run='C'] .km-field {
+    margin-top: 2svh;
+  }
+  .km[data-run='C'] h1 span:only-of-type {
+    font-size: 1.12em;
+  }
+  .km .km-guide {
+    bottom: max(4svh, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 690px) and (orientation: portrait) {
+  .km .km-sub {
+    display: none;
+  }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .km[data-run='C'] h1 span {
+    display: block;
+  }
+  .km[data-run='C'] h1 span:last-of-type {
+    display: inline;
+  }
+  .km-lead.is-mobile {
+    display: block;
+  }
+}
+
+.kinetic .km-wings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(1 - var(--first));
+  --push: calc(100% * var(--first));
+}
+.km-wings > div {
+  position: absolute;
+  top: 60%;
+  width: min(22%, 32svh);
+  aspect-ratio: 4/5;
+  left: 15%;
+  translate: -50% -50%;
+  border-radius: 50% 50% 3% 3%;
+  overflow: hidden;
+  rotate: -9deg;
+  transform: translateX(calc(-1 * var(--push)));
+}
+.km-wings > div + div {
+  left: 85%;
+  rotate: 9deg;
+  transform: translateX(var(--push));
+}
+.km-wings .rf-still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.km[data-world='runway'] .km-wings > div {
+  aspect-ratio: 3/4;
+  rotate: 0deg;
+  border-radius: 12em 12em 0.8em 0.8em;
+}
+.km[data-world='tower'] .km-wings > div {
+  border: solid white 0.48rem;
+  border-radius: 7%;
+  box-shadow: 0 16px 26px #3f19081f;
+}
+.km[data-world='tower'] .km-wings > div + div {
+  top: 55%;
+}
+.km[data-world='sundae'] .km-wings > div {
+  width: min(23%, 34svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 56%;
+  outline: 2px dashed var(--glow);
+  outline-offset: 9px;
+}
+.km[data-world='sundae'] .km-wings > div + div {
+  top: 66%;
+  width: min(18%, 27svh);
+}
+.km[data-world='wheel'] .km-wings > div {
+  width: min(28%, 43svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 6%;
+  box-shadow:
+    0 0 0 9px white,
+    0 13px 48px #431c1b27;
+}
+.km[data-world='wheel'] .km-wings > div + div {
+  left: 94%;
+}
+.km[data-world='bloom'] .km-wings > div {
+  border-radius: 50% 5%;
+}
+.km[data-world='garden'] .km-wings > div {
+  border-radius: 15px;
+  border: 9px solid white;
+  border-bottom-width: 32px;
+  box-shadow: 0 10px 25px #48331214;
+}
+.km[data-world='roof'] .km-wings > div {
+  width: 24%;
+  aspect-ratio: 1;
+  clip-path: polygon(0 34%, 50% 0, 100% 34%, 100% 100%, 0 100%);
+  border-radius: 7%;
+  rotate: 0deg;
+}
+.km[data-world='roof'] .km-wings > div + div {
+  clip-path: inset(0 round 50%);
+  width: 22%;
+}
+.km:is([data-world='dispatch'], [data-world='street']) .km-panel .km-window {
+  aspect-ratio: 3/2;
+  clip-path: polygon(0 0, 77% 0, 100% 28%, 100% 100%, 0 100%);
+}
+.km[data-world='tickets'] .km-window {
+  border-radius: 0.42rem;
+  outline: 1px dashed var(--pc-ink);
+  outline-offset: 0.45rem;
+}
+.km[data-world='check'] .km-panel[data-n='1'] .km-window {
+  clip-path: polygon(0 0, 100% 0, 100% 87%, 0 100%);
+}
+.km[data-world='keyhole'] .km-window {
+  border-radius: 42% 42% 8% 8%;
+}
+.km[data-world='fold'] .km-window {
+  border-radius: 1%;
+  transform: perspective(800px) rotateY(calc(84deg * var(--phase) * var(--dir)));
+}
+.km[data-world='swatch'] .km-window {
+  outline: solid 0.6em white;
+  box-shadow: -2em 1em 0 var(--glow);
+}
+.km[data-world='gantry'] .km-art text {
+  opacity: calc(0.58 - var(--first) * 0.58);
+}
+.km[data-world='dispatch'] .km-art {
+  rotate: -11deg;
+}
+.km[data-world='mirror'] .km-window {
+  aspect-ratio: 4/5;
+  border-radius: 50%;
+  outline: 6px dotted var(--glow);
+  outline-offset: 6px;
+}
+@media (max-width: 760px), (max-width: 970px) and (orientation: portrait), (max-height: 610px) {
+  .kinetic .km-wings {
+    display: none;
+  }
+  .km-bar > span:before {
+    display: none;
+  }
+  .km[data-run]:has(h1 span:only-of-type) .km-field {
+    margin-top: calc(-6svh * (1 - var(--a)));
+  }
+  .km[data-run='C'] .km-field {
+    margin-top: calc(2svh * (1 - var(--a)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-wings > div,
+  .km-wings > div + div,
+  .km[data-world='fold'] .km-window {
+    transform: none;
+  }
+}

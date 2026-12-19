@@ -1,0 +1,781 @@
+/* Each set occupies the part of the pin below the site navigation. */
+.studio[data-studio='cho'] {
+  --length: 330svh;
+}
+.studio[data-studio='gao'] {
+  --length: 360svh;
+}
+.studio[data-studio='vel'] {
+  --length: 310svh;
+}
+.studio[data-studio='rut'] {
+  --length: 370svh;
+}
+.cf-frame {
+  position: absolute;
+  inset: var(--head) 0 2svh;
+  isolation: isolate;
+  container-type: size;
+  --travel: var(--flight, 0);
+  --arc: calc(180deg * var(--travel));
+  --first: clamp(0, (3 * var(--travel) - 0.68) / 0.64, 1);
+  --last: clamp(0, (3 * var(--travel) - 1.68) / 0.64, 1);
+  --rail: calc(var(--first) + var(--last));
+  --turn: calc(180deg * var(--rail));
+  --depth: 0 2.5cqh 4cqh -1cqh #351b183d, 0 0.5cqh 0.85cqh #361b181c;
+}
+.cf-frame:before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: calc(-1 * var(--head)) 0 -2svh;
+  background: var(--cf-paper);
+}
+.cf-frame .studio-dock {
+  z-index: 5;
+}
+.cf-frame .px-cut {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.cf-frame h2,
+.cf-frame p {
+  margin: 0;
+  text-wrap: balance;
+}
+.cf-frame p {
+  font-size: clamp(1rem, min(1.65cqw, 3.25cqh), 1.65rem);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+@keyframes cf-ink {
+  from {
+    transform: translateY(1.8cqh);
+    opacity: 0.05;
+  }
+}
+
+/* Cholita. The plates revolve and recede while the pilot skims the near edge. */
+.cf-tea {
+  color: #184838;
+  --cf-paper: #ffe7dc;
+}
+.cf-linen {
+  position: absolute;
+  z-index: -1;
+  inset: -50%;
+  --weave: #f983972f 0 50%, transparent 50%;
+  background:
+    radial-gradient(ellipse 34% 34%, #fff1db, transparent 84%),
+    linear-gradient(90deg, var(--weave)) 0 0 / 10cqh 10cqh,
+    linear-gradient(0deg, var(--weave)) 0 0 / 10cqh 10cqh;
+  transform: rotate(calc(-8deg + 16deg * var(--travel))) scale(calc(1.3 - 0.3 * var(--travel)));
+}
+.cf-tea h2,
+.cf-tea p {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  animation: cf-ink 0.44s ease-out both;
+}
+.cf-tea h2 {
+  top: 9%;
+  width: 97%;
+  font:
+    italic 500 min(7.5cqw, 11cqh) / 0.97 Georgia,
+    serif;
+  letter-spacing: -0.062em;
+}
+.cf-tea p {
+  top: 91%;
+  width: min(78%, 65ch);
+  font-weight: 540;
+}
+.cf-place {
+  --size: min(56cqw, calc(62cqh - 12cqh * sin(var(--arc))));
+  position: absolute;
+  inset: 0;
+}
+.cf-dish {
+  --spin: calc((var(--slot) - var(--rail)) * 120deg);
+  --z: cos(var(--spin));
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: calc(50% + 10% * cos(var(--arc)) + 34% * sin(var(--spin)));
+  top: calc(41% + 8% * var(--z) - 7% * sin(var(--arc)) + 7% * sin(var(--spin)));
+  translate: -50% -50%;
+  scale: calc(0.62 + 0.38 * var(--z));
+  rotate: calc(15deg * sin(var(--spin)));
+  border-radius: 50%;
+  background: linear-gradient(125deg, #f7ffed, #b7dfc1 41%, #599b81 91%);
+  box-shadow:
+    var(--depth),
+    0 0.6cqh 0.15cqh #3f7666,
+    inset 0 0 0.8cqh white;
+}
+.cf-dish[data-focus='true'] {
+  z-index: 1;
+}
+.cf-dish:before {
+  position: absolute;
+  content: '';
+  inset: 3%;
+  border-radius: inherit;
+  border: 0.28cqh solid #30684775;
+  box-shadow: inset 0 0 2cqh #41755560;
+}
+.cf-dish > div {
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+}
+.cf-desserts {
+  width: calc(0.73 * var(--size));
+  margin-left: -4%;
+}
+.cf-brunch {
+  background: linear-gradient(125deg, #fffaf3, #ffd3ce 55%, #e99888);
+}
+.cf-daisy {
+  position: absolute;
+  left: 10%;
+  top: 25%;
+  width: min(8cqw, 12cqh);
+  rotate: calc(65deg * var(--travel));
+  filter: drop-shadow(0 0.5cqh 0.45cqh #7f422c3b);
+}
+.cf-daisy:nth-of-type(2) {
+  left: 81%;
+  top: 64%;
+  scale: 0.8;
+}
+.cf-daisy:last-of-type {
+  left: 16%;
+  top: 74%;
+  scale: 0.56;
+}
+.cf-tea .studio-dock {
+  left: calc(50% - 27% * cos(var(--arc)));
+  top: calc(54% + 15% * sin(var(--arc)));
+  width: min(36cqw, calc(46cqh - 10cqh * sin(var(--arc))));
+}
+
+/* Gaori. A slatted conveyor followed by a jump between trays. */
+.cf-sushi {
+  --cf-paper: radial-gradient(ellipse at 60% 75%, #fff8df, #ffe4ac 79%);
+  color: #241f23;
+  --yellow: #ffbf28;
+  --swap: cos(var(--turn));
+}
+.cf-bill {
+  position: absolute;
+  inset: 1% 5.5% 70%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 9fr 54fr 37fr;
+  column-gap: 2.5cqw;
+  animation: cf-ink 0.3s ease-out both;
+}
+.cf-bill span {
+  border: 0.25cqh solid var(--yellow);
+  color: #713922;
+  font-size: min(3.7cqw, 6cqh);
+  font-weight: 780;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  rotate: -11deg;
+}
+.cf-bill h2 {
+  text-transform: uppercase;
+  font-weight: 890;
+  font-size: min(5.15cqw, 8.6cqh);
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  text-wrap: pretty;
+}
+.cf-bill p {
+  text-wrap: pretty;
+  color: #40342b;
+}
+.cf-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cf-slats {
+  position: absolute;
+  inset: 56% -20% 10%;
+  transform: perspective(90cqh) rotateX(51deg);
+  background:
+    linear-gradient(#ffbd730c, #ffffff22, #ffffff05),
+    repeating-linear-gradient(90deg, #111 0 0.35cqh, #635e57 0.35cqh 0.55cqh, #373537 0.55cqh 9cqh);
+  background-position-x: calc(-154cqh * var(--travel));
+  border-block: 0.65cqh solid #989485;
+  box-shadow:
+    0 1.4cqh #0b0a0c,
+    0 2cqh #ffd053,
+    0 6cqh 8cqh #0009;
+}
+.cf-track:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.75cqh;
+  background: repeating-linear-gradient(-55deg, var(--yellow) 0 2cqh, #282424 2cqh 4cqh);
+  background-position-x: calc(-67cqh * var(--travel));
+}
+.cf-tray {
+  --offset: calc(var(--slot) - var(--rail));
+  position: absolute;
+  left: calc(50% - 19% * var(--swap) + 62% * var(--offset));
+  top: 61%;
+  height: min(52cqh, 47cqw);
+  aspect-ratio: 201/246;
+  translate: -50% -50%;
+  scale: max(0.5, calc(1 - 0.73 * max(var(--offset), -1 * var(--offset))));
+  rotate: calc(12deg * var(--offset) - 4deg + 3deg * var(--slot));
+  opacity: clamp(0, 1.42 - 1.8 * max(var(--offset), -1 * var(--offset)), 1);
+  border: 1.5cqh solid #111014;
+  border-radius: 2cqh;
+  background: #100f12;
+  outline: 0.26cqh solid var(--yellow);
+  outline-offset: -0.72cqh;
+  box-shadow:
+    0 1cqh #9b2a1b,
+    0 3cqh 4cqh #000b;
+}
+.cf-tray .px-cut {
+  border-radius: 1cqh;
+}
+.cf-roll {
+  aspect-ratio: 265/242;
+  height: min(46cqh, 43cqw);
+}
+.cf-type {
+  aspect-ratio: 264/354;
+}
+.cf-stick {
+  position: absolute;
+  top: 88%;
+  left: calc(50% - 19% * var(--swap));
+  width: min(36cqw, 50cqh);
+  height: 6cqh;
+  translate: -50% -50%;
+  rotate: calc(-6deg - 4deg * var(--swap));
+  filter: drop-shadow(0.3cqh 0.8cqh 0.6cqh #10080798);
+}
+.cf-stick:before,
+.cf-stick:after {
+  content: '';
+  position: absolute;
+  inset: 0 0 68%;
+  clip-path: polygon(0 34%, 100% 0, 100% 100%, 0 66%);
+  background:
+    linear-gradient(transparent, #fff5 30%, transparent 50%, #0008),
+    linear-gradient(
+      90deg,
+      #d1a272,
+      #e4bc80 59%,
+      #241b16 59% 62%,
+      #ffcd56 62% 64%,
+      #241b16 64% 67%,
+      #ffcd56 67% 68%,
+      #ce3226 68%
+    );
+}
+.cf-stick:after {
+  inset: 67% 0 0;
+  rotate: 3deg;
+}
+.cf-sushi .studio-dock {
+  width: min(44cqw, 57cqh);
+  left: calc(50% + 21% * var(--swap));
+  top: calc(64% + 3% * sin(4 * var(--arc)) - 13% * sin(var(--turn)) * sin(var(--turn)));
+}
+
+/* Velvet. Open the curtain, lower three fabric arches, then reveal the contact link. */
+.cf-velvet {
+  --cf-paper: linear-gradient(108deg, #fffcf4, #d2ecdc 77%, #b8ddca);
+  --open: calc(var(--first) - var(--last));
+  color: #173f38;
+}
+.cf-curtain {
+  position: absolute;
+  inset: -25% -10%;
+  z-index: -1;
+  opacity: 0.22;
+  background:
+    linear-gradient(140deg, transparent 40%, #001b13a1),
+    repeating-linear-gradient(90deg, #00130e47, #00130e0a 1.6cqw, #f6fad909 3.8cqw, #00130e50 6cqw);
+  transform: translateX(calc(-6cqw * var(--travel)));
+}
+.cf-alcove,
+.cf-colonnade > div {
+  position: absolute;
+  border-radius: 50% 50% 0 0 / min(23cqw, 42cqh) min(23cqw, 42cqh) 0 0;
+  background: #fff9ed;
+  border: 0.8cqh solid #fff9ed;
+  outline: 0.2cqh solid #efcf92;
+  outline-offset: 1.55cqh;
+  box-shadow: var(--depth);
+  overflow: hidden;
+}
+.cf-alcove {
+  width: min(44%, 73cqh);
+  height: 82%;
+  top: 9%;
+  left: calc(71% - 45% * var(--last));
+  translate: -50% calc(120% * var(--open));
+  opacity: clamp(0, 1 - var(--open) * 2, 1);
+}
+.cf-alcove .px-cut {
+  transform-origin: 78% 62%;
+  scale: calc(1.24 - 0.24 * var(--travel));
+}
+.cf-colonnade {
+  position: absolute;
+  inset: 4% 25% 39% 5%;
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+}
+.cf-colonnade > div {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1/1.18;
+  max-height: 92%;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
+  translate: 0 calc(-1 * (1 - var(--open)) * (67cqh + var(--slot) * 18cqh));
+}
+.cf-colonnade > div:nth-child(2) {
+  margin-top: 7cqh;
+}
+.cf-sample {
+  position: absolute;
+  top: 65%;
+  left: 26%;
+  translate: -50% calc((1 - var(--last)) * 20cqh);
+  width: min(47cqw, 77cqh);
+  aspect-ratio: 393/74;
+  border-radius: 1cqh;
+  outline: 0.65cqh solid #fffaf0;
+  opacity: clamp(0, 2.2 * var(--last) - 1.2, 1);
+  box-shadow: var(--depth);
+}
+.cf-editorial {
+  position: absolute;
+  width: 37%;
+  left: 7%;
+  top: 49%;
+  animation: cf-ink 0.56s ease-out both;
+}
+.cf-editorial span {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font-size: clamp(0.76rem, 1cqw, 1.15rem);
+  text-transform: uppercase;
+  font-weight: 610;
+  letter-spacing: 0.18em;
+  color: #654621;
+}
+.cf-editorial span:before {
+  content: '';
+  width: 3.8em;
+  border-bottom: 1px solid;
+}
+.cf-editorial h2 {
+  font:
+    400 min(5.3cqw, 8.4cqh) / 1.01 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0.24em 0 0.32em;
+}
+.cf-editorial p {
+  text-wrap: pretty;
+  color: #163c36;
+}
+[data-step='1'] .cf-editorial {
+  width: 80%;
+  left: 8%;
+  top: 73%;
+  display: grid;
+  grid-template-columns: 49% 47%;
+  column-gap: 4%;
+}
+[data-step='1'] .cf-editorial h2 {
+  font-size: min(4.9cqw, 8cqh);
+  margin-bottom: 0;
+}
+[data-step='1'] .cf-editorial p {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+[data-step='2'] .cf-editorial {
+  width: 40%;
+  top: 4%;
+  left: 54%;
+}
+[data-step='2'] .cf-editorial h2 {
+  font-size: min(5.1cqw, 7.3cqh);
+}
+.cf-velvet .studio-dock {
+  top: calc(20% + 48% * var(--travel) + 10% * var(--last));
+  left: calc(16% + 19% * var(--travel) + 60% * var(--first) - 17% * var(--last));
+  width: min(33cqw, calc(42cqh + 4cqh * var(--travel)));
+}
+
+/* RutaXAsia. A climbing route on a folded map, with incoming postal prints. */
+.cf-japan {
+  --cf-paper: #e1f0f6;
+  color: #122f44;
+}
+.cf-contours {
+  position: absolute;
+  inset: -30% -10%;
+  z-index: -1;
+  background:
+    repeating-radial-gradient(
+      ellipse 29% 48% at 4% 50%,
+      transparent 0 2.2cqh,
+      #3085931c 2.2cqh calc(2.2cqh + 1px),
+      transparent calc(2.2cqh + 1px) 2.5cqh
+    ),
+    repeating-radial-gradient(
+      ellipse 25% 62% at 94% 63%,
+      transparent 0 2.7cqh,
+      #3085931c 2.7cqh calc(2.7cqh + 1px),
+      transparent calc(2.7cqh + 1px) 3cqh
+    ),
+    repeating-linear-gradient(90deg, #6396b819, transparent 2%, #ffffff52 19%, #6192a819 20%);
+  translate: 0 calc(12cqh * var(--travel));
+  mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 61%, #000);
+}
+.cf-chart {
+  position: absolute;
+  inset: 0 0 23%;
+  overflow: clip;
+}
+.cf-chart:before,
+.cf-chart:after {
+  position: absolute;
+  content: '';
+  left: 23.5%;
+  top: 76%;
+  translate: -50% -50%;
+  width: clamp(14px, 2.9cqh, 30px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c2382c;
+  border: 0.45cqh solid white;
+  box-shadow: 0 0 0 0.2cqh #c2382c;
+  z-index: 1;
+}
+.cf-chart:after {
+  top: 22%;
+}
+.cf-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: white;
+  stroke-width: 5px;
+  fill: none;
+}
+.cf-route polyline + polyline {
+  stroke: #c2382c;
+  stroke-width: 2.25px;
+  stroke-dasharray: 6 8;
+  stroke-linecap: round;
+}
+.cf-hinomaru {
+  width: min(26cqw, 42cqh);
+  aspect-ratio: 1;
+  position: absolute;
+  top: calc(17% - 9% * var(--travel));
+  left: calc(50% + 12% * cos(var(--turn)));
+  translate: -50% 0;
+  background: linear-gradient(165deg, #f45142, #ff9575);
+  border-radius: 50%;
+  z-index: -1;
+}
+.cf-mail {
+  --offset: calc(var(--slot) - var(--rail));
+  position: absolute;
+  z-index: 2;
+  top: calc(49% + 119% * var(--offset));
+  left: 72%;
+  width: min(34cqw, 43cqh);
+  aspect-ratio: 242/369;
+  translate: -50% -50%;
+  rotate: calc(8deg - 14deg * var(--travel) + 21deg * var(--offset));
+  border: 1.2cqh solid #fffcf7;
+  background: #fffcf7;
+  box-shadow: var(--depth);
+  opacity: clamp(0, 1.7 - 2.7 * max(var(--offset), -1 * var(--offset)), 1);
+}
+.cf-stop-1 {
+  left: 29%;
+  rotate: calc(-7deg + 15deg * var(--offset));
+}
+.cf-cal,
+.cf-time {
+  position: absolute;
+  width: 133%;
+  left: -16%;
+  top: 43%;
+  rotate: 7deg;
+}
+.cf-cal .px-cut {
+  position: relative;
+  height: auto;
+  border-radius: 8cqh;
+  outline: 0.5cqh solid #fffcf9;
+  box-shadow: var(--depth);
+}
+.cf-cal .px-cut + .px-cut {
+  width: 44%;
+  margin: 2cqh auto;
+}
+.cf-time {
+  aspect-ratio: 365/292;
+  top: 32%;
+  border-radius: 1cqh;
+  outline: 0.65cqh solid #fffcf9;
+  box-shadow: var(--depth);
+  rotate: 5deg;
+}
+.cf-seal {
+  width: 58%;
+  position: absolute;
+  left: -28%;
+  bottom: -4%;
+  color: #bd3429;
+  rotate: -20deg;
+  filter: drop-shadow(0 0 1px #fff);
+}
+.cf-log {
+  position: absolute;
+  inset: 77% 7% 1%;
+  display: grid;
+  grid-template-columns: 51% 45%;
+  align-items: center;
+  gap: 4%;
+  border-top: 1px dashed #41748a87;
+  animation: cf-ink 0.4s ease-out both;
+}
+.cf-log span {
+  font:
+    700 clamp(0.76rem, 1.15cqw, 1.25rem) / 1.3 'Courier New',
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b12b23;
+}
+.cf-log h2 {
+  font-size: min(3.9cqw, 6.8cqh);
+  letter-spacing: -0.058em;
+  margin-top: 0.08em;
+}
+.cf-log p {
+  text-wrap: pretty;
+}
+.cf-japan .studio-dock {
+  left: calc(50% - 26.5% * cos(var(--turn)));
+  top: calc(76% - 54% * var(--travel));
+  width: min(42cqw, calc(43cqh + 16cqh * sin(var(--arc))));
+}
+
+@media (max-width: 730px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .cf-frame p {
+    font-size: clamp(0.95rem, 4cqw, 1.25rem);
+    line-height: 1.28;
+  }
+  .cf-tea h2 {
+    font-size: 9.2cqw;
+  }
+  .cf-tea p {
+    width: 90%;
+    top: 90%;
+  }
+  .cf-place {
+    --size: min(75cqw, calc(50cqh - 7cqh * sin(var(--arc))));
+  }
+  .cf-dish {
+    left: calc(50% + 7% * cos(var(--arc)) + 47% * sin(var(--spin)));
+    top: calc(38% + 3% * var(--z) - 4% * sin(var(--arc)) + 16% * sin(var(--spin)));
+    scale: calc(0.59 + 0.41 * var(--z));
+  }
+  .cf-daisy {
+    width: 14cqw;
+    top: 17%;
+    left: 6%;
+  }
+  .cf-daisy:nth-of-type(2) {
+    top: 60%;
+    left: 76%;
+  }
+  .cf-tea .studio-dock {
+    width: min(53cqw, 35cqh);
+    top: calc(61% + 6% * sin(var(--arc)));
+    left: calc(50% - 28% * cos(var(--arc)));
+  }
+
+  .cf-bill {
+    inset: 3% 6% auto;
+    grid-template-columns: 15cqw 1fr;
+    gap: 2.8cqh 4cqw;
+  }
+  .cf-bill h2 {
+    font-size: min(8.3cqw, 6.2cqh);
+    line-height: 0.96;
+  }
+  .cf-bill span {
+    font-size: 7.5cqw;
+  }
+  .cf-bill p {
+    grid-column: 1/-1;
+  }
+  .cf-tray {
+    left: calc(50% - 21% * var(--swap) + 68% * var(--offset));
+    height: 62cqw;
+    top: 59%;
+    border-width: 1cqh;
+    outline-offset: -0.6cqh;
+  }
+  .cf-roll {
+    height: 46cqw;
+  }
+  .cf-slats {
+    inset-block: 62% 9%;
+  }
+  .cf-stick {
+    width: 56cqw;
+    top: 82%;
+    left: calc(50% - 18% * var(--swap));
+  }
+  .cf-sushi .studio-dock {
+    left: calc(50% + 25% * var(--swap));
+    top: calc(71% + 4% * sin(4 * var(--arc)) - 20% * sin(var(--turn)) * sin(var(--turn)));
+    width: min(64cqw, 45cqh);
+  }
+
+  .cf-alcove {
+    left: calc(63% - 25% * var(--last));
+    width: 55%;
+    height: min(78cqw, 50cqh);
+    top: calc(6% + 31% * var(--last));
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  }
+  .cf-colonnade {
+    inset: 1% 5% 70%;
+    gap: 4cqw;
+  }
+  .cf-colonnade > div {
+    translate: 0 calc(-1 * (1 - var(--open)) * (36cqh + var(--slot) * 7cqh));
+  }
+  .cf-colonnade > div,
+  .cf-alcove {
+    border-width: 0.75cqw;
+    outline-offset: 0.85cqw;
+  }
+  .cf-colonnade > div:nth-child(2) {
+    margin-top: 4cqh;
+  }
+  .cf-sample {
+    left: 50%;
+    top: 85%;
+    width: 84%;
+  }
+  .cf-velvet .cf-editorial {
+    inset: auto 7% 7%;
+    width: auto;
+    display: block;
+  }
+  .cf-velvet .cf-editorial h2 {
+    font-size: min(8.4cqw, 5.7cqh);
+    margin: 0.34em 0 0.43em;
+    text-wrap: pretty;
+  }
+  [data-step='2'] .cf-velvet .cf-editorial {
+    inset: 5% 7% auto;
+  }
+  .cf-velvet .studio-dock {
+    left: calc(22% + 16% * var(--travel) + 19% * var(--first) + 19% * var(--last));
+    top: calc(25% + 38% * var(--travel));
+    width: min(56cqw, 37cqh);
+  }
+
+  .cf-chart {
+    bottom: 30%;
+  }
+  .cf-mail {
+    width: min(47cqw, 33cqh);
+    left: 70%;
+  }
+  .cf-stop-1 {
+    left: 30%;
+  }
+  .cf-time,
+  .cf-cal {
+    left: -15%;
+    width: 127%;
+  }
+  .cf-seal {
+    width: 64%;
+  }
+  .cf-hinomaru {
+    width: 41%;
+    top: calc(23% - 11% * var(--travel));
+  }
+  .cf-japan .studio-dock {
+    width: min(58cqw, 39cqh);
+  }
+  .cf-log {
+    inset: 69% 6% 2%;
+    align-content: center;
+    grid-template-columns: 1fr;
+    gap: 1.6cqh;
+  }
+  .cf-log h2 {
+    font-size: min(8.3cqw, 5.8cqh);
+    margin-top: 0.2em;
+  }
+}
+@media (max-height: 565px) and (orientation: landscape) {
+  .cf-frame p {
+    font-size: min(2.2cqw, 4.2cqh);
+    line-height: 1.17;
+  }
+  .cf-velvet .cf-editorial h2 {
+    font-size: 6.7cqh;
+  }
+  .cf-editorial span,
+  .cf-log span {
+    font-size: 3cqh;
+  }
+  .cf-log h2 {
+    font-size: 5.5cqh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-frame {
+    --travel: calc((var(--step, 0) + 0.5) / 3);
+  }
+  .cf-frame * {
+    animation: none !important;
+  }
+}
