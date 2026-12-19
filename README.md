@@ -14,6 +14,10 @@ Vercel utiliza la rama principal y la configuración de `vercel.json`. La salida
 
 Las rutas están en `src/pages/routes.js` y los metadatos en `src/navigation/head.js`. Las historias de las páginas interiores usan `Studio.jsx`, `flight.js` y `stories.json`. Las postales muestran consejos del equipo hasta que haya reseñas aprobadas con firma. Los textos y enlaces de cada caso usan la versión de idioma seleccionada.
 
+## Contacto
+
+WhatsApp es el único canal publicado al lanzar el sitio. Cuando esté verificada la recepción de correo, configurá `VITE_CONTACT_EMAIL` en Vercel con la dirección pública y volvé a desplegar. Si se omite, las páginas en ambos idiomas ocultan las opciones de correo.
+
 ## Medición
 
 Configurá `VITE_GA_MEASUREMENT_ID` en el entorno de producción de Vercel y volvé a compilar. Desactivá la medición mejorada del flujo web en Google Analytics para evitar duplicar vistas y registrar enlaces salientes con mensajes. La etiqueta sólo se carga si el visitante lo acepta en el dominio definitivo. La preferencia se puede cambiar al pie del sitio.

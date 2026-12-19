@@ -369,9 +369,11 @@ function Contact({ en, wa, mail }) {
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">
               <Icon name="wa" /> WhatsApp
             </a>
-            <a className="worklink" href={`mailto:${mail}`}>
-              {mail}
-            </a>
+            {mail && (
+              <a className="worklink" href={`mailto:${mail}`}>
+                {mail}
+              </a>
+            )}
           </div>
         </div>
         <Phone en={en} />

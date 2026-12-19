@@ -178,16 +178,25 @@ function Enquiry({ en }) {
           <i>.</i>
         </h2>
         <p>
-          {t(
-            'Elegí un canal para abrir el mensaje. Podés revisarlo y editarlo antes de enviarlo.',
-            'Choose a channel to open the message. You can review and edit it before sending.',
-          )}
+          {mail
+            ? t(
+                'Elegí un canal para abrir el mensaje. Podés revisarlo y editarlo antes de enviarlo.',
+                'Choose a channel to open the message. You can review and edit it before sending.',
+              )
+            : t(
+                'Contanos qué necesitás. Podés revisar y editar el mensaje en WhatsApp antes de enviarlo.',
+                'Tell us what you need. You can review and edit the message on WhatsApp before sending it.',
+              )}
         </p>
-        <a className="sp-textlink" href={'mailto:' + mail}>
-          {mail}
-          <Arrow diagonal />
-        </a>
-        <br />
+        {mail && (
+          <>
+            <a className="sp-textlink" href={'mailto:' + mail}>
+              {mail}
+              <Arrow diagonal />
+            </a>
+            <br />
+          </>
+        )}
         <a className="sp-textlink" href={whatsApp(en)} target="_blank" rel="noopener noreferrer">
           +54 9 11 2654 7874 <Arrow diagonal />
         </a>
@@ -249,20 +258,22 @@ function Enquiry({ en }) {
             <Icon name="wa" />
             WhatsApp
           </a>
-          <a
-            className="sp-textlink"
-            href={
-              'mailto:' +
-              mail +
-              '?subject=' +
-              encodeURIComponent(t('Consulta sobre ', 'Enquiry about ') + interested) +
-              '&body=' +
-              encodeURIComponent(msg)
-            }
-          >
-            {t('Por correo', 'Email')}
-            <Arrow diagonal />
-          </a>
+          {mail && (
+            <a
+              className="sp-textlink"
+              href={
+                'mailto:' +
+                mail +
+                '?subject=' +
+                encodeURIComponent(t('Consulta sobre ', 'Enquiry about ') + interested) +
+                '&body=' +
+                encodeURIComponent(msg)
+              }
+            >
+              {t('Por correo', 'Email')}
+              <Arrow diagonal />
+            </a>
+          )}
         </div>
       </div>
     </section>
@@ -296,7 +307,10 @@ function SiteFooter({ id, en, mx }) {
             </a>
             <p>Argentina · {en ? 'Mexico' : 'México'}</p>
             <FieldLinks en={en} id={id} />
-            <a href={'mailto:' + mail}>{mail}</a>
+            <a href={whatsApp(en)} target="_blank" rel="noopener noreferrer">
+              WhatsApp · +54 9 11 2654 7874
+            </a>
+            {mail && <a href={'mailto:' + mail}>{mail}</a>}
           </div>
           <div>
             <b>{en ? 'Agency' : 'Agencia'}</b>

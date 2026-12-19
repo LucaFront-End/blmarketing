@@ -131,6 +131,8 @@ export function mountHomeUI(en = document.documentElement.lang === 'en') {
   const contact = $('#contact')
   const contactLink = $('#contact .btn'),
     original = contactLink.href
+  const copied = $('#copied')
+  const copy = $('#copy')
   for (const trigger of $$('[data-contact]')) {
     on(trigger, 'click', (e) => {
       e.preventDefault()
@@ -139,7 +141,7 @@ export function mountHomeUI(en = document.documentElement.lang === 'en') {
         ? "Hi BL! I'd like to talk about " + topic + '. Can we schedule a call?'
         : '¡Hola, BL! Me interesa el servicio de ' + topic + '. ¿Coordinamos una charla?'
       contactLink.href = topic ? original.split('?')[0] + '?text=' + encodeURIComponent(msg) : original
-      $('#copied').textContent = ''
+      if (copied) copied.textContent = ''
       contact.showModal()
     })
   }
@@ -152,19 +154,20 @@ export function mountHomeUI(en = document.documentElement.lang === 'en') {
       if (e.target === d) d.close()
     })
   }
-  on($('#copy'), 'click', async () => {
-    const email = $('.email a').textContent
-    try {
-      await navigator.clipboard.writeText(email)
-      if (signal.aborted) return
-      $('#copied').textContent = en ? 'Email copied' : 'Correo copiado'
-    } catch {
-      if (signal.aborted) return
-      const s = getSelection()
-      s.selectAllChildren($('.email a'))
-      $('#copied').textContent = en ? 'Copy selected email' : 'Copiá el correo seleccionado'
-    }
-  })
+  if (copy && copied) {
+    on(copy, 'click', async () => {
+      const email = $('.email a')
+      try {
+        await navigator.clipboard.writeText(email.textContent)
+        if (signal.aborted) return
+        copied.textContent = en ? 'Email copied' : 'Correo copiado'
+      } catch {
+        if (signal.aborted) return
+        getSelection().selectAllChildren(email)
+        copied.textContent = en ? 'Copy selected email' : 'Copiá el correo seleccionado'
+      }
+    })
+  }
   let audio,
     enabled = false
   const sound = $('#audio'),

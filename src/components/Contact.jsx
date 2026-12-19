@@ -1,7 +1,8 @@
 import React from 'react'
 import { Icon } from './Icon.jsx'
 
-export const mail = 'contacto@blmarketing.com.ar'
+// Keep WhatsApp as the only channel until the mailbox is ready.
+export const mail = import.meta.env.VITE_CONTACT_EMAIL?.trim() || ''
 const phone = '5491126547874'
 export function whatsApp(en) {
   const message = en
@@ -33,17 +34,21 @@ export function Contact({ en, wa }) {
           <Icon name="wa" />
           {t('Abrir WhatsApp', 'Open WhatsApp')}
         </a>
-        <div className="email">
-          <a href={'mailto:' + mail}>{mail}</a>
-          <button
-            id="copy"
-            title={t('Copiar correo', 'Copy email')}
-            aria-label={t('Copiar correo', 'Copy email')}
-          >
-            <Icon name="copy" />
-          </button>
-        </div>
-        <small role="status" id="copied"></small>
+        {mail && (
+          <>
+            <div className="email">
+              <a href={'mailto:' + mail}>{mail}</a>
+              <button
+                id="copy"
+                title={t('Copiar correo', 'Copy email')}
+                aria-label={t('Copiar correo', 'Copy email')}
+              >
+                <Icon name="copy" />
+              </button>
+            </div>
+            <small role="status" id="copied"></small>
+          </>
+        )}
       </div>
     </dialog>
   )
