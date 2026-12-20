@@ -5,6 +5,7 @@ import { analytics } from '../measurement.js'
 import { href, label, enquiryHref, toolIDs } from '../pages/routes.js'
 import { toolMeta as catalog } from './metadata.js'
 import { topics, topicOf, suggestions } from './topics.js'
+import { searchTools } from './search.js'
 import './generators.css'
 import './visuals.css'
 import './links.css'
@@ -126,36 +127,14 @@ function Tile({ id, en }) {
   )
 }
 
-const normalize = (text) =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
 function Library({ en }) {
   const [filter, set] = useState('all')
   const [query, search] = useState('')
   const [topic, selectTopic] = useState('')
   const initial = !query.trim() && !topic && filter === 'all'
-  const visible = toolIDs.filter((id) => {
-    const { kind, title, description, short, service } = catalog[id]
-    const words = normalize(
-      [
-        title[+en],
-        short[+en],
-        description[+en],
-        label(service, en),
-        topics[topicOf[id]][+en],
-        types[kind][+en],
-      ].join(' '),
-    )
-    return (
-      (!topic || topicOf[id] === topic) &&
-      (filter === 'all' || filter === kind) &&
-      normalize(query.trim())
-        .split(/\s+/)
-        .every((term) => words.includes(term))
-    )
-  })
+  const visible = searchTools(catalog, query, en, (id) =>
+    [label(catalog[id].service, en), topics[topicOf[id]][+en], types[catalog[id].kind][+en]].join(' '),
+  ).filter((id) => (!topic || topicOf[id] === topic) && (filter === 'all' || filter === catalog[id].kind))
   return (
     <section className="tk-bound tk-library">
       <div className="tk-bar">

@@ -1,10 +1,22 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { catalog } from '../src/tools/catalog.js'
+import { searchTools } from '../src/tools/search.js'
 import { metrics } from '../src/tools/metrics.js'
 import { topics, suggestions } from '../src/tools/topics.js'
 import { miniSite, publicLink, vCard } from '../src/tools/links.js'
 import { href, resolvePath } from '../src/pages/routes.js'
+
+test('Search matches regional vocabulary and avoids accidental word endings', () => {
+  for (const [term, id] of [
+    ['PUNTO de REORDEN', 'reorderPoint'], ['punto de pedido', 'reorderPoint'],
+    ['pasteles', 'cakePrice'], ['comision rappi', 'deliveryMargin'], ['mayoreo', 'wholesalePrice'],
+    ['meses sin intereses', 'installments'], ['carta qr', 'menuSign'], ['stock de seguridad', 'reorderPoint'],
+  ]) assert.equal(searchTools(catalog, term, false)[0], id, term)
+  assert.equal(searchTools(catalog, 'reorder point', true)[0], 'reorderPoint')
+  assert.ok(!searchTools(catalog, 'para bio', false).includes('churn'))
+  assert.deepEqual(searchTools(catalog, '', false), Object.keys(catalog))
+})
 
 test('100 unique primary tasks, complete topic map, working deep links', () => {
   const ids = Object.values(topics).flatMap((g) => g[3].split(' '))

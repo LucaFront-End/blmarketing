@@ -551,7 +551,7 @@ export const business = {
     title: ['Stock de seguridad y punto de pedido por producto', 'Safety stock and reorder point calculator'],
     short: ['Punto de pedido', 'Reorder point'],
     description: [
-      'Calculá la reserva ante demoras del proveedor y el nivel de stock para volver a pedir. Compará los plazos habituales con el peor caso.',
+        'Calculá el punto de reorden y el stock de seguridad de un producto. Compará la demanda diaria y el plazo habitual con un pico de ventas y una demora.',
       'Find a reorder point and safety stock for supplier delays. Compare normal demand and delivery times with a combined peak scenario.',
     ],
     how: [
@@ -646,7 +646,7 @@ export const business = {
     title: ['Precio de una torta entera y por porción', 'Cake and slice pricing calculator'],
     short: ['Precio de una torta', 'Cake pricing'],
     description: [
-      'Cotizá una torta con ingredientes, decoración, horas de trabajo y caja. Estimá el precio del pedido y de cada porción con tu margen.',
+        'Calculadora de precios de repostería para una torta o pastel. Sumá ingredientes, decoración, trabajo y caja para cotizar por unidad o por porción.',
       'Quote a custom cake including ingredients, decoration, labor and packaging. Find a whole cake price and price per slice for your chosen margin.',
     ],
     how: [
@@ -736,7 +736,7 @@ export const business = {
     title: ['Margen de delivery por app y por pedido directo', 'Delivery app versus direct order margin'],
     short: ['Delivery o venta directa', 'Delivery channels'],
     description: [
-      'Compará un pedido que entra por una app con uno directo. Incluí la comisión, el costo del reparto propio, los ingredientes y el envase.',
+        'Compará un pedido directo con una venta por Rappi, PedidosYa u otra app. Cargá tu comisión real, el costo de reparto, los ingredientes y el envase.',
       'Compare a restaurant order through a delivery app with a direct order. Include commission, direct delivery costs, ingredients and packaging.',
     ],
     how: [
