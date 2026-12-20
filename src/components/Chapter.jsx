@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { watchChapterMedia } from './chapterMedia.js'
+import './chapterMedia.css'
 
 // The outer landmark never leaves normal document flow. The frame can then
 // move independently without changing anchors, text order or deep links.
@@ -28,6 +30,7 @@ const places = [
   ['contacto', 'Contacto', 'Contact'],
 ]
 export function Atmosphere({ en }) {
+  useEffect(() => watchChapterMedia(document.querySelectorAll('.leg')), [])
   return (
     <>
       <div className="cosmos" aria-hidden="true">

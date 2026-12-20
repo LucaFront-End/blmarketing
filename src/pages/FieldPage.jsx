@@ -275,7 +275,6 @@ function Clip({ src, poster, alt, en }) {
     let visible = false
     function update() {
       if (!visible || document.hidden || calm.matches || stopped.current) return video.pause()
-      if (!video.hasAttribute('src')) video.src = src
       video.play().catch(() => {})
     }
     const watch = new IntersectionObserver(
@@ -299,13 +298,13 @@ function Clip({ src, poster, alt, en }) {
     const video = ref.current
     stopped.current = !video.paused
     if (stopped.current) return video.pause()
-    if (!video.hasAttribute('src')) video.src = src
     video.play().catch(() => {})
   }
   return (
     <div className="fd-clip">
       <video
         ref={ref}
+        src={src}
         aria-label={alt}
         preload="none"
         playsInline

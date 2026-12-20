@@ -1,10 +1,3 @@
-.bn-work .bn-options a.bn-clients,
-.bn-work .bn-options a.bn-websites {
-  grid-column: auto;
-}
-.bn-options .bn-websites {
-  background: #ffe8d4;
-}
 .gl-gallery .gl-explore {
   gap: clamp(0.8rem, 2vw, 2rem);
 }

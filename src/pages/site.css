@@ -1,3 +1,10 @@
+.bn-work .bn-options a.bn-clients,
+.bn-work .bn-options a.bn-websites {
+  grid-column: auto;
+}
+.bn-options .bn-websites {
+  background: #ffe8d4;
+}
 .bl-nav {
   view-transition-name: navigation;
 }

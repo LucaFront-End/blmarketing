@@ -1,11 +1,8 @@
-import { campaignIDs } from '../src/pages/campaignData.js'
-import { webIDs } from '../src/pages/webWork.js'
-import { productionIDs } from '../src/pages/productionRoutes.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pageHead, syncHead } from '../src/navigation/head.js'
-import { href, routes, fieldIDs, serviceIDs, packageIDs, title, intro } from '../src/pages/routes.js'
+import { href, routes, fieldIDs, serviceIDs, packageIDs, title, intro, isCasePage } from '../src/pages/routes.js'
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
 const agency = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
@@ -40,10 +37,19 @@ test('Client navigation matches direct loads across all routes and keeps a singl
       assert.equal(alternate.href, 'https://blmarketing.com.ar' + href(id, !en))
       const data = JSON.parse(script.textContent)
       assert.deepEqual(data, pageHead(id, en, agency).schema)
-      assert.deepEqual((data['@graph']?.[0] ?? data).contactPoint, agency.contactPoint)
+      const [org, mainPage] = data['@graph']
+      assert.equal(org['@type'], 'Organization')
+      assert.equal(org.description, intro('home', en))
+      assert.deepEqual(org.contactPoint, agency.contactPoint)
+      assert.equal(mainPage.isPartOf['@id'], 'https://blmarketing.com.ar/#website')
       if (id === 'home') {
-        assert.equal(data['@type'], 'Organization')
-        assert.equal(data['@graph'], undefined)
+        const site = data['@graph'][2]
+        assert.equal(site['@type'], 'WebSite')
+        assert.equal(site.url, 'https://blmarketing.com.ar/')
+        assert.equal(site.name, org.name)
+        assert.equal(site.publisher['@id'], org['@id'])
+        assert.equal(site['@id'], mainPage.isPartOf['@id'])
+        assert.equal(mainPage.url, url)
       } else {
         const [, page, crumbs, service] = data['@graph']
         assert.equal(page.url, url)
@@ -55,7 +61,7 @@ test('Client navigation matches direct loads across all routes and keeps a singl
         )
         assert.equal(
           service?.['@type'] === 'CreativeWork',
-          productionIDs.includes(id) || webIDs.includes(id) || campaignIDs.includes(id),
+          isCasePage(id),
         )
       }
     }

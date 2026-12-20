@@ -169,6 +169,7 @@ export function Clip({ item, visible, en, history }) {
     <div className="rf-clip">
       <video
         ref={ref}
+        src={url}
         muted={muted}
         loop
         playsInline

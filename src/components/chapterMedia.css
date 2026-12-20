@@ -1,0 +1,8 @@
+/* Only suspend lazy images in inactive fixed panels. The outer boxes still
+   reserve space for the director. Jump links bypass the observer immediately,
+   and static, reduced-motion and no-script pages keep native image loading. */
+@media screen {
+  .directed .leg[data-media-pending]:not(.present) > .act img[loading='lazy'] {
+    display: none;
+  }
+}

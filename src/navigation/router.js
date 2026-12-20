@@ -33,7 +33,32 @@ function anchor(url) {
   }
 }
 
-export function connectRoutes(render) {
+// Keep the current page usable while a new chunk is fetched. A newer
+// navigation (including the Back button) supersedes an earlier download.
+export function routeGate(prepare, fallback) {
+  let requested = 0
+  return (next, commit) => {
+    const ticket = ++requested
+    if (!next) return
+    const loading = prepare(next.id)
+    if (!loading) return commit()
+    loading.then(
+      () => { if (ticket === requested) commit() },
+      () => { if (ticket === requested) fallback(next.url.href) },
+    )
+  }
+}
+
+export function connectRoutes(render, prepare = () => undefined) {
+  const ready = routeGate(prepare, (url) => location.assign(url))
+  function warm(event) {
+    const link = event.target.closest?.('a[href]')
+    if (!link || link.origin !== location.origin || link.hasAttribute('download')) return
+    const { id } = resolvePath(link.pathname)
+    if (id !== 'missing') prepare(id)?.catch(() => {})
+  }
+  for (const event of ['pointerover', 'focusin', 'touchstart'])
+    document.addEventListener(event, warm, { passive: true })
   const offsets = new Map()
   const key = () => crypto.randomUUID?.() ?? performance.now().toString(36)
   const entry = () => {
@@ -89,8 +114,14 @@ export function connectRoutes(render) {
     const link = event.composedPath().find((n) => n.matches?.('a[href]'))
     if (link && !(link instanceof HTMLAnchorElement)) return
     const next = destination(event, link, location)
-    if (!next) return
+    if (!next) {
+      if (link && link.hash && !event.defaultPrevented && event.button === 0) ready(null)
+      return
+    }
     event.preventDefault()
+    ready(next, () => navigate(next))
+  })
+  function navigate(next) {
     if (!pending && next.url.href === location.href) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
@@ -106,8 +137,9 @@ export function connectRoutes(render) {
     last = visit
     order.set(visit, ++index)
     travel(next, false)
-  })
+  }
   window.addEventListener('popstate', () => {
+    ready(null)
     const url = new URL(location.href)
     const route = resolvePath(url.pathname)
     if (route.id === 'missing') return
@@ -120,7 +152,8 @@ export function connectRoutes(render) {
       if (restore !== undefined) window.scrollTo({ top: restore, behavior: 'instant' })
       return
     }
-    travel({ ...route, url }, back, restore)
+    const next = { ...route, url }
+    ready(next, () => travel(next, back, restore))
   })
   window.addEventListener('hashchange', () => {
     last = entry()

@@ -8,9 +8,21 @@ await build({
   build: { ssr: 'src/entry-server.jsx', outDir: '.ssr', emptyOutDir: true, copyPublicDir: false },
 })
 const { render } = await import('../.ssr/entry-server.js')
-const chunks = (await readdir('dist/assets')).filter((file) =>
+const files = await readdir('dist/assets')
+const chunks = files.filter((file) =>
   /^(three|pilot|pilotScene|flight|ui)-.+\.js$/.test(file),
 )
+// Direct visits to inner pages need the styles before React hydrates the HTML.
+const siteJS = files.find((file) => /^Site-.+\.js$/.test(file))
+const siteCSS = files.find((file) => /^Site-.+\.css$/.test(file))
+if (!siteJS || !siteCSS) throw Error('Missing page assets: ' + [siteJS, siteCSS].join(', '))
+function withSite(html) {
+  return html.replace('</head>', [
+    '<link rel="stylesheet" crossorigin href="/assets/' + siteCSS + '">',
+    '<link rel="modulepreload" crossorigin href="/assets/' + siteJS + '">',
+    '</head>',
+  ].join('\n'))
+}
 const xml = []
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 const target = '<div id="root"></div>'
@@ -33,7 +45,7 @@ for (const en of [false, true]) {
       .replace(/<script type="application\/ld\+json">.*?<\/script>/, '')
       .replace(/<link rel="preload" as="image"[^>]*>/g, '')
       .replace(target, () => '<div id="root">' + render(false, 'missing') + '</div>')
-    await writeFile('dist/404.html', missing)
+    await writeFile('dist/404.html', withSite(missing))
   }
   for (const id of Object.keys(routes)) {
     const isHome = id === 'home'
@@ -77,7 +89,7 @@ for (const en of [false, true]) {
       .replace('</head>', preloads + '\n</head>')
       .replace(target, () => '<div id="root">' + doc + '</div>')
     await mkdir('dist' + canonical, { recursive: true })
-    await writeFile('dist' + canonical + 'index.html', html)
+    await writeFile('dist' + canonical + 'index.html', isHome ? html : withSite(html))
     xml.push('  <url><loc>' + url + '</loc></url>')
   }
 }

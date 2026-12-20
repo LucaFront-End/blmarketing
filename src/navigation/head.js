@@ -1,11 +1,12 @@
 import { campaigns, picture } from '../pages/campaignData.js'
 import { webProjects, homeShot } from '../pages/webWork.js'
 import { productions } from '../pages/productionRoutes.js'
-import { articleIDs } from '../pages/routes.js'
 import { blogPosts } from '../pages/blogPosts.js'
 import { published, coverPath } from '../pages/editions.js'
 import {
   routes,
+  articleIDs,
+  caseIDs,
   groupOf,
   href,
   label,
@@ -18,6 +19,12 @@ import {
 
 const origin = 'https://blmarketing.com.ar'
 const absolute = (id, en) => origin + href(id, en)
+const highlights = {
+  cho: '/assets/m_cholitaigg.jpg',
+  gao: '/assets/m_gaorigg.jpg',
+  vel: '/assets/velvet.jpg',
+  rut: '/assets/ruta.jpg',
+}
 
 // Shared between the static build and each in-document navigation.
 // Read the agency from the original JSON-LD so contact details have one source.
@@ -28,15 +35,22 @@ export function pageHead(id, en, existing) {
   const url = absolute(id, en)
   const agency = existing?.['@graph']?.find((item) => item['@type'] === 'Organization') ?? existing
   const org = {
-    ...(agency?.['@type'] === 'Organization'
-      ? agency
-      : {
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'BL Marketing',
-          url: origin + '/',
-        }),
+    '@type': 'Organization',
+    name: 'BL Marketing',
+    url: origin + '/',
+    logo: origin + '/assets/bl.svg',
+    description: intro('home', en),
+    areaServed: ['Argentina', 'México'],
+    ...(agency?.contactPoint && { contactPoint: agency.contactPoint }),
     '@id': origin + '/#agency',
+  }
+  const site = {
+    '@type': 'WebSite',
+    '@id': origin + '/#website',
+    url: origin + '/',
+    name: org.name,
+    inLanguage: ['es-AR', 'en'],
+    publisher: { '@id': org['@id'] },
   }
   const pageType =
     id === 'about'
@@ -56,9 +70,11 @@ export function pageHead(id, en, existing) {
       url,
       description,
       inLanguage: lang,
+      isPartOf: { '@id': site['@id'] },
       publisher: { '@id': org['@id'] },
+      ...(id === 'home' && { mainEntity: { '@id': org['@id'] } }),
     },
-    {
+    id === 'home' ? site : {
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map((key, j) => ({
         '@type': 'ListItem',
@@ -90,12 +106,13 @@ export function pageHead(id, en, existing) {
 
   const website = webProjects[id]
   const campaign = campaigns[id]
-  const cover = campaign ? picture(campaign, 'web') : website ? homeShot(website) : null
+  const cover = campaign ? picture(campaign, 'web') : website ? homeShot(website) : highlights[id]
+  const projectName = caseIDs.includes(id) ? label(id, en) : (campaign || website)?.name
   if (cover)
     graph.push({
       '@type': 'CreativeWork',
       '@id': url + '#project',
-      name: (campaign || website).name,
+      name: projectName,
       description,
       creator: { '@id': org['@id'] },
       mainEntityOfPage: { '@id': url + '#page' },
@@ -180,7 +197,7 @@ export function pageHead(id, en, existing) {
       ...(image
         ? { image: origin + image, 'image:alt': name }
         : cover
-          ? { image: origin + cover, 'image:alt': (campaign || website).name }
+          ? { image: origin + cover, 'image:alt': projectName }
           : work && !work.editorial
             ? { image: origin + work.base + '-a.webp', 'image:alt': work.captions[0][+en] }
             : {
@@ -190,7 +207,7 @@ export function pageHead(id, en, existing) {
               }),
       locale: en ? 'en_US' : 'es_AR',
     },
-    schema: id === 'home' ? org : { '@context': 'https://schema.org', '@graph': graph },
+    schema: { '@context': 'https://schema.org', '@graph': graph },
   }
 }
 

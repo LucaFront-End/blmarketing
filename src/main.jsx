@@ -1,8 +1,8 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App.jsx'
-import { Site } from './pages/Site.jsx'
 import { resolvePath } from './pages/routes.js'
+import './pages/site.css'
 import './main.css'
 import './chapters.css'
 import './projects.css'
@@ -21,6 +21,18 @@ import './navigation/skyway.css'
 
 const container = document.getElementById('root')
 const initial = resolvePath(location.pathname)
+// The home uses its own director. Fetch the other pages only when the
+// visitor heads there. Their static HTML and CSS work even without JS.
+let Site, loading
+function prepare(id) {
+  if (id === 'home' || Site) return
+  if (!loading) {
+    loading = import('./pages/Site.jsx')
+      .then((module) => { Site = module.Site })
+      .finally(() => { loading = undefined })
+  }
+  return loading
+}
 
 // Keep the initial SSR tree unchanged. The prompt exists only on the configured
 // public origin and lets visitors revise their choice at the end of each page.
@@ -71,15 +83,21 @@ function page(id, en, restore, key) {
   return id === 'home' ? <App key={key} en={en} restore={restore} /> : <Site key={key} id={id} en={en} />
 }
 
-measureContacts()
-let visit = 0
-const tree = page(initial.id, initial.en, false, visit)
-const prerendered = initial.id !== 'missing' && container.hasChildNodes()
-const root = prerendered ? hydrateRoot(container, tree) : createRoot(container)
-if (!prerendered) root.render(tree)
-connectRoutes((id, en, restore) => {
-  flushSync(() => root.render(page(id, en, restore, ++visit)))
-})
+function start() {
+  measureContacts()
+  let visit = 0
+  const tree = page(initial.id, initial.en, false, visit)
+  const prerendered = initial.id !== 'missing' && container.hasChildNodes()
+  const root = prerendered ? hydrateRoot(container, tree) : createRoot(container)
+  if (!prerendered) root.render(tree)
+  connectRoutes((id, en, restore) => {
+    flushSync(() => root.render(page(id, en, restore, ++visit)))
+  }, prepare)
+}
+
+const first = prepare(initial.id)
+if (first) first.then(start)
+else start()
 
 // Replacing one half of the renderer/router pair would orphan its live
 // WebGL owner during development. Refresh the pair together when editing it.
