@@ -3,7 +3,12 @@ import { Icon } from '../components/Icon.jsx'
 import { Arrow } from '../components/Header.jsx'
 import { analytics } from '../measurement.js'
 import { href, label, enquiryHref, toolIDs } from '../pages/routes.js'
-import { catalog } from './catalog.js'
+import { toolMeta as catalog } from './metadata.js'
+import { topics, topicOf, suggestions } from './topics.js'
+import './generators.css'
+import './visuals.css'
+import './links.css'
+import './textTools.css'
 import { csv } from './csv.js'
 import { Generator, Copy } from './Generators.jsx'
 import './tools.css'
@@ -14,6 +19,12 @@ const types = {
   template: ['Plantillas', 'Templates', 'Plantilla', 'Template'],
 }
 const symbols = {
+  ...Object.fromEntries(toolIDs.map((id) => [id, topics[topicOf[id]][2]])),
+  qrWa: 'wa',
+  socialCount: 'chat',
+  webp: 'world',
+  dishPrice: 'report',
+  voiceRead: 'speaker',
   adBudget: 'target',
   waLink: 'wa',
   contentCalendar: 'schedule',
@@ -71,8 +82,8 @@ function ToolCover({ id, en, children }) {
           {item
             ? item.description[+en]
             : en
-              ? 'Estimate your ad spend, write your next reel or organise a month of content. Pick a tool and start with a worked example.'
-              : 'Calculá cuánto invertir en pauta, escribí tu próximo reel u organizá un mes de contenido. Elegí por dónde empezar.'}
+              ? '100 free tools to set prices, prepare campaigns, design content and turn enquiries into sales.'
+              : '100 herramientas para poner precios, preparar campañas, crear contenido y convertir consultas en ventas.'}
         </p>
       </div>
       <div className="tk-art">
@@ -123,12 +134,22 @@ const normalize = (text) =>
 function Library({ en }) {
   const [filter, set] = useState('all')
   const [query, search] = useState('')
+  const [topic, selectTopic] = useState('')
+  const initial = !query.trim() && !topic && filter === 'all'
   const visible = toolIDs.filter((id) => {
     const { kind, title, description, short, service } = catalog[id]
     const words = normalize(
-      [title[+en], short[+en], description[+en], label(service, en), types[kind][+en]].join(' '),
+      [
+        title[+en],
+        short[+en],
+        description[+en],
+        label(service, en),
+        topics[topicOf[id]][+en],
+        types[kind][+en],
+      ].join(' '),
     )
     return (
+      (!topic || topicOf[id] === topic) &&
       (filter === 'all' || filter === kind) &&
       normalize(query.trim())
         .split(/\s+/)
@@ -145,6 +166,19 @@ function Library({ en }) {
             </button>
           ))}
         </div>
+        <select
+          className="tk-topic"
+          aria-label={en ? 'Select topic' : 'Elegí un tema'}
+          value={topic}
+          onChange={(e) => selectTopic(e.target.value)}
+        >
+          <option value="">{en ? 'All topics' : 'Todos los temas'}</option>
+          {Object.entries(topics).map(([key, group]) => (
+            <option value={key} key={key}>
+              {group[+en]}
+            </option>
+          ))}
+        </select>
         <label className="tk-search">
           <svg
             viewBox="0 0 24 24"
@@ -168,20 +202,53 @@ function Library({ en }) {
         </label>
       </div>
       <h2 className="tk-count" aria-live="polite">
+        {initial ? (en ? 'Featured · ' : 'Destacadas · ') : ''}
         {visible.length}{' '}
-        {en
-          ? visible.length === 1
-            ? 'tool'
-            : 'tools'
-          : visible.length === 1
-            ? 'herramienta'
-            : 'herramientas'}
+        {initial
+          ? en
+            ? 'tools in the library'
+            : 'herramientas en la biblioteca'
+          : en
+            ? visible.length === 1
+              ? 'tool'
+              : 'tools'
+            : visible.length === 1
+              ? 'herramienta'
+              : 'herramientas'}
       </h2>
       <div className="tk-grid">
-        {visible.map((id) => (
+        {(initial ? visible.slice(0, 6) : visible).map((id) => (
           <Tile key={id} id={id} en={en} />
         ))}
       </div>
+      {initial && (
+        <div className="tk-directory">
+          <h2>
+            {en ? 'Browse by topic' : 'Explorá por tema'}
+            <i>.</i>
+          </h2>
+          {Object.entries(topics).map(([key, group]) => {
+            const ids = group[3].split(' ')
+            return (
+              <details key={key}>
+                <summary>
+                  <Icon name={group[2]} />
+                  {group[+en]}
+                  <small>{ids.length}</small>
+                </summary>
+                <div>
+                  {ids.map((k) => (
+                    <a key={k} href={href(k, en)}>
+                      <span>{catalog[k].title[+en]}</span>
+                      <Arrow diagonal />
+                    </a>
+                  ))}
+                </div>
+              </details>
+            )
+          })}
+        </div>
+      )}
       {!visible.length && (
         <div className="tk-empty">
           <p>
@@ -193,6 +260,7 @@ function Library({ en }) {
             onClick={() => {
               search('')
               set('all')
+              selectTopic('')
             }}
           >
             {en ? 'View all tools' : 'Ver todas'}
@@ -371,6 +439,7 @@ function Template({ item, en }) {
 }
 
 const related = {
+  ...suggestions,
   adBudget: ['planning', 'leads', 'compareAds'],
   metaProfit: ['lifetime', 'adBudget', 'utmLink'],
   engagement: ['contentCalendar', 'report', 'reelScript'],
@@ -393,7 +462,7 @@ const related = {
   report: ['leads', 'engagement', 'compareAds'],
 }
 
-function Detail({ id, en, item }) {
+function Detail({ id, en, item, Panel }) {
   return (
     <div className="tk-bound">
       <div className="tk-split">
@@ -406,7 +475,9 @@ function Detail({ id, en, item }) {
             }
           }}
         >
-          {item.kind === 'calculator' ? (
+          {Panel ? (
+            <Panel id={id} en={en} />
+          ) : item.kind === 'calculator' ? (
             <Calculator en={en} item={item} />
           ) : item.kind === 'generator' ? (
             <Generator id={id} en={en} />
@@ -457,12 +528,11 @@ function Detail({ id, en, item }) {
   )
 }
 
-export function Tools({ id, en, Studio }) {
-  const item = catalog[id]
+export function Tools({ id, en, Studio, item, Panel }) {
   return (
     <div className="tk" data-type={item?.kind || 'index'}>
       <Studio id={id} en={en} stage={ToolCover} scene={item?.service || 'services'} content={['tools']} />
-      {item ? <Detail id={id} en={en} item={item} /> : <Library en={en} />}
+      {item ? <Detail id={id} en={en} item={item} Panel={Panel} /> : <Library en={en} />}
     </div>
   )
 }

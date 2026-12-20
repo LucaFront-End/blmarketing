@@ -6,7 +6,7 @@ import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
 
 test('Both directories link to each tool exactly once with its own localized metadata', () => {
-  assert.equal(resourceIDs.length, 21)
+  assert.equal(resourceIDs.length, 101)
   assert.deepEqual(toolIDs, Object.keys(catalog))
   const descriptions = new Set()
   for (const en of [false, true]) {
@@ -28,7 +28,7 @@ test('Both directories link to each tool exactly once with its own localized met
       for (const key of ['how', 'tip', 'example']) assert.ok(item[key][+en].length > 30)
     }
   }
-  assert.equal(descriptions.size, 40)
+  assert.equal(descriptions.size, 200)
 })
 
 test('CSV preserves accents, quotes, separators and embedded line breaks', () => {

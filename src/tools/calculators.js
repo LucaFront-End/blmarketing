@@ -1,5 +1,5 @@
 // Rates are in percentage points. Keep full precision until the UI formats each result.
-function calculator(spec) {
+export function calculator(spec) {
   return {
     ...spec,
     calculate(v, en = false) {

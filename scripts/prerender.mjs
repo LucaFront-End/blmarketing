@@ -1,6 +1,7 @@
 import { build } from 'vite'
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
 import { routes, href, isCasePage, resourceIDs } from '../src/pages/routes.js'
+import { sheets } from '../src/tools/sheets.js'
 import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
@@ -36,7 +37,7 @@ function withSite(html, id) {
   )
 }
 await mkdir('dist/recursos', { recursive: true })
-for (const { slug, rows } of Object.values(templates)) {
+for (const { slug, rows } of Object.values({...templates,...sheets})) {
   for (const lang of [0, 1])
     await writeFile('dist/recursos/' + slug[lang] + '.csv', csv(rows[lang], Boolean(lang)))
 }

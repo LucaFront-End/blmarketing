@@ -115,8 +115,8 @@ export function resolvePath(path) {
 
 const intros = {
   tools: [
-    'Calculadoras de pauta y ventas, generadores de enlaces y plantillas para redes. Usá las herramientas gratuitas de BL Marketing sin registrarte.',
-    'Use free marketing calculators, build campaign links and download social media templates with practical examples. No registration required.',
+    '100 herramientas gratis para negocios. Calculá precios y pauta, creá códigos QR, optimizá fotos y descargá plantillas de marketing sin registrarte.',
+    '100 free tools for your business. Calculate prices and ad spend, build QR codes, optimise images and download marketing templates without signing up.',
   ],
   ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].description])),
   nordelta: [
@@ -248,7 +248,7 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
-  tools: ['Herramientas de marketing digital gratis', 'Free digital marketing tools'],
+  tools: ['100 herramientas de marketing digital gratis', '100 free digital marketing tools'],
   ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].title])),
   blog: [
     'Blog de marketing digital para negocios de Zona Norte',

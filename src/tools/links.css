@@ -1,0 +1,62 @@
+.lb-row,
+.lb-code {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.lb-row {
+  align-items: end;
+}
+.lb-row label {
+  flex: 1 1 12rem;
+}
+.lb-row button {
+  font-size: 1.4rem;
+  background: var(--paper);
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+}
+.lb-code img {
+  width: min(100%, 15.5rem);
+  margin: auto;
+}
+.lb-code > div {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+.lb-code p {
+  font-weight: 550;
+}
+.lb-code .tk-actions {
+  margin-top: 1rem;
+}
+.tk-work .tk-field input[type='color'] {
+  height: 3.05rem;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+}
+.lb-preview {
+  width: min(100%, 420px);
+  margin: auto;
+  padding: 1.7rem;
+  background: var(--paper);
+  text-align: center;
+  border-top: 0.4em solid var(--lb);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.lb-preview strong {
+  font-size: 1.4em;
+  letter-spacing: -0.05em;
+}
+.lb-preview span {
+  display: block;
+  padding: 0.7em;
+  border: 2px solid var(--lb);
+  border-radius: 2em;
+  background: white;
+  margin-top: 1em;
+  font-weight: 620;
+}

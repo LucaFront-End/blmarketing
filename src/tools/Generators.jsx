@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { bios, bioLength, campaignLink, copyScript, quoteTotals, shots, whatsAppLink } from './generators.js'
-import './generators.css'
 
 function useDraft(initial) {
   const [values, set] = useState(initial)

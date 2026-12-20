@@ -1,0 +1,223 @@
+.vs-work,
+.vs-result,
+.vs-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.vs-work {
+  container: visuals / inline-size;
+}
+.vs-picker {
+  padding: clamp(1rem, 4cqi, 2rem);
+  border: 1px dashed var(--deep);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  justify-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+.vs-picker .tk-actions {
+  justify-content: center;
+}
+.vs-work .tk-actions {
+  row-gap: 0.65rem;
+}
+.vs-work .tk-primary,
+.vs-work .tk-secondary {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+.vs-work .vs-color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+.tk-work .vs-work .vs-color input[type='color'] {
+  appearance: none;
+  width: 52px;
+  height: 100%;
+  cursor: pointer;
+  padding: 0.23rem;
+}
+.vs-color input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.vs-color input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0.6rem;
+}
+.vs-color input::-moz-color-swatch {
+  border: 0;
+  border-radius: 0.6rem;
+}
+.tk-work .vs-work .tk-field input[type='range'] {
+  accent-color: var(--deep);
+  padding: 0.2rem 0;
+  height: 3rem;
+  margin: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+.vs-row,
+.vs-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.vs-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.vs-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.vs-remove {
+  color: var(--deep);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  padding: 0.5rem 0.1rem;
+}
+.vs-original {
+  display: grid;
+  align-items: center;
+  gap: 0.9rem;
+  grid-template-columns: 66px minmax(0, 1fr);
+}
+.vs-original img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: white;
+}
+.vs-original small {
+  display: block;
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+.vs-finished {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.vs-finished img {
+  width: auto;
+  max-width: 100%;
+  max-height: 350px;
+  justify-self: center;
+  border-radius: 0.55rem;
+  box-shadow: 0 5px 20px #152e3517;
+}
+.vs-finished > div {
+  display: grid;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+.vs-finished > div strong,
+.vs-ratio {
+  font-size: clamp(1.55rem, 5cqi, 2.15rem);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  color: var(--deep);
+}
+.vs-finished .tk-primary {
+  margin-top: 0.65rem;
+}
+.vs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 0.85rem;
+}
+.vs-swatch,
+.vs-icon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  justify-items: center;
+  align-content: start;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  background: white;
+}
+.vs-swatch span,
+.vs-icon > div {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  width: 100%;
+  border-radius: 0.75rem;
+  margin-bottom: 0.25rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vs-icon > div {
+  background: repeating-conic-gradient(#f6f7f5 0 25%, #fff 0 50%) 50% / 14px 14px;
+}
+.vs-swatch small {
+  font-variant-numeric: tabular-nums;
+}
+.vs-work .vs-grid .tk-primary {
+  font-size: 0.85rem;
+  padding: 0.72rem 0.9rem;
+  min-height: 44px;
+  width: 100%;
+}
+.vs-strip {
+  display: flex;
+  overflow: hidden;
+  height: 42px;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.vs-type {
+  padding: clamp(1.15rem, 4cqi, 2rem);
+  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+}
+.vs-type strong {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: 0.6rem;
+}
+.vs-type span {
+  font-size: 1rem;
+}
+.vs-rating {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+.vs-rating strong:not(.tk-error) {
+  color: var(--deep);
+}
+@container visuals (max-width:500px) {
+  .vs-work .tk-fields,
+  .vs-finished {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .vs-work .vs-grid .tk-primary {
+    padding: 0.65rem 0.4rem;
+    line-height: 1.25;
+  }
+  .vs-swatch,
+  .vs-icon {
+    padding: 0.55rem;
+    font-size: 0.9rem;
+  }
+}
