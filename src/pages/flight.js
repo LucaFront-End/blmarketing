@@ -26,6 +26,23 @@ export function performanceAt(page, p, calm = false) {
     grip = 1,
     roll = 0
   switch (page) {
+    case 'blog':
+      bank = -0.84 * loop
+      spin = tau * s(0.25, 0.76)
+      roll = 0.28 * loop
+      look = -0.82 * wave
+      break
+    case 'budget':
+    case 'maps':
+      look = -0.45 * wave
+      bank = 0.79 * loop
+      roll = -0.16 * wave
+      break
+    case 'tables':
+      roll = -0.3 * loop
+      look = -0.65 * wave
+      bank = 0.84 * wave
+      break
     case 'measure':
       bank = -0.55 * loop
       look = 0.48 * wave
@@ -53,11 +70,14 @@ export function performanceAt(page, p, calm = false) {
       bank = 0.77 * wave
       roll = -0.18 * Math.sin(p * 3 * Math.PI)
       break
+    case 'escobar':
+    case 'shoot':
     case 'film':
       grip = 1 - 0.72 * pulse(0.32, 0.13) - 0.34 * pulse(0.75, 0.1)
       roll = -0.26 * loop
       bank = -wave
       break
+    case 'sanIsidro':
     case 'web':
       grip = 1 - 0.64 * pulse(0.67, 0.13)
       roll = 0.15 - 0.29 * wave
@@ -108,11 +128,13 @@ export function performanceAt(page, p, calm = false) {
       look = -1.2 * s(0.24, 0.88)
       roll = -0.24 * wave
       break
+    case 'nordelta':
     case 'vel':
       bank = 0.43 * loop
       look = -0.46 * wave
       roll = 0.12 - 0.29 * s(0.26, 0.69)
       break
+    case 'tigre':
     case 'rut':
       bank = Math.sin(p * 3 * Math.PI)
       spin = -tau * s(0.5, 0.85)
@@ -146,6 +168,9 @@ export function performanceAt(page, p, calm = false) {
     : { bank, spin, look, grip, roll }
 }
 export const props = {
+  blog: ['cinema', 'satellite', 'rocket'],
+  budget: ['rocket', 'system', 'star'],
+  maps: ['satellite', 'system', 'star'],
   sanMiguel: ['satellite', 'cho', 'rut'],
   gastro: ['cho', 'gao', 'star'],
   plans: ['cinema', 'rocket', 'system'],

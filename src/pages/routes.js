@@ -1,8 +1,12 @@
 import { campaigns, campaignRoutes } from './campaignData.js'
+import { blogPosts } from './blogPosts.js'
 import { webProjects, webRoutes } from './webWork.js'
 import { productionIDs, productionRoutes, previewText } from './productionRoutes.js'
 // One route table for the browser, the static build, the sitemap and language links.
-export const fieldIDs = ['pilar', 'sanMiguel', 'gastro', 'mexico']
+export const northIDs = ['nordelta', 'escobar', 'tigre', 'sanIsidro']
+export const fieldIDs = ['pilar', 'sanMiguel', ...northIDs, 'gastro', 'mexico']
+export const articleIDs = Object.keys(blogPosts)
+export const journalIDs = ['blog', ...articleIDs]
 export const serviceIDs = ['social', 'film', 'meta', 'google', 'web', 'seo']
 export const caseIDs = ['cho', 'gao', 'vel', 'rut']
 export const packageIDs = ['contenido', 'captacion', 'escala']
@@ -12,6 +16,17 @@ export const routes = {
   ...productionRoutes,
   ...campaignRoutes,
   ...webRoutes,
+  blog: ['blog', 'blog', 'Blog', 'Blog'],
+  ...Object.fromEntries(
+    Object.entries(blogPosts).map(([id, { es, en }]) => [
+      id,
+      ['blog/' + es.slug, 'blog/' + en.slug, es.title, en.title],
+    ]),
+  ),
+  nordelta: ['zonas/nordelta', 'areas/nordelta', 'Nordelta', 'Nordelta'],
+  escobar: ['zonas/escobar', 'areas/escobar', 'Escobar', 'Escobar'],
+  tigre: ['zonas/tigre', 'areas/tigre', 'Tigre', 'Tigre'],
+  sanIsidro: ['zonas/san-isidro', 'areas/san-isidro', 'San Isidro', 'San Isidro'],
   measure: [
     'guias/medir-consultas-whatsapp',
     'guides/track-whatsapp-enquiries',
@@ -58,13 +73,15 @@ export const routes = {
   contact: ['contacto', 'contact', 'Contacto', 'Contact'],
 }
 export const groupOf = (id) =>
-  serviceIDs.includes(id) || fieldIDs.includes(id)
-    ? 'services'
-    : isCasePage(id)
-      ? 'work'
-      : packageIDs.includes(id)
-        ? 'plans'
-        : id
+  journalIDs.includes(id)
+    ? 'blog'
+    : serviceIDs.includes(id) || fieldIDs.includes(id)
+      ? 'services'
+      : isCasePage(id)
+        ? 'work'
+        : packageIDs.includes(id)
+          ? 'plans'
+          : id
 export function enquiryHref(en, id, mx = false) {
   const params = new URLSearchParams()
   if (serviceIDs.includes(id) || packageIDs.includes(id)) params.set('servicio', id)
@@ -85,6 +102,29 @@ export function resolvePath(path) {
 }
 
 const intros = {
+  nordelta: [
+    'Marketing digital en Nordelta para estudios de diseño e interiorismo. Mostrá el proceso de una obra y convertí visitas a tu portfolio en pedidos de presupuesto.',
+    'Digital marketing in Nordelta for interiors studios. Show how a space comes together and help visitors turn a project they like into a clear request for a quote.',
+  ],
+  escobar: [
+    'Redes, campañas y diseño web en Escobar. Mirá cómo planificamos contenido para viveros y paisajistas y qué datos pedir para cotizar un jardín.',
+    'Social media, advertising and websites for businesses in Escobar. Explore a shoot for a plant nursery and see what to ask before quoting on a garden.',
+  ],
+  tigre: [
+    'Marketing digital para turismo y experiencias en Tigre. Conectá videos del Delta y búsquedas de paseos con información de salida y consultas de reserva.',
+    'Tourism marketing in Tigre, Buenos Aires. Connect footage of the Delta and searches for excursions to clear departure details and booking enquiries.',
+  ],
+  sanIsidro: [
+    'Marketing digital para profesionales en San Isidro. Diseñamos el recorrido desde una búsqueda local hasta la elección del servicio y la solicitud de un turno.',
+    'Marketing for professional practices in San Isidro, Buenos Aires. See how a local search leads to the right service and a clear appointment request.',
+  ],
+  blog: [
+    'Guías de BL Marketing para negocios de Zona Norte. Calculá tu presupuesto de pauta, planificá reels, medí reservas y mejorá tu presencia en Google Maps.',
+    'Practical marketing guides for businesses in northern Buenos Aires. Budget for ads, plan a shoot, track restaurant bookings and improve local search.',
+  ],
+  ...Object.fromEntries(
+    Object.entries(blogPosts).map(([id, post]) => [id, [post.es.description, post.en.description]]),
+  ),
   measure: [
     'Aprendé a distinguir los clics de las consultas recibidas por WhatsApp. Calculá tus tasas de conversión y descargá una planilla de seguimiento.',
     'Learn how to distinguish clicks from real WhatsApp enquiries. Calculate conversion rates and download a free tracking spreadsheet.',
@@ -191,6 +231,14 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
+  blog: [
+    'Blog de marketing digital para negocios de Zona Norte',
+    'Digital marketing guides for local businesses',
+  ],
+  nordelta: ['Agencia de marketing digital en Nordelta', 'Digital marketing agency in Nordelta'],
+  escobar: ['Agencia de marketing digital en Escobar', 'Digital marketing agency in Escobar'],
+  tigre: ['Agencia de marketing digital en Tigre', 'Digital marketing agency in Tigre'],
+  sanIsidro: ['Agencia de marketing digital en San Isidro', 'Digital marketing agency in San Isidro'],
   measure: ['Cómo medir consultas y ventas por WhatsApp', 'How to track WhatsApp enquiries and sales'],
   pilar: ['Agencia de marketing digital en Pilar', 'Digital marketing agency in Pilar'],
   sanMiguel: ['Agencia de marketing en San Miguel y Muñiz', 'Digital marketing in San Miguel and Muñiz'],

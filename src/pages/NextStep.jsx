@@ -4,6 +4,19 @@ import { relatedWork } from './relatedWork.js'
 import './nextStep.css'
 
 export const briefText = {
+  nordelta: [
+    'Quiero recibir consultas por proyectos en Nordelta.',
+    'I want enquiries about projects in Nordelta.',
+  ],
+  escobar: [
+    'Quiero planificar el contenido de mi negocio en Escobar.',
+    'I’d like to plan content for my business in Escobar.',
+  ],
+  tigre: ['Me interesa generar más reservas en Tigre.', 'I’d like to attract more bookings in Tigre.'],
+  sanIsidro: [
+    'Quiero mejorar las consultas y los turnos en San Isidro.',
+    'I want to improve enquiries and bookings in San Isidro.',
+  ],
   pilar: ['Quiero coordinar una jornada de contenido en Pilar.', 'I’d like to plan a shoot in Pilar.'],
   sanMiguel: [
     'Quiero mejorar las consultas de mi local en San Miguel o Muñiz.',

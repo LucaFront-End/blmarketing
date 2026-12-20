@@ -873,7 +873,105 @@ export const placesCues = {
   ],
 }
 
+// Tigre · the jib unfurls as the boat leaves the dock, then luffs on the way back.
+function tigre({ scene: g, group, cut, cyl, disk, ball, tube, ring, silver }) {
+  const hull = group(g)
+  const orange = 0xff763f
+  cut(
+    hull,
+    ink,
+    0,
+    0,
+    0,
+    [
+      [-0.94, -0.28],
+      [0.97, -0.28],
+      [0.66, -0.62],
+      [-0.67, -0.62],
+    ],
+    0.5,
+    0.055,
+  )
+  cut(
+    hull,
+    ivory,
+    0,
+    0,
+    0,
+    [
+      [-0.98, -0.19],
+      [1, -0.19],
+      [0.94, -0.3],
+      [-0.92, -0.3],
+    ],
+    0.54,
+    0.033,
+  )
+  for (const side of pair) {
+    for (const x of [-0.42, -0.12, 0.18]) disk(hull, sky, x, -0.445, 0.262 * side, 0.061, 0.034)
+    ring(hull, orange, 0.54, -0.32, 0.31 * side, 0.12, 0.041)
+  }
+  cyl(hull, silver, 0.035, 0.46, 0, 0.025, 1.44)
+  ball(hull, golden, 0.035, 1.18, 0, 0.054)
+  const main = group(hull, 0, -0.1, 0)
+  const cloth = new T.Shape()
+  cloth.moveTo(0, 0)
+  cloth.lineTo(0, 1.16)
+  cloth.quadraticCurveTo(-0.62, 0.67, -0.78, 0.03)
+  cloth.quadraticCurveTo(-0.34, -0.055, 0, 0)
+  cut(main, ivory, 0, 0, 0, cloth, 0.055)
+  for (const side of pair)
+    tube(
+      main,
+      orange,
+      [
+        [-0.64, 0.15, 0.034 * side],
+        [-0.39, 0.12, 0.034 * side],
+        [-0.03, 0.14, 0.034 * side],
+      ],
+      0.035,
+    )
+  const jib = group(hull, 0.12, -0.1, 0)
+  cut(
+    jib,
+    orange,
+    0,
+    0,
+    0,
+    [
+      [0, 0],
+      [0, 1.02],
+      [0.67, 0.025],
+    ],
+    0.045,
+  )
+  const flag = group(hull, 0.03, 1.1, 0)
+  cut(
+    flag,
+    blue,
+    0,
+    0,
+    0,
+    [
+      [0, 0.035],
+      [-0.4, 0],
+      [0, -0.095],
+    ],
+    0.032,
+    0.01,
+  )
+  return (p, t) => {
+    main.rotation.y = 0.23 + 0.33 * wave(p)
+    jib.scale.x = 0.65 + 0.35 * smooth(0.04, 0.43, p) - 0.45 * smooth(0.68, 0.99, p)
+    jib.rotation.y = -0.32 + 0.29 * Math.cos(turn * p)
+    flag.rotation.y = 0.38 * Math.sin(t * 3.25)
+    hull.rotation.z = 0.06 * Math.sin(t * 1.63) + 0.12 * Math.sin(turn * p)
+    hull.position.y = -0.13 + 0.035 * Math.cos(t * 1.63)
+  }
+}
+
 const builders = {
+  tigre,
   nazaret,
   sanjose,
   vidriero,

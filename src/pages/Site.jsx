@@ -19,7 +19,9 @@ import './site.css'
 import { Enquiries } from './Enquiries.jsx'
 import { FieldPage } from './FieldPage.jsx'
 import { NextStep, FieldLinks, briefText } from './NextStep.jsx'
-import { fieldIDs } from './routes.js'
+import { fieldIDs, northIDs, journalIDs } from './routes.js'
+import { NorthPage } from './NorthPage.jsx'
+import { Journal, ReadNext } from './Journal.jsx'
 import { Studio } from './Studio.jsx'
 
 function About({ en }) {
@@ -314,7 +316,7 @@ function SiteFooter({ id, en, mx }) {
           </div>
           <div>
             <b>{en ? 'Agency' : 'Agencia'}</b>
-            {['home', 'about', 'work', 'contact', 'measure'].map(link)}
+            {['home', 'about', 'work', 'blog', 'contact', 'measure'].map(link)}
           </div>
           <div>
             <b>{link('services')}</b>
@@ -345,9 +347,12 @@ export function Site({ id, en }) {
   const production = productions[id]
   const website = webProjects[id]
   const isCase = isCasePage(id)
-  const field = fieldIDs.includes(id) || id === 'measure'
+  const journal = journalIDs.includes(id)
+  const field = fieldIDs.includes(id) || id === 'measure' || journal
   let body
   if (id === 'measure') body = <Enquiries en={en} />
+  else if (journal) body = <Journal key={id} id={id} en={en} />
+  else if (northIDs.includes(id)) body = <NorthPage key={id} id={id} en={en} mx={market.mx} />
   else if (field) body = <FieldPage id={id} en={en} />
   else if (id === 'about') body = <About en={en} />
   else if (id === 'contact') body = <Enquiry en={en} />
@@ -390,6 +395,7 @@ export function Site({ id, en }) {
           <Studio id={id} en={en} mx={market.mx} />
         )}
         {body}
+        {!journal && <ReadNext id={id} en={en} />}
         {id === 'contact' && <Studio id={id} en={en} mx={market.mx} />}
         {!field && <NextStep id={id} en={en} mx={market.mx} />}
       </main>

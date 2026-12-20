@@ -1,6 +1,9 @@
 import { campaigns, picture } from '../pages/campaignData.js'
 import { webProjects, homeShot } from '../pages/webWork.js'
 import { productions } from '../pages/productionRoutes.js'
+import { articleIDs } from '../pages/routes.js'
+import { blogPosts } from '../pages/blogPosts.js'
+import { published, coverPath } from '../pages/editions.js'
 import {
   routes,
   groupOf,
@@ -40,7 +43,7 @@ export function pageHead(id, en, existing) {
       ? 'AboutPage'
       : id === 'contact'
         ? 'ContactPage'
-        : ['work', 'plans', 'services'].includes(id)
+        : ['work', 'plans', 'services', 'blog'].includes(id)
           ? 'CollectionPage'
           : 'WebPage'
   const crumbs = [...new Set(['home', groupOf(id), id])]
@@ -66,6 +69,10 @@ export function pageHead(id, en, existing) {
     },
   ]
   const markets = {
+    nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
+    escobar: ['Escobar, Buenos Aires, Argentina'],
+    tigre: ['Tigre, Buenos Aires, Argentina'],
+    sanIsidro: ['San Isidro, Buenos Aires, Argentina'],
     pilar: ['Pilar, Buenos Aires, Argentina'],
     sanMiguel: ['San Miguel, Buenos Aires, Argentina', 'Muñiz, Buenos Aires, Argentina'],
     mexico: ['México'],
@@ -109,12 +116,55 @@ export function pageHead(id, en, existing) {
       ...media,
     })
   }
-  const image = {
-    pilar: '/assets/galeria/laura-a.webp',
-    sanMiguel: '/assets/rodajes/alma-b.webp',
-    gastro: '/assets/captacion.webp',
-    mexico: '/assets/portadas/jasman.webp',
-  }[id]
+  const article = blogPosts[id]?.[en ? 'en' : 'es']
+  const image = article
+    ? coverPath(id)
+    : {
+        nordelta: '/assets/portadas/vel.webp',
+        escobar: '/assets/rodajes/tarento-a.webp',
+        tigre: '/assets/portadas/rut.webp',
+        sanIsidro: '/assets/portadas/gestion-legal-integral.webp',
+        pilar: '/assets/galeria/laura-a.webp',
+        sanMiguel: '/assets/rodajes/alma-b.webp',
+        gastro: '/assets/captacion.webp',
+        mexico: '/assets/portadas/jasman.webp',
+      }[id]
+  if (article) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': url + '#article',
+      mainEntityOfPage: { '@id': url + '#page' },
+      headline: article.title,
+      description,
+      url,
+      articleSection: article.kicker,
+      image: [origin + image],
+      inLanguage: lang,
+      datePublished: published,
+      author: { '@id': org['@id'] },
+      publisher: { '@id': org['@id'] },
+      isPartOf: { '@id': absolute('blog', en) + '#journal' },
+    })
+  } else if (id === 'blog') {
+    graph.push({
+      '@type': 'Blog',
+      '@id': url + '#journal',
+      url,
+      name,
+      description,
+      inLanguage: lang,
+      publisher: { '@id': org['@id'] },
+      blogPost: articleIDs.map((key) => ({
+        '@type': 'BlogPosting',
+        '@id': absolute(key, en) + '#article',
+        headline: label(key, en),
+        url: absolute(key, en),
+        image: [origin + coverPath(key)],
+        author: { '@id': org['@id'] },
+        datePublished: published,
+      })),
+    })
+  }
   return {
     lang,
     name,
@@ -122,7 +172,7 @@ export function pageHead(id, en, existing) {
     url,
     alternates: { es: absolute(id, false), en: absolute(id, true), 'x-default': absolute(id, false) },
     og: {
-      type: 'website',
+      type: article ? 'article' : 'website',
       title: name,
       description,
       url,

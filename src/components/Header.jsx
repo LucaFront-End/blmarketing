@@ -263,7 +263,7 @@ export function Header({ en, page = 'home', mx = false }) {
             <Icon name={mobile ? 'close' : 'menu'} />
           </button>
           <div role="navigation" id="site-map" aria-label={en ? 'Main navigation' : 'Navegación principal'}>
-            {['home', 'about', 'services', 'work', 'plans'].map((id) => {
+            {['home', 'about', 'services', 'work', 'plans', 'blog'].map((id) => {
               const has = Boolean(groups[id]),
                 active = opened === id
               return (

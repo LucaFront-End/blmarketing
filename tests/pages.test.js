@@ -4,6 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   routes,
+  journalIDs,
   fieldIDs,
   enquiryHref,
   serviceIDs,
@@ -31,7 +32,7 @@ test('Enquiries keep the chosen service or plan and market in either language', 
 test('Each page has distinct English and Spanish paths and can load directly', () => {
   const pages = Object.keys(routes)
   const paths = new Set()
-  assert.equal(pages.length, 54 + fieldIDs.length + webIDs.length + campaignIDs.length)
+  assert.equal(pages.length, 54 + fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length)
   for (const en of [true, false]) {
     const titles = new Set()
     for (const id of pages) {
@@ -48,7 +49,7 @@ test('Each page has distinct English and Spanish paths and can load directly', (
       titles.add(title(id, en))
     }
   }
-  assert.equal(paths.size, 108 + (fieldIDs.length + webIDs.length + campaignIDs.length) * 2)
+  assert.equal(paths.size, 108 + (fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length) * 2)
   assert.equal(resolvePath('/no-such-service/').id, 'missing')
   assert.throws(() => href('unknown'))
 })

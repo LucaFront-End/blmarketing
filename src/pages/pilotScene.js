@@ -35,14 +35,14 @@ export async function showPilot(host, id, ready) {
   const sequence = props[page]
   const subjectID = page.startsWith('story-') ? page.slice(6) : null
   const screen = page.startsWith('site-')
-  const [rig, factory, dessert] = await Promise.all([
+  const [rig, factory, localModel] = await Promise.all([
     acquireRig(canvas),
     screen
       ? import('../objects/showcase.js').then((m) => m.showcase)
       : subjectID
         ? modelFactory(subjectID)
         : null,
-    page === 'gastro' ? modelFactory('tarento') : null,
+    page === 'gastro' ? modelFactory('tarento') : page === 'tigre' ? modelFactory('tigre') : null,
   ])
   if (!rig || !host.isConnected || host.dataset.scene !== id) return () => {}
   const cover = studio.previousElementSibling?.querySelector(
@@ -228,8 +228,21 @@ export async function showPilot(host, id, ready) {
         show.lift += 0.14 * sweep
         if (show.id === 'rocket') show.elapsed = 1.68 + 3.54 * beat
       }
-      if (dessert && show.id === 'star') {
-        const scoop = playCase('tarento', dessert, curve((p - 2 / 3) * 3), quiet, t, pulse, x, y, 0)
+      if (page === 'tigre' && localModel) {
+        Object.assign(show, {
+          id: 'story-tigre',
+          factory: localModel,
+          progress: p,
+          glow: 0x91defa,
+          turn: 0.36 * Math.cos(Math.PI * p) + 0.14 * sweep,
+          tilt: 0.19,
+          pan: 0.08 * sweep,
+          zoom: 0.93,
+          air: 0.16 * pulse,
+          lean: 0.04 * sweep,
+        })
+      } else if (localModel && show.id === 'star') {
+        const scoop = playCase('tarento', localModel, curve((p - 2 / 3) * 3), quiet, t, pulse, x, y, 0)
         // Retain the handoff envelope while changing to Tarento's actual case miniature.
         Object.assign(show, scoop.pose.exhibit, { open: show.open })
       }
