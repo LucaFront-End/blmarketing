@@ -1,9 +1,10 @@
-import { href, routes, fieldIDs, serviceIDs, packageIDs } from './pages/routes.js'
+import { href, routes, fieldIDs, serviceIDs, packageIDs, toolIDs } from './pages/routes.js'
 
 const domain = 'https://blmarketing.com.ar'
 const preferenceKey = 'bl.measure.analytics.v1'
 const contacts = new Set(['click_whatsapp', 'click_email', 'preparar_mensaje'])
 const topics = new Set([...serviceIDs, ...packageIDs, ...fieldIDs])
+const tools = new Set(toolIDs.flatMap(id => [href(id, false), href(id, true)]))
 const pages = new Set(Object.keys(routes).flatMap(id => [href(id, false), href(id, true)]))
 
 // Strip everything except the referring site. Never pass through query strings,
@@ -99,6 +100,12 @@ export function createAnalytics(win, id) {
         }
       }
       view()
+    } else if (
+      data.event === 'tool_export_click' && loaded && preference === 'yes' &&
+      tools.has(data.page_path) && page?.page_location === domain + data.page_path
+    ) {
+      // An intent to copy, download or print. Never send the result or the form.
+      command('event', 'tool_export_click', { ...page, send_to: id })
     } else if (contacts.has(data.event) && loaded && preference === 'yes' && page) {
       command('event', data.event, {
         ...page,

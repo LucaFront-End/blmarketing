@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App.jsx'
-import { resolvePath } from './pages/routes.js'
+import { resolvePath, resourceIDs } from './pages/routes.js'
 import './pages/site.css'
 import './main.css'
 import './chapters.css'
@@ -23,15 +23,21 @@ const container = document.getElementById('root')
 const initial = resolvePath(location.pathname)
 // The home uses its own director. Fetch the other pages only when the
 // visitor heads there. Their static HTML and CSS work even without JS.
-let Site, loading
+let Site, loading, Tools, loadingTools
 function prepare(id) {
-  if (id === 'home' || Site) return
-  if (!loading) {
+  if (id === 'home') return
+  if (!Site && !loading) {
     loading = import('./pages/Site.jsx')
       .then((module) => { Site = module.Site })
       .finally(() => { loading = undefined })
   }
-  return loading
+  if (!resourceIDs.includes(id) || Tools) return loading
+  if (!loadingTools) {
+    loadingTools = import('./tools/Tools.jsx')
+      .then((module) => { Tools = module.Tools })
+      .finally(() => { loadingTools = undefined })
+  }
+  return Promise.all([loading, loadingTools])
 }
 
 // Keep the initial SSR tree unchanged. The prompt exists only on the configured
@@ -60,8 +66,8 @@ function AnalyticsPreference({ en }) {
         }}>
           <p style={{ marginBottom: '.8rem', fontSize: '1rem' }}>
             {en
-              ? 'May we use Google Analytics cookies to measure visits and contact clicks? You can change your choice at the bottom of the page.'
-              : '¿Nos permitís usar cookies de Google Analytics para medir visitas y clics de contacto? Podés cambiar tu elección al pie de la página.'}
+              ? 'May we use Google Analytics cookies to measure visits, tool usage and contact clicks? You can change your choice at the bottom of the page.'
+              : '¿Nos permitís usar cookies de Google Analytics para medir visitas, uso de herramientas y clics de contacto? Podés cambiar tu elección al pie de la página.'}
           </p>
           <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap' }}>
             <button type="button" style={button} onClick={() => choose(false)}>{en ? 'Decline' : 'Rechazar'}</button>
@@ -80,7 +86,7 @@ function page(id, en, restore, key) {
   selectScene(id)
   emit(pageEvent(id, en))
   preferenceRoot?.render(<AnalyticsPreference en={en} />)
-  return id === 'home' ? <App key={key} en={en} restore={restore} /> : <Site key={key} id={id} en={en} />
+  return id === 'home' ? <App key={key} en={en} restore={restore} /> : <Site key={key} id={id} en={en} Tools={Tools} />
 }
 
 function start() {

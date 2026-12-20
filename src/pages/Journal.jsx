@@ -44,48 +44,60 @@ function Stamp({ post, en }) {
   )
 }
 
-function JournalFlight({ story, step, id, en, children }) {
-  const home = id === 'blog'
-  const pick = home ? story[step] : id
+function StoryCover({ id, en, children }) {
+  const post = postFor(id, en)
+  return (
+    <div className="jn-story sp-bound" style={palette(id)}>
+      <div className="jn-line">
+        <a href={href('blog', en)}>← Blog</a>
+        <Stamp post={post} en={en} />
+      </div>
+      <div className="jn-intro">
+        <h1>{post.title}</h1>
+        <p>{post.description}</p>
+        <div>
+          <a href="#nota" className="jn-btn">
+            {en ? 'Read guide' : 'Leer guía'} <Arrow />
+          </a>
+          <a href="#practica" className="jn-quick">
+            {editions[id].tool[+en]} ↘
+          </a>
+        </div>
+      </div>
+      <div className="jn-art">
+        <div className="jn-orbit" aria-hidden="true">
+          <b>✦</b>
+          <b>✦</b>
+        </div>
+        <img src={coverPath(id)} alt="" fetchPriority="high" />
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function JournalFlight({ story, step, en, children }) {
+  const pick = story[step]
   const post = postFor(pick, en)
   return (
     <div className="jn-frame sp-bound" style={palette(pick)}>
       <div className="jn-word">
         <div className="jn-kick">
-          {home ? (
-            <>
-              <b>✳</b> {en ? 'BL Marketing blog' : 'Blog de BL Marketing'}
-            </>
-          ) : (
-            <>
-              <a href={href('blog', en)}>← Blog</a>
-              <span>/</span>
-              <Stamp post={post} en={en} />
-            </>
-          )}
+          <b>✳</b> {en ? 'BL Marketing blog' : 'Blog de BL Marketing'}
         </div>
         <h1>
-          {home ? (
-            <>
-              Marketing
-              <br />
-              {en ? 'up close' : 'de cerca'}
-              <i>.</i>
-            </>
-          ) : (
-            post.title
-          )}
+          Marketing
+          <br />
+          {en ? 'up close' : 'de cerca'}
+          <i>.</i>
         </h1>
-        {home && (
-          <p>
-            {en
-              ? 'Practical guides for local businesses. Work out your ad spend, plan a shoot or fill a quiet dinner service.'
-              : 'Guías para negocios de Zona Norte. Hacé números antes de invertir, prepará un rodaje o llená un turno tranquilo.'}
-          </p>
-        )}
-        <a href={home ? '#notas' : '#nota'} className="jn-btn">
-          {home ? (en ? 'Explore all guides' : 'Ver las guías') : en ? 'Read the guide' : 'Leer la guía'}
-          <Arrow />
+        <p>
+          {en
+            ? 'Practical guides for local businesses. Work out your ad spend, plan a shoot or fill a quiet dinner service.'
+            : 'Guías para negocios de Zona Norte. Hacé números antes de invertir, prepará un rodaje o llená un turno tranquilo.'}
+        </p>
+        <a href="#notas" className="jn-btn">
+          {en ? 'Explore all guides' : 'Ver las guías'} <Arrow />
         </a>
       </div>
       <div className="jn-space">
@@ -105,12 +117,12 @@ function JournalFlight({ story, step, id, en, children }) {
         </div>
         {children}
       </div>
-      <a className="jn-now" href={home ? href(pick, en) : '#practica'}>
+      <a className="jn-now" href={href(pick, en)}>
         <span>
-          <small>{home ? post.kicker : en ? 'Interactive exercise' : 'Herramienta interactiva'}</small>
-          <strong>{home ? post.title : editions[pick].tool[en ? 1 : 0]}</strong>
+          <small>{post.kicker}</small>
+          <strong>{post.title}</strong>
         </span>
-        <Arrow diagonal={home} />
+        <Arrow diagonal />
       </a>
     </div>
   )
@@ -181,14 +193,19 @@ function AllPosts({ en, except }) {
           <Card id={id} en={en} key={id} />
         ))}
       </div>
-      <a className="jn-guide" href={href('measure', en)}>
+      <a className="jn-guide" href={href('tools', en)}>
         <span>
-          <small>{en ? 'Free template' : 'Planilla gratuita'}</small>
+          <small>{en ? 'Free marketing tools' : 'Herramientas gratuitas'}</small>
           <strong>
-            {en ? 'Track enquiries and sales on WhatsApp' : 'Medí consultas y ventas por WhatsApp'}
+            {en
+              ? 'Explore calculators, builders and templates'
+              : 'Explorá las calculadoras, generadores y plantillas'}
           </strong>
         </span>
         <Arrow diagonal />
+      </a>
+      <a className="jn-sheet" href={href('measure', en)}>
+        {en ? 'Track enquiries and sales on WhatsApp' : 'Medí consultas y ventas por WhatsApp'} ↗
       </a>
     </section>
   )
@@ -198,6 +215,7 @@ function Article({ id, en }) {
   const post = postFor(id, en)
   const body = useRef(null)
   const [active, set] = useState(0)
+  const [expanded, toggle] = useState(false)
   useEffect(() => {
     const parts = [...body.current.querySelectorAll('[data-chapter]')]
     const read = () => {
@@ -215,10 +233,26 @@ function Article({ id, en }) {
   return (
     <article className="sp-bound jn-article" style={palette(id)} id="nota">
       <aside>
-        <a className="jn-back" href={href('blog', en)}>
-          ← {en ? 'All guides' : 'Todas las guías'}
-        </a>
-        <nav aria-label={en ? 'On this page' : 'En esta guía'}>
+        <button
+          type="button"
+          className="jn-toggle"
+          aria-expanded={expanded}
+          aria-controls="indice"
+          onClick={() => toggle(!expanded)}
+        >
+          {en ? 'On this page' : 'En esta guía'} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+        </button>
+        <strong className="jn-back">{en ? 'On this page' : 'En esta guía'}</strong>
+        <div className="jn-track">
+          <span style={{ width: ((active + 1) / (post.sections.length + 1)) * 100 + '%' }} />
+        </div>
+        <div
+          id="indice"
+          data-open={expanded}
+          className="jn-toc"
+          role="navigation"
+          aria-label={en ? 'On this page' : 'En esta guía'}
+        >
           {[...post.sections.map((s) => s.title), tool].map((title, i) => (
             <a
               key={i}
@@ -229,7 +263,7 @@ function Article({ id, en }) {
               {title}
             </a>
           ))}
-        </nav>
+        </div>
       </aside>
       <div className="jn-prose" ref={body}>
         <div className="jn-author">
@@ -246,37 +280,42 @@ function Article({ id, en }) {
         <p className="jn-lead">{post.lead}</p>
         {post.sections.map((s, i) => (
           <section id={'cap-' + (i + 1)} data-chapter="" key={i}>
+            <span className="jn-ch" aria-hidden="true">
+              {num(i + 1)}
+            </span>
             <h2>{s.title}</h2>
             {s.paragraphs.map((p, j) => (
               <p key={j}>{p}</p>
             ))}
             {s.table && (
-              <table aria-label={s.title}>
-                <thead>
-                  <tr>
-                    {s.table[0].map((h, j) => (
-                      <th scope="col" key={j}>
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.table.slice(1).map((row, j) => (
-                    <tr key={j}>
-                      {row.map((cell, k) =>
-                        k === 0 ? (
-                          <th scope="row" key={k}>
-                            {cell}
-                          </th>
-                        ) : (
-                          <td key={k}>{cell}</td>
-                        ),
-                      )}
+              <div className="jn-table" tabIndex={0} role="region" aria-label={s.title}>
+                <table aria-label={s.title}>
+                  <thead>
+                    <tr>
+                      {s.table[0].map((h, j) => (
+                        <th scope="col" key={j}>
+                          {h}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {s.table.slice(1).map((row, j) => (
+                      <tr key={j}>
+                        {row.map((cell, k) =>
+                          k === 0 ? (
+                            <th scope="row" key={k}>
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={k}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
             {s.items && (
               <ul>
@@ -294,7 +333,21 @@ function Article({ id, en }) {
           </h2>
           <Lab id={id} en={en} />
         </section>
-        <p className="jn-lead">{post.takeaway}</p>
+        <p className="jn-summary">{post.takeaway}</p>
+        <section className="jn-tools">
+          <h3>{en ? 'Put it to work' : 'Para llevarlo a la práctica'}</h3>
+          {{
+            budget: ['adBudget', 'compareAds'],
+            shoot: ['shootPlan', 'reelScript'],
+            maps: ['localSeo', 'utmLink'],
+            tables: ['occupancy', 'waLink'],
+          }[id].map((k) => (
+            <a key={k} href={href(k, en)}>
+              {label(k, en)}
+              <Arrow diagonal />
+            </a>
+          ))}
+        </section>
         <section className="jn-links">
           <h3>{en ? 'Sources' : 'Fuentes'}</h3>
           {post.sources.map(({ url, label }) => (
@@ -324,7 +377,7 @@ export function Journal({ id, en }) {
       <Studio
         id={id}
         en={en}
-        stage={JournalFlight}
+        stage={index ? JournalFlight : StoryCover}
         content={featured}
         scene={index ? 'services' : editions[id].scene}
       />

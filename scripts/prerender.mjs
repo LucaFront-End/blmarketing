@@ -1,6 +1,8 @@
 import { build } from 'vite'
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
-import { routes, href, isCasePage } from '../src/pages/routes.js'
+import { routes, href, isCasePage, resourceIDs } from '../src/pages/routes.js'
+import { templates } from '../src/tools/templates.js'
+import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
 
 // Every URL works independently on a static host, before hydration.
@@ -9,19 +11,34 @@ await build({
 })
 const { render } = await import('../.ssr/entry-server.js')
 const files = await readdir('dist/assets')
-const chunks = files.filter((file) =>
-  /^(three|pilot|pilotScene|flight|ui)-.+\.js$/.test(file),
-)
+const chunks = files.filter((file) => /^(three|pilot|pilotScene|flight|ui)-.+\.js$/.test(file))
 // Direct visits to inner pages need the styles before React hydrates the HTML.
 const siteJS = files.find((file) => /^Site-.+\.js$/.test(file))
 const siteCSS = files.find((file) => /^Site-.+\.css$/.test(file))
 if (!siteJS || !siteCSS) throw Error('Missing page assets: ' + [siteJS, siteCSS].join(', '))
-function withSite(html) {
-  return html.replace('</head>', [
-    '<link rel="stylesheet" crossorigin href="/assets/' + siteCSS + '">',
-    '<link rel="modulepreload" crossorigin href="/assets/' + siteJS + '">',
+const toolsJS = files.find((file) => /^Tools-.+\.js$/.test(file))
+const toolsCSS = files.find((file) => /^Tools-.+\.css$/.test(file))
+if (!toolsJS || !toolsCSS) throw Error('Missing tool assets')
+function withSite(html, id) {
+  return html.replace(
     '</head>',
-  ].join('\n'))
+    [
+      '<link rel="stylesheet" crossorigin href="/assets/' + siteCSS + '">',
+      '<link rel="modulepreload" crossorigin href="/assets/' + siteJS + '">',
+      ...(resourceIDs.includes(id)
+        ? [
+            '<link rel="stylesheet" crossorigin href="/assets/' + toolsCSS + '">',
+            '<link rel="modulepreload" crossorigin href="/assets/' + toolsJS + '">',
+          ]
+        : []),
+      '</head>',
+    ].join('\n'),
+  )
+}
+await mkdir('dist/recursos', { recursive: true })
+for (const { slug, rows } of Object.values(templates)) {
+  for (const lang of [0, 1])
+    await writeFile('dist/recursos/' + slug[lang] + '.csv', csv(rows[lang], Boolean(lang)))
 }
 const xml = []
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -89,7 +106,7 @@ for (const en of [false, true]) {
       .replace('</head>', preloads + '\n</head>')
       .replace(target, () => '<div id="root">' + doc + '</div>')
     await mkdir('dist' + canonical, { recursive: true })
-    await writeFile('dist' + canonical + 'index.html', isHome ? html : withSite(html))
+    await writeFile('dist' + canonical + 'index.html', isHome ? html : withSite(html, id))
     xml.push('  <url><loc>' + url + '</loc></url>')
   }
 }

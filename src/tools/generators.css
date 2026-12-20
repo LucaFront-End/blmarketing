@@ -1,0 +1,293 @@
+.gen-work,
+.gen-stack,
+.gen-shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.gen-work {
+  container: generator / inline-size;
+}
+.gen-work :is(input, select, textarea, .tk-field),
+.gen-copy {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.gen-work button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.gen-work :is(button, summary):focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid var(--deep);
+}
+.gen-work .gen-stack {
+  gap: 0.7rem;
+}
+.gen-copy {
+  width: 100%;
+}
+.gen-url {
+  white-space: pre-wrap;
+  user-select: all;
+  color: var(--deep);
+  font: 500 0.95rem/1.55 monospace;
+}
+.gen-options,
+.gen-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.gen-options button {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 2rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  font-weight: 630;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.gen-options button:hover {
+  border-color: var(--deep);
+}
+.gen-options button[aria-pressed='true'] {
+  color: white;
+  background: var(--deep);
+}
+.gen-line {
+  justify-content: space-between;
+}
+.gen-line > * {
+  min-width: 0;
+}
+.gen-more summary {
+  color: var(--deep);
+  font-size: 0.94rem;
+  font-weight: 620;
+  cursor: pointer;
+  padding: 0.6rem 0;
+}
+.gen-more[open] .tk-fields {
+  margin-top: 0.75rem;
+}
+.gen-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.8rem;
+}
+.gen-shot {
+  padding: 1.1rem;
+  border-radius: 1.3rem;
+  background: var(--tint);
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+.gen-shot .gen-line span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+  color: var(--deep);
+  font-size: 0.9rem;
+}
+.gen-work .gen-shot p {
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.gen-item {
+  min-width: 0;
+  padding: 1rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+}
+.gen-item legend {
+  color: var(--deep);
+  font-weight: 670;
+  padding: 0 0.45rem;
+}
+.gen-item .gen-line {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+.gen-item .gen-line button {
+  color: #953f38;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  padding: 0.45rem 0;
+  margin-left: auto;
+}
+.gen-sheet {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(0.85rem, 4cqi, 1.9rem);
+  line-height: 1.45;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.gen-top {
+  padding-top: 1.1rem;
+  border-top: 4px solid var(--deep, #126953);
+}
+.gen-top strong {
+  font-size: 1.9em;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+}
+.gen-top time {
+  font-size: 0.9em;
+}
+.gen-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 2rem 0;
+  font-weight: 620;
+  align-items: start;
+}
+.gen-parties small {
+  display: block;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  color: var(--deep, #126953);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3em;
+}
+.gen-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93em;
+  text-align: right;
+}
+.gen-sheet :is(th, td) {
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 0.85em 0.25em;
+}
+.gen-sheet :is(th, td):first-child {
+  text-align: left;
+  width: 34%;
+}
+.gen-sheet th {
+  font-size: 0.87em;
+  color: var(--deep, #126953);
+}
+.gen-total {
+  padding: 1em;
+  border-radius: 0.8em;
+  margin-top: 1em;
+  background: var(--tint, #edf7f4);
+  font-weight: 650;
+  color: var(--deep, #126953);
+}
+.gen-total strong {
+  font-size: 1.38em;
+  letter-spacing: -0.03em;
+}
+.gen-terms {
+  margin-top: 1.6em;
+  font-size: 0.9em;
+}
+.gen-terms p {
+  margin: 0.5em 0 0;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.gen-print {
+  display: none;
+}
+@container generator (max-width:560px) {
+  .gen-work .tk-fields,
+  .gen-shots,
+  .gen-parties {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gen-work .tk-wide {
+    grid-column: 1 / -1;
+  }
+  .gen-sheet {
+    font-size: 0.87rem;
+  }
+  .gen-parties {
+    margin: 1.5rem 0;
+  }
+  .gen-sheet :is(th, td) {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .gen-sheet tr {
+    display: grid;
+    grid-template-columns: 0.65fr 1.35fr 1.45fr;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75em 0;
+  }
+  .gen-sheet :is(th, td):first-child {
+    grid-column: 1/-1;
+    width: 100%;
+    font-weight: 650;
+  }
+  .gen-sheet :is(th, td):nth-child(2) {
+    text-align: left;
+  }
+  .gen-sheet :is(table, thead, tbody) {
+    display: block;
+  }
+}
+@media print {
+  html:has(.gen-print),
+  body:has(> .gen-print) {
+    background: white !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  body:has(> .gen-print) > :not(.gen-print) {
+    display: none !important;
+  }
+  .gen-print {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .gen-print .gen-sheet {
+    font-size: 11pt;
+    border: 0;
+    padding: 5mm;
+  }
+  .gen-print .gen-top strong {
+    font-size: 26pt;
+  }
+  .gen-print .gen-sheet tr,
+  .gen-print .gen-total,
+  .gen-print .gen-parties {
+    break-inside: avoid;
+  }
+  .gen-print .gen-total {
+    break-before: avoid;
+  }
+  .gen-print .gen-terms strong {
+    display: block;
+    break-after: avoid;
+  }
+  .gen-print .gen-terms p {
+    widows: 3;
+    orphans: 3;
+  }
+}

@@ -1,9 +1,20 @@
 import { defineConfig } from 'vite'
+import { toolMeta } from './src/tools/metadata.js'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'bl-route-metadata',
+      apply: 'build',
+      transform(_, id) {
+        // Don't ship spreadsheet rows or calculation code to home page visitors.
+        if (id.endsWith('/src/tools/metadata.js')) return 'export const toolMeta=' + JSON.stringify(toolMeta)
+      },
+    },
+  ],
   build: isSsrBuild
     ? { copyPublicDir: false }
     : {

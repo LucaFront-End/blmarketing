@@ -1,0 +1,468 @@
+import React, { useState } from 'react'
+import { Icon } from '../components/Icon.jsx'
+import { Arrow } from '../components/Header.jsx'
+import { analytics } from '../measurement.js'
+import { href, label, enquiryHref, toolIDs } from '../pages/routes.js'
+import { catalog } from './catalog.js'
+import { csv } from './csv.js'
+import { Generator, Copy } from './Generators.jsx'
+import './tools.css'
+
+const types = {
+  calculator: ['Calculadoras', 'Calculators', 'Calculadora', 'Calculator'],
+  generator: ['Generadores', 'Generators', 'Generador', 'Generator'],
+  template: ['Plantillas', 'Templates', 'Plantilla', 'Template'],
+}
+const symbols = {
+  adBudget: 'target',
+  waLink: 'wa',
+  contentCalendar: 'schedule',
+  metaProfit: 'report',
+  utmLink: 'mouse',
+  leads: 'meeting',
+  engagement: 'chat',
+  ecommerce: 'world',
+  lifetime: 'orbit',
+  occupancy: 'schedule',
+  contentCost: 'video',
+  compareAds: 'target',
+  quote: 'copy',
+  bio: 'chat',
+  reelScript: 'video',
+  planning: 'target',
+  shootPlan: 'play',
+  localSeo: 'world',
+  brief: 'meeting',
+  report: 'report',
+}
+function ToolCover({ id, en, children }) {
+  const item = catalog[id]
+  return (
+    <div className="tk-hero tk-bound">
+      <div>
+        {item ? (
+          <div className="tk-crumb">
+            <a href={href('tools', en)}>← {en ? 'All tools' : 'Herramientas'}</a>
+            <span>{types[item.kind][2 + Number(en)]}</span>
+          </div>
+        ) : (
+          <span className="tk-over">
+            <b>✳</b> {en ? 'Free to use · No sign-up' : 'Gratis y sin registro'}
+          </span>
+        )}
+        <h1>
+          {item ? (
+            item.title[+en]
+          ) : en ? (
+            <>
+              Marketing
+              <br />
+              tools<i>.</i>
+            </>
+          ) : (
+            <>
+              Herramientas
+              <br />
+              de marketing<i>.</i>
+            </>
+          )}
+        </h1>
+        <p>
+          {item
+            ? item.description[+en]
+            : en
+              ? 'Estimate your ad spend, write your next reel or organise a month of content. Pick a tool and start with a worked example.'
+              : 'Calculá cuánto invertir en pauta, escribí tu próximo reel u organizá un mes de contenido. Elegí por dónde empezar.'}
+        </p>
+      </div>
+      <div className="tk-art">
+        <div className="tk-arc" aria-hidden="true">
+          <b>✦</b>
+          <b>✦</b>
+        </div>
+        <span>
+          <Icon name={item ? symbols[id] : 'report'} />
+        </span>
+        {!item && (
+          <>
+            <span>
+              <Icon name="video" />
+            </span>
+            <span>
+              <Icon name="schedule" />
+            </span>
+          </>
+        )}
+        {children}
+      </div>
+    </div>
+  )
+}
+function Tile({ id, en }) {
+  const { kind, short, description } = catalog[id]
+  return (
+    <a className="tk-card" data-type={kind} href={href(id, en)}>
+      <div>
+        <span>
+          <Icon name={symbols[id]} />
+        </span>
+        {types[kind][2 + Number(en)]}
+        <Arrow diagonal />
+      </div>
+      <h3>{short[+en]}</h3>
+      <p>{description[+en]}</p>
+    </a>
+  )
+}
+
+const normalize = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+function Library({ en }) {
+  const [filter, set] = useState('all')
+  const [query, search] = useState('')
+  const visible = toolIDs.filter((id) => {
+    const { kind, title, description, short, service } = catalog[id]
+    const words = normalize(
+      [title[+en], short[+en], description[+en], label(service, en), types[kind][+en]].join(' '),
+    )
+    return (
+      (filter === 'all' || filter === kind) &&
+      normalize(query.trim())
+        .split(/\s+/)
+        .every((term) => words.includes(term))
+    )
+  })
+  return (
+    <section className="tk-bound tk-library">
+      <div className="tk-bar">
+        <div role="group" aria-label={en ? 'Filter by type' : 'Filtrar por tipo'}>
+          {['all', ...Object.keys(types)].map((type) => (
+            <button key={type} type="button" aria-pressed={type === filter} onClick={() => set(type)}>
+              {type === 'all' ? (en ? 'All' : 'Todas') : types[type][+en]}
+            </button>
+          ))}
+        </div>
+        <label className="tk-search">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => search(event.target.value)}
+            aria-label={en ? 'Search tools' : 'Buscar herramientas'}
+            placeholder={en ? 'Try “Instagram”' : 'Probá con “Instagram”'}
+          />
+        </label>
+      </div>
+      <h2 className="tk-count" aria-live="polite">
+        {visible.length}{' '}
+        {en
+          ? visible.length === 1
+            ? 'tool'
+            : 'tools'
+          : visible.length === 1
+            ? 'herramienta'
+            : 'herramientas'}
+      </h2>
+      <div className="tk-grid">
+        {visible.map((id) => (
+          <Tile key={id} id={id} en={en} />
+        ))}
+      </div>
+      {!visible.length && (
+        <div className="tk-empty">
+          <p>
+            {en ? 'Try another search or clear the filters.' : 'Probá con otra palabra o borrá los filtros.'}
+          </p>
+          <button
+            type="button"
+            className="tk-primary"
+            onClick={() => {
+              search('')
+              set('all')
+            }}
+          >
+            {en ? 'View all tools' : 'Ver todas'}
+          </button>
+        </div>
+      )}
+      <a className="tk-end" href={href('blog', en)}>
+        {en ? 'Read the marketing guides' : 'Leé las guías de marketing'}
+        <Arrow diagonal />
+      </a>
+    </section>
+  )
+}
+
+function Calculator({ item, en }) {
+  const { fields, calculate } = item
+  const defaults = Object.fromEntries(fields.map(([key, , , initial]) => [key, String(initial)]))
+  const [values, update] = useState(defaults)
+  const [currency, pick] = useState('ARS')
+  const amounts = fields.some((f) => f[4] === 'money')
+  const numbers = Object.fromEntries(
+    Object.entries(values).map(([key, text]) => {
+      const n = text.trim().replace(',', '.')
+      return [key, /^(?:\d+\.?\d*|\.\d+)$/.test(n) ? Number(n) : NaN]
+    }),
+  )
+  const results = calculate(numbers, en)
+  const format = (value, unit) => {
+    const digits = unit === 'int' ? 0 : 2
+    const options =
+      Math.abs(value) > 0 && Math.abs(value) < 0.01 && digits
+        ? { maximumSignificantDigits: 3 }
+        : { maximumFractionDigits: digits }
+    const n = value.toLocaleString(en ? 'en-US' : 'es-AR', options)
+    return unit === 'money'
+      ? currency + ' ' + n
+      : unit === 'percent'
+        ? n + '%'
+        : unit === 'ratio'
+          ? n + '×'
+          : n
+  }
+  const valid = Array.isArray(results)
+  const lines = valid ? results.map(([name, v, unit]) => [name, format(v, unit)]) : []
+  const summary = valid
+    ? [
+        item.title[+en],
+        ...fields.map((field) => field[en ? 2 : 1] + ' — ' + format(numbers[field[0]], field[4])),
+        '',
+        ...lines.map((line) => line.join(' — ')),
+      ].join('\n')
+    : ''
+  return (
+    <>
+      {amounts && (
+        <div className="tk-currency">
+          <label>
+            {en ? 'Currency' : 'Moneda'}
+            <select value={currency} onChange={(e) => pick(e.target.value)}>
+              {['ARS', 'MXN', 'USD'].map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <small>
+            {en ? 'Labels only. No currency conversion.' : 'Los importes se mantienen al cambiar la moneda.'}
+          </small>
+        </div>
+      )}
+      <div className="tk-fields">
+        {fields.map(([key, es, english, , kind]) => (
+          <label className="tk-field" key={key}>
+            {en ? english : es}
+            {kind === 'percent' ? ' (%)' : kind === 'money' ? ' (' + currency + ')' : ''}
+            <input
+              inputMode={kind === 'int' ? 'numeric' : 'decimal'}
+              maxLength={15}
+              value={values[key]}
+              onChange={(e) => update({ ...values, [key]: e.target.value })}
+            />
+          </label>
+        ))}
+      </div>
+      <small className="tk-note">
+        {en
+          ? 'Replace the sample numbers with your own, without thousands separators.'
+          : 'Reemplazá los datos de ejemplo por los tuyos, sin separador de miles.'}
+      </small>
+      <div className="tk-output tk-results" aria-live="polite">
+        {valid ? (
+          lines.map(([name, text]) => (
+            <div key={name}>
+              <span>{name}</span>
+              <strong>{text}</strong>
+            </div>
+          ))
+        ) : (
+          <p className="tk-error">{results}</p>
+        )}
+      </div>
+      <div className="tk-actions">
+        <Copy en={en} disabled={!valid} text={summary} label={en ? 'Copy results' : 'Copiar resultados'} />
+        <button
+          type="button"
+          className="tk-secondary"
+          onClick={() => {
+            update(defaults)
+            pick('ARS')
+          }}
+        >
+          {en ? 'Reset example' : 'Restaurar ejemplo'}
+        </button>
+      </div>
+    </>
+  )
+}
+
+function Template({ item, en }) {
+  const rows = item.rows[+en]
+  const [columns, ...body] = rows
+  const filename = item.slug[+en] + '.csv'
+  const url = import.meta.env.DEV
+    ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv(rows, en))
+    : '/recursos/' + filename
+  return (
+    <>
+      <div className="tk-actions">
+        <a className="tk-primary" href={url} download={filename}>
+          {en ? 'Download CSV' : 'Descargar CSV'} ↓
+        </a>
+        <Copy
+          en={en}
+          text={rows.map((row) => row.join('\t')).join('\n')}
+          label={en ? 'Copy table' : 'Copiar tabla'}
+        />
+      </div>
+      <p className="tk-note">
+        {en
+          ? 'Paste the table into cell A1 of a blank spreadsheet or import the CSV with comma separation. The examples are fictional.'
+          : 'Pegá la tabla en la celda A1 de Excel o Google Sheets. Si importás el CSV, elegí punto y coma como separador. Los datos son de ejemplo.'}
+      </p>
+      <div className="tk-table" tabIndex={0} role="region" aria-label={item.title[+en]}>
+        <table>
+          <thead>
+            <tr>
+              {columns.map((col, i) => (
+                <th key={i} scope="col">
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.map((row, n) => (
+              <tr key={n}>
+                {row.map((value, i) =>
+                  i === 0 ? (
+                    <th scope="row" key={i}>
+                      {value}
+                    </th>
+                  ) : (
+                    <td key={i}>{value}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <small className="tk-note">
+        {columns.length} {en ? 'columns' : 'columnas'} · {body.length} {en ? 'rows' : 'filas'} ·{' '}
+        {en ? 'Scroll to explore' : 'Deslizá para ver el resto'} →
+      </small>
+    </>
+  )
+}
+
+const related = {
+  adBudget: ['planning', 'leads', 'compareAds'],
+  metaProfit: ['lifetime', 'adBudget', 'utmLink'],
+  engagement: ['contentCalendar', 'report', 'reelScript'],
+  ecommerce: ['utmLink', 'metaProfit', 'lifetime'],
+  lifetime: ['metaProfit', 'leads', 'ecommerce'],
+  occupancy: ['waLink', 'leads', 'adBudget'],
+  contentCost: ['shootPlan', 'quote', 'reelScript'],
+  compareAds: ['utmLink', 'metaProfit', 'report'],
+  waLink: ['bio', 'leads', 'occupancy'],
+  utmLink: ['report', 'compareAds', 'planning'],
+  quote: ['brief', 'contentCost', 'planning'],
+  bio: ['waLink', 'contentCalendar', 'localSeo'],
+  reelScript: ['shootPlan', 'contentCalendar', 'contentCost'],
+  contentCalendar: ['reelScript', 'shootPlan', 'engagement'],
+  leads: ['waLink', 'lifetime', 'report'],
+  planning: ['adBudget', 'utmLink', 'compareAds'],
+  shootPlan: ['reelScript', 'contentCost', 'contentCalendar'],
+  localSeo: ['waLink', 'utmLink', 'brief'],
+  brief: ['quote', 'planning', 'localSeo'],
+  report: ['leads', 'engagement', 'compareAds'],
+}
+
+function Detail({ id, en, item }) {
+  return (
+    <div className="tk-bound">
+      <div className="tk-split">
+        <section
+          className="tk-work"
+          aria-label={item.title[+en]}
+          onClick={(e) => {
+            if (e.target.closest('button[data-export]:enabled, a[download]')) {
+              analytics?.track({ event: 'tool_export_click', page_path: href(id, en) })
+            }
+          }}
+        >
+          {item.kind === 'calculator' ? (
+            <Calculator en={en} item={item} />
+          ) : item.kind === 'generator' ? (
+            <Generator id={id} en={en} />
+          ) : (
+            <Template item={item} en={en} />
+          )}
+        </section>
+        <aside className="tk-side">
+          <h2>{en ? 'How to use it' : item.kind === 'generator' ? 'Cómo usarlo' : 'Cómo usarla'}</h2>
+          <p>{item.how[+en]}</p>
+          <h3>{en ? 'Example' : 'Un ejemplo'}</h3>
+          <p>{item.example[+en]}</p>
+          <h3>{en ? 'Keep in mind' : 'Para tener en cuenta'}</h3>
+          <p>{item.tip[+en]}</p>
+          <div className="tk-share">
+            <Copy
+              en={en}
+              text={'https://blmarketing.com.ar' + href(id, en)}
+              label={en ? 'Copy link to this tool' : 'Copiar enlace a la herramienta'}
+            />
+            <small>{en ? 'The link leaves out your entries.' : 'El enlace no incluye tus datos.'}</small>
+          </div>
+          <a className="tk-guide" href={href(item.guide, en)}>
+            {label(item.guide, en)} <Arrow diagonal />
+          </a>
+        </aside>
+      </div>
+      <section className="tk-more">
+        <div>
+          <h2>
+            {en ? 'Next steps' : 'Para seguir'}
+            <i>.</i>
+          </h2>
+          <a href={href('tools', en)}>{en ? 'All tools' : 'Todas las herramientas'} ↗</a>
+        </div>
+        <div className="tk-grid">
+          {related[id].map((k) => (
+            <Tile key={k} id={k} en={en} />
+          ))}
+        </div>
+      </section>
+      <a className="tk-end" href={enquiryHref(en, item.service)}>
+        {en ? 'Talk to BL about ' : 'Hablemos de '}
+        {label(item.service, en)}
+        <Arrow diagonal />
+      </a>
+    </div>
+  )
+}
+
+export function Tools({ id, en, Studio }) {
+  const item = catalog[id]
+  return (
+    <div className="tk" data-type={item?.kind || 'index'}>
+      <Studio id={id} en={en} stage={ToolCover} scene={item?.service || 'services'} content={['tools']} />
+      {item ? <Detail id={id} en={en} item={item} /> : <Library en={en} />}
+    </div>
+  )
+}

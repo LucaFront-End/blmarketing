@@ -1,3 +1,4 @@
+import { toolMeta } from '../tools/metadata.js'
 import { campaigns, campaignRoutes } from './campaignData.js'
 import { blogPosts } from './blogPosts.js'
 import { webProjects, webRoutes } from './webWork.js'
@@ -12,7 +13,16 @@ export const caseIDs = ['cho', 'gao', 'vel', 'rut']
 export const packageIDs = ['contenido', 'captacion', 'escala']
 export const isCasePage = (id) =>
   !!campaigns[id] || caseIDs.includes(id) || productionIDs.includes(id) || !!webProjects[id]
+export const toolIDs = Object.keys(toolMeta)
+export const resourceIDs = ['tools', ...toolIDs]
 export const routes = {
+  tools: ['herramientas', 'tools', 'Herramientas', 'Tools'],
+  ...Object.fromEntries(
+    toolIDs.map((id) => {
+      const { slug, short } = toolMeta[id]
+      return [id, ['herramientas/' + slug[0], 'tools/' + slug[1], ...short]]
+    }),
+  ),
   ...productionRoutes,
   ...campaignRoutes,
   ...webRoutes,
@@ -73,15 +83,17 @@ export const routes = {
   contact: ['contacto', 'contact', 'Contacto', 'Contact'],
 }
 export const groupOf = (id) =>
-  journalIDs.includes(id)
-    ? 'blog'
-    : serviceIDs.includes(id) || fieldIDs.includes(id)
-      ? 'services'
-      : isCasePage(id)
-        ? 'work'
-        : packageIDs.includes(id)
-          ? 'plans'
-          : id
+  resourceIDs.includes(id)
+    ? 'tools'
+    : journalIDs.includes(id)
+      ? 'blog'
+      : serviceIDs.includes(id) || fieldIDs.includes(id)
+        ? 'services'
+        : isCasePage(id)
+          ? 'work'
+          : packageIDs.includes(id)
+            ? 'plans'
+            : id
 export function enquiryHref(en, id, mx = false) {
   const params = new URLSearchParams()
   if (serviceIDs.includes(id) || packageIDs.includes(id)) params.set('servicio', id)
@@ -102,6 +114,11 @@ export function resolvePath(path) {
 }
 
 const intros = {
+  tools: [
+    'Calculadoras de pauta y ventas, generadores de enlaces y plantillas para redes. Usá las herramientas gratuitas de BL Marketing sin registrarte.',
+    'Use free marketing calculators, build campaign links and download social media templates with practical examples. No registration required.',
+  ],
+  ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].description])),
   nordelta: [
     'Marketing digital en Nordelta para estudios de diseño e interiorismo. Mostrá el proceso de una obra y convertí visitas a tu portfolio en pedidos de presupuesto.',
     'Digital marketing in Nordelta for interiors studios. Show how a space comes together and help visitors turn a project they like into a clear request for a quote.',
@@ -231,6 +248,8 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
+  tools: ['Herramientas de marketing digital gratis', 'Free digital marketing tools'],
+  ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].title])),
   blog: [
     'Blog de marketing digital para negocios de Zona Norte',
     'Digital marketing guides for local businesses',

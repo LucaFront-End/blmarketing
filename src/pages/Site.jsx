@@ -19,7 +19,7 @@ import './site.css'
 import { Enquiries } from './Enquiries.jsx'
 import { FieldPage } from './FieldPage.jsx'
 import { NextStep, FieldLinks, briefText } from './NextStep.jsx'
-import { fieldIDs, northIDs, journalIDs } from './routes.js'
+import { fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.js'
 import { NorthPage } from './NorthPage.jsx'
 import { Journal, ReadNext } from './Journal.jsx'
 import { Studio } from './Studio.jsx'
@@ -316,7 +316,7 @@ function SiteFooter({ id, en, mx }) {
           </div>
           <div>
             <b>{en ? 'Agency' : 'Agencia'}</b>
-            {['home', 'about', 'work', 'blog', 'contact', 'measure'].map(link)}
+            {['home', 'about', 'work', 'blog', 'tools', 'contact', 'measure'].map(link)}
           </div>
           <div>
             <b>{link('services')}</b>
@@ -335,7 +335,7 @@ function SiteFooter({ id, en, mx }) {
     </div>
   )
 }
-export function Site({ id, en }) {
+export function Site({ id, en, Tools }) {
   const market = useMarket()
   const [pick, setPick] = useState(1)
   useEffect(() => {
@@ -348,9 +348,11 @@ export function Site({ id, en }) {
   const website = webProjects[id]
   const isCase = isCasePage(id)
   const journal = journalIDs.includes(id)
-  const field = fieldIDs.includes(id) || id === 'measure' || journal
+  const resource = resourceIDs.includes(id)
+  const field = fieldIDs.includes(id) || id === 'measure' || journal || resource
   let body
   if (id === 'measure') body = <Enquiries en={en} />
+  else if (resource) body = <Tools Studio={Studio} key={id} id={id} en={en} />
   else if (journal) body = <Journal key={id} id={id} en={en} />
   else if (northIDs.includes(id)) body = <NorthPage key={id} id={id} en={en} mx={market.mx} />
   else if (field) body = <FieldPage id={id} en={en} />

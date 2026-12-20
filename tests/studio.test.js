@@ -5,12 +5,22 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { camera, track, performanceAt } from '../src/pages/flight.js'
-import { routes, journalIDs, northIDs } from '../src/pages/routes.js'
+import { routes, resourceIDs, journalIDs, northIDs } from '../src/pages/routes.js'
 
 const stories = JSON.parse(readFileSync(new URL('../src/pages/stories.json', import.meta.url), 'utf8'))
 test('each scripted studio page covers three original decisions in both languages', () => {
   const inner = Object.keys(routes).filter(
-    (id) => !['home', 'missing', ...productionIDs, ...webIDs, ...campaignIDs, ...journalIDs, ...northIDs].includes(id),
+    (id) =>
+      ![
+        'home',
+        'missing',
+        ...productionIDs,
+        ...webIDs,
+        ...campaignIDs,
+        ...resourceIDs,
+        ...journalIDs,
+        ...northIDs,
+      ].includes(id),
   )
   assert.deepEqual(Object.keys(stories).sort(), inner.sort())
   for (const id of inner)

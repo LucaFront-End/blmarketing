@@ -1,3 +1,4 @@
+import { toolMeta } from '../tools/metadata.js'
 import { campaigns, picture } from '../pages/campaignData.js'
 import { webProjects, homeShot } from '../pages/webWork.js'
 import { productions } from '../pages/productionRoutes.js'
@@ -57,7 +58,7 @@ export function pageHead(id, en, existing) {
       ? 'AboutPage'
       : id === 'contact'
         ? 'ContactPage'
-        : ['work', 'plans', 'services', 'blog'].includes(id)
+        : ['work', 'plans', 'services', 'blog', 'tools'].includes(id)
           ? 'CollectionPage'
           : 'WebPage'
   const crumbs = [...new Set(['home', groupOf(id), id])]
@@ -74,16 +75,55 @@ export function pageHead(id, en, existing) {
       publisher: { '@id': org['@id'] },
       ...(id === 'home' && { mainEntity: { '@id': org['@id'] } }),
     },
-    id === 'home' ? site : {
-      '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((key, j) => ({
+    id === 'home'
+      ? site
+      : {
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map((key, j) => ({
+            '@type': 'ListItem',
+            position: j + 1,
+            name: label(key, en),
+            item: absolute(key, en),
+          })),
+        },
+  ]
+  if (id === 'tools') {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': url + '#tools',
+      name,
+      mainEntityOfPage: { '@id': url + '#page' },
+      itemListElement: Object.keys(toolMeta).map((key, j) => ({
         '@type': 'ListItem',
         position: j + 1,
-        name: label(key, en),
-        item: absolute(key, en),
+        name: toolMeta[key].title[+en],
+        url: absolute(key, en),
       })),
-    },
-  ]
+    })
+  } else if (toolMeta[id]) {
+    const meta = toolMeta[id]
+    const template = meta.kind === 'template'
+    graph.push({
+      '@type': template ? 'DigitalDocument' : 'WebApplication',
+      '@id': url + '#tool',
+      name: meta.title[+en],
+      description,
+      url,
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      publisher: { '@id': org['@id'] },
+      mainEntityOfPage: { '@id': url + '#page' },
+      ...(template
+        ? {
+            encoding: {
+              '@type': 'MediaObject',
+              contentUrl: origin + '/recursos/' + meta.slug[+en] + '.csv',
+              encodingFormat: 'text/csv',
+            },
+          }
+        : { applicationCategory: 'BusinessApplication', operatingSystem: 'Any' }),
+    })
+  }
   const markets = {
     nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
     escobar: ['Escobar, Buenos Aires, Argentina'],

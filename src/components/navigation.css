@@ -331,6 +331,9 @@ header.bl-nav.fixed,
     transform: translateY(0) scale(1);
   }
 }
+@media (min-width: 820px) and (max-width: 1220px) {
+  #site-map > .bn-item:first-child { display:none }
+}
 @media (min-width: 820px) and (max-width: 1110px) {
   .bn-item > a {
     padding-inline: 0.7em;
@@ -356,7 +359,7 @@ header.bl-nav.fixed,
     gap: 0.2vw;
   }
   .bn-item > a {
-    padding-inline: 0.6em;
+    padding-inline: 0.49em;
   }
   .bn-item[data-selected='true'] > a:after {
     left: 0.64em;
