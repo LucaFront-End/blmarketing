@@ -1,5 +1,5 @@
 {
-  "revision": "ca498c94692093970b45b2137c3bf592d1e6c74f",
+  "revision": "b9c210bdbb20e4978c054b5b6eb38408dfb9e054",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-21T06:38:19.000Z",
@@ -734,8 +734,8 @@
       "key": "98ec83e94402ec01f2ebc6135bba71b1"
     },
     "/blog/como-saber-si-chatgpt-cita-mi-negocio/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "3c5be7614878f521d0eec7fcd03e57d3"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "866a6da0caa23f91c508d2bbab5be895"
     },
     "/blog/delivery-app-o-whatsapp/": {
       "date": "2026-12-21T18:45:06.000Z",
@@ -786,16 +786,16 @@
       "key": "2de73282c72453639561d64a99e812d3"
     },
     "/zonas/pilar/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "495217aedf4ececebaf3d044cd10cceb"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "e97ce74d2a0ed9c7cc0c0672548937cf"
     },
     "/zonas/san-miguel/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "aa3425b15f4409c614e082d2030f95f6"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "77e7cefaca911f5a653452d47ec81d22"
     },
     "/sectores/marketing-gastronomico/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "b41e1bccbfda8e7d15335227e9bb7e88"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "66823ff0350b1c196213bab131f32fe4"
     },
     "/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -806,8 +806,8 @@
       "key": "229e299aebd4cb29d8e1be06854786cd"
     },
     "/nosotros/": {
-      "date": "2026-12-21T21:01:29.000Z",
-      "key": "04ca5e465fb21883621bc7e6b6198dd6"
+      "date": "2026-12-21T22:50:39.000Z",
+      "key": "b7feb638806098b4cbc44db9187abc40"
     },
     "/servicios/": {
       "date": "2026-12-21T05:32:02.000Z",
@@ -822,20 +822,20 @@
       "key": "792bd22ef2efae03f64750f9b3bedd0b"
     },
     "/servicios/meta-ads/": {
-      "date": "2026-12-21T22:23:43.000Z",
-      "key": "891c34b98ae33af49bb317b4ab6a19e4"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "12f0e171dc6869b500a5a5a61b7d6074"
     },
     "/servicios/google-ads/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "53baa4fda4b06a0ee10fc157bf453b81"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "f62e0248066eaea0f06cb22088008919"
     },
     "/servicios/diseno-web/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "2cb5fc2c7a09c3673632ccb77082383d"
     },
     "/servicios/seo-geo/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "bb58d76e58e808411a9a5a32e127fbfd"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "4db48a845f3dc254396005058670168d"
     },
     "/portafolio/": {
       "date": "2026-12-19T22:22:39.000Z",
@@ -1610,8 +1610,8 @@
       "key": "dd31b0695aa07c384ef7a23efa7a3430"
     },
     "/en/blog/check-if-chatgpt-cites-your-business/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "6f54c2c4582ec3a78e34e0c159f12e1f"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "051853e6a835527fa95530d1e60b3590"
     },
     "/en/blog/delivery-app-or-whatsapp/": {
       "date": "2026-12-21T18:45:06.000Z",
@@ -1662,16 +1662,16 @@
       "key": "9e876b68514d17069b0c20171351bd96"
     },
     "/en/areas/pilar/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "0a3073cf64341a10e7a9c9184d9485d8"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "4cab25a62b883f8e8899742ec62548a9"
     },
     "/en/areas/san-miguel/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "00c25c3f6c5bdfacd1013458b94f18f4"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "b8ec8169feaec9a39edd2d2402fbdb3a"
     },
     "/en/industries/restaurant-marketing/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "5eea14245435326496e5a6408b6513e7"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "7b18c5de430537b852651b7671f1c336"
     },
     "/en/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -1682,8 +1682,8 @@
       "key": "12d0027be6c7465b1174cb02e43fc6cf"
     },
     "/en/about/": {
-      "date": "2026-12-21T21:01:29.000Z",
-      "key": "b9b2cf0f2c9f8e707a444c5835f1c294"
+      "date": "2026-12-21T22:50:39.000Z",
+      "key": "5064d2d362785e7bbf9592e081f8af3d"
     },
     "/en/services/": {
       "date": "2026-12-21T05:32:02.000Z",
@@ -1698,20 +1698,20 @@
       "key": "3cd39be37ac2301e910cc25def2d4fb7"
     },
     "/en/services/meta-ads/": {
-      "date": "2026-12-21T22:23:43.000Z",
-      "key": "fc4ff41f9fdfb29a983592219f9a7646"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "6ec1527ba384b5098602abf5b0d502fe"
     },
     "/en/services/google-ads/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "0bb8155a6b1b67a3f6630a52f9130b16"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "587dec1fcb3042b8fa6021c0b193fe17"
     },
     "/en/services/web-design/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "820a842ea55afdf4a247b84e415e63bb"
     },
     "/en/services/seo-geo/": {
-      "date": "2026-12-21T19:32:07.000Z",
-      "key": "249c23d8c9e8087faaf48de20e9950af"
+      "date": "2026-12-21T22:48:21.000Z",
+      "key": "b8372b450701ddb69d16716ac5434379"
     },
     "/en/portfolio/": {
       "date": "2026-12-19T22:22:39.000Z",
