@@ -22,6 +22,8 @@ function invalid(id, ...cases) {
   }
 }
 
+import { articleIDs } from '../src/pages/routes.js'
+
 test('Every calculator has bilingual copy, unique slugs and consistent localized output', () => {
   const slugs = new Set()
   const formats = ['money', 'percent', 'int', 'number']
@@ -37,7 +39,7 @@ test('Every calculator has bilingual copy, unique slugs and consistent localized
     }
     assert.ok(spec.description.every((text) => text.length >= 115 && text.length <= 150))
     assert.ok(['meta', 'google', 'seo', 'film', 'web', 'social'].includes(spec.service))
-    assert.ok(['budget', 'shoot', 'maps', 'tables'].includes(spec.guide))
+    assert.ok(articleIDs.includes(spec.guide))
     assert.ok(spec.fields.length > 0 && spec.fields.length <= 6)
     assert.equal(new Set(spec.fields.map(([key]) => key)).size, spec.fields.length)
     for (const [key, es, en, value, type] of spec.fields) {

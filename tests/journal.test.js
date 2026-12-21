@@ -6,6 +6,37 @@ import { northIDs, journalIDs, articleIDs, routes, href, enquiryHref } from '../
 import { blogPosts } from '../src/pages/blogPosts.js'
 import { editions, estimate, coverPath } from '../src/pages/editions.js'
 import { performanceAt } from '../src/pages/flight.js'
+import { directDifference, guideSheets } from '../src/pages/guideSheets.js'
+import { pageHead } from '../src/navigation/head.js'
+
+test('Delivery examples show both sides of the break-even threshold', () => {
+  assert.equal(directDifference(1500, 0), 1000)
+  assert.equal(directDifference(2500, 0), 0)
+  assert.equal(directDifference(3200, 0), -700)
+  assert.equal(directDifference(2100, 400), 0)
+})
+
+test('Sales guides use their own publication date and reproducible bilingual worksheets', () => {
+  for (const en of [false, true]) {
+    const articles = pageHead('blog', en).schema['@graph'].find((item) => item['@type'] === 'Blog').blogPost
+    assert.equal(articles.filter(a => a.datePublished === '2026-12-21').length, 2)
+    for (const id of articleIDs) {
+      const node = pageHead(id, en).schema['@graph'].find((item) => item['@type'] === 'BlogPosting')
+      assert.equal(node.datePublished, guideSheets[id] ? '2026-12-21' : '2026-12-20')
+      if (!guideSheets[id]) continue
+      const [header, ...rows] = guideSheets[id].rows[+en]
+      for (const row of rows) {
+        assert.equal(row.length, header.length)
+        assert.equal(row.filter(s => String(s).startsWith('=')).length, 2)
+      }
+      const results = rows.map(([, , price, costs, charge, fee, ad, , count]) =>
+        (price - costs - charge - fee - ad) * count)
+      if (id === 'delivery') assert.deepEqual(results, [40000, 40000, 40000, 26400])
+      if (id === 'chatSales') assert.deepEqual(rows.map(([,spend,,paid,refunds,,margin,lost]) =>
+        (paid - refunds) * margin - spend - lost), [0, 30000])
+    }
+  }
+})
 
 test('local journeys cover three unique scenes and link to a neighbouring area', () => {
   assert.deepEqual(Object.keys(north).sort(), [...northIDs].sort())

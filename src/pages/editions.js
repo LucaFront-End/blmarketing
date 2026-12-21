@@ -1,6 +1,24 @@
 // One cover, visual treatment and 3D scene for each edition.
-export const published = '2026-12-20'
+export const published = (id) => editions[id].date ?? '2026-12-20'
 export const editions = {
+  delivery: {
+    date: '2026-12-21',
+    scene: 'gao',
+    cover: 'rodajes/tarento-a',
+    tone: '#f9e5be',
+    dark: '#7a4319',
+    service: 'web',
+    tool: ['Probá tu costo de envío', 'Test your delivery cost'],
+  },
+  chatSales: {
+    date: '2026-12-21',
+    scene: 'meta',
+    cover: 'rodajes/cool-a',
+    tone: '#e6defc',
+    dark: '#594799',
+    service: 'meta',
+    tool: ['Revisá tu campaña', 'Review your campaign'],
+  },
   budget: {
     scene: 'google',
     cover: 'rodajes/nazaret-a',

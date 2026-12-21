@@ -5,6 +5,16 @@ import './toolNote.css'
 // Each pair of brackets marks a link, in the order of the destination IDs.
 // Keep the example on the page where the reader faces that decision.
 const notes = {
+  delivery: [
+    ['averageOrder', 'deliveryMargin'],
+    'Primero compará el [ticket promedio] de cada canal. Para un mismo combo, usá la [calculadora de margen por pedido] con tus comisiones y costos de reparto.',
+    'Compare [average order value] by channel first. Then use the [delivery margin calculator] for the same meal with your own fees and delivery costs.',
+  ],
+  chatSales: [
+    ['leadQuality', 'quickReplies'],
+    'Medí el [costo por consulta calificada] y prepará [respuestas rápidas de WhatsApp] para las dos preguntas que más se repiten.',
+    'Track your [cost per qualified lead] and prepare [WhatsApp quick replies] for the two questions you get most often.',
+  ],
   budget: [
     ['landingAudit', 'leadQuality'],
     'Antes de pagar el primer clic, [probá la página de destino] con las medidas de un placard. Al cierre del mes, calculá el [costo por consulta calificada] y comparalo con tu límite.',

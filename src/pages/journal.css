@@ -610,6 +610,30 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+.jn-courier label, .jn-courier output, .jn-download {
+  display: block;
+  margin-top: 1.2em;
+  font-weight: 650;
+}
+.jn-courier input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  accent-color: var(--jd);
+  cursor: pointer;
+}
+.jn-courier output {
+  margin: 0;
+  padding: .8em 1em;
+  border-radius: 1em;
+  background: #ffffffba;
+}
+.jn-download a {
+  color: var(--jd);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.jn-download small { font-weight: 480; }
 .jn-back,
 .jn-links a,
 .jn-lab i {

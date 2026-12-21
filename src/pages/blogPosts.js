@@ -1,3 +1,5 @@
+import { delivery, chatSales } from './salesGuides.js'
+
 const budget = {
   es: {
     slug: 'cuanto-invertir-google-ads-pilar',
@@ -574,4 +576,4 @@ const maps = {
   related: ['sanIsidro', 'escobar', 'zonaNorte', 'seo'],
 }
 
-export const blogPosts = { budget, shoot, tables, maps }
+export const blogPosts = { delivery, chatSales, budget, shoot, tables, maps }

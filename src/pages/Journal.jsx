@@ -8,7 +8,7 @@ import { Lab } from './Lab.jsx'
 import { ToolNote } from './ToolNote.jsx'
 import './journal.css'
 
-const featured = ['shoot', 'maps', 'budget']
+const featured = ['delivery', 'chatSales', 'budget']
 const next = {
   pilar: 'budget',
   google: 'budget',
@@ -18,10 +18,14 @@ const next = {
   film: 'shoot',
   social: 'shoot',
   contenido: 'shoot',
-  gastro: 'tables',
+  gastro: 'delivery',
   tigre: 'tables',
   nordelta: 'tables',
-  meta: 'tables',
+  meta: 'chatSales',
+  'story-pitburger': 'delivery',
+  'story-tarento': 'delivery',
+  'story-valencio': 'chatSales',
+  'story-cool': 'chatSales',
   escobar: 'maps',
   zonaNorte: 'maps',
   sanIsidro: 'maps',
@@ -270,8 +274,8 @@ function Article({ id, en }) {
       <div className="jn-prose" ref={body}>
         <div className="jn-author">
           BL Marketing ·{' '}
-          <time dateTime={published}>
-            {new Date(published + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'es-AR', {
+          <time dateTime={published(id)}>
+            {new Date(published(id) + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'es-AR', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
@@ -344,6 +348,8 @@ function Article({ id, en }) {
             shoot: ['shootPlan', 'reelScript'],
             maps: ['localSeo', 'utmLink'],
             tables: ['occupancy', 'waLink'],
+            delivery: ['deliveryMargin', 'dishPrice'],
+            chatSales: ['compareAds', 'metaProfit'],
           }[id].map((k) => (
             <a key={k} href={href(k, en)}>
               {label(k, en)}

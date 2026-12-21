@@ -1,9 +1,61 @@
 import React, { useState } from 'react'
 import { estimate } from './editions.js'
 import { blogPosts } from './blogPosts.js'
+import { directDifference, guideSheets } from './guideSheets.js'
+import { csv } from '../tools/csv.js'
+
+const chatReview = [
+  ['Usamos el mismo plazo y la misma definición de venta para A y B.', 'A and B share one review window and one definition of a sale.'],
+  ['Cada pedido figura una sola vez y lo vinculamos con el anuncio cuando hay evidencia.', 'We count each order once and only assign it to an ad when we have evidence.'],
+  ['Separamos las conversaciones sin origen y los pedidos pendientes.', 'We separate unknown sources and pending orders.'],
+  ['Descontamos devoluciones y registramos los costos que no recuperamos.', 'We deduct returns and record any unrecovered costs.'],
+  ['Comparamos aporte después de pauta y costo por venta.', 'We compare contribution after ad spend and cost per sale.'],
+]
+
+function Courier({ en }) {
+  const [ride, setRide] = useState(1500)
+  const [ad, setAd] = useState(0)
+  const delta = directDifference(ride, ad)
+  const money = (n) => '$' + n.toLocaleString(en ? 'en-US' : 'es-AR')
+  return (
+    <div className="jn-courier">
+      <p>{en ? 'Try the 12,000 ARS order above. The app leaves 4,000. Payment costs 500 on direct orders.' :
+        'Usamos el combo de $12.000 del ejemplo. La app deja $4.000 y el cobro directo cuesta $500.'}</p>
+      <label>{en ? 'Delivery covered by the shop' : 'Envío que absorbe el local'} · {money(ride)}
+        <input type="range" min="0" max="5000" step="100" value={ride} onChange={e => setRide(+e.target.value)} />
+      </label>
+      <label>{en ? 'Direct ad spend per order' : 'Pauta por pedido directo'} · {money(ad)}
+        <input type="range" min="0" max="3000" step="100" value={ad} onChange={e => setAd(+e.target.value)} />
+      </label>
+      <output aria-live="polite">
+        {delta === 0
+          ? (en ? 'Both channels contribute the same amount.' : 'Los dos canales dejan el mismo aporte.')
+          : (delta > 0 ? 'WhatsApp' : en ? 'The app' : 'La app') + (en ? ' contributes ' : ' deja ') +
+            money(Math.abs(delta)) + (en ? ' more per order.' : ' más por pedido.')}
+      </output>
+    </div>
+  )
+}
+
+function Download({ id, en }) {
+  const sheet = guideSheets[id]
+  const name = sheet.slug[+en] + '.csv'
+  const link = import.meta.env.DEV
+    ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv(sheet.rows[+en], en))
+    : '/recursos/' + name
+  return (
+    <div className="jn-download">
+      <a href={link} download={name}>{en ? 'Download the worksheet' : 'Descargá la planilla'} ↓</a>
+      <small>{en ? 'CSV for Excel or Sheets. Replace the sample data and keep the formulas in ' :
+        'CSV para Excel o Sheets. Reemplazá el ejemplo y conservá las fórmulas en '}
+        {id === 'delivery' ? (en ? 'H and J.' : 'H y J.') : (en ? 'F and I.' : 'F e I.')}
+      </small>
+    </div>
+  )
+}
 
 function Checklist({ id, en }) {
-  const jobs =
+  const jobs = id === 'chatSales' ? chatReview.map(pair => pair[+en]) :
     id === 'shoot'
       ? blogPosts.shoot[en ? 'en' : 'es'].sections[1].table
           .slice(1)
@@ -159,5 +211,11 @@ function Calculator({ id, en }) {
 }
 
 export function Lab(props) {
+  if (guideSheets[props.id]) return (
+    <>
+      {props.id === 'delivery' ? <Courier {...props} /> : <Checklist {...props} />}
+      <Download {...props} />
+    </>
+  )
   return setup[props.id] ? <Calculator {...props} /> : <Checklist {...props} />
 }

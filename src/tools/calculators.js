@@ -86,7 +86,7 @@ export const calculators = {
       'Find out what remains from Meta Ads revenue after variable costs, ad spend and fees, and calculate the ROAS needed to break even.',
     ],
     service: 'meta',
-    guide: 'budget',
+    guide: 'chatSales',
     fields: [
       ['revenue', 'Ventas netas atribuidas a Meta', 'Net sales attributed to Meta', 1200000, 'money'],
       ['margin', 'Margen antes de publicidad', 'Margin before advertising', 40, 'percent'],
@@ -378,7 +378,7 @@ export const calculators = {
       'Compare two ad campaigns using spend, leads and closed sales. Check whether cheaper leads actually translate into a lower cost per sale.',
     ],
     service: 'meta',
-    guide: 'budget',
+    guide: 'chatSales',
     fields: [
       ['spendA', 'A · Inversión', 'A · Spend', 180000, 'money'],
       ['leadsA', 'A · Consultas', 'A · Leads', 90, 'int'],

@@ -200,7 +200,7 @@ export function pageHead(id, en, existing) {
       articleSection: article.kicker,
       image: [origin + image],
       inLanguage: lang,
-      datePublished: published,
+      datePublished: published(id),
       author: { '@id': org['@id'] },
       publisher: { '@id': org['@id'] },
       isPartOf: { '@id': absolute('blog', en) + '#journal' },
@@ -221,7 +221,7 @@ export function pageHead(id, en, existing) {
         url: absolute(key, en),
         image: [origin + coverPath(key)],
         author: { '@id': org['@id'] },
-        datePublished: published,
+        datePublished: published(key),
       })),
     })
   }

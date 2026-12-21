@@ -752,7 +752,7 @@ export const business = {
       'Use the same menu and price. If customers pay part of delivery, count only what the restaurant covers. Check order volume for each channel separately.',
     ],
     service: 'web',
-    guide: 'tables',
+    guide: 'delivery',
     fields: [
       ['price', 'Precio del pedido', 'Order price', 12000, 'money'],
       ['food', 'Costo de comida', 'Food cost', 4500, 'money'],
