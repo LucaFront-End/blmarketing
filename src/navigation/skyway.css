@@ -1,5 +1,44 @@
 /* Keep the field of view filled at every point, including on rotation.
    The distant background only moves within the extra area of the zoom. */
+html[data-liftoff] {
+  scroll-behavior: auto !important;
+  overflow-anchor: none;
+}
+/* Keep the helmet above the floating navbar even on short landscapes. */
+.bl-launch-sky, .bl-launch-poster {
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 63;
+}
+.bl-launch-poster {
+  width: 480px;
+  height: 480px;
+  max-width: none;
+  left: -240px;
+  top: -240px;
+  z-index: 63;
+  will-change: transform;
+}
+html[data-liftoff='model'] :is(#traveler, .studio-ship) {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 64 !important;
+  transition: none !important;
+}
+html[data-liftoff='poster'] :is(#traveler, .studio-ship),
+html[data-liftoff] :is(.pp-poster, .astro, .studio-still, .home-fallback, .bf-dock img) {
+  visibility: hidden !important;
+}
+html[data-liftoff] .bf-launch .bf-return {
+  background: var(--ink);
+  color: white;
+  transform: scale(0.94);
+}
+html[data-liftoff] .bf-orbit { opacity: 0.55; }
 html[data-sailing] {
   scroll-behavior: auto !important;
   --flow: 1;

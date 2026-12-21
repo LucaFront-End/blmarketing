@@ -354,14 +354,22 @@ export function createDirector(signal, listen) {
   function run(dt, params, rig, take) {
     const { time, ox, oy, greeting, rotation, blink, touring, quiet } = params
     const read = readRail(points, scrollY)
-    const physical = read.index + read.phase
+    // During the rocket flight the middle of the page passes behind the sky.
+    // Skip intermediate props and have the first pose ready before re-entry.
+    const ascending = doc.hasAttribute('data-liftoff')
+    const physical = ascending ? (scrollY > points[10].at / 2 ? 10 : 0) : read.index + read.phase
+    if (ascending && glide.cursor !== physical) {
+      glide = { cursor: physical, speed: 0, jump: null }
+      x = y = span = NaN
+      velocity = bank = drift = 0
+    }
     stopped = Math.abs(scrollY - lastY) < 0.51 ? stopped + dt : 0
     // Land even when the reader stops halfway. Never move the scrollbar.
     if (touring || Math.floor(rest) !== read.index) rest = NaN
     else if (read.phase < 0.01 || read.phase > 0.99) rest = NaN
     const progress = read.index + resumeProgress(read.phase, rest - read.index)
     if (!touring && stopped >= 0.405) rest = physical
-    const wanted = mix(progress, Math.round(physical), touring ? 0 : curve((stopped - 0.105) / 0.29))
+    const wanted = ascending ? physical : mix(progress, Math.round(physical), touring ? 0 : curve((stopped - 0.105) / 0.29))
     lastY = scrollY
     const { lo, hi, p, pace } = advance(glide, wanted, Math.round(physical), points.length - 1, dt, quiet)
     const move = maneuver(lo, hi, p, pace)

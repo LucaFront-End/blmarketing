@@ -1,5 +1,6 @@
 import { bearing, frameCopy, passage, resting } from './arc.js'
 import { changeView } from './skyway.js'
+import { ascend } from './liftoff.js'
 
 // This canvas lives outside React's per-route subtree. Both scroll directors
 // write in CSS viewport pixels. The same rig renders the connecting flight.
@@ -8,6 +9,7 @@ let screen,
   shared,
   current,
   trip,
+  ascent,
   pose,
   lens,
   offset = 0
@@ -72,7 +74,8 @@ function bridge() {
       },
       draw(state) {
         const frame = { ...state, pose, lens }
-        if (trip) {
+        if (ascent) ascent.target = frame
+        else if (trip) {
           if (trip.swapped) trip.to = frame
         } else paint(frame)
       },
@@ -173,6 +176,7 @@ function fly(now) {
 }
 
 export function crossTo(id, backwards, commit) {
+  ascent?.cancel()
   // Coalesce taps before capture. Once underway, complete the current
   // arc faster and continue directly to the most recently chosen route.
   if (trip) {
@@ -216,9 +220,50 @@ export function crossTo(id, backwards, commit) {
 }
 
 export function settleTravel() {
+  ascent?.cancel()
   if (!trip) return
   trip.view.mount()
   cancelAnimationFrame(trip.raf)
   trip.progress = 1
   fly(performance.now())
+}
+
+// While returning, the normal scroll directors keep measuring their exact
+// destination pose. Only the ascent writes to the shared screen.
+export function returnToTop(link, arrived) {
+  if (ascent || trip) return
+  const html = document.documentElement
+  if (html.classList.contains('flight-calm') || scrollY < 16) {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    arrived()
+    return
+  }
+  const [w, h] = viewport()
+  const dock = link.querySelector('[data-footer-dock]').getBoundingClientRect()
+  const model = !!raw && !!current && !screen.hidden
+  const from = model && inFrame(current, w, h) && screen.style.visibility !== 'hidden'
+    ? frameCopy(current)
+    : {
+        ...resting(w, h),
+        x: dock.left + dock.width / 2,
+        y: dock.top + dock.height / 2,
+        size: dock.width * 0.9,
+      }
+  ascent = ascend({
+    from,
+    model,
+    viewport,
+    target: (w, h) => model ? ascent.target : poster(w, h),
+    render(frame, w, h) {
+      width = w
+      height = h
+      if (model) paint(frame)
+    },
+    finish(complete) {
+      const end = ascent.target
+      ascent = null
+      if (raw && end) paint(end)
+      if (complete) arrived()
+    },
+  })
 }

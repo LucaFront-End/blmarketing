@@ -1,5 +1,5 @@
 import { resolvePath } from '../pages/routes.js'
-import { crossTo, settleTravel } from './voyage.js'
+import { crossTo, settleTravel, returnToTop } from './voyage.js'
 
 export function destination(event, link, here) {
   if (
@@ -115,6 +115,30 @@ export function connectRoutes(render, prepare = () => undefined) {
     if (link && !(link instanceof HTMLAnchorElement)) return
     const next = destination(event, link, location)
     if (!next) {
+      if (
+        link?.hasAttribute('data-footer-launch') && !pending && !event.defaultPrevented &&
+        event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+      ) {
+        event.preventDefault()
+        ready(null)
+        const previous = last
+        const departure = scrollY
+        returnToTop(link, () => {
+          const before = location.href
+          if (before !== link.href) {
+            offsets.set(previous, departure)
+            last = key()
+            order.set(last, ++index)
+            history.pushState({ blVisit: last }, '', link.href)
+            window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: before, newURL: location.href }))
+          }
+          const main = document.querySelector('main#home')
+          main?.setAttribute('tabindex', '-1')
+          main?.focus({ preventScroll: true })
+          remember()
+        })
+        return
+      }
       if (link && link.hash && !event.defaultPrevented && event.button === 0) ready(null)
       return
     }

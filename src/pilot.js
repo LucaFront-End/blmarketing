@@ -5,6 +5,7 @@ import { makeReader } from './objects/reader.js'
 import { createCall } from './objects/call.js'
 import { createProjectDisplay } from './objects/projectDisplay.js'
 import { createBrandOrbit } from './objects/brandOrbit.js'
+import { createThrusters } from './objects/thrusters.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
@@ -731,6 +732,7 @@ export function astronaut(canvas, sky, brand) {
   chest(pack, brand)
   fuse(pack)
   fuse(head)
+  let engines
   const arms = [-1, 1].map((s) => limb(root, s, true)),
     legs = [-1, 1].map((s) => limb(root, s, false))
   const lPole = V(-0.5, -1, -1),
@@ -771,6 +773,8 @@ export function astronaut(canvas, sky, brand) {
       greet = 0,
       tiltHand = 0,
       wake = 0,
+      boost = 0,
+      thrust = 0,
       blink = 1,
       still = false,
       energy = 0,
@@ -786,6 +790,12 @@ export function astronaut(canvas, sky, brand) {
     } = {},
     frame,
   ) {
+    // Lazily build once, then detach so regular pages never traverse the jets.
+    if (thrust > 0.001) {
+      engines ??= createThrusters()
+      if (!engines.root.parent) pack.add(engines.root)
+      engines.ignite(t, thrust)
+    } else if (engines?.root.parent) engines.root.removeFromParent()
     const breathe = still ? 0 : sin(t * 1.8)
     const swing = still ? 0 : sin(t * 1.32 + 0.32)
     const breath = breathe
@@ -833,6 +843,7 @@ export function astronaut(canvas, sky, brand) {
       'ZXY',
     )
     head.position.y = 1.006 + swing * 0.03 - 0.063 * energy - 0.026 * impulse - 0.035 * fold
+    if (boost) head.position.y += 0.073 * boost
     head.rotation.set(
       -0.029 +
         0.052 * swing +
@@ -899,42 +910,52 @@ export function astronaut(canvas, sky, brand) {
       )
     }
     const bend = -Math.atan2(1.04, tiltHand)
+    // Sweep the gloves back, keeping each elbow outside the backpack.
+    // Small opposing movements keep the shoulders alive during the climb.
+    if (boost) {
+      const trail = 0.055 * sin(t * 5.4)
+      hand0.lerp(extension.set(-1.2 - trail, -1.1 + trail, -0.36 - trail), boost)
+      hand1.lerp(extension.set(1.2 - trail, -1.1 - trail, -0.36 + trail), boost)
+    }
+    const leftWrist = 0.78 +
+      0.21 * swing +
+      0.56 * greet +
+      effort * 0.36 * paddle +
+      reachL * (-bend - 0.78 - 0.11 * swing) +
+      0.91 * fold +
+      0.2 * leadL
     arms[0].pose(
       hand0,
-      lPole,
+      boost ? extension.set(-1.6, -0.72, -0.4).lerp(lPole, 1 - boost) : lPole,
       [
-        0.173 - 0.1 * reachL - 0.19 * leadL,
+        mix(0.173 - 0.1 * reachL - 0.19 * leadL, -0.32, boost),
         0.08 + 0.21 * breath,
-        0.78 +
-          0.21 * swing +
-          0.56 * greet +
-          effort * 0.36 * paddle +
-          reachL * (-bend - 0.78 - 0.11 * swing) +
-          0.91 * fold +
-          0.2 * leadL,
+        mix(leftWrist, 2.72, boost),
       ],
-      0.56 * fold + 0.64 * (pointer?.weight || 0),
+      mix(0.56 * fold + 0.64 * (pointer?.weight || 0), 0.48, boost),
       pointer?.weight || 0,
     )
     webPointer(pointer)
+    const rightWrist = mix(
+      -1.88 +
+        0.23 * breath +
+        effort * 0.39 * cycle +
+        reachR * (bend + 1.88 - 0.15 * breath) -
+        0.34 * fold +
+        0.61 * leadR,
+      -1.415 + 0.045 * breath + (brands ? 0.28 * brands.flick - 0.14 * brands.drop : 0),
+      presenting,
+    )
+    const rightGrip = 0.52 * fold + presenting * (0.15 + 0.19 * (1 - (presentation?.open ?? 0)) + 0.14 * (brands?.drop ?? 0))
     arms[1].pose(
       hand1,
-      rPole,
+      boost ? extension.set(1.6, -0.72, -0.4).lerp(rPole, 1 - boost) : rPole,
       [
-        mix(-0.45 + 0.51 * reachR, 0.025, presenting),
+        mix(mix(-0.45 + 0.51 * reachR, 0.025, presenting), -0.32, boost),
         mix(0.17, -1.48, presenting),
-        mix(
-          -1.88 +
-            0.23 * breath +
-            effort * 0.39 * cycle +
-            reachR * (bend + 1.88 - 0.15 * breath) -
-            0.34 * fold +
-            0.61 * leadR,
-          -1.415 + 0.045 * breath + (brands ? 0.28 * brands.flick - 0.14 * brands.drop : 0),
-          presenting,
-        ),
+        mix(rightWrist, -2.72, boost),
       ],
-      0.52 * fold + presenting * (0.15 + 0.19 * (1 - (presentation?.open ?? 0)) + 0.14 * (brands?.drop ?? 0)),
+      mix(rightGrip, 0.48, boost),
     )
     readPostcard(mail, t)
     activeLens = displayProject(exhibit, t)
@@ -968,17 +989,22 @@ export function astronaut(canvas, sky, brand) {
     foot1.z -= 0.24 * sweep
     foot0.lerp(extension.set(-0.61, -1.375 - 0.08 * sweep, 0.66), legsFold)
     foot1.lerp(extension.set(0.59, -1.45 + 0.12 * sweep, 0.21), legsFold)
+    if (boost) {
+      const scissor = 0.066 * sin(t * 4.1 - 0.7)
+      foot0.lerp(extension.set(-0.418, -2.026 + scissor, -0.114 + scissor), boost)
+      foot1.lerp(extension.set(0.418, -2.026 - scissor, -0.114 - scissor), boost)
+    }
     leftK.x = -0.22 - 0.36 * kick * cycle
     rightK.y = 0.22 + 0.34 * kick * beat
     legs[0].pose(foot0, leftK, [
-      -0.945 + 0.207 * swing + 0.82 * flight + 0.42 * kick * beat - 0.52 * legsFold,
+      mix(-0.945 + 0.207 * swing + 0.82 * flight + 0.42 * kick * beat - 0.52 * legsFold, 0.29, boost),
       -0.073 - 0.11 * breath - 0.15 * cycle * kick,
       0.089 - 0.23 * flight,
     ])
     legs[1].pose(foot1, rightK, [
-      1.19 + 0.25 * breath - 0.44 * kick * beat - 0.65 * legsFold,
-      -0.74 + kick * 0.22 * cycle,
-      0.41 + 0.14 * swing,
+      mix(1.19 + 0.25 * breath - 0.44 * kick * beat - 0.65 * legsFold, 0.27, boost),
+      mix(-0.74 + kick * 0.22 * cycle, 0.12, boost),
+      mix(0.41 + 0.14 * swing, 0.045, boost),
     ])
   }
   function project(i = 1) {

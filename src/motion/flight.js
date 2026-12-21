@@ -761,6 +761,7 @@ export function mountHomeFlight({ restore = false } = {}) {
   })
   listen(hold, 'click', () => pause(!tour?.paused))
   listen($('#finish'), 'click', interrupt)
+  listen(document, 'bl-liftoff', interrupt)
   listen(document, 'wheel', interrupt, { passive: true, capture: true })
   listen(
     document,
