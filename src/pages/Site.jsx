@@ -5,6 +5,7 @@ import { webProjects } from './webWork.js'
 import { ProductionPage } from './ProductionPage.jsx'
 import { productions } from './productionRoutes.js'
 import React, { useEffect, useState } from 'react'
+import { Footer } from '../components/Footer.jsx'
 import { Header, Arrow } from '../components/Header.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { mail, whatsApp } from '../components/Contact.jsx'
@@ -13,12 +14,12 @@ import { Clients } from './Clients.jsx'
 import { CaseDetail, CaseIndex } from './CasePages.jsx'
 import { PackageIndex, PackageDetail, useMarket } from './PackagePages.jsx'
 import { ServiceIndex, ServiceDetail } from './ServicePages.jsx'
-import { enquiryHref, href, label, serviceIDs, packageIDs, isCasePage } from './routes.js'
+import { href, label, serviceIDs, packageIDs, isCasePage } from './routes.js'
 import { clients, logoURL, badgeStyle, caseLabel } from '../components/clients.js'
 import './site.css'
 import { Enquiries } from './Enquiries.jsx'
 import { FieldPage } from './FieldPage.jsx'
-import { NextStep, FieldLinks, briefText } from './NextStep.jsx'
+import { NextStep, briefText } from './NextStep.jsx'
 import { fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.js'
 import { NorthPage } from './NorthPage.jsx'
 import { Journal, ReadNext } from './Journal.jsx'
@@ -282,59 +283,6 @@ function Enquiry({ en }) {
   )
 }
 
-function SiteFooter({ id, en, mx }) {
-  const link = (key) => (
-    <a key={key} href={href(key, en)}>
-      {label(key, en)}
-    </a>
-  )
-  return (
-    <div role="contentinfo" className="sp-end">
-      <div className="sp-bound">
-        {id !== 'contact' && (
-          <a className="sp-finish" href={enquiryHref(en, id, mx)}>
-            <span>
-              {en ? 'Let’s talk' : 'Hablemos'}
-              <i>.</i>
-            </span>
-            <span>
-              <Arrow diagonal />
-            </span>
-          </a>
-        )}
-        <div className="sp-map">
-          <div>
-            <a href={href('home', en)}>
-              <img width="177" height="46" src="/assets/bl.svg" alt="BL Marketing" />
-            </a>
-            <p>Argentina · {en ? 'Mexico' : 'México'}</p>
-            <FieldLinks en={en} id={id} />
-            <a href={whatsApp(en)} target="_blank" rel="noopener noreferrer">
-              WhatsApp · +54 9 11 2654 7874
-            </a>
-            {mail && <a href={'mailto:' + mail}>{mail}</a>}
-          </div>
-          <div>
-            <b>{en ? 'Agency' : 'Agencia'}</b>
-            {['home', 'about', 'work', 'blog', 'tools', 'contact', 'measure'].map(link)}
-          </div>
-          <div>
-            <b>{link('services')}</b>
-            {serviceIDs.map(link)}
-          </div>
-          <div>
-            <b>{link('plans')}</b>
-            {packageIDs.map(link)}
-          </div>
-        </div>
-        <div className="sp-legal">
-          <span>© BL Marketing</span>
-          <a href="#home">{en ? 'Back to top' : 'Volver arriba'} ↑</a>
-        </div>
-      </div>
-    </div>
-  )
-}
 export function Site({ id, en, Tools }) {
   const market = useMarket()
   const [pick, setPick] = useState(1)
@@ -402,7 +350,7 @@ export function Site({ id, en, Tools }) {
         {!field && <NextStep id={id} en={en} mx={market.mx} />}
       </main>
 
-      <SiteFooter en={en} id={id} mx={market.mx} />
+      <Footer en={en} page={id} mx={market.mx} />
     </>
   )
 }

@@ -6,6 +6,7 @@ import { createSky } from './sky.js'
 import { brandControls } from './brandFlight.js'
 import { burn, newExhibit, updateExhibit, bindExhibit, fitExhibit } from './exhibit.js'
 import { postOffice, reviewTrack } from './reviewFlight.js'
+import { footerFlight, footerPose } from './footerPilot.js'
 import { projectTrack, projectAnchor, projectAt } from './projectRail.js'
 const mix = (a, b, u) => a + (b - a) * u
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
@@ -49,6 +50,13 @@ export function createDirector(signal, listen) {
   const exhibit = newExhibit()
   const display = document.querySelector('.project-stage')
   const telephone = document.querySelector('#answer')
+  const launchLink = document.querySelector('[data-footer-launch]')
+  let saluteAge = -1
+  function salute(event) {
+    if (event.pointerType !== 'touch' && saluteAge > 1.4) saluteAge = 0
+  }
+  listen(launchLink, 'pointerenter', salute)
+  listen(launchLink, 'focus', salute)
   let callAge = 0,
     returning = false,
     replay = false
@@ -252,7 +260,15 @@ export function createDirector(signal, listen) {
             diameter: seal.width,
           }
         }
-        if (i !== 6) return pt
+        if (i === 10) {
+          const landing = box('[data-footer-dock]')
+          pt.footer = {
+            x: landing.left - box('.bl-footer').left + landing.width * 0.5,
+            y: landing.top - screen.getBoundingClientRect().top + landing.height * 0.5,
+            size: landing.width * 0.9,
+          }
+          return pt
+        }
         const screenBox = box('.phone-frame')
         return {
           ...pt,
@@ -361,6 +377,11 @@ export function createDirector(signal, listen) {
     if (rails.has(i)) followRail(i, sample(points[i]))
     const extra = (pt) => (pt.hold ? sample(pt).shift : clamp(scrollY - pt.at, 0, pt.extra))
     const over = extra(points[i])
+    if (i === 10) {
+      const depart = W <= 740 ? curve((over - 24) / Math.min(H * 0.21, 168)) : 0
+      css(leg.screen, '--depart', depart.toFixed(3))
+      leg.screen.toggleAttribute('data-at-footer', depart === 1)
+    }
     const web =
       lo === 4 || hi === 4
         ? websites.update(
@@ -386,9 +407,16 @@ export function createDirector(signal, listen) {
     bank = mix(bank, side * pace * arc * Math.sign(hi - lo), damp)
     drift = mix(drift, pace * arc, damp)
     const launch = i === 0 ? frame.words : 0
+    const descent = lo === 10 || hi === 10
+      ? footerFlight(points[10], extra(points[10]), W, H, quiet)
+      : null
+    if (i !== 10 || descent.landing < 0.5) saluteAge = -1
+    else if (saluteAge < 0 && descent.landing > 0.92 && frame.words > 0.85) saluteAge = 0
+    else if (saluteAge >= 0) saluteAge += dt
     // On long phone scenes keep the character at the upper edge while
     // the rest of the copy continues to scroll beneath it.
     const flightPath = (pt) => {
+      if (pt.footer) return descent
       const shifted = pt.y - extra(pt)
       if (pt.id === 3 && web)
         return {
@@ -519,13 +547,20 @@ export function createDirector(signal, listen) {
         callAge = Math.min(2.15, callAge + Math.min(dt, 0.12))
       }
       const talk = curve((callAge - 0.73) / 1.14)
-      const weight = frame.words
+      const weight = frame.words * descent.receiver
       pose.call = { age: callAge, weight, talk, quiet }
       pose.yaw = mix(pose.yaw, -0.18 + talk * 0.26, weight)
       pose.roll = mix(pose.roll, 0.12 - 0.18 * talk, weight)
       pose.look = mix(pose.look, -0.69 + 0.76 * talk, weight)
       pose.lookY = mix(pose.lookY, 0.86 - 0.72 * talk, weight)
       pose.tilt *= 1 - weight * 0.7
+      if (descent.landing > 0) {
+        const wave = footerPose(time, saluteAge, quiet)
+        const blend = descent.landing * frame.words
+        for (const key of [...keys, 'greet', 'energy']) pose[key] = mix(pose[key], wave[key] ?? 0, blend)
+        pose.roll -= descent.bend * 0.38 * frame.words
+        pose.yaw += descent.bend * 0.55 * frame.words
+      }
     } else {
       callAge = 0
       returning = replay = false
@@ -538,7 +573,9 @@ export function createDirector(signal, listen) {
     rig.pose(pose)
     if (pointer > 0) hangAtTip(actor, web, rig.project(0), pointer)
     // Open the chapter only once the pilot has arrived and turned to face it.
-    const arrived = 1 - curve((Math.abs(x - landing.x) / W + Math.abs(y - landing.y) / H - 0.026) / 0.118)
+    const arrived = i === 10 && over > 0
+      ? 1
+      : 1 - curve((Math.abs(x - landing.x) / W + Math.abs(y - landing.y) / H - 0.026) / 0.118)
     const engaged = item < 0 ? 1 : take.index === item ? curve((take.approach - 0.38) / 0.48) : 0
     const ready =
       frame.words * (i === 4 ? Math.max(arrived * engaged, curve(web.open * 9)) : arrived * engaged)

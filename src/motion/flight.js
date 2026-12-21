@@ -269,19 +269,24 @@ export function mountHomeFlight({ restore = false } = {}) {
       faqAnchor,
       H * 0.073,
     )
+    const phoneAt = Math.min(maxY, end.top + S + end.height * 0.53 - mid)
     if (!m)
-      add(mix(faqAt, maxY, 0.54), W * 0.32, H * 0.55, Math.min(W * 0.123, 147), 0, {
+      add(mix(faqAt, phoneAt, 0.54), W * 0.32, H * 0.55, Math.min(W * 0.123, 147), 0, {
         yaw: 0.78,
         roll: 0.72,
         bank: 0.65,
       })
     if (m) {
-      add(mix(faqAt, maxY, 0.32), sideX, mid, tiny, 0, { yaw: -0.38, roll: -0.21 })
-      add(mix(faqAt, maxY, 0.68), sideX, mid, tiny, 0, { yaw: -0.36, roll: -0.24 })
+      add(mix(faqAt, phoneAt, 0.32), sideX, mid, tiny, 0, { yaw: -0.38, roll: -0.21 })
+      add(mix(faqAt, phoneAt, 0.68), sideX, mid, tiny, 0, { yaw: -0.36, roll: -0.24 })
     }
     const dial = () => center(rect($('#model')), 0.412, 0.526)
     const endSize = m ? Math.min(W * 0.408, end.width * 0.405) : Math.min(W * 0.207, end.width * 0.482)
-    add(maxY, m ? W * 0.57 : W * 0.63, mid, endSize, 4, {}, 9, dial, Math.min(H * 0.143, maxY * 0.05))
+    add(phoneAt, m ? W * 0.57 : W * 0.63, mid, endSize, 4, {}, 9, dial, Math.min(H * 0.143, maxY * 0.05))
+    const dock = $('[data-footer-dock]')
+    const box = rect(dock)
+    const dockAt = Math.min(maxY, box.top + S + box.height / 2 - mid)
+    add(dockAt, box.left + box.width / 2, mid, box.width * 0.9, 0, {}, -1, () => center(rect(dock)))
     out.sort((a, b) => a.at - b.at)
     track = out
     viewport = { H, W, m, maxY, mid }
@@ -419,7 +424,8 @@ export function mountHomeFlight({ restore = false } = {}) {
     if (still) y -= scrollY
     else {
       x = clamp(x, size * 0.373, W - size * 0.385)
-      y = clamp(y, Math.min(0.3 * H, 69 + size * 0.355), H - size * 0.389)
+      if (stop !== track[track.length - 1] || q < 1)
+        y = clamp(y, Math.min(0.3 * H, 69 + size * 0.355), H - size * 0.389)
     }
     // Smooth the screen-space result too. Sticky element positions can change
     // by a whole wheel notch even when the scroll parameter is continuous.

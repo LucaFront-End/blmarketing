@@ -1,3 +1,4 @@
+import { Footer } from './Footer.jsx'
 import { Chapter } from './Chapter.jsx'
 import React, { useRef, useState } from 'react'
 import { href } from '../pages/routes.js'
@@ -423,21 +424,5 @@ export function Plans({ en, wa, mail }) {
       </Chapter>
       <Report plan={packages[selected]} en={en} reportRef={reportRef} />
     </>
-  )
-}
-
-export function Footer({ en }) {
-  return (
-    <footer className="bounds">
-      <a className="logo" href="#home">
-        <img src="/assets/bl.svg" width="416" height="107" loading="lazy" alt="BL Marketing" />
-      </a>
-      <p>
-        © BL Marketing · <a href={href('pilar', en)}>Pilar</a> ·{' '}
-        <a href={href('sanMiguel', en)}>San Miguel</a> ·{' '}
-        <a href={href('mexico', en)}>{en ? 'Mexico' : 'México'}</a> · <a href={href('blog', en)}>Blog</a> · <a href={href('tools', en)}>{en ? 'Tools' : 'Herramientas'}</a>
-      </p>
-      <a href="#home">{en ? 'Back to top' : 'Volver al inicio'}</a>
-    </footer>
   )
 }

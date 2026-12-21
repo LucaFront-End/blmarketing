@@ -74,7 +74,7 @@ export function freezeDeparture(arriving = false) {
   stills(source, clone)
   clone
     .querySelectorAll(
-      'header.bl-nav,.skip,.atlas,#transport,dialog,iframe,script,.astro,.pp-poster,.studio-still,#traveler,.studio-ship',
+      'header.bl-nav,.skip,.atlas,#transport,dialog,iframe,script,.astro,.pp-poster,.studio-still,.bf-dock img,#traveler,.studio-ship',
     )
     .forEach((node) => node.remove())
   scroll.append(clone)

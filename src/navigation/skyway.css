@@ -16,7 +16,7 @@ html[data-sailing][data-bearing='back'] {
   --start-edge: 0%;
   --end-edge: 100%;
 }
-[data-sailing] :is(.pp-poster, .astro, .studio-still, .home-fallback) {
+[data-sailing] :is(.pp-poster, .astro, .studio-still, .home-fallback, .bf-dock img) {
   visibility: hidden !important;
   transition: none !important;
 }

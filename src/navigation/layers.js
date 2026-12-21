@@ -3,7 +3,7 @@
 const planes = [
   [
     'sky',
-    '.cosmos .ice-moon,.cosmos .amber-planet,.cosmos .pathway,.jl-planet,.jl-orbit,.pf-sun,.sig-sun,.wf-pointer',
+    '.cosmos .ice-moon,.cosmos .amber-planet,.cosmos .pathway,.jl-planet,.jl-orbit,.pf-sun,.sig-sun,.wf-pointer,.bf-dock',
   ],
   [
     'image',
@@ -25,7 +25,7 @@ const planes = [
       '.sp-contact>.sp-pin,.sf-begin,.sf-question,.sf-reply,.cin-scene,.wf-result',
       '.ag-words,.ag-num,.ag-final,.cf-bill,.cf-editorial,.cf-log,.pf-answer,.pf-subs,.pf-query,.sig-enter,.sig-annotation,.sig-write',
       '.workintro,.chaptertop,.brief,.headline2,.questions h2,.agency h2,.outro,.bodycopy',
-      'h1,h2,h3,.sp-legal,.sp-actions',
+      'h1,h2,h3,.bf-group,.bf-intro,.bf-return,.bf-legal,.sp-actions',
     ].join(','),
   ],
 ]

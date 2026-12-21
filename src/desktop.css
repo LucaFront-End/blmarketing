@@ -144,15 +144,11 @@
 
   /* Route styles are code-split and can arrive after this stylesheet.
      Scope these rules to the page, excluding the small website mockups. */
-  .sp-main,
-  .sp-end {
+  .sp-main {
     --sp-font: var(--desktop-copy);
   }
   .sp-bound {
     max-width: 1320px;
-  }
-  .sp-end .sp-finish {
-    font-size: 10rem;
   }
   #home :is(.jl-deck-title, .jl-info, .jl-lead, .jl-notes, .jl-choice, .jl-low) p,
   #home :is(.ag-road, .ag-cosmos, .field-copy, .fd-detail, .fd-guide, .fd-plan, .jn-word, .jn-intro, .jn-card) p {

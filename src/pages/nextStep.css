@@ -40,16 +40,6 @@
 .br-links a:hover {
   background: var(--mint);
 }
-.sp-map .br-links {
-  max-width: 20rem;
-  gap: 4px;
-  margin-top: 0;
-}
-.sp-map .br-links a {
-  background: none;
-  font-size: 0.94rem;
-  padding: 0.15em 0.5em 0.2em 0;
-}
 .br-prose p {
   max-width: 46ch;
   font-size: clamp(1.4rem, 2.35vw, 2.65rem);

@@ -755,7 +755,11 @@ html.directed {
   padding-bottom: 0;
 }
 .directed .contact {
-  margin: auto 0;
+  margin: 0;
+  display: grid;
+  align-items: center;
+  padding-block: 1.5svh 3svh;
+  min-height: calc(92svh - var(--head));
   overflow: visible;
 }
 .directed .contact .bounds {
@@ -773,10 +777,6 @@ html.directed {
 }
 .directed .outro .actions {
   flex-wrap: wrap;
-}
-.directed footer {
-  padding-block: 1.6rem;
-  border: 0;
 }
 .directed .atlas {
   position: fixed;
@@ -1238,27 +1238,6 @@ html.directed {
   .directed .contact .outro p {
     font-size: 1rem;
   }
-  .directed #contacto footer .logo {
-    display: none;
-  }
-  .directed #contacto footer {
-    padding-block: 1rem;
-    gap: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-  .directed #contacto footer p {
-    white-space: normal;
-    text-align: left;
-    width: auto;
-    font-size: 0.82rem;
-  }
-  .directed #contacto footer a:last-child {
-    order: 0;
-    font-size: 0.86rem;
-  }
   .directed .contact .outro .actions {
     display: flex;
     gap: 1rem;
@@ -1267,9 +1246,6 @@ html.directed {
   }
   .directed .contact .outro .worklink {
     font-size: 0.98rem;
-  }
-  .directed footer {
-    font-size: 0.86rem;
   }
 }
 @media (max-height: 620px) and (min-width: 741px) {

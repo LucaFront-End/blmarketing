@@ -6,6 +6,7 @@ import { ease } from '../navigation/arc.js'
 import { direct, pickupState } from '../motion/performance.js'
 import { newExhibit, updateExhibit, burn } from '../motion/exhibit.js'
 import { newRotation, brandControls } from '../motion/brandFlight.js'
+import { footerFrame } from '../motion/footerPilot.js'
 import { curve } from '../motion/timeline.js'
 
 const tools = { pilar: 0, mexico: 2, film: 0, contenido: 0, meta: 1, web: 2 }
@@ -45,6 +46,8 @@ export async function showPilot(host, id, ready) {
     page === 'gastro' ? modelFactory('tarento') : page === 'tigre' ? modelFactory('tigre') : null,
   ])
   if (!rig || !host.isConnected || host.dataset.scene !== id) return () => {}
+  const footerDock = document.querySelector('[data-footer-dock]')
+  const launch = footerDock?.closest('[data-footer-launch]') || footerDock
   const cover = studio.previousElementSibling?.querySelector(
     '.bk-tea, .bk-sushi, .bk-salon, .bk-places, .pc-anchor',
   )
@@ -82,6 +85,27 @@ export async function showPilot(host, id, ready) {
     settle = 0,
     previous = -1,
     offset = 0
+  let greetingAt = null
+  function greet(event) {
+    if (reduced.matches || event.pointerType === 'touch') return
+    if (greetingAt === null || time - greetingAt > 1.4) greetingAt = time
+    restart()
+  }
+  function leaveFooter() {
+    greetingAt = null
+    if (footerDock?.dataset.ready === 'true') delete footerDock.dataset.ready
+  }
+  function draw(W, H, frame) {
+    rig.stage.resize(W, H, W > 740)
+    rig.stage.lens(curve(frame.take.approach * 1.45))
+    rig.pose(frame.pose)
+    rig.stage.draw(frame)
+    if (canvas.style.visibility !== 'visible') canvas.style.visibility = 'visible'
+    if (first) {
+      ready()
+      first = false
+    }
+  }
   function render(now) {
     raf = 0
     if (!visible || document.hidden || !host.isConnected) return
@@ -92,6 +116,22 @@ export async function showPilot(host, id, ready) {
     last = now
     const quiet = reduced.matches
     time += dt
+    if (footerDock && (first || active.has(footerDock))) {
+      const bounds = footerDock.getBoundingClientRect()
+      if (bounds.width && bounds.height && bounds.top < H && bounds.bottom > 0) {
+        if (greetingAt === null && bounds.top + bounds.height * 0.45 < H) greetingAt = time
+        draw(W, H, footerFrame(bounds, time, greetingAt === null ? -1 : time - greetingAt, quiet))
+        if (footerDock.dataset.ready !== 'true') footerDock.dataset.ready = 'true'
+        if (!quiet) raf = requestAnimationFrame(render)
+        return
+      }
+      leaveFooter()
+      // Inside the observer's margin, wait for scroll rather than drawing offscreen.
+      if (!first && active.size === 1) {
+        canvas.style.visibility = 'hidden'
+        return
+      }
+    }
     passed += dt
     action += dt
     const damp = 1 - Math.exp(-dt * 6)
@@ -326,10 +366,8 @@ export async function showPilot(host, id, ready) {
       pose.look += travel * 0.55 * entry
     }
     const dim = plane.size
-    rig.stage.resize(W, H, W > 740)
-    rig.stage.lens(curve(take.approach * 1.45))
-    rig.pose(pose)
-    rig.stage.draw({
+    draw(W, H, {
+      pose,
       x: plane.x + cx * dim + dim * 0.009 * Math.sin(t),
       y: plane.y + dim * (0.507 + 0.011 * gesture) + dim * 0.18 * flightOffset * speed,
       size: dim * size * (1 - 0.09 * flightOffset * speed),
@@ -337,11 +375,6 @@ export async function showPilot(host, id, ready) {
       t,
       still: false,
     })
-    if (first) {
-      canvas.style.visibility = 'visible'
-      ready()
-      first = false
-    }
     if (!quiet || time < 2.6 || action < 2.6 || settle > 0) raf = requestAnimationFrame(render)
   }
   function restart() {
@@ -354,10 +387,13 @@ export async function showPilot(host, id, ready) {
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) active.add(entry.target)
-        else active.delete(entry.target)
+        else {
+          active.delete(entry.target)
+          if (entry.target === footerDock) leaveFooter()
+        }
       }
       visible = !!active.size
-      if (!first) canvas.style.visibility = visible ? 'visible' : 'hidden'
+      if (!first && !visible) canvas.style.visibility = 'hidden'
       restart()
     },
     { rootMargin: '160px' },
@@ -369,6 +405,12 @@ export async function showPilot(host, id, ready) {
   resize.observe(host)
   resize.observe(pin)
   resize.observe(canvas)
+  if (footerDock) {
+    observer.observe(footerDock)
+    resize.observe(footerDock)
+    launch.addEventListener('pointerenter', greet)
+    launch.addEventListener('focus', greet)
+  }
   window.addEventListener('scroll', restart, { passive: true })
   reduced.addEventListener('change', restart)
   const update = new MutationObserver(() => {
@@ -410,6 +452,9 @@ export async function showPilot(host, id, ready) {
   return () => {
     cancelAnimationFrame(raf)
     controls?.abort()
+    launch?.removeEventListener('pointerenter', greet)
+    launch?.removeEventListener('focus', greet)
+    leaveFooter()
     window.removeEventListener('scroll', restart)
     reduced.removeEventListener('change', restart)
     observer.disconnect()
