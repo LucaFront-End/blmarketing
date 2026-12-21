@@ -19,6 +19,7 @@ import { selectScene } from './navigation/voyage.js'
 import { analytics, emit, pageEvent, measureContacts } from './measurement.js'
 import { syncHead } from './navigation/head.js'
 import './navigation/skyway.css'
+import './desktop.css'
 
 const container = document.getElementById('root')
 const initial = resolvePath(location.pathname)

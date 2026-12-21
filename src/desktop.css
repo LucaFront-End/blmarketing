@@ -1,0 +1,305 @@
+/* Keep the full viewport for the camera. Above laptop widths, stop growing
+   the reading column and its type with the scenery. Keep the vertical limits
+   for wide, shallow windows and let rem follow the visitor's text settings. */
+@media screen and (min-width: 1500px) and (orientation: landscape) {
+  :root {
+    --head: 96px;
+    --desktop-copy: 1.25rem;
+    --desktop-action: 1.0625rem;
+    --desktop-section: 5.25rem;
+    --desktop-width: 1440px;
+  }
+  .bn-shell {
+    max-width: var(--desktop-width);
+    height: 68px;
+    font-size: 1rem;
+    padding-inline: 26px 8px;
+  }
+  .bn-logo {
+    width: 166px;
+  }
+  .bn-contact {
+    height: 54px;
+  }
+
+  /* Match the eyebrow to the two halves of the headline. */
+  #portada .line {
+    font-size: min(6.25rem, 14.6svh);
+  }
+  #portada .eyebrow {
+    top: calc(var(--cy) - min(5.25rem, 10.6svh) - 15px);
+    font-size: 1.125rem;
+  }
+  #home :is(.eyebrow, .discipline, .actions, .service .worklink, .segmented button, .business button) {
+    font-size: var(--desktop-action);
+  }
+  #home .actions {
+    gap: 2rem;
+  }
+  #home .bodycopy,
+  #home .studio-note,
+  #home .client-stat {
+    font-size: var(--desktop-copy);
+  }
+  #home .agency h2 {
+    font-size: min(5rem, 9.4svh);
+  }
+  #home .client-stat strong {
+    font-size: min(4rem, 7.1svh);
+  }
+  #home .service h3 {
+    font-size: 7.25rem;
+  }
+  #home .service.web h3 {
+    font-size: 6.5rem;
+  }
+  .directed .act .service .brief {
+    max-width: 40rem;
+    margin-left: max(7.4%, (100% - var(--desktop-width)) / 2);
+  }
+  .directed .act .service.ad .brief {
+    margin-left: 51.7%;
+  }
+  #home .wf-title h2 {
+    font-size: min(4.5rem, 8.2svh);
+  }
+  #home .wf-copy h3 {
+    font-size: min(3.5rem, 6.25svh);
+  }
+  #home :is(.wf-title a, .wf-caption p, .wf-case, .wf-list button, .wf-caption span) {
+    font-size: 1.125rem;
+  }
+  .directed #proyectos .headline2,
+  #ideas .lab .headline2 {
+    font-size: min(var(--desktop-section), 9.6svh);
+  }
+  .directed #proyectos .workintro > .bodycopy {
+    font-size: var(--desktop-copy);
+  }
+  .directed #proyectos .caption,
+  .directed #proyectos .selection > .worklink {
+    font-size: var(--desktop-action);
+  }
+  .directed #proyectos .choose button {
+    font-size: 1.25rem;
+  }
+  .directed #proyectos .caption h3 {
+    font-size: 2rem;
+  }
+  #resenas .headline2 {
+    font-size: min(7.25rem, 14svh);
+  }
+  .review-letters blockquote {
+    font-size: clamp(1.45rem, 4.45svh, 2.375rem);
+  }
+  .review-by {
+    font-size: var(--desktop-copy);
+  }
+
+  /* Keep the card and its fine print together. The director reads the actual
+     left edge of .catalog to place the astronaut next to it. */
+  #planes .plans {
+    max-width: var(--desktop-width);
+    align-content: start;
+    min-height: min(70svh, 760px);
+  }
+  #planes .plans h2 {
+    font-size: 6.375rem;
+  }
+  #planes .plan-picker strong {
+    font-size: 1.6875rem;
+  }
+  #planes .plan-picker span,
+  #planes .terms {
+    font-size: 1rem;
+  }
+  #planes .plan-picker .best-plan {
+    font-size: 0.875rem;
+  }
+  #planes .plan-sheet {
+    --gutter: 1.875rem;
+    font-size: clamp(1rem, 1.6svh, 1.0625rem);
+  }
+  #planes .plan-sheet h3 {
+    font-size: 2rem;
+  }
+  #planes .plan-sheet dl {
+    gap: 1em 1.5em;
+  }
+  #planes .plan-actions {
+    margin-top: 1em;
+  }
+  .directed .questions {
+    padding-right: min(39vw, 44rem);
+  }
+  #home .questions h2 {
+    font-size: 5rem;
+  }
+  #home .questions summary {
+    font-size: 1.5rem;
+  }
+  #home .questions details p {
+    font-size: 1.1875rem;
+  }
+  #contacto .contact h2 {
+    font-size: 7.5rem;
+  }
+
+  /* Route styles are code-split and can arrive after this stylesheet.
+     Scope these rules to the page, excluding the small website mockups. */
+  .sp-main,
+  .sp-end {
+    --sp-font: var(--desktop-copy);
+  }
+  .sp-bound {
+    max-width: 1320px;
+  }
+  .sp-end .sp-finish {
+    font-size: 10rem;
+  }
+  #home :is(.jl-deck-title, .jl-info, .jl-lead, .jl-notes, .jl-choice, .jl-low) p,
+  #home :is(.ag-road, .ag-cosmos, .field-copy, .fd-detail, .fd-guide, .fd-plan, .jn-word, .jn-intro, .jn-card) p {
+    font-size: var(--desktop-copy);
+  }
+  #home :is(.jl-mark, .jl-cta, .jl-system > a, .sp-pre, .sp-textlink, .jn-btn, .fd-anchor) {
+    font-size: var(--desktop-action);
+  }
+  #home .jl-deck-title h1,
+  #home .jl-info h1,
+  #home .wf-start h1 {
+    font-size: min(7rem, 12.5svh);
+  }
+  #home .jl-choice h2 {
+    font-size: 5.75rem;
+  }
+  #home .jl-pick button {
+    font-size: 1rem;
+  }
+  #home .jl-lead h1,
+  #home .cin-set h1,
+  #home .gl-copy h1 {
+    font-size: min(7.75rem, 13.85svh);
+  }
+  #home .jl-focus h1,
+  #home .sf-feed h1,
+  #home [data-id='escala'] .jl-lead h1 {
+    font-size: min(9.5rem, 18svh);
+  }
+  #home .jl-team h1 {
+    font-size: 15rem;
+    max-width: var(--desktop-width);
+  }
+  #home .jl-hot h1 {
+    font-size: 7.5rem;
+  }
+  #home :is(.jl-notes, .ag-road, .ag-cosmos, .cin-set, .sf-feed, .wf-start, .sig-scene) h2 {
+    font-size: min(5rem, 8.5svh);
+  }
+  #home :is(.cin-set, .sf-feed, .wf-drawing, .sig-scene) p {
+    font-size: clamp(1.0625rem, 2.6svh, var(--desktop-copy));
+  }
+  #home .field-copy :is(h1, h2),
+  #home .eq-title h1,
+  #home .jn-word h1 {
+    font-size: min(4.875rem, 9.35svh);
+  }
+  #home .jn[data-edition='blog'] h1 {
+    font-size: min(8rem, 15svh);
+  }
+  #home .jn-prose {
+    font-size: 1.1875rem;
+  }
+  #home .jn-intro h1,
+  #home .tk-hero h1 {
+    font-size: 4rem;
+  }
+  #home .tk[data-type='index'] h1 {
+    font-size: 5.5rem;
+  }
+  #home .tk-hero p,
+  #home .sv-wrap,
+  #home .pk-page {
+    font-size: 1.125rem;
+  }
+  #home :is(.sv-wrap h2, .jn-heading h2, .sp-territory h2, .sp-wall h2, .bk-index h2, .bk-page h2) {
+    font-size: 4.25rem;
+  }
+
+  /* Case titles have a per-brand fit factor derived from the name. Preserve
+     that proportion, even when a longer name spans two lines. */
+  #home .ws-brand h1 {
+    font-size: min(calc(var(--name) * 0.9375rem), 13svh, 7.25rem);
+  }
+  #home .km-head h1 {
+    font-size: min(calc(var(--title) * 0.9375rem), 15svh, 8rem);
+  }
+  #home .km[data-run='C'] .km-head h1 {
+    font-size: min(calc(var(--total) * 0.9375rem), 15svh, 8rem);
+  }
+  #home .bk-set h1 {
+    font-size: min(9rem, 17svh);
+  }
+  #home .bc-lines h1 {
+    font-size: min(7.5rem, 13svh);
+  }
+  #home :is(.gl-text, .ws-stage, .ws-feature, .ws-exhibit, .km-head, .bk-stage, .bc-lines, .bc-brief) p {
+    font-size: clamp(1.0625rem, 2.65svh, var(--desktop-copy));
+  }
+  #home .gl-text h2 {
+    font-size: 3.25rem;
+  }
+
+  /* Three-plan comparison and individual package journeys. */
+  #home .pk-wrap {
+    max-width: 1260px;
+  }
+  #home .pk-section {
+    padding-top: 6rem;
+  }
+  #home .pk-page #explorar {
+    padding-top: 4rem;
+  }
+  #home .pk-heading {
+    font-size: 4rem;
+  }
+  #home :is(.pk-next, .pk-sample) .pk-heading {
+    font-size: 3.5rem;
+  }
+  #home .pk-table {
+    --pk-pad: 1.25rem;
+    --pk-cover: 136px;
+    font-size: 1.0625rem;
+  }
+  #home .pk-head > span {
+    font-size: 1.875rem;
+  }
+  #home :is(.pk-market button, .pk-goals button, .pk-note) {
+    font-size: 1rem;
+  }
+  #home :is(.pk-primary, .pk-textlink, .pf-next, .pf-answer > a) {
+    font-size: var(--desktop-action);
+  }
+  #home :is(.pf-answer, .pf-editor, .pf-subs, .pf-altitude) p {
+    font-size: clamp(1rem, 3.15cqh, var(--desktop-copy));
+  }
+  #home .pf-dome h2 {
+    font-size: min(5.5rem, 11cqh);
+  }
+  #home .pf-editor h2,
+  #home .pf-altitude h2 {
+    font-size: min(4.5rem, 9cqh);
+  }
+  #home .pf-subs h2 {
+    font-size: min(3.25rem, 6.5cqh);
+  }
+}
+
+/* Preserve the existing compact rules on short windows. */
+@media screen and (min-width: 1500px) and (min-height: 746px) and (orientation: landscape) {
+  #portada .headline .lead {
+    font-size: 1.375rem;
+  }
+  #portada .headline .actions {
+    top: calc(var(--cy) + max(25svh, min(19vw, 29.4svh)) + 5rem);
+  }
+}
