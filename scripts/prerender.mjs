@@ -5,6 +5,7 @@ import { sheets } from '../src/tools/sheets.js'
 import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
+import { sitemaps } from './sitemaps.mjs'
 
 // Every URL works independently on a static host, before hydration.
 await build({
@@ -41,7 +42,7 @@ for (const { slug, rows } of Object.values({...templates,...sheets})) {
   for (const lang of [0, 1])
     await writeFile('dist/recursos/' + slug[lang] + '.csv', csv(rows[lang], Boolean(lang)))
 }
-const xml = []
+const pages = []
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 const target = '<div id="root"></div>'
 const homeOrg = JSON.parse(
@@ -108,15 +109,10 @@ for (const en of [false, true]) {
       .replace(target, () => '<div id="root">' + doc + '</div>')
     await mkdir('dist' + canonical, { recursive: true })
     await writeFile('dist' + canonical + 'index.html', isHome ? html : withSite(html, id))
-    xml.push('  <url><loc>' + url + '</loc></url>')
+    pages.push({ id, en, url })
   }
 }
-const sitemap = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...xml,
-  '</urlset>',
-  '',
-].join('\n')
-await writeFile('dist/sitemap.xml', sitemap)
-console.log('BL · ' + xml.length + ' static pages')
+for (const [filename, xml] of Object.entries(sitemaps(pages))) {
+  await writeFile('dist/' + filename, xml)
+}
+console.log('BL · ' + pages.length + ' static pages')

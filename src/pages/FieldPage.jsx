@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Studio } from './Studio.jsx'
 import { Shot } from './Shot.jsx'
+import { ToolNote } from './ToolNote.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { href, label, enquiryHref } from './routes.js'
 import cholita from '../reels/cholita.mp4?url'
@@ -549,6 +550,7 @@ function FieldGuide({ id, en }) {
             )}
           </p>
         )}
+        <ToolNote id={id} en={en} />
       </div>
       <div>
         <div className="fd-switch" role="group" aria-label={questions[id][+en]}>

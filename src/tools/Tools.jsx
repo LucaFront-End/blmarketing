@@ -6,6 +6,7 @@ import { href, label, enquiryHref, toolIDs } from '../pages/routes.js'
 import { toolMeta as catalog } from './metadata.js'
 import { topics, topicOf, suggestions } from './topics.js'
 import { searchTools } from './search.js'
+import { answers } from './answers.js'
 import './generators.css'
 import './visuals.css'
 import './links.css'
@@ -417,30 +418,6 @@ function Template({ item, en }) {
   )
 }
 
-const related = {
-  ...suggestions,
-  adBudget: ['planning', 'leads', 'compareAds'],
-  metaProfit: ['lifetime', 'adBudget', 'utmLink'],
-  engagement: ['contentCalendar', 'report', 'reelScript'],
-  ecommerce: ['utmLink', 'metaProfit', 'lifetime'],
-  lifetime: ['metaProfit', 'leads', 'ecommerce'],
-  occupancy: ['waLink', 'leads', 'adBudget'],
-  contentCost: ['shootPlan', 'quote', 'reelScript'],
-  compareAds: ['utmLink', 'metaProfit', 'report'],
-  waLink: ['bio', 'leads', 'occupancy'],
-  utmLink: ['report', 'compareAds', 'planning'],
-  quote: ['brief', 'contentCost', 'planning'],
-  bio: ['waLink', 'contentCalendar', 'localSeo'],
-  reelScript: ['shootPlan', 'contentCalendar', 'contentCost'],
-  contentCalendar: ['reelScript', 'shootPlan', 'engagement'],
-  leads: ['waLink', 'lifetime', 'report'],
-  planning: ['adBudget', 'utmLink', 'compareAds'],
-  shootPlan: ['reelScript', 'contentCost', 'contentCalendar'],
-  localSeo: ['waLink', 'utmLink', 'brief'],
-  brief: ['quote', 'planning', 'localSeo'],
-  report: ['leads', 'engagement', 'compareAds'],
-}
-
 function Detail({ id, en, item, Panel }) {
   return (
     <div className="tk-bound">
@@ -484,6 +461,12 @@ function Detail({ id, en, item, Panel }) {
           </a>
         </aside>
       </div>
+      {answers[id] && (
+        <section className="tk-answer">
+          <h2>{answers[id][0][+en]}</h2>
+          <p>{answers[id][1][+en]}</p>
+        </section>
+      )}
       <section className="tk-more">
         <div>
           <h2>
@@ -493,7 +476,7 @@ function Detail({ id, en, item, Panel }) {
           <a href={href('tools', en)}>{en ? 'All tools' : 'Todas las herramientas'} ↗</a>
         </div>
         <div className="tk-grid">
-          {related[id].map((k) => (
+          {suggestions[id].map((k) => (
             <Tile key={k} id={k} en={en} />
           ))}
         </div>

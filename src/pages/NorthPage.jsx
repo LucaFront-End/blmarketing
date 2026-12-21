@@ -3,6 +3,7 @@ import { Studio } from './Studio.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { href, label, enquiryHref } from './routes.js'
 import { north } from './northData.js'
+import { ToolNote } from './ToolNote.jsx'
 import './fields.css'
 import './north.css'
 
@@ -460,6 +461,7 @@ export function NorthPage({ id, en = false, mx = false }) {
           </div>
           <h2>{prompts[id][lang]}</h2>
           <p>{data.local[lang]}</p>
+          <ToolNote id={id} en={en} />
           <a className="fd-anchor" href={reference[0]} rel="noopener noreferrer" target="_blank">
             {reference[1 + lang]} ↗
           </a>

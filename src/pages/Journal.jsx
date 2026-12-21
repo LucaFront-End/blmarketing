@@ -5,6 +5,7 @@ import { articleIDs, enquiryHref, href, label } from './routes.js'
 import { Studio } from './Studio.jsx'
 import { Arrow } from '../components/Header.jsx'
 import { Lab } from './Lab.jsx'
+import { ToolNote } from './ToolNote.jsx'
 import './journal.css'
 
 const featured = ['shoot', 'maps', 'budget']
@@ -324,6 +325,7 @@ function Article({ id, en }) {
                 ))}
               </ul>
             )}
+            {i === post.sections.length - 1 && <ToolNote id={id} en={en} />}
           </section>
         ))}
         <section className="jn-lab" id="practica" data-chapter="">

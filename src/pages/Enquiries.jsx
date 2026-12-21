@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Studio } from './Studio.jsx'
 import { href } from './routes.js'
+import { ToolNote } from './ToolNote.jsx'
 import './enquiries.css'
 
 function Story({ en, children, step, story }) {
@@ -145,6 +146,7 @@ export function Enquiries({ en }) {
               'Record why each conversation stopped. If people often ask about availability, hours or delivery areas, answer those questions in the ad or on the page.',
             )}
           </p>
+          <ToolNote id="measure" en={en} />
           <div className="br-links">
             <a href={href('meta', en)}>Meta Ads</a>
             <a href={href('google', en)}>Google Ads</a>

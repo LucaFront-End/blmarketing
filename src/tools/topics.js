@@ -1,4 +1,4 @@
-// Each list is ordered by task. Neighbouring tools form a workflow on detail pages.
+// The library's display order is independent of each tool's next steps.
 export const topics = {
   prices: [
     'Precios y márgenes',
@@ -62,11 +62,120 @@ export const topics = {
   ],
 }
 export const topicOf = {}
-export const suggestions = {}
 for (const [key, group] of Object.entries(topics)) {
-  const list = group[3].split(' ')
-  list.forEach((id, index) => {
-    topicOf[id] = key
-    suggestions[id] = [1, -1, 2].map((delta) => list[(index + delta + list.length) % list.length])
-  })
+  for (const id of group[3].split(' ')) topicOf[id] = key
+}
+
+// Related tasks, shared by the Spanish and English pages. Keep links between
+// topics so a visitor can go from planning a campaign to measuring a sale.
+export const suggestions = {
+  markup: ['breakEven', 'wholesalePrice', 'paymentFee'],
+  breakEven: ['markup', 'salesTarget', 'hotelRates'],
+  reverseDiscount: ['promoPacks', 'installments', 'hotSale'],
+  promoPacks: ['reverseDiscount', 'averageOrder', 'loyaltyCard'],
+  wholesalePrice: ['markup', 'marketplace', 'competitors'],
+  paymentFee: ['installments', 'marketplace', 'deliveryMargin'],
+  installments: ['paymentFee', 'reverseDiscount', 'promoPacks'],
+
+  marketplace: ['paymentFee', 'returnCosts', 'productAudit'],
+  freeShipping: ['averageOrder', 'returnCosts', 'marketplace'],
+  averageOrder: ['freeShipping', 'promoPacks', 'ecommerce'],
+  returnCosts: ['marketplace', 'ecommerce', 'freeShipping'],
+  ecommerce: ['productAudit', 'averageOrder', 'metaProfit'],
+  productAudit: ['productSchema', 'ecommerce', 'imageAlt'],
+  inventoryTurns: ['reorderPoint', 'wholesalePrice', 'hotSale'],
+  reorderPoint: ['inventoryTurns', 'hotSale', 'salesTarget'],
+  hotSale: ['reorderPoint', 'inventoryTurns', 'launch'],
+
+  dishPrice: ['kitchenYield', 'deliveryMargin', 'menuSign'],
+  kitchenYield: ['dishPrice', 'cakePrice', 'cateringQuote'],
+  cakePrice: ['kitchenYield', 'cateringQuote', 'wholesalePrice'],
+  cateringQuote: ['dishPrice', 'cakePrice', 'salesFollowup'],
+  deliveryMargin: ['dishPrice', 'paymentFee', 'waLink'],
+  menuSign: ['deliveryMargin', 'qrWa', 'loyaltyCard'],
+  loyaltyCard: ['averageOrder', 'lifetime', 'menuSign'],
+  occupancy: ['quickReplies', 'hotelRates', 'projectCapacity'],
+  hotelRates: ['occupancy', 'breakEven', 'mapsLink'],
+
+  leads: ['salesFollowup', 'quoteFunnel', 'leadQuality'],
+  salesFollowup: ['quoteFunnel', 'quickReplies', 'cateringQuote'],
+  quoteFunnel: ['salesFollowup', 'salesTarget', 'quote'],
+  salesTarget: ['quoteFunnel', 'projectCapacity', 'adBudget'],
+  churn: ['lifetime', 'loyaltyCard', 'journeyMap'],
+  lifetime: ['churn', 'adBudget', 'roasFloor'],
+  projectCapacity: ['freelanceRate', 'quote', 'salesTarget'],
+  freelanceRate: ['projectCapacity', 'quote', 'contentCost'],
+  quote: ['freelanceRate', 'salesFollowup', 'brief'],
+
+  clicks: ['frequency', 'compareAds', 'planning'],
+  frequency: ['clicks', 'adBudget', 'hookRate'],
+  adBudget: ['planning', 'metaProfit', 'leadQuality'],
+  planning: ['adBudget', 'adMatches', 'frequency'],
+  metaProfit: ['roasFloor', 'compareAds', 'promoPacks'],
+  roasFloor: ['metaProfit', 'markup', 'breakEven'],
+  compareAds: ['leadQuality', 'clicks', 'report'],
+  leadQuality: ['leads', 'quoteFunnel', 'compareAds'],
+  adMatches: ['keywordClean', 'planning', 'landingAudit'],
+  keywordClean: ['adMatches', 'keywordMap', 'letterCase'],
+  utmLink: ['cleanLinks', 'shareWa', 'emailStats'],
+  emailStats: ['utmLink', 'report', 'copyBrief'],
+  report: ['compareAds', 'emailStats', 'growth'],
+
+  socialCount: ['igBreaks', 'letterCase', 'hashTags'],
+  igBreaks: ['socialCount', 'hashTags', 'bio'],
+  hashTags: ['igBreaks', 'socialCount', 'instaFit'],
+  bio: ['miniBio', 'waLink', 'igAudit'],
+  miniBio: ['bio', 'utmLink', 'palette'],
+  igAudit: ['miniBio', 'growth', 'engagement'],
+  growth: ['engagement', 'igAudit', 'report'],
+  engagement: ['growth', 'creatorDeal', 'ideaBank'],
+  creatorDeal: ['engagement', 'ugcBrief', 'contentCost'],
+  ugcBrief: ['creatorDeal', 'reelScript', 'brandVoice'],
+  hookRate: ['reelScript', 'voiceRead', 'clicks'],
+  voiceRead: ['reelScript', 'shootPlan', 'ugcBrief'],
+  reelScript: ['shootPlan', 'voiceRead', 'hookRate'],
+  shootPlan: ['ugcBrief', 'contentCost', 'contentCalendar'],
+  contentCost: ['shootPlan', 'freelanceRate', 'creatorDeal'],
+
+  ideaBank: ['contentCalendar', 'copyBrief', 'reelScript'],
+  contentCalendar: ['ideaBank', 'shootPlan', 'cmTasks'],
+  cmTasks: ['contentCalendar', 'quickReplies', 'crisis'],
+  crisis: ['brandVoice', 'reviewLog', 'cmTasks'],
+  brandVoice: ['copyBrief', 'b2bPersona', 'crisis'],
+  copyBrief: ['brandVoice', 'socialCount', 'landingAudit'],
+  b2bPersona: ['journeyMap', 'brandVoice', 'swot'],
+  journeyMap: ['b2bPersona', 'landingAudit', 'churn'],
+  launch: ['hotSale', 'planning', 'contentCalendar'],
+  competitors: ['swot', 'productAudit', 'wholesalePrice'],
+  swot: ['competitors', 'b2bPersona', 'launch'],
+
+  waLink: ['qrWa', 'quickReplies', 'bio'],
+  qrWa: ['waLink', 'vcard', 'menuSign'],
+  shareWa: ['cleanLinks', 'openGraph', 'miniBio'],
+  quickReplies: ['waLink', 'leads', 'occupancy'],
+  reviewLog: ['localSeo', 'mapsLink', 'crisis'],
+  mapsLink: ['localSeo', 'reviewLog', 'qrWa'],
+  vcard: ['signature', 'mailButton', 'qrWa'],
+  signature: ['mailButton', 'vcard', 'contrast'],
+  mailButton: ['signature', 'vcard', 'shareWa'],
+
+  localSeo: ['reviewLog', 'mapsLink', 'seoClicks'],
+  seoClicks: ['serpPreview', 'keywordMap', 'localSeo'],
+  keywordMap: ['keywordClean', 'slugBatch', 'adMatches'],
+  serpPreview: ['seoClicks', 'openGraph', 'keywordMap'],
+  openGraph: ['serpPreview', 'compress', 'productSchema'],
+  slugBatch: ['keywordMap', 'cleanLinks', 'letterCase'],
+  productSchema: ['productAudit', 'serpPreview', 'slugBatch'],
+  cleanLinks: ['utmLink', 'shareWa', 'slugBatch'],
+  landingAudit: ['brief', 'utmLink', 'compress'],
+  brief: ['quote', 'b2bPersona', 'competitors'],
+
+  webp: ['compress', 'imageAlt', 'openGraph'],
+  compress: ['webp', 'instaFit', 'favicon'],
+  instaFit: ['palette', 'imageAlt', 'igBreaks'],
+  palette: ['contrast', 'favicon', 'instaFit'],
+  contrast: ['palette', 'imageAlt', 'landingAudit'],
+  favicon: ['palette', 'webp', 'contrast'],
+  imageAlt: ['webp', 'contrast', 'localSeo'],
+  letterCase: ['socialCount', 'slugBatch', 'keywordClean'],
 }

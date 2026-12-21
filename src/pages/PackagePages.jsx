@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon.jsx'
 import { whatsApp } from '../components/Contact.jsx'
 import { href, enquiryHref } from './routes.js'
 import { Week, Booking, ChannelTest } from './PlanExperiments.jsx'
+import { ToolNote } from './ToolNote.jsx'
 import './packages.css'
 
 // The same market travels from the comparison to the package and its enquiry.
@@ -511,6 +512,7 @@ export function PackageDetail({ id, en, mx, choose }) {
               </li>
             ))}
           </ol>
+          <ToolNote id={id} en={en} />
         </section>
         {id !== 'escala' && <ReportSample plan={plan} en={en} />}
         <Conditions plan={plan} en={en} mx={mx} />

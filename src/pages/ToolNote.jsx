@@ -1,0 +1,138 @@
+import React from 'react'
+import { href } from './routes.js'
+import './toolNote.css'
+
+// Each pair of brackets marks a link, in the order of the destination IDs.
+// Keep the example on the page where the reader faces that decision.
+const notes = {
+  budget: [
+    ['landingAudit', 'leadQuality'],
+    'Antes de pagar el primer clic, [probá la página de destino] con las medidas de un placard. Al cierre del mes, calculá el [costo por consulta calificada] y comparalo con tu límite.',
+    'Before paying for a click, [test the landing page] with sample wardrobe measurements. At the end of the month, compare your [cost per qualified enquiry] with your limit.',
+  ],
+  shoot: [
+    ['voiceRead', 'hookRate'],
+    'Si la voz tapa el sonido de la cafetera, [dividí el guion por tomas] y dejá una pausa. Al publicar, [revisá la retención del reel] para ver dónde pierde audiencia.',
+    'If the voiceover drowns out the coffee machine, [split the script into shots] and leave a pause. After posting, [check audience retention] to see where viewers drop off.',
+  ],
+  tables: [
+    ['dishPrice', 'averageOrder'],
+    'Para probar un menú de miércoles, calculá el [costo por porción] y simulá cómo cambia el [ticket promedio] si una de cada cuatro mesas suma un postre.',
+    'For a Wednesday set menu, work out the [cost per serving] and see how [average order value] changes if one in four tables adds dessert.',
+  ],
+  maps: [
+    ['keywordMap', 'seoClicks'],
+    'Agrupá las consultas de cada zona en un [mapa de palabras clave]. Con las impresiones de Search Console, [estimá los clics adicionales] si mejora el título de una página.',
+    'Group local queries in a [keyword map]. Use impressions from Search Console to [estimate extra clicks] if a new page title improves the click-through rate.',
+  ],
+  social: [
+    ['igAudit', 'socialCount'],
+    'Abrí tu perfil desde otro celular y seguí la [auditoría de Instagram]. Después, probá la primera línea del próximo post en el [contador de caracteres].',
+    'Open your profile on another phone and follow the [Instagram audit]. Then try the opening line of your next post in the [character counter].',
+  ],
+  film: [
+    ['voiceRead', 'shootPlan'],
+    '¿Quién va a hablar a cámara? Pasale el [guion de locución] y reservá un momento para probar el audio en tu [plan de rodaje].',
+    'Who will be on camera? Share the [voiceover script] with them and set aside time for a sound check in your [shoot plan].',
+  ],
+  meta: [
+    ['roasFloor', 'frequency'],
+    'Con el margen de un pedido, calculá el [ROAS de equilibrio]. Si repetís el anuncio, revisá [cuántas veces lo ve cada persona] en promedio.',
+    'Use the margin on one order to find your [break-even ROAS]. If the ad runs again, check [how often each person sees it] on average.',
+  ],
+  google: [
+    ['adMatches', 'landingAudit'],
+    'Elegí una búsqueda real, probá las [concordancias de Google Ads] y usá el [checklist de la landing] para verificar que el visitante pueda pedir lo que buscó.',
+    'Pick a real query, try the [Google Ads match types] and use the [landing page checklist] to verify that visitors can request what they searched for.',
+  ],
+  web: [
+    ['webp', 'landingAudit'],
+    'Probá [convertir las fotos a WebP] y abrí la página desde el celular. Con el [checklist de la landing] podés seguir una consulta hasta que llegue a ventas.',
+    'Try [converting your photos to WebP] and open the page on your phone. Use the [landing page checklist] to trace a test enquiry through to sales.',
+  ],
+  seo: [
+    ['serpPreview', 'seoClicks'],
+    'Elegí una página que ya tenga impresiones. [Probá otro título] y simulá [cuántos clics podrías sumar] con una tasa de clics distinta.',
+    'Choose a page that already gets impressions. [Preview a different title] and estimate [how many extra clicks] a change in click-through rate could bring.',
+  ],
+  contenido: [
+    ['ideaBank', 'contentCalendar'],
+    'Guardá las dudas que llegan por mensaje en el [banco de ideas] y pasá las que más se repiten al [calendario de redes].',
+    'Save questions from your inbox in the [content idea bank] and move recurring ones to your [social media calendar].',
+  ],
+  captacion: [
+    ['landingAudit', 'salesFollowup'],
+    'Antes de activar la pauta, usá el [checklist de la landing] para enviar una consulta de prueba. Acordá con tu equipo cómo hacer el [seguimiento de cada presupuesto].',
+    'Before turning on ads, use the [landing page checklist] to send a test enquiry. Agree with your team on [how to follow up on each quote].',
+  ],
+  escala: [
+    ['utmLink', 'quoteFunnel'],
+    'Identificá el origen de cada visita con [enlaces UTM] y compará la [tasa de cierre de presupuestos] de Meta y Google por separado.',
+    'Tag each traffic source with [UTM links] and compare [quote close rates] for Meta and Google separately.',
+  ],
+  measure: [
+    ['quickReplies', 'quoteFunnel'],
+    'Prepará [respuestas rápidas de WhatsApp] para las preguntas frecuentes. Si ya enviaste precios, [calculá la tasa de cierre] dejando aparte los presupuestos abiertos.',
+    'Prepare [WhatsApp quick replies] for common questions. If you have sent quotes, [work out your close rate] without counting open ones as losses.',
+  ],
+  pilar: [
+    ['shootPlan', 'instaFit'],
+    'Si tenés una hora antes de abrir, armá tu [lista de tomas] y probá cómo queda una misma [foto en formato de historia y de post].',
+    'If you have an hour before opening, draw up a [shot list] and try the same [photo as a story and a feed post].',
+  ],
+  sanMiguel: [
+    ['mapsLink', 'qrWa'],
+    'Prepará un [enlace de Google Maps] para cada local y un [QR de WhatsApp] con el nombre de la sucursal en el mensaje.',
+    'Prepare a [Google Maps link] for each location and a [WhatsApp QR code] with the branch name in the message.',
+  ],
+  gastro: [
+    ['menuSign', 'deliveryMargin'],
+    'En el salón, llevá la carta a cada mesa con un [cartel QR]. Para los pedidos a domicilio, [compará el margen por app y por venta directa].',
+    'At the restaurant, put a [menu QR sign] on each table. For delivery, [compare the margins on app and direct orders].',
+  ],
+  mexico: [
+    ['productAudit', 'reorderPoint'],
+    'Si vendes en línea, antes de grabar una promoción [revisa la ficha del producto] y calcula el [punto de reorden] de la talla o el color que vas a mostrar.',
+    'If you sell online, [check the product page] and calculate the [reorder point] for the size or colour you plan to feature before filming a promotion.',
+  ],
+  nordelta: [
+    ['salesFollowup', 'quoteFunnel'],
+    'Después de llevar las muestras, registrá el [seguimiento del presupuesto] y medí [cuántas cotizaciones terminan en obra].',
+    'After the sample visit, record your [quote follow-up] and measure [how many quotes turn into projects].',
+  ],
+  escobar: [
+    ['reorderPoint', 'inventoryTurns'],
+    'Antes de promocionar la maceta de 30 cm, calculá [cuándo reponer ese tamaño] si se demora el proveedor y revisá [cuántos días de stock te quedan].',
+    'Before promoting the 30 cm pot, check [when to reorder that size] if a supplier runs late and [how many days of stock remain].',
+  ],
+  tigre: [
+    ['mapsLink'],
+    'Creá un [enlace con indicaciones al muelle] y probalo desde el celular antes de incluirlo en la confirmación de la reserva.',
+    'Create a [link with directions to the dock] and try it on a phone before including it in the booking confirmation.',
+  ],
+  sanIsidro: [
+    ['mapsLink', 'vcard'],
+    'Al confirmar el turno, compartí [cómo llegar a la sede elegida] y una [tarjeta de contacto] para guardar el número del estudio.',
+    'When confirming an appointment, share [directions to the chosen office] and a [contact card] so clients can save the number.',
+  ],
+  'story-vespucio': [
+    ['reorderPoint', 'wholesalePrice'],
+    '¿Vendés por caja? Calculá el [punto de pedido] de cada variedad y estimá un [precio mayorista con margen para el comercio].',
+    'Do you sell by the case? Calculate a [reorder point] for each variety and work out a [wholesale price that allows for the retailer’s margin].',
+  ],
+}
+
+export function ToolNote({ id, en }) {
+  const note = notes[id]
+  if (!note) return null
+  const parts = note[en ? 2 : 1].split(/\[([^\]]+)\]/)
+  return (
+    <p className="bl-tool-note">
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part
+        const target = note[0][(i - 1) / 2]
+        return <a key={target} href={href(target, en)}>{part}</a>
+      })}
+    </p>
+  )
+}

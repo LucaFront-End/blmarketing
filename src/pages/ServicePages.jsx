@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon.jsx'
 import { href, label, serviceIDs } from './routes.js'
 import { serviceData } from './serviceData.js'
+import { ToolNote } from './ToolNote.jsx'
 import gaoriVideo from '../reels/gaori.mp4?url'
 import cholitaVideo from '../reels/cholita.mp4?url'
 import './services.css'
@@ -668,7 +669,7 @@ function Steps({ data, en, id }) {
   )
 }
 
-function Brief({ en, data }) {
+function Brief({ id, en, data }) {
   const [checked, tick] = useState([])
   const all = checked.length === data.inputs.length
   const progress = checked.length / data.inputs.length
@@ -684,6 +685,7 @@ function Brief({ en, data }) {
             ? 'Tick what you already have. We can talk through the rest together.'
             : 'Marcá lo que ya tenés. Lo que falte lo podemos ver juntos en la primera charla.'}
         </p>
+        <ToolNote id={id} en={en} />
       </div>
       <div>
         <div className="sv-ready">
@@ -767,9 +769,9 @@ export function ServiceDetail({ id, en }) {
     <div id="explorar" className={'sv-wrap sv-' + id + '-detail'} style={{ '--sv-tint': data.color }}>
       <Demo id={id} en={en} selected={selected} data={data} update={update} />
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
-      {id === 'social' && <Brief en={en} data={data} />}
+      {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />
-      {id !== 'social' && <Brief en={en} data={data} />}
+      {id !== 'social' && <Brief id={id} en={en} data={data} />}
       {id !== 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'web' && (
         <a className="ww-service" href={href('work', en) + '#sitios-web'}>

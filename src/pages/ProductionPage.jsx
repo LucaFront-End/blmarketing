@@ -6,6 +6,7 @@ import { Editorial } from './ClientAlbum.jsx'
 import { Studio } from './Studio.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { Badge } from './Badge.jsx'
+import { ToolNote } from './ToolNote.jsx'
 import stories from './caseStories.json'
 import './production.css'
 import { Edit } from './Edit.jsx'
@@ -260,6 +261,7 @@ function Result({ data, item, en }) {
           {!/[?!.]$/.test(data.title[+en]) && <i>.</i>}
         </h2>
         <p>{data.outcome[+en]}</p>
+        <ToolNote id={caseKey(item)} en={en} />
         <div className="pc-actions">
           {item.brand.url && (
             <a href={item.brand.url} {...external} className="pc-network">
