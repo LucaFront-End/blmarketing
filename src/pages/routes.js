@@ -4,7 +4,7 @@ import { blogPosts } from './blogPosts.js'
 import { webProjects, webRoutes } from './webWork.js'
 import { productionIDs, productionRoutes, previewText } from './productionRoutes.js'
 // One route table for the browser, the static build, the sitemap and language links.
-export const northIDs = ['nordelta', 'escobar', 'tigre', 'sanIsidro']
+export const northIDs = ['zonaNorte', 'nordelta', 'escobar', 'tigre', 'sanIsidro']
 export const fieldIDs = ['pilar', 'sanMiguel', ...northIDs, 'gastro', 'mexico']
 export const articleIDs = Object.keys(blogPosts)
 export const journalIDs = ['blog', ...articleIDs]
@@ -33,6 +33,7 @@ export const routes = {
       ['blog/' + es.slug, 'blog/' + en.slug, es.title, en.title],
     ]),
   ),
+  zonaNorte: ['zonas/zona-norte', 'areas/zona-norte', 'Zona Norte', 'Zona Norte'],
   nordelta: ['zonas/nordelta', 'areas/nordelta', 'Nordelta', 'Nordelta'],
   escobar: ['zonas/escobar', 'areas/escobar', 'Escobar', 'Escobar'],
   tigre: ['zonas/tigre', 'areas/tigre', 'Tigre', 'Tigre'],
@@ -119,6 +120,10 @@ const intros = {
     '100 free tools for your business. Calculate prices and ad spend, build QR codes, optimise images and download marketing templates without signing up.',
   ],
   ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].description])),
+  zonaNorte: [
+    'Agencia con base en Pilar y visitas a negocios de Zona Norte. Elegí tu localidad y armá un plan de contenido, anuncios y web según cómo vendés.',
+    'Based in Pilar, we visit businesses across northern Buenos Aires. Choose your area and plan content, advertising and a website around how your customers buy.',
+  ],
   nordelta: [
     'Marketing digital en Nordelta para estudios de diseño e interiorismo. Mostrá el proceso de una obra y convertí visitas a tu portfolio en pedidos de presupuesto.',
     'Digital marketing in Nordelta for interiors studios. Show how a space comes together and help visitors turn a project they like into a clear request for a quote.',
@@ -179,8 +184,8 @@ const intros = {
     'Your business deserves a close-up. We script each shoot, direct the footage and tailor each edit to its channel.',
   ],
   meta: [
-    'Probamos anuncios en Instagram y Facebook y seguimos las consultas hasta el presupuesto, la reserva o la venta.',
-    'We test ads on Instagram and Facebook, then follow enquiries through to quotes, bookings and sales.',
+    'Gestionamos Facebook Ads e Instagram Ads en Argentina. Creamos anuncios y medimos qué consultas de WhatsApp se convierten en reservas, presupuestos y ventas.',
+    'We manage Facebook and Instagram ads in Argentina. We create campaigns and track which WhatsApp enquiries turn into bookings, quotes and sales.',
   ],
   google: [
     'Gestionamos campañas de Google Ads para empresas. Conectamos cada búsqueda con la página indicada y revisamos cuáles generan consultas y ventas.',
@@ -254,6 +259,7 @@ const searchTitles = {
     'Blog de marketing digital para negocios de Zona Norte',
     'Digital marketing guides for local businesses',
   ],
+  zonaNorte: ['Agencia de marketing digital en Zona Norte', 'Digital marketing agency in Zona Norte, Buenos Aires'],
   nordelta: ['Agencia de marketing digital en Nordelta', 'Digital marketing agency in Nordelta'],
   escobar: ['Agencia de marketing digital en Escobar', 'Digital marketing agency in Escobar'],
   tigre: ['Agencia de marketing digital en Tigre', 'Digital marketing agency in Tigre'],
@@ -266,7 +272,7 @@ const searchTitles = {
   social: ['Gestión de redes sociales para empresas', 'Social media management for businesses'],
   film: ['Producción de reels para empresas en Zona Norte', 'On-location video production in Buenos Aires'],
   web: ['Diseño de páginas web para empresas', 'Website design for businesses'],
-  meta: ['Agencia de Meta Ads en Argentina', 'Meta Ads agency in Argentina'],
+  meta: ['Agencia de Meta Ads en Argentina · Facebook e Instagram', 'Meta Ads agency in Argentina · Facebook and Instagram'],
   google: ['Agencia de Google Ads en Argentina', 'Google Ads agency in Argentina'],
   seo: ['Agencia SEO en Argentina y búsqueda con IA', 'SEO and AI search in Argentina'],
   plans: ['Planes de marketing digital para empresas', 'Digital marketing plans for businesses'],

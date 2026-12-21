@@ -311,7 +311,7 @@
   column-gap: 2%;
 }
 .jl-service.jl-meta .jl-info h1 {
-  font-size: min(8.4vw, 14svh, 9.1rem);
+  font-size: min(6.65vw, 11svh, 7.25rem);
 }
 .jl-service.jl-meta .jl-pilot {
   --size: 76%;
@@ -702,6 +702,10 @@
   }
   .jl-service.jl-social .jl-info h1 {
     font-size: min(13.3vw, 5rem);
+  }
+  .jl-service.jl-meta .jl-info h1 {
+    font-size: min(12.9vw, 4.4rem);
+    max-width: 6em;
   }
   .jl-service.jl-film .jl-info h1 {
     font-size: min(13.7vw, 4.7rem);

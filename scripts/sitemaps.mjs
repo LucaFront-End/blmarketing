@@ -1,6 +1,9 @@
-import { toolIDs, href } from '../src/pages/routes.js'
+import { toolIDs, href, serviceIDs, packageIDs, fieldIDs } from '../src/pages/routes.js'
 
 const tools = new Set(toolIDs)
+const commercial = new Set([
+  'home', 'about', 'work', 'services', ...serviceIDs, 'plans', ...packageIDs, ...fieldIDs, 'contact',
+])
 const prefix = 'https://blmarketing.com.ar'
 
 function xml(rows) {
@@ -13,11 +16,15 @@ function xml(rows) {
   ].join('\n')
 }
 
-// Keep the established site-wide feed. The two additional feeds are filters
-// for Search Console reporting, each excluding the directory and translations.
+// Keep the site-wide feed. Subsets let Search Console report coverage of
+// commercial pages separately from the tools and the English translations.
 export function sitemaps(pages) {
   if (new Set(pages.map(({ url }) => url)).size !== pages.length) throw Error('Duplicate sitemap URL')
   const files = { 'sitemap.xml': xml(pages) }
+  const business = pages.filter(({ id, en }) => !en && commercial.has(id))
+  if (business.length !== commercial.size || business.some(({ id, url }) => url !== prefix + href(id)))
+    throw Error('Missing or non-canonical Spanish business page')
+  files['sitemap-comercial.xml'] = xml(business)
   for (const en of [false, true]) {
     const items = pages.filter((page) => page.en === en && tools.has(page.id))
     if (items.length !== tools.size || items.some(({ id, url }) => url !== prefix + href(id, en))) {

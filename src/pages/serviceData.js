@@ -1,7 +1,10 @@
 // All headings, controls and examples use the same locale as the route.
 // A case link points to the work we can show, even if the campaign itself is an example.
-export function serviceData(en) {
+export function serviceData(en, mx = false) {
   const t = (es, english) => (en ? english : es)
+  const city = mx ? t('Ciudad de México', 'Mexico City') : 'Pilar'
+  const shortCity = mx && !en ? 'CDMX' : city
+  const outside = mx ? 'Guadalajara' : 'Rosario'
   return {
     social: {
       delivery: t('De la pregunta al posteo', 'From question to post'),
@@ -185,8 +188,8 @@ export function serviceData(en) {
       context: t('Prueba A/B de ejemplo', 'Sample A/B test'),
       idea: t('Dos formas de abrir el apetito', 'Two ways to spark an appetite'),
       intro: t(
-        'La imagen, el público y la oferta se mantienen. Probá los dos titulares y fijate qué pasa cuando cambia el objetivo.',
-        'Same image, audience and offer. Try both headlines and see what happens when you change the goal.',
+        'La imagen, el público y la oferta se mantienen. Probá dos titulares para el mismo anuncio y compará qué conversación abre cada uno.',
+        'Same image, audience and offer. Try two headlines for the same ad and compare the conversations they start.',
       ),
       options: [
         [
@@ -241,6 +244,9 @@ export function serviceData(en) {
       ),
     },
     google: {
+      city,
+      shortCity,
+      outside,
       delivery: t('Dónde vale la pena aparecer', 'When to show your ad'),
       outcome: t(
         'Si tu servicio tiene un radio de atención, revisamos las ubicaciones y términos de búsqueda junto con las zonas reales de los pedidos.',
@@ -262,14 +268,14 @@ export function serviceData(en) {
       context: t('Simulación de búsqueda', 'Search simulation'),
       idea: t('¿Pagarías por ese clic?', 'Would you pay for that click?'),
       intro: t(
-        'Un taller en Ciudad de México quiere recibir pedidos de tapizado. Elegí una búsqueda y mirá cómo decidiríamos si mostrar el anuncio.',
-        'An upholstery workshop in Mexico City wants more quotes. Pick a search to see how we would decide whether to show an ad.',
+        'Un taller de ' + city + ' quiere recibir pedidos de tapizado. Elegí una búsqueda y mirá cómo decidiríamos si mostrar el anuncio.',
+        'An upholstery workshop in ' + city + ' wants more quotes. Pick a search to see how we would decide whether to show an ad.',
       ),
       options: [
         [
           t('Cotización', 'Quote'),
           t('Mostrar anuncio', 'Show ad'),
-          t('tapizar sillón en CDMX', 'upholster a sofa in Mexico City'),
+          t('tapizar sillón en ', 'upholster a sofa in ') + shortCity,
           t(
             'Hay intención de contratar y la ubicación coincide. El anuncio llevaría a una página que pide una foto y las medidas del sillón.',
             'The person needs a service in the right area. The ad would link to a page asking for a photo and the sofa’s measurements.',
@@ -278,7 +284,7 @@ export function serviceData(en) {
         [
           t('Curso', 'Course'),
           t('Excluir búsqueda', 'Exclude search'),
-          t('curso de tapicería en CDMX', 'upholstery course in Mexico City'),
+          t('curso de tapicería en ', 'upholstery course in ') + shortCity,
           t(
             'El taller no da clases. Agregaríamos “curso” como palabra negativa para evitar pagar por esa búsqueda.',
             'The workshop doesn’t offer classes. We’d add “course” as a negative keyword to avoid paying for that search.',
@@ -287,7 +293,7 @@ export function serviceData(en) {
         [
           t('Otra ciudad', 'Another city'),
           t('Revisar la ubicación', 'Check location'),
-          t('tapizar sillón en Guadalajara', 'upholster a sofa in Guadalajara'),
+          t('tapizar sillón en ', 'upholster a sofa in ') + outside,
           t(
             'Hay intención de compra pero el pedido está fuera del área del taller. Revisaríamos la segmentación geográfica y excluiríamos consultas por esa ciudad.',
             'The customer wants to buy, but the job is outside the workshop’s area. We would check location targeting and exclude searches for that city.',

@@ -23,6 +23,7 @@ const next = {
   nordelta: 'tables',
   meta: 'tables',
   escobar: 'maps',
+  zonaNorte: 'maps',
   sanIsidro: 'maps',
   seo: 'maps',
   web: 'maps',

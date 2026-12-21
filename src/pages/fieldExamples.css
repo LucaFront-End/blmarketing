@@ -1,0 +1,41 @@
+.fd-client-quote {
+  max-width: 43ch;
+  margin: 1.5rem 0 0;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--tint) 48%, white);
+  padding: clamp(1.2rem, 2vw, 1.75rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.fd-client-quote blockquote {
+  margin: 0;
+}
+.fd-client-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.fd-client-quote img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.fd-case-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+}
+.fd-example a {
+  font-weight: 650;
+  color: var(--tone);
+  text-decoration: underline;
+  text-decoration-color: var(--shade);
+  text-underline-offset: 0.16em;
+}
+.fd-example a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}

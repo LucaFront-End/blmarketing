@@ -1,3 +1,51 @@
+.nt-zonaNorte {
+  --tint: #d7f4ec;
+  --shade: #74cabe;
+  --tone: #16675c;
+}
+.nt-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: rotate(calc(-12deg + 44deg * var(--flight)));
+}
+.nt-areas {
+  padding-bottom: clamp(4rem, 8vw, 10rem);
+}
+.nt-areas .fd-detail {
+  max-width: 55rem;
+}
+.nt-locations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.3rem;
+}
+.nt-locations a {
+  display: grid;
+  gap: .5em;
+  padding: clamp(1.3rem, 2.6vw, 2.8rem);
+  border: 1px solid #16363822;
+  border-radius: 1.6rem;
+  font-size: clamp(1rem, 1.2vw, 1.3rem);
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+.nt-locations strong {
+  display: flex;
+  gap: .55em;
+  justify-content: space-between;
+  font-size: 1.27em;
+}
+.nt-locations strong span { color: var(--tone); }
+.nt-locations a:is(:hover, :focus-visible) { background: var(--tint); }
+.nt-zonaNorte .nt-reply p { margin-block: .42em .9em; }
+@media (max-width: 960px) {
+  .nt-locations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 610px) {
+  .nt-locations { grid-template-columns: minmax(0, 1fr); }
+}
 .nt-nordelta {
   --tint: #f6e7d7;
   --shade: #c6a582;
@@ -416,7 +464,8 @@
   box-shadow: 0 15px 40px -12px #102d4540;
   rotate: -4deg;
 }
-.nt-escobar .nt-screen img {
+.nt-escobar .nt-screen img,
+.nt-zonaNorte .nt-screen img {
   width: 51%;
   aspect-ratio: 4/5;
   rotate: 5deg;

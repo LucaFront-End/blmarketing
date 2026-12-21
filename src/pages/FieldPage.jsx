@@ -3,10 +3,12 @@ import { Studio } from './Studio.jsx'
 import { Shot } from './Shot.jsx'
 import { ToolNote } from './ToolNote.jsx'
 import { Icon } from '../components/Icon.jsx'
+import { reviews } from '../components/reviewData.js'
 import { href, label, enquiryHref } from './routes.js'
 import cholita from '../reels/cholita.mp4?url'
 import gaori from '../reels/gaori.mp4?url'
 import './fields.css'
+import './fieldExamples.css'
 
 const actions = {
   pilar: ['Coordinar un rodaje', 'Plan a shoot'],
@@ -337,6 +339,7 @@ function WorkSample({ id, en, choice, set }) {
   const data = work[key],
     pic = '/assets/' + data[2] + '.webp',
     alt = data[8 + Number(en)]
+  const review = id === 'pilar' && reviews.find((item) => item.signature === data[1])
   return (
     <section
       className="fd-work sp-bound"
@@ -398,9 +401,27 @@ function WorkSample({ id, en, choice, set }) {
           </h2>
           <p>{data[6 + Number(en)]}</p>
         </div>
-        <a className="fd-anchor" href={href(data[0], en)}>
-          {(en ? 'Explore ' : 'Ver el caso de ') + data[1]}
-        </a>
+        {review && (
+          <figure className="fd-client-quote">
+            <blockquote>
+              {en ? '“' : '«'}{review.quote[+en]}{en ? '”' : '»'}
+            </blockquote>
+            <figcaption>
+              <img src={'/assets/clientes/' + review.logo} alt="" loading="lazy" width="36" height="36" />
+              {review.signature}
+            </figcaption>
+          </figure>
+        )}
+        <div className="fd-case-links">
+          <a className="fd-anchor" href={href(data[0], en)}>
+            {(en ? 'Explore ' : 'Ver el caso de ') + data[1]}
+          </a>
+          {id === 'sanMiguel' && (
+            <a className="fd-anchor" href={href('gastro', en)}>
+              {en ? 'More restaurant projects' : 'Más casos de gastronomía'}
+            </a>
+          )}
+        </div>
       </div>
     </section>
   )
@@ -527,7 +548,6 @@ function FieldGuide({ id, en }) {
   const [active, set] = useState(0)
   const t = (es, english) => (en ? english : es)
   const rows = guides[id]
-  const scenario = id === 'sanMiguel'
   return (
     <section className="fd-guide sp-bound">
       <div>
@@ -542,11 +562,27 @@ function FieldGuide({ id, en }) {
             ))}
           </div>
         )}
-        {scenario && (
-          <p>
+        {id === 'pilar' && (
+          <p className="fd-example">
+            {t('Con ', 'With ')}
+            <a href={href('meta', en)}>Meta Ads</a>
             {t(
-              'Elegí una sucursal para probar un ejemplo de cómo ordenaríamos la visita.',
-              'Choose a branch to explore a proposed customer journey.',
+              ' podemos mostrar el consultorio en un reel. Si alguien ya busca un turno en Pilar, una campaña de ',
+              ' we can show the practice in a reel. For someone already looking for an appointment in Pilar, a ',
+            )}
+            <a href={href('google', en)}>Google Ads</a>
+            {t(' puede llevarlo directo a la agenda.', ' campaign can take them straight to the booking page.')}
+          </p>
+        )}
+        {id === 'sanMiguel' && (
+          <p className="fd-example">
+            {t('Al ', 'When we ')}
+            <a href={href('film', en)}>{t('filmar en cada local', 'film at each branch')}</a>
+            {t(', elegimos qué mostrar en ', ', we choose what to share on ')}
+            <a href={href('social', en)}>{t('redes sociales', 'social media')}</a>
+            {t(
+              '. En San Miguel destacamos el café al paso y en Muñiz, la merienda con amigos. Elegí una sucursal para probar el recorrido.',
+              '. We focus on a quick coffee in San Miguel and afternoon tea with friends in Muñiz. Choose a branch to try the journey.',
             )}
           </p>
         )}

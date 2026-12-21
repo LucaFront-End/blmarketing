@@ -312,7 +312,7 @@ export function Site({ id, en, Tools }) {
   else if (production) body = <ProductionPage en={en} id={id} item={production} />
   else if (isCase) body = <CaseDetail id={id} en={en} />
   else if (id === 'services') body = <ServiceIndex en={en} />
-  else if (serviceIDs.includes(id)) body = <ServiceDetail id={id} en={en} />
+  else if (serviceIDs.includes(id)) body = <ServiceDetail id={id} en={en} mx={market.mx} />
   else if (id === 'plans') body = <PackageIndex en={en} {...market} selected={packageIDs[pick]} />
   else if (packageIDs.includes(id)) body = <PackageDetail id={id} en={en} {...market} />
   else

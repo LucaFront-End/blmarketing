@@ -37,6 +37,19 @@ function Place({ id, step }) {
           </div>
         </>
       )}
+      {id === 'zonaNorte' && (
+        <>
+          <div className="fd-globe" />
+          <div className="fd-track"><b /><b /></div>
+          <svg className="nt-orbit" viewBox="0 0 500 500" fill="none" stroke="currentColor">
+            <path id="nt-route" d="M48 284C-30 58 385 7 445 164S294 482 117 402Q66 378 48 284Z" pathLength="1" />
+            <use href="#nt-route" strokeWidth="3" strokeDasharray="1" strokeDashoffset="calc(1 - var(--flight))" />
+            {[[48,284],[97,113],[289,61],[445,164],[383,346],[117,402]].map(([cx,cy]) =>
+              <circle key={cx} cx={cx} cy={cy} r="9" fill="white" strokeWidth="4" />
+            )}
+          </svg>
+        </>
+      )}
       {id === 'escobar' && (
         <>
           <div className="nt-flower">
@@ -413,8 +426,69 @@ function Diary({ en }) {
   )
 }
 
-const demos = { nordelta: Brief, escobar: Reel, tigre: Boat, sanIsidro: Diary }
+const areas = [
+  ['pilar', 'Consultorios y profesionales', 'Practices and professionals'],
+  ['sanMiguel', 'Comercios y cafeterías', 'Shops and cafés'],
+  ['nordelta', 'Interiorismo y proyectos a medida', 'Interiors and bespoke design'],
+  ['escobar', 'Viveros y paisajismo', 'Nurseries and landscaping'],
+  ['tigre', 'Turismo y reservas', 'Tourism and bookings'],
+  ['sanIsidro', 'Servicios con varias sedes', 'Multi-location services'],
+]
+
+function AreaPlan({ en }) {
+  const [place, choose] = useState(0)
+  const [goal, select] = useState(0)
+  const city = label(areas[place][0], en)
+  const paths = en ? [
+    ['meta', 'Show how to find your entrance in ' + city + ' and give people a reason to visit this week. Ask new customers which video they saw and count visits by ad.'],
+    ['google', 'Try searches for your service in ' + city + '. Ask for the job location, size and timeline. Compare travel cost and accepted quotes.'],
+    ['web', 'Show available dates and how to get to your location in ' + city + '. Test the booking form on mobile and compare bookings with attendance.'],
+  ] : [
+    ['meta', 'Mostrá cómo llegar al local en ' + city + ' y un motivo para ir esta semana. Preguntá a los clientes nuevos qué video vieron y contá las visitas por anuncio.'],
+    ['google', 'Probá búsquedas de tu servicio en ' + city + '. Pedí zona, medidas y plazo del trabajo. Compará costo de traslado y presupuestos aceptados.'],
+    ['web', 'Mostrá los horarios disponibles y cómo llegar a tu sede en ' + city + '. Probá la reserva desde el celular y compará los turnos pedidos con las asistencias.'],
+  ]
+  const [service, plan] = paths[goal]
+  return (
+    <div className="nt-tool">
+      <Options title={en ? 'Location' : 'Localidad'} value={place} set={choose} choices={areas.map(([key]) => label(key, en))} />
+      <Options title={en ? 'Goal' : 'Objetivo'} value={goal} set={select}
+        choices={en ? ['Store visits', 'Quotes', 'Bookings'] : ['Visitas al local', 'Presupuestos', 'Reservas']} />
+      <div className="nt-reply" aria-live="polite" aria-atomic="true">
+        <Icon name="target" />
+        <div>
+          <strong>{label(service, en)}</strong>
+          <p>{plan}</p>
+          <a className="fd-anchor" href={href(areas[place][0], en)}>{en ? 'Explore ' : 'Ver guía de '}{city} ↗</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AreaLinks({ en }) {
+  return (
+    <section className="sp-bound nt-areas">
+      <div className="fd-detail">
+        <div className="fd-tag">{en ? 'Local guides' : 'Guías por localidad'}</div>
+        <h2>{en ? 'Six ways to reach your customers' : 'Seis formas de llegar a tus clientes'}<i>.</i></h2>
+        <p>{en ? 'We visit by appointment. Each guide explores one business example and the decisions behind it.' : 'Coordinamos las visitas con cada negocio. Elegí un ejemplo por localidad o por rubro para ver cómo lo trabajaríamos.'}</p>
+      </div>
+      <div className="nt-locations">
+        {areas.map(([id, es, eng]) => (
+          <a key={id} href={href(id, en)}>
+            <strong>{label(id, en)} <span aria-hidden="true">↗</span></strong>
+            <span>{en ? eng : es}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const demos = { zonaNorte: AreaPlan, nordelta: Brief, escobar: Reel, tigre: Boat, sanIsidro: Diary }
 const prompts = {
+  zonaNorte: ['¿Cómo coordinamos el rodaje?', 'How do we plan a shoot?'],
   nordelta: ['¿Showroom o visita a domicilio?', 'Showroom or home visit?'],
   escobar: ['Un calendario atado al stock', 'A calendar built around stock'],
   tigre: ['¿Desde dónde sale el paseo?', 'Which dock does the boat leave from?'],
@@ -453,6 +527,7 @@ export function NorthPage({ id, en = false, mx = false }) {
         </div>
         <Demo en={en} />
       </section>
+      {id === 'zonaNorte' && <AreaLinks en={en} />}
       <section className="nt-road sp-bound">
         <div className="fd-detail">
           <div className="fd-tag">
@@ -462,9 +537,9 @@ export function NorthPage({ id, en = false, mx = false }) {
           <h2>{prompts[id][lang]}</h2>
           <p>{data.local[lang]}</p>
           <ToolNote id={id} en={en} />
-          <a className="fd-anchor" href={reference[0]} rel="noopener noreferrer" target="_blank">
+          {reference && <a className="fd-anchor" href={reference[0]} rel="noopener noreferrer" target="_blank">
             {reference[1 + lang]} ↗
-          </a>
+          </a>}
         </div>
         <ol>
           {data.services.map(([to, es, eng], i) => (
@@ -522,6 +597,9 @@ export function NorthPage({ id, en = false, mx = false }) {
           {en ? 'Explore ' : 'Conocé '}
           {label(data.next, en)} ↗
         </a>
+        {id !== 'zonaNorte' && <a className="fd-anchor" href={href('zonaNorte', en)}>
+          {en ? 'All Zona Norte guides' : 'Todas las guías de Zona Norte'} ↗
+        </a>}
         <a className="fd-anchor" href={href('blog', en)}>
           {en ? 'Read our blog' : 'Leer el blog'} ↗
         </a>

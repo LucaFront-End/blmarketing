@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon.jsx'
 import { href, label, serviceIDs } from './routes.js'
 import { serviceData } from './serviceData.js'
 import { ToolNote } from './ToolNote.jsx'
+import { MetaDecisions } from './MetaDecisions.jsx'
 import gaoriVideo from '../reels/gaori.mp4?url'
 import cholitaVideo from '../reels/cholita.mp4?url'
 import './services.css'
@@ -490,9 +491,9 @@ function SearchDemo(props) {
           <strong>
             {
               [
-                t('Tapizado de sillones en CDMX', 'Sofa upholstery in Mexico City'),
+                t('Tapizado de sillones en ', 'Sofa upholstery in ') + data.shortCity,
                 t('“curso”', '“course”'),
-                'Guadalajara',
+                data.outside,
               ][selected]
             }
           </strong>
@@ -504,7 +505,7 @@ function SearchDemo(props) {
                   'Send a photo and measurements for a quote.',
                 ),
                 t('Esta búsqueda queda fuera de la campaña.', 'This search is excluded from the campaign.'),
-                t('El taller atiende solo en Ciudad de México.', 'The workshop only serves Mexico City.'),
+                t('El taller atiende solo en ', 'The workshop only serves ') + data.city + '.',
               ][selected]
             }
           </p>
@@ -762,12 +763,13 @@ function Next({ id, en, data, selected }) {
   )
 }
 
-export function ServiceDetail({ id, en }) {
+export function ServiceDetail({ id, en, mx }) {
   const [selected, update] = useState(0)
-  const data = serviceData(en)[id]
+  const data = serviceData(en, mx)[id]
   return (
     <div id="explorar" className={'sv-wrap sv-' + id + '-detail'} style={{ '--sv-tint': data.color }}>
       <Demo id={id} en={en} selected={selected} data={data} update={update} />
+      {id === 'meta' && <MetaDecisions en={en} />}
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />

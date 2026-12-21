@@ -1,5 +1,52 @@
 // Local demos are hypothetical. Each portfolio reference describes a separate project.
 export const north = {
+  zonaNorte: {
+    scene: 'services',
+    icon: 'world',
+    next: 'pilar',
+    focus: ['Buenos Aires · Base en Pilar', 'Buenos Aires · Based in Pilar'],
+    example: ['Armar mi plan', 'Plan my campaign'],
+    steps: {
+      es: [
+        ['La zona', 'Agencia de marketing en Zona Norte', 'Desde Pilar visitamos tu negocio, filmamos el contenido y armamos campañas para llegar a quienes podés atender.'],
+        ['El recorrido', '¿Hasta dónde entregás?', 'Un local puede recibir gente de toda la zona y repartir solo en algunos barrios. Separamos la campaña de visitas de la de envíos.'],
+        ['La venta', '¿De dónde vino el pedido?', 'Registramos localidad, anuncio y resultado con tu equipo. Esa información nos ayuda a decidir en qué zona repetir la campaña.'],
+      ],
+      en: [
+        ['The area', 'Marketing agency in Zona Norte', 'Based in Pilar, we visit your business, film on location and run campaigns for people you can serve across northern Buenos Aires.'],
+        ['The route', 'How far do you deliver?', 'A shop might draw visitors from across town but only deliver nearby. We run separate campaigns for visits and deliveries.'],
+        ['The sale', 'Where did the order start?', 'With your team we track the area, ad and outcome of each enquiry. That helps us decide where to run the next campaign.'],
+      ],
+    },
+    title: ['¿Qué querés que pase después del anuncio?', 'What should happen after the ad?'],
+    intro: [
+      'Elegí dónde trabajás y qué buscás conseguir. Armá una primera prueba y abrí la guía de tu zona para ver cómo la adaptaríamos a un negocio local.',
+      'Choose your area and goal. Build a first test and explore a local example in the guide for your area.',
+    ],
+    local: [
+      'Antes de salir de Pilar acordamos el traslado, quién participa y qué podemos mostrar. Para un restaurante reservamos tiempo de cocina antes del servicio. En un showroom coordinamos la luz y las muestras. Si tenés varias sucursales, definimos qué tomas sirven para todas y cuáles necesitan una visita propia.',
+      'Before leaving Pilar we agree on travel, participants and permissions. For a restaurant we plan kitchen time before service. In a showroom we check daylight and samples. For multiple branches we decide what can be reused and which scenes need a separate visit.',
+    ],
+    services: [
+      ['film', 'En el rodaje grabamos el acceso, el producto en uso y las preguntas que más escucha tu equipo. Dejamos previstas versiones para historias, reels y anuncios.', 'We shoot the entrance, the product in use and answers to common questions. We plan versions for stories, reels and ads.'],
+      ['meta', 'Para un local que recién abre probamos un video del recorrido desde la calle. Separamos reservas, pedidos a domicilio y visitas para saber qué generó la campaña.', 'For a newly opened venue we test a video showing how to get there from the street. We track bookings, deliveries and visits separately.'],
+      ['google', 'Si ya te buscan por servicio y localidad, elegimos qué búsquedas cubrir. Revisamos las zonas de los pedidos y el costo de ir hasta cada cliente.', 'For services people already search for by area, we choose relevant queries. We check where orders come from and the cost of each visit.'],
+      ['web', 'Si atendés en varias sedes, mostramos en cada una horarios, prestaciones y un contacto propio. Probamos desde el celular que el pedido llegue al equipo correcto.', 'Each branch gets its own hours, services and contact details. We test on mobile to make sure each enquiry reaches the right team.'],
+    ],
+    project: {
+      route: 'story-alma',
+      name: 'Alma de Barrio',
+      image: 'rodajes/alma-a.webp',
+      note: [
+        'En el trabajo para Alma de Barrio, la barra y el patio ayudan a contar dos momentos distintos de una visita. Mirá cómo se ve el local en las fotos y el reel del rodaje.',
+        'The counter and the patio tell two different stories about visiting Alma de Barrio. Explore the photographs and reel from our shoot.',
+      ],
+    },
+    ask: [
+      'Decinos en qué localidad estás, qué ofrecés y hasta dónde podés atender. Si necesitás filmar, sumá los horarios en los que podríamos pasar por tu negocio.',
+      'Tell us where you are, what you offer and the area you cover. If you need a shoot, include times we could visit your business.',
+    ],
+  },
   nordelta: {
     scene: 'vel',
     icon: 'target',

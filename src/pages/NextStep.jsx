@@ -4,6 +4,10 @@ import { relatedWork } from './relatedWork.js'
 import './nextStep.css'
 
 export const briefText = {
+  zonaNorte: [
+    'Quiero planificar una campaña para mi negocio en Zona Norte.',
+    'I’d like to plan a campaign for my business in the northern suburbs of Buenos Aires.',
+  ],
   nordelta: [
     'Quiero recibir consultas por proyectos en Nordelta.',
     'I want enquiries about projects in Nordelta.',
@@ -159,7 +163,7 @@ export function NextStep({ id, en, mx }) {
     )
   }
   const g = guidance[id]
-  const link = (key) => <a href={href(key, en)}>{label(key, en)}</a>
+  const link = (key, text = label(key, en)) => <a href={href(key, en)}>{text}</a>
   if (g && !(id === 'captacion' && mx))
     return (
       <section className="br-context sp-bound">
@@ -169,6 +173,15 @@ export function NextStep({ id, en, mx }) {
           <div className="br-links">
             {link(g[0])}
             {link(g[1])}
+            {id === 'social' &&
+              link('sanMiguel', en ? 'Reels in San Miguel and Muñiz' : 'Reels en San Miguel y Muñiz')}
+            {id === 'meta' &&
+              link('sanMiguel', en ? 'Promoting two cafés in San Miguel and Muñiz' : 'Campañas para dos locales en San Miguel y Muñiz')}
+            {id === 'google' &&
+              link('pilar', en ? 'Marketing a practice in Pilar' : 'Marketing para un consultorio en Pilar')}
+            {id === 'seo' &&
+              link('zonaNorte', en ? 'Marketing in northern Buenos Aires' : 'Marketing en Zona Norte')}
+            {id === 'captacion' && link('meta')}
             {['meta', 'google', 'captacion', 'seo'].includes(id) && link('measure')}
           </div>
         </div>

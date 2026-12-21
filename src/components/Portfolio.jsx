@@ -76,7 +76,7 @@ function services(en) {
   return [
     {
       asset: 'camera',
-      discipline: en ? 'Planning / Filming / Social media' : 'Planificación / Filmación / Redes sociales',
+      discipline: <>{en ? 'Planning' : 'Planificación'} / <a className="bl-text-link" href={href('film', en)}>{en ? 'Filming' : 'Filmación'}</a> / {en ? 'Social media' : 'Redes sociales'}</>,
       title: en ? 'Content' : 'Contenido',
       description: en
         ? 'A dish about to leave the kitchen. A chair that starts with a sketch. We turn those moments into reels and stories you can approve before we publish.'
@@ -85,7 +85,7 @@ function services(en) {
     },
     {
       asset: 'ad',
-      discipline: en ? 'Meta Ads / Google Ads / Analytics' : 'Meta Ads / Google Ads / Medición',
+      discipline: <>Meta Ads / <a className="bl-text-link" href={href('google', en)}>Google Ads</a> / {en ? 'Analytics' : 'Medición'}</>,
       title: en ? 'Advertising' : 'Publicidad',
       description: en
         ? 'We work with your sales team to see which enquiries turn into customers. That guides what we change in each ad and where we invest next.'
@@ -94,7 +94,7 @@ function services(en) {
     },
     {
       asset: 'web',
-      discipline: 'UX/UI / SEO / GEO',
+      discipline: <>UX/UI / <a className="bl-text-link" href={href('seo', en)}>SEO / GEO</a></>,
       title: en ? 'Web design' : 'Diseño web',
       description: en
         ? 'We design sites that showcase your work and make requesting a quote easy. We structure your content for search engines and AI assistants.'
@@ -221,9 +221,11 @@ function Agency({ en }) {
             <i>.</i>
           </h2>
           <p className="bodycopy">
-            {en
-              ? 'We work with fashion, food and service brands across Argentina and Mexico. Your strategy starts with how customers find you and why they choose you.'
-              : 'Trabajamos con marcas de moda, gastronomía y servicios en Argentina y México. Antes de armar tu estrategia, investigamos cómo te encuentran y por qué te eligen.'}
+            {en ? 'We work with fashion, food and service brands in Argentina and Mexico. We film on location in ' : 'Trabajamos con marcas de moda, gastronomía y servicios de Argentina y México. Filmamos en '}
+            <a className="bl-text-link" href={href('sanMiguel', en)}>San Miguel</a>
+            {en ? ' and ' : ' y '}
+            <a className="bl-text-link" href={href('zonaNorte', en)}>Zona Norte</a>
+            {en ? ' and direct remote shoots with your team in Mexico.' : ', y en México dirigimos la producción a distancia con tu equipo.'}
           </p>
           <div className="client-stat">
             <strong>
@@ -262,7 +264,7 @@ function Services({ en }) {
                 </h3>
                 <p className="bodycopy">{description}</p>
                 <a className="worklink" href={href(['social', 'meta', 'web'][index], en)}>
-                  {en ? 'Explore service' : 'Ver servicio'}
+                  {index === 1 ? (en ? 'Explore Meta Ads' : 'Ver Meta Ads') : (en ? 'Explore service' : 'Ver servicio')}
                 </a>
                 {asset === 'web' && (
                   <a href="#sitios-web" className="wf-jump">

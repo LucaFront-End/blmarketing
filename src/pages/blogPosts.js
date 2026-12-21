@@ -419,7 +419,7 @@ const tables = {
       },
     ],
   },
-  related: ['gastro', 'tigre', 'nordelta', 'measure'],
+  related: ['gastro', 'tigre', 'nordelta', 'meta', 'measure'],
 }
 
 const maps = {
@@ -571,7 +571,7 @@ const maps = {
       },
     ],
   },
-  related: ['sanIsidro', 'escobar', 'seo'],
+  related: ['sanIsidro', 'escobar', 'zonaNorte', 'seo'],
 }
 
 export const blogPosts = { budget, shoot, tables, maps }

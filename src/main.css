@@ -878,6 +878,18 @@ h1 i,
   max-width: 19.5em;
   line-height: 1.31;
 }
+.bl-text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .18em;
+  transition: text-decoration-color .18s;
+}
+.bl-text-link:is(:hover, :focus-visible) {
+  text-decoration-color: var(--green);
+  text-decoration-thickness: .11em;
+}
 .headline .lead,
 .headline .actions {
   animation: fadein 0.84s 0.24s ease-out both;

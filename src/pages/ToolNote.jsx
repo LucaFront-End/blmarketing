@@ -95,6 +95,11 @@ const notes = {
     'Si vendes en línea, antes de grabar una promoción [revisa la ficha del producto] y calcula el [punto de reorden] de la talla o el color que vas a mostrar.',
     'If you sell online, [check the product page] and calculate the [reorder point] for the size or colour you plan to feature before filming a promotion.',
   ],
+  zonaNorte: [
+    ['shootPlan', 'leadQuality'],
+    'Para preparar la visita, armá una [hoja de rodaje]. Después de publicar, compará el [costo por consulta calificada] entre las localidades que atendés.',
+    'Prepare a [shooting plan] before our visit. After launch, compare the [cost per qualified enquiry] across your service areas.',
+  ],
   nordelta: [
     ['salesFollowup', 'quoteFunnel'],
     'Después de llevar las muestras, registrá el [seguimiento del presupuesto] y medí [cuántas cotizaciones terminan en obra].',

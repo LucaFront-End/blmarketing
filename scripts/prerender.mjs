@@ -1,6 +1,6 @@
 import { build } from 'vite'
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
-import { routes, href, isCasePage, resourceIDs } from '../src/pages/routes.js'
+import { routes, href, isCasePage, journalIDs, resourceIDs } from '../src/pages/routes.js'
 import { sheets } from '../src/tools/sheets.js'
 import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
@@ -45,6 +45,7 @@ for (const { slug, rows } of Object.values({...templates,...sheets})) {
 const pages = []
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 const target = '<div id="root"></div>'
+const posterHint = '<link rel="preload" as="image" href="/assets/orbit/hero-s.webp"/>'
 const homeOrg = JSON.parse(
   (await readFile('dist/index.html', 'utf8'))
     .split('<script type="application/ld+json">')[1]
@@ -68,9 +69,22 @@ for (const en of [false, true]) {
   }
   for (const id of Object.keys(routes)) {
     const isHome = id === 'home'
+    // These covers show the static poster first. PagePilot starts the model after paint.
+    const preloadModel = !isCasePage(id) && !journalIDs.includes(id) && !resourceIDs.includes(id)
     const canonical = href(id, en)
     const { name, description, url, alternates, og, schema } = pageHead(id, en, homeOrg)
-    const doc = render(en, id)
+    // Keep the earlier hint in the head. On home, only remove React's hint
+    // when the responsive sizes and sources match the template's preload.
+    const usePoster = !isHome && !isCasePage(id)
+    const rendered = render(en, id)
+    let doc = usePoster ? rendered.replace(posterHint, '') : rendered
+    if (isHome) {
+      const responsive = /<link rel="preload" as="image"[^>]*imagesrcset="([^"]*hero-s\.webp[^"]*)" imagesizes="([^"]+)"[^>]*>/i
+      const headHint = template.match(responsive)
+      const bodyHint = rendered.match(responsive)
+      if (headHint && bodyHint && headHint[1] === bodyHint[1] && headHint[2] === bodyHint[2])
+        doc = rendered.replace(bodyHint[0], '')
+    }
     if ((doc.match(/<h1[ >]/g) || []).length !== 1) throw Error('Expected one page heading at ' + canonical)
     const tags = [
       '<title>' + escape(name) + '</title>',
@@ -84,19 +98,15 @@ for (const en of [false, true]) {
       '<meta name="twitter:card" content="summary_large_image">',
     ]
     let html = template.replace(/<title>[\s\S]*?(?=<link rel="preload")/, () => tags.join('\n') + '\n')
-    if (!isHome)
-      html = html.replace(
-        /<link rel="preload" as="image"[^>]*>/g,
-        isCasePage(id) ? '' : '<link rel="preload" as="image" href="/assets/orbit/hero-s.webp">',
-      )
-    if (!isCasePage(id))
+    if (!isHome) html = html.replace(/<link rel="preload" as="image"[^>]*>/g, usePoster ? posterHint : '')
+    if (preloadModel)
       html = html.replace(
         '</head>',
         '<link rel="preload" as="image" href="/assets/cloud-s.webp" fetchpriority="low"></head>',
       )
-    const preloads = chunks
+    const preloads = (preloadModel ? chunks : [])
       .filter((file) =>
-        isHome ? !file.startsWith('pilotScene') : !isCasePage(id) && /^(pilot|three)/.test(file),
+        isHome ? !file.startsWith('pilotScene') : /^(pilot|three)/.test(file),
       )
       .map((file) => '<link rel="modulepreload" crossorigin href="/assets/' + file + '">')
       .join('\n')

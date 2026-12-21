@@ -126,6 +126,9 @@ export function pageHead(id, en, existing) {
   }
   const markets = {
     nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
+    zonaNorte: ['Pilar', 'San Miguel', 'Muñiz', 'Escobar', 'Tigre', 'Nordelta', 'San Isidro'].map(
+      (city) => city + ', Buenos Aires, Argentina',
+    ),
     escobar: ['Escobar, Buenos Aires, Argentina'],
     tigre: ['Tigre, Buenos Aires, Argentina'],
     sanIsidro: ['San Isidro, Buenos Aires, Argentina'],

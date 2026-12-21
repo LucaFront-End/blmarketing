@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { showPilot } from './pilotScene.js'
+import { journalIDs, resourceIDs } from './routes.js'
 import { clients, logoURL } from '../components/clients.js'
 
 export function PagePilot({ scene, en }) {
@@ -7,7 +8,9 @@ export function PagePilot({ scene, en }) {
   const [live, setLive] = useState(false)
   useEffect(() => {
     const shell = surface.current
+    const page = shell.closest('main')?.dataset.page
     let stop,
+      frame,
       closed = false
     const lost = () => {
       closed = true
@@ -15,18 +18,33 @@ export function PagePilot({ scene, en }) {
       setLive(false)
     }
     window.addEventListener('bl-context-lost', lost)
-    showPilot(shell, scene, () => {
-      if (!closed) setLive(true)
-    })
-      .then((dispose) => {
-        if (closed) dispose()
-        else stop = dispose
+    function start() {
+      if (closed) return
+      showPilot(shell, scene, () => {
+        if (!closed) setLive(true)
       })
-      .catch(() => {
-        if (!closed) setLive(false)
+        .then((dispose) => {
+          if (closed) dispose()
+          else stop = dispose
+        })
+        .catch(() => {
+          if (!closed) setLive(false)
+        })
+    }
+    // Give a direct visit one paint for the cover before requesting WebGL.
+    // An in-flight route change needs its destination pose immediately.
+    if (
+      (journalIDs.includes(page) || resourceIDs.includes(page)) &&
+      !document.documentElement.hasAttribute('data-sailing') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(start)
       })
+    } else start()
     return () => {
       closed = true
+      if (frame !== undefined) cancelAnimationFrame(frame)
       window.removeEventListener('bl-context-lost', lost)
       stop?.()
     }

@@ -24,6 +24,8 @@ export function Shot({ name }) {
         <img
           alt=""
           draggable="false"
+          fetchPriority="low"
+          decoding="async"
           src={'/assets/' + file}
           style={{
             width: (100 * w) / x + '%',

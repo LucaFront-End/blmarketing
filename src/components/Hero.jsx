@@ -1,5 +1,6 @@
 import React from 'react'
 import { Icon } from './Icon.jsx'
+import { href } from '../pages/routes.js'
 
 export function Hero({ en }) {
   const t = (es, english) => (en ? english : es)
@@ -24,9 +25,10 @@ export function Hero({ en }) {
             </span>
           </h1>
           <p className="lead">
+            {t('Desde ', 'From ')}<a className="bl-text-link" href={href('pilar', en)}>Pilar</a>
             {t(
-              'Desde Pilar, creamos contenido, campañas y sitios web para marcas de Argentina y México.',
-              'From Pilar, we create content, ads and websites for brands in Argentina and Mexico.',
+              ', creamos contenido, campañas y sitios web para marcas de Argentina y México.',
+              ', we create content, ads and websites for brands in Argentina and Mexico.',
             )}
           </p>
           <div className="actions">

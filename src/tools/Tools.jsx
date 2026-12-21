@@ -459,6 +459,11 @@ function Detail({ id, en, item, Panel }) {
           <a className="tk-guide" href={href(item.guide, en)}>
             {label(item.guide, en)} <Arrow diagonal />
           </a>
+          {['metaProfit', 'compareAds', 'roasFloor', 'frequency'].includes(id) && (
+            <a className="tk-guide" href={href('meta', en)}>
+              {en ? 'How BL manages Meta Ads' : 'Cómo gestionamos campañas de Meta Ads'} <Arrow diagonal />
+            </a>
+          )}
         </aside>
       </div>
       {answers[id] && (

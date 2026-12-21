@@ -635,12 +635,12 @@ function Directory({ id, en, mx, pick, setPick }) {
   )
 }
 
-function Service({ id, en }) {
+function Service({ id, en, mx }) {
   const t = (a, b) => (en ? b : a)
   const keywords = {
     social: t('Planificación y diseño', 'Planning and design'),
     film: t('Guion, rodaje y edición', 'Script, filming and edit'),
-    meta: t('Instagram y Facebook', 'Instagram and Facebook'),
+    meta: t('Facebook e Instagram · Argentina', 'Facebook and Instagram · Argentina'),
     google: t('Campañas de búsqueda', 'Search campaigns'),
     web: t('Del diseño a la publicación', 'From design to launch'),
     seo: t('Tu sitio en buscadores e IA', 'Your site in search and AI'),
@@ -677,7 +677,7 @@ function Service({ id, en }) {
             <circle cx="10" cy="10" r="7" />
             <path d="m15 15 6 6" />
           </svg>
-          <span>{t('tapizar sillón en CDMX', 'sofa reupholstery Mexico City')}</span>
+          <span>{mx ? t('tapizar sillón en CDMX', 'sofa reupholstery Mexico City') : t('tapizar sillón en Pilar', 'sofa reupholstery in Pilar')}</span>
         </div>
       </>
     ),
@@ -707,7 +707,7 @@ function Service({ id, en }) {
         <Mark icon={['film', 'social'].includes(id) ? 'video' : id === 'web' ? 'world' : 'orbit'}>
           {keywords[id]}
         </Mark>
-        <Title>{label(id, en)}</Title>
+        <Title>{id === 'meta' ? t('Agencia de Meta Ads', 'Meta Ads agency') : label(id, en)}</Title>
         <p>{intro(id, en)}</p>
         <Jump en={en} target="#recorrido">
           {action[id]}
@@ -726,7 +726,7 @@ export function Launch({ id, en, mx, pick, setPick }) {
   if (packageIDs.includes(id) || id === 'about') return <Journey id={id} en={en} mx={mx} />
   if (id === 'services' || id === 'plans')
     return <Directory id={id} en={en} mx={mx} pick={pick} setPick={setPick} />
-  if (serviceIDs.includes(id)) return <Service id={id} en={en} />
+  if (serviceIDs.includes(id)) return <Service id={id} en={en} mx={mx} />
   return null
 }
 export function Hotline({ en }) {
