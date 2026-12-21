@@ -1,9 +1,15 @@
 import { industrialGuides } from './industrialGuides.js'
 import { retailGuides } from './retailGuides.js'
 import { visitGuides } from './visitGuides.js'
+import { deltaGuides } from './deltaGuides.js'
+import { westGuides } from './westGuides.js'
+import { coastalGuides } from './coastalGuides.js'
 
 // Local demos are hypothetical. Each portfolio reference describes a separate project.
 export const north = {
+  ...deltaGuides,
+  ...westGuides,
+  ...coastalGuides,
   ...industrialGuides,
   ...retailGuides,
   ...visitGuides,

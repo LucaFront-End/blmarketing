@@ -6,6 +6,7 @@ import { north } from './northData.js'
 import { localAreas, localIDs } from './localAreas.js'
 import { LocalOrbit } from './LocalOrbit.jsx'
 import { Seats, Freight, Pickup } from './LocalNumbers.jsx'
+import { activities } from './LocalActivities.jsx'
 import { ToolNote } from './ToolNote.jsx'
 import './fields.css'
 import './north.css'
@@ -525,10 +526,10 @@ const areas = [
   ['tigre', 'Turismo y reservas', 'Tourism and bookings'],
   ['sanIsidro', 'Servicios con varias sedes', 'Multi-location services'],
   ...localIDs.map(id => [id, ...localAreas[id].topic]),
-]
+].sort(([a],[b]) => label(a, false).localeCompare(label(b, false), 'es'))
 
 function AreaPlan({ en }) {
-  const [place, choose] = useState(0)
+  const [place, choose] = useState(() => areas.findIndex(([id]) => id === 'pilar'))
   const [goal, select] = useState(0)
   const city = label(areas[place][0], en)
   const paths = en ? [
@@ -562,18 +563,41 @@ function AreaPlan({ en }) {
   )
 }
 
+const plain = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+const aliases = {
+  nordelta: 'Tigre', joseCPaz: 'Jose Paz', vicenteLopez: 'Munro',
+  garin: 'Parque Industrial B2B', donTorcuato: 'Mecánica automotriz',
+  villaBallester: 'San Martín', generalPacheco: 'ecommerce', maschwitz: 'gastronomía café',
+}
 function AreaLinks({ en }) {
+  const [search, filter] = useState('')
+  const query = plain(search)
+  const filtered = areas.filter(([id, es, eng]) => {
+    const district = localAreas[id]?.district || ''
+    return [label(id, en), district, en ? eng : es, aliases[id] || ''].some(term => plain(term).includes(query))
+  })
   return (
-    <section className="sp-bound nt-areas">
+    <section className="sp-bound nt-areas" id="localidades">
       <div className="fd-detail">
         <div className="fd-tag">{en ? 'Local guides' : 'Guías por localidad'}</div>
         <h2>{en ? 'Find your area or industry' : 'Buscá tu zona o tu rubro'}<i>.</i></h2>
         <p>{en ? 'We visit by appointment. Each guide explores one business example and the decisions behind it.' : 'Coordinamos las visitas con cada negocio. Elegí un ejemplo por localidad o por rubro para ver cómo lo trabajaríamos.'}</p>
       </div>
+      <div className="nt-search">
+        <input type="search" aria-label={en ? 'Search by area or industry' : 'Buscar por zona o rubro'} value={search}
+          onChange={event => filter(event.target.value)}
+          placeholder={en ? 'Try Tigre, cafés or logistics' : 'Probá con Tigre, cafeterías o logística'} />
+        <span role="status">{filtered.length} {en ? (filtered.length === 1 ? 'guide' : 'guides') : (filtered.length === 1 ? 'guía' : 'guías')}</span>
+      </div>
+      {!filtered.length && <p className="nt-empty">
+        {en ? 'Try the district name or ' : 'Probá con el nombre del partido o '}
+        <button type="button" onClick={() => filter('')}>{en ? 'show every guide' : 'ver todas las guías'}</button>.
+      </p>}
       <div className="nt-locations">
-        {areas.map(([id, es, eng]) => (
+        {filtered.map(([id, es, eng]) => (
           <a key={id} href={href(id, en)}>
             <strong>{label(id, en)} <span aria-hidden="true">↗</span></strong>
+            {localAreas[id]?.district && <small>{localAreas[id].district}</small>}
             <span>{en ? eng : es}</span>
           </a>
         ))}
@@ -582,12 +606,43 @@ function AreaLinks({ en }) {
   )
 }
 
+const nearby = {
+  bellaVista: ['joseCPaz', 'villaBallester'],
+  escobar: ['maschwitz', 'garin'],
+  tigre: ['generalPacheco', 'donTorcuato'],
+  nordelta: ['benavidez'],
+  sanIsidro: ['acassuso'],
+  vicenteLopez: ['florida', 'olivos'],
+  tortuguitas: ['generalPacheco', 'garin'],
+  garin: ['maschwitz'],
+  generalPacheco: ['donTorcuato', 'benavidez'],
+  donTorcuato: ['generalPacheco'],
+  benavidez: ['generalPacheco'],
+  maschwitz: ['garin'],
+  joseCPaz: ['grandBourg'],
+  villaBallester: ['florida'],
+  florida: ['olivos', 'villaBallester'],
+  olivos: ['florida', 'acassuso'],
+  acassuso: ['martinez', 'olivos'],
+}
+
 const demos = {
+  ...activities,
   zonaNorte: AreaPlan, nordelta: Brief, escobar: Reel, tigre: Boat, sanIsidro: Diary,
   bellaVista: Seats, grandBourg: Arrival, delViso: Freight, tortuguitas: Rental,
   sanFernando: Measurements, martinez: Measurements, vicenteLopez: Pickup,
 }
 const prompts = {
+  joseCPaz: ['¿Qué necesita saber el comercio?', 'What does the shop need to know?'],
+  garin: ['¿Cómo te encuentra el área de compras?', 'How do buyers find you?'],
+  maschwitz: ['Del paseo a tu café', 'From a stroll to your café'],
+  donTorcuato: ['¿Dónde dejo el auto?', 'Where do I drop off the car?'],
+  generalPacheco: ['¿Dónde se retiran los paquetes?', 'Where are parcels collected?'],
+  benavidez: ['Una entrada para cada momento', 'Guest arrivals and supplier access'],
+  olivos: ['¿Dónde se retira el pedido?', 'Where do we collect the order?'],
+  florida: ['¿Cómo llego al estudio?', 'How do I find the office?'],
+  acassuso: ['¿A pasos del tren o cerca del río?', 'Near the station or the river?'],
+  villaBallester: ['Una fecha, varios comercios', 'One occasion, several shops'],
   bellaVista: ['¿Cómo se reconoce el restaurante?', 'How will guests recognise the restaurant?'],
   grandBourg: ['¿Es la sede correcta?', 'Is this the right branch?'],
   delViso: ['¿De qué lado queda la obra?', 'Which way is the site?'],
@@ -632,7 +687,7 @@ export function NorthPage({ id, en = false, mx = false }) {
               : 'Es una simulación. No se envían mensajes ni se hacen reservas.'}
           </small>
         </div>
-        <Demo en={en} boat={id === 'sanFernando'} />
+        <Demo en={en} id={id} boat={id === 'sanFernando'} />
       </section>
       {id === 'zonaNorte' && <AreaLinks en={en} />}
       <section className="nt-road sp-bound">
@@ -706,6 +761,12 @@ export function NorthPage({ id, en = false, mx = false }) {
           </div>
         </div>
       </section>
+      {nearby[id] && <nav className="nt-around sp-bound" aria-label={en ? 'Nearby areas' : 'Otras zonas cercanas'}>
+        <h2>{en ? 'Nearby guides' : 'Guías cercanas'}</h2>
+        {nearby[id].map(key => <a key={key} href={href(key, en)}>
+          <span>{label(key, en)} ↗</span>{localAreas[key].topic[lang]}
+        </a>)}
+      </nav>}
       <div className="nt-other sp-bound">
         <a className="fd-anchor" href={href(data.next, en)}>
           {en ? 'Explore ' : 'Conocé '}

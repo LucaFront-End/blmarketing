@@ -5,6 +5,56 @@ import './toolNote.css'
 // Each pair of brackets marks a link, in the order of the destination IDs.
 // Keep the example on the page where the reader faces that decision.
 const notes = {
+  joseCPaz: [
+    ['wholesalePrice', 'reorderPoint'],
+    'Revisá el [precio mayorista] y definí [cuándo reponer] los bultos que más rotan antes de ofrecer entregas semanales.',
+    'Check your [wholesale price] and decide [when to reorder] fast-moving cases before offering weekly deliveries.',
+  ],
+  garin: [
+    ['productAudit', 'b2bPersona'],
+    'Con el [perfil del comprador industrial] a mano, revisá la [ficha de producto] como si tuvieras que pedir una cotización para planta.',
+    'Use the [business buyer profile] and check the [product page] as if you were requesting a quote for your plant.',
+  ],
+  maschwitz: [
+    ['shootPlan', 'hookRate'],
+    'Llevá el guion a la [lista de tomas] y, cuando publiques, compará [cuánta gente sigue mirando] después del inicio.',
+    'Turn the script into a [shot list] and check [how many viewers stay] after the opening seconds.',
+  ],
+  donTorcuato: [
+    ['adMatches', 'mapsLink'],
+    'Probá las [concordancias de Google Ads] para el servicio que ofrecés y enviá con el turno el [mapa del taller].',
+    'Try [Google Ads match types] for the service you offer and share the [workshop map] with each booking.',
+  ],
+  generalPacheco: [
+    ['leadQuality', 'quoteFunnel'],
+    'Calculá el [costo por consulta calificada] contando las tiendas que podés atender y revisá [cuántas cotizaciones se aceptaron].',
+    'Calculate [cost per qualified enquiry] for shops you can serve and check [how many quotes were accepted].',
+  ],
+  benavidez: [
+    ['cateringQuote', 'salesFollowup'],
+    'Con la lista de invitados, armá el [presupuesto de catering] y prepará el [seguimiento de la propuesta] después de la visita.',
+    'Use the guest count to prepare a [catering quote] and plan a [sales follow-up] after the venue tour.',
+  ],
+  olivos: [
+    ['dishPrice', 'waLink'],
+    'Calculá el [costo por porción] del combo y dejá un [enlace a WhatsApp] para elegir el horario de retiro.',
+    'Work out your [cost per portion] and share a [WhatsApp link] to choose a collection time.',
+  ],
+  florida: [
+    ['landingAudit', 'quickReplies'],
+    'Probá si desde la [página del servicio] se puede elegir una modalidad de reunión. Prepará una [respuesta breve] para confirmar el horario.',
+    'Check that the [service page] lets visitors choose a meeting format. Set up a [quick reply] to confirm the time.',
+  ],
+  acassuso: [
+    ['reelScript', 'imageAlt'],
+    'Pasá las preguntas de la visita al [guion del recorrido] y escribí [descripciones accesibles] para las fotos de los ambientes.',
+    'Use viewing questions in the [tour video script] and write [accessible descriptions] for each room photo.',
+  ],
+  villaBallester: [
+    ['contentCalendar', 'promoPacks'],
+    'Marcá los cierres de pedidos en el [calendario de contenido] y compará el margen de los [combos de regalo].',
+    'Put order deadlines on your [content calendar] and compare margins on [gift bundles].',
+  ],
   bellaVista: [
     ['dishPrice', 'menuSign'],
     'Antes de elegir el plato del anuncio, calculá su [costo por porción]. Para el salón, prepará un [cartel con el QR de la carta].',

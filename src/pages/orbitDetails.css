@@ -1,0 +1,41 @@
+/* LocalOrbit freezes --orbit-progress for reduced motion. */
+.local-orbit .od-wheel {
+  transform-origin: 383px 357px;
+  transform: rotate(calc(96deg * var(--orbit-progress)));
+}
+.local-orbit .od-dispatch {
+  transform: translateX(calc(66px * var(--orbit-progress)));
+}
+.local-orbit .od-balloons {
+  transform-origin: 415px 278px;
+  transform: translateY(calc(61px - 77px * var(--orbit-progress)))
+    rotate(calc(-6deg + 9deg * var(--orbit-progress)));
+}
+.local-orbit .od-sun {
+  transform-origin: 379px 104px;
+  transform: translateY(calc(42px - 53px * var(--orbit-progress)))
+    rotate(calc(44deg * var(--orbit-progress)));
+}
+.local-orbit .od-sheet {
+  transform: translateY(calc(45px - 71px * var(--orbit-progress)));
+}
+.local-orbit .od-key {
+  transform-origin: 128px 107px;
+  transform: rotate(calc(-26deg + 38deg * var(--orbit-progress)));
+}
+.local-orbit .od-lid {
+  transform-origin: 204px 331px;
+  transform: translateY(calc(-21px * var(--orbit-progress)))
+    rotate(calc(13deg * var(--orbit-progress)));
+}
+.local-orbit .od-crate {
+  transform: translateY(calc(-56px + 56px * var(--orbit-progress)));
+}
+.local-orbit .od-gear {
+  transform-origin: 120px 357px;
+  transform: rotate(calc(-80deg * var(--orbit-progress)));
+}
+.local-orbit .od-steam {
+  transform: translateY(calc(-32px * var(--orbit-progress)));
+  opacity: calc(.82 - .61 * var(--orbit-progress));
+}

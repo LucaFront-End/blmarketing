@@ -9,7 +9,7 @@ function validValue(value, { min = 0, money }) {
   return Number.isSafeInteger(Math.round(n * 100)) && Number(n.toFixed(2)) === n
 }
 
-function Calculator({ en, title, fields, calculate }) {
+export function Calculator({ en, title, fields, calculate }) {
   const reply = useId()
   const [values, setValues] = useState(() => fields.map((field) => String(field.initial)))
   const invalid = fields.findIndex((field, i) => !validValue(values[i], field))

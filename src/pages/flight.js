@@ -26,6 +26,35 @@ export function performanceAt(page, p, calm = false) {
     grip = 1,
     roll = 0
   switch (page) {
+    case 'olivos':
+    case 'joseCPaz':
+      grip = 1 - 0.35 * pulse(0.5, 0.25)
+      bank = (page === 'olivos' ? -0.78 : 0.7) * loop
+      roll = 0.18 * Math.sin(p * 3 * Math.PI)
+      look = -0.56 * wave
+      break
+    case 'maschwitz':
+    case 'acassuso':
+    case 'generalPacheco':
+      grip = 1 - 0.58 * pulse(0.36, 0.12) - 0.36 * pulse(0.73, 0.14)
+      bank = page === 'acassuso' ? 0.76 * loop : -0.72 * wave
+      look = (page === 'maschwitz' ? 0.31 : -0.4) * wave
+      roll = -0.2 * loop
+      break
+    case 'villaBallester':
+    case 'benavidez':
+      bank = 0.7 * loop
+      spin = (page === 'benavidez' ? -tau : tau) * s(0.22, 0.61)
+      roll = -0.16 * wave
+      break
+    case 'garin':
+    case 'florida':
+    case 'donTorcuato':
+      grip = 1 - 0.45 * pulse(0.54, 0.21)
+      bank = page === 'garin' ? 0.66 * wave : -0.69 * loop
+      roll = (page === 'florida' ? -0.12 : 0.23) * loop
+      look = -0.45 * wave
+      break
     case 'blog':
       bank = -0.84 * loop
       spin = tau * s(0.25, 0.76)

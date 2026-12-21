@@ -258,7 +258,10 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
-  ...localEntries(({ name }) => ['Agencia de marketing digital en ' + name, 'Digital marketing agency in ' + name]),
+  ...localEntries(({ name }) => {
+    const place = name === 'Florida' ? 'Florida, Vicente López' : name
+    return ['Agencia de marketing digital en ' + place, 'Digital marketing agency in ' + place]
+  }),
   tools: ['100 herramientas de marketing digital gratis', '100 free digital marketing tools'],
   ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].title])),
   blog: [

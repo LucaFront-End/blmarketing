@@ -1,5 +1,6 @@
 import React from 'react'
 import './localOrbit.css'
+import { details } from './OrbitDetails.jsx'
 
 function Parcel() {
   return (
@@ -161,6 +162,7 @@ function Shopping() {
 }
 
 const illustrations = {
+  ...details,
   tortuguitas: Pallet,
   sanFernando: Sailboat,
   bellaVista: Setting,
