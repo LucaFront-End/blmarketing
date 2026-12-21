@@ -1,0 +1,73 @@
+.nt-tool.nt-numbers {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.nt-number-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1em;
+}
+.nt-number-fields label {
+  display: grid;
+  min-width: 0;
+  gap: .45em;
+  font-size: .93em;
+  font-weight: 620;
+  line-height: 1.25;
+}
+.nt-number-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .65em .85em;
+  border: 1px solid var(--line);
+  border-radius: .9em;
+  background: #ffffffdf;
+  font: inherit;
+  font-size: max(1rem, 1.08em);
+  color: inherit;
+}
+.nt-number-fields input:focus-visible {
+  outline: 3px solid var(--tone);
+  outline-offset: 2px;
+}
+.nt-number-fields input[aria-invalid='true'] {
+  border-color: #ac3021;
+  box-shadow: inset 0 0 0 1px #ac3021;
+}
+.nt-numbers .nt-reply {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nt-numbers .nt-reply strong {
+  display: block;
+  margin-bottom: .4em;
+  color: var(--tone);
+  font-size: 1.23em;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.nt-numbers .nt-reply p {
+  font-size: .95em;
+}
+.nt-number-bar {
+  height: .42em;
+  background: var(--tint);
+  border-radius: 1em;
+  margin-block: .8em;
+}
+.nt-number-bar span {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  border-radius: inherit;
+}
+@media (max-width: 380px) {
+  .nt-number-fields {
+    gap: .8em .6em;
+  }
+  .nt-number-fields input {
+    padding-inline: .55em;
+  }
+}

@@ -3,6 +3,7 @@ import { Icon } from './Icon.jsx'
 import {
   caseIDs,
   fieldIDs,
+  menuFields,
   serviceIDs,
   packageIDs,
   groupOf,
@@ -134,7 +135,7 @@ function Directory({ group, en, page, close }) {
         )}
         {group === 'services' && (
           <div className="bn-field">
-            {fieldIDs.map((key) => (
+            {menuFields.map((key) => (
               <a
                 href={href(key, en)}
                 onClick={close}

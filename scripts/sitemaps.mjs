@@ -25,6 +25,7 @@ export function sitemaps(pages) {
   if (business.length !== commercial.size || business.some(({ id, url }) => url !== prefix + href(id)))
     throw Error('Missing or non-canonical Spanish business page')
   files['sitemap-comercial.xml'] = xml(business)
+  files['sitemap-zonas.xml'] = xml(business.filter(({ id }) => href(id).startsWith('/zonas/')))
   for (const en of [false, true]) {
     const items = pages.filter((page) => page.en === en && tools.has(page.id))
     if (items.length !== tools.size || items.some(({ id, url }) => url !== prefix + href(id, en))) {

@@ -586,6 +586,20 @@ function FieldGuide({ id, en }) {
             )}
           </p>
         )}
+        {id === 'sanMiguel' && (
+          <p className="fd-example">
+            {t('En Muñiz, el reel de ', 'In Muñiz, our reel for ')}
+            <a href={href('story-charly', en)}>Lo de Charly</a>
+            {t(' muestra el relleno de la pasta al primer corte. Si tu prioridad es llenar un turno, probá el ', ' shows the pasta filling with the first cut. To work on filling a sitting, try our ')}
+            <a href={href('bellaVista', en)}>{t('simulador de cubiertos de Bella Vista', 'Bella Vista seating calculator')}</a>.
+          </p>
+        )}
+        {id === 'pilar' && (
+          <p className="fd-example">
+            {t('¿Tu negocio hace entregas en el partido de Pilar? Probá el ', 'Do you deliver across the Pilar district? Try our ')}
+            <a href={href('delViso', en)}>{t('ejemplo de reparto en Del Viso', 'Del Viso delivery example')}</a>.
+          </p>
+        )}
         <ToolNote id={id} en={en} />
       </div>
       <div>

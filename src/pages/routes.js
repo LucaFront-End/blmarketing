@@ -1,11 +1,14 @@
 import { toolMeta } from '../tools/metadata.js'
+import { localEntries, localIDs } from './localAreas.js'
 import { campaigns, campaignRoutes } from './campaignData.js'
 import { blogPosts } from './blogPosts.js'
 import { webProjects, webRoutes } from './webWork.js'
 import { productionIDs, productionRoutes, previewText } from './productionRoutes.js'
 // One route table for the browser, the static build, the sitemap and language links.
-export const northIDs = ['zonaNorte', 'nordelta', 'escobar', 'tigre', 'sanIsidro']
-export const fieldIDs = ['pilar', 'sanMiguel', ...northIDs, 'gastro', 'mexico']
+const regionIDs = ['zonaNorte', 'nordelta', 'escobar', 'tigre', 'sanIsidro']
+export const northIDs = [...regionIDs, ...localIDs]
+export const menuFields = ['pilar', 'sanMiguel', ...regionIDs, 'gastro', 'mexico']
+export const fieldIDs = [...menuFields, ...localIDs]
 export const articleIDs = Object.keys(blogPosts)
 export const journalIDs = ['blog', ...articleIDs]
 export const serviceIDs = ['social', 'film', 'meta', 'google', 'web', 'seo']
@@ -16,6 +19,7 @@ export const isCasePage = (id) =>
 export const toolIDs = Object.keys(toolMeta)
 export const resourceIDs = ['tools', ...toolIDs]
 export const routes = {
+  ...localEntries(({ slug, name }) => ['zonas/' + slug, 'areas/' + slug, name, name]),
   tools: ['herramientas', 'tools', 'Herramientas', 'Tools'],
   ...Object.fromEntries(
     toolIDs.map((id) => {
@@ -115,6 +119,7 @@ export function resolvePath(path) {
 }
 
 const intros = {
+  ...localEntries(({ intro }) => intro),
   tools: [
     '100 herramientas gratis para negocios. Calculá precios y pauta, creá códigos QR, optimizá fotos y descargá plantillas de marketing sin registrarte.',
     '100 free tools for your business. Calculate prices and ad spend, build QR codes, optimise images and download marketing templates without signing up.',
@@ -253,6 +258,7 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
+  ...localEntries(({ name }) => ['Agencia de marketing digital en ' + name, 'Digital marketing agency in ' + name]),
   tools: ['100 herramientas de marketing digital gratis', '100 free digital marketing tools'],
   ...Object.fromEntries(toolIDs.map((id) => [id, toolMeta[id].title])),
   blog: [

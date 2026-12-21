@@ -1,9 +1,11 @@
 import React from 'react'
-import { href, label, resolvePath, fieldIDs } from './routes.js'
+import { href, label, resolvePath, menuFields } from './routes.js'
+import { localEntries } from './localAreas.js'
 import { relatedWork } from './relatedWork.js'
 import './nextStep.css'
 
 export const briefText = {
+  ...localEntries(({ brief }) => brief),
   zonaNorte: [
     'Quiero planificar una campaña para mi negocio en Zona Norte.',
     'I’d like to plan a campaign for my business in the northern suburbs of Buenos Aires.',
@@ -38,7 +40,7 @@ export const briefText = {
 export function FieldLinks({ en, id }) {
   return (
     <div className="br-links">
-      {fieldIDs
+      {menuFields
         .filter((key) => key !== id)
         .map((key) => (
           <a key={key} href={href(key, en)}>
@@ -181,6 +183,12 @@ export function NextStep({ id, en, mx }) {
               link('pilar', en ? 'Marketing a practice in Pilar' : 'Marketing para un consultorio en Pilar')}
             {id === 'seo' &&
               link('zonaNorte', en ? 'Marketing in northern Buenos Aires' : 'Marketing en Zona Norte')}
+            {id === 'google' && link('tortuguitas', en ? 'Industrial quotes in Tortuguitas' : 'Cotizaciones industriales en Tortuguitas')}
+            {id === 'film' && link('grandBourg', en ? 'Filming a clinic in Grand Bourg' : 'Rodaje en un consultorio de Grand Bourg')}
+            {id === 'meta' && link('bellaVista', en ? 'Restaurant bookings in Bella Vista' : 'Reservas para restaurantes en Bella Vista')}
+            {id === 'web' && link('martinez', en ? 'A furniture catalogue in Martínez' : 'Catálogo de muebles en Martínez')}
+            {id === 'social' && link('vicenteLopez', en ? 'Store pickup in Vicente López' : 'Retiro en tienda en Vicente López')}
+            {id === 'seo' && link('sanFernando', en ? 'Boat storage in San Fernando' : 'Búsquedas náuticas en San Fernando')}
             {id === 'captacion' && link('meta')}
             {['meta', 'google', 'captacion', 'seo'].includes(id) && link('measure')}
           </div>

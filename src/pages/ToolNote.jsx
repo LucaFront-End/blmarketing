@@ -5,6 +5,41 @@ import './toolNote.css'
 // Each pair of brackets marks a link, in the order of the destination IDs.
 // Keep the example on the page where the reader faces that decision.
 const notes = {
+  bellaVista: [
+    ['dishPrice', 'menuSign'],
+    'Antes de elegir el plato del anuncio, calculá su [costo por porción]. Para el salón, prepará un [cartel con el QR de la carta].',
+    'Before choosing a dish for the ad, check its [cost per serving]. Then create a [menu QR sign] for the dining room.',
+  ],
+  grandBourg: [
+    ['mapsLink', 'shootPlan'],
+    'Verificá el [enlace al mapa] desde la vereda y sumá la entrada y el timbre a tu [lista de tomas].',
+    'Check the [map link] from the pavement and add the entrance and doorbell to your [shot list].',
+  ],
+  tortuguitas: [
+    ['adMatches', 'quoteFunnel'],
+    'Revisá las [concordancias de búsqueda] y calculá qué porcentaje de tus [presupuestos terminó en venta].',
+    'Review [search match types] and find out how many of your [quotes turned into sales].',
+  ],
+  delViso: [
+    ['freeShipping', 'quickReplies'],
+    'Probá [desde qué importe podés bonificar el envío] y dejá las condiciones de descarga en una [respuesta rápida de WhatsApp].',
+    'Find your [free delivery threshold] and prepare a [WhatsApp quick reply] with unloading requirements.',
+  ],
+  martinez: [
+    ['productAudit', 'waLink'],
+    'Revisá si la [ficha de producto] incluye medidas y armá un [enlace a WhatsApp] con el nombre del modelo.',
+    'Check the [product page] for measurements and make a [WhatsApp link] that includes the model name.',
+  ],
+  sanFernando: [
+    ['leadQuality', 'landingAudit'],
+    'Revisá si la [página de destino] pide las medidas necesarias y medí el [costo por consulta calificada].',
+    'Check that your [landing page] asks for the dimensions you need and track [cost per qualified enquiry].',
+  ],
+  vicenteLopez: [
+    ['reorderPoint', 'returnCosts'],
+    'Calculá [cuándo reponer cada talle] y cuánto te cuestan los [cambios y devoluciones].',
+    'Estimate [when to restock each size] and the cost of [exchanges and returns].',
+  ],
   delivery: [
     ['averageOrder', 'deliveryMargin'],
     'Primero compará el [ticket promedio] de cada canal. Para un mismo combo, usá la [calculadora de margen por pedido] con tus comisiones y costos de reparto.',

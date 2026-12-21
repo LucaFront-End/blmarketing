@@ -3,6 +3,9 @@ import { Studio } from './Studio.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { href, label, enquiryHref } from './routes.js'
 import { north } from './northData.js'
+import { localAreas, localIDs } from './localAreas.js'
+import { LocalOrbit } from './LocalOrbit.jsx'
+import { Seats, Freight, Pickup } from './LocalNumbers.jsx'
 import { ToolNote } from './ToolNote.jsx'
 import './fields.css'
 import './north.css'
@@ -11,6 +14,7 @@ import './north.css'
 function Place({ id, step }) {
   return (
     <div className="field-visuals nt-art" aria-hidden="true">
+      <LocalOrbit id={id} step={step} />
       {id === 'nordelta' && (
         <>
           <div className="nt-plan">
@@ -426,6 +430,93 @@ function Diary({ en }) {
   )
 }
 
+function Arrival({ en }) {
+  const [car, travel] = useState(0)
+  const [dark, light] = useState(0)
+  const shots = en ? [
+    car ? 'Start on the approach and show the nearest cross street, filmed from the pavement.' : 'Walk from a recognisable corner to the gate in one take.',
+    dark ? 'Show how the street number looks after dark. Add a close-up of the doorbell.' : 'Keep the street number and sign in the same shot, avoiding glare.',
+    'Follow the path to reception before opening. End on a still frame labelled Grand Bourg.',
+  ] : [
+    car ? 'Desde la vereda, filmá la esquina que se ve al llegar en auto y mostrá el nombre de la calle.' : 'Caminá desde una esquina reconocible hasta el portón en una toma continua.',
+    dark ? 'Mostrá cómo se ve la numeración de noche. Sumá un primer plano del timbre.' : 'Encuadrá la altura y el cartel de la sede juntos, cuidando que se lean a contraluz.',
+    'Recorré el acceso hasta recepción antes de que lleguen los pacientes. Cerrá con una placa que diga Grand Bourg.',
+  ]
+  return (
+    <div className="nt-tool">
+      <Options title={en ? 'Arrival' : 'Llegada'} value={car} set={travel} choices={en ? ['Walking', 'Driving'] : ['A pie', 'En auto']} />
+      <Options title={en ? 'Light' : 'Luz'} value={dark} set={light} choices={en ? ['Daylight', 'After dark'] : ['De día', 'De noche']} />
+      <ol className="nt-shots" aria-live="polite" aria-atomic="true">
+        {shots.map((shot, i) => <li key={i}><b>0{i + 1}</b> {shot}</li>)}
+      </ol>
+    </div>
+  )
+}
+
+function Rental({ en }) {
+  const [task, pick] = useState(0)
+  const [yard, set] = useState(0)
+  const points = en ? [
+    task ? 'Stacking pallets · weight, dimensions and top shelf height.' : 'Unloading trucks · weight, pallet size and loading platform height.',
+    yard ? 'Yard · floor surface, slope and turning space.' : 'Warehouse · clear doorway height, aisle width and site restrictions.',
+    'Delivery to Tortuguitas · site entrance, dates, receiving hours and rental term.',
+  ] : [
+    task ? 'Apilado · peso, medidas del pallet y altura del último estante.' : 'Descarga de camiones · peso, medidas del pallet y altura de la plataforma.',
+    yard ? 'Playón · superficie, pendiente y espacio para maniobrar.' : 'Depósito · altura libre del portón, ancho del pasillo y restricciones de la planta.',
+    'Entrega en Tortuguitas · acceso, fecha, horario de recepción y días de alquiler.',
+  ]
+  return (
+    <div className="nt-tool">
+      <Options title={en ? 'Task' : 'Tarea'} choices={en ? ['Unload', 'Stack'] : ['Descargar', 'Apilar']} value={task} set={pick} />
+      <Options title={en ? 'Site' : 'Espacio'} choices={en ? ['Warehouse', 'Yard'] : ['Depósito', 'Playón']} value={yard} set={set} />
+      <ul aria-live="polite" aria-atomic="true" className="nt-checklist">
+        {points.map((item, i) => <li key={i}>{item}</li>)}
+      </ul>
+    </div>
+  )
+}
+
+function Measurements({ en, boat = false }) {
+  const [item, choose] = useState(0)
+  const [room, select] = useState(0)
+  const [sizes, change] = useState(boat ? ['6,5', '2,3'] : ['320', '240'])
+  const [date, pick] = useState('')
+  const labels = boat
+    ? (en ? ['Length (m)', 'Beam (m)'] : ['Eslora (m)', 'Manga (m)'])
+    : (en ? ['Room length (cm)', 'Room width (cm)'] : ['Largo del ambiente (cm)', 'Ancho del ambiente (cm)'])
+  const valid = sizes.every(s => /^\d{1,5}([,.]\d{1,2})?$/.test(s) && Number(s.replace(',', '.')) > 0)
+  const size = sizes.map(s => en ? s.replace(',', '.') : s.replace('.', ',')).join(' × ')
+  const when = date ? (en ? date : date.split('-').reverse().join('/')) : en ? 'a flexible date' : 'fecha a definir'
+  const message = boat
+    ? en
+      ? 'I’m looking for storage in San Fernando for a boat measuring ' + size + ' m, starting on ' + when + '. Could you check availability and arrange a visit?'
+      : 'Busco guarda en San Fernando para una lancha de ' + size + ' m, con ingreso ' + (date ? 'el ' : 'en ') + when + '. ¿Pueden revisar el cupo y coordinar una visita?'
+    : en
+      ? 'I’d like to see ' + (item ? 'sofas' : 'tables') + ' in Martínez. My ' + (room ? 'dining room' : 'living room') + ' measures ' + size + ' cm. Which models can I try in store?'
+      : 'Quiero ir a ver ' + (item ? 'sillones' : 'mesas') + ' a Martínez. Mi ' + (room ? 'comedor' : 'living') + ' mide ' + size + ' cm. ¿Qué modelos puedo probar en el local?'
+  return (
+    <div className="nt-tool">
+      {!boat && <>
+        <Options title={en ? 'Furniture' : 'Mueble'} choices={en ? ['Table', 'Sofa'] : ['Mesa', 'Sillón']} value={item} set={choose} />
+        <Options title={en ? 'Room' : 'Ambiente'} choices={en ? ['Living room', 'Dining room'] : ['Living', 'Comedor']} value={room} set={select} />
+      </>}
+      <div className="nt-size">
+        {labels.map((name, i) => <label key={i}>{name}
+          <input inputMode="decimal" value={sizes[i]} maxLength={8}
+            onChange={e => change(sizes.map((s, j) => i === j ? e.target.value : s))} />
+        </label>)}
+        {boat && <label>{en ? 'Preferred arrival (optional)' : 'Fecha de ingreso (opcional)'}
+          <input type="date" value={date} onChange={e => pick(e.target.value)} />
+        </label>}
+      </div>
+      <div className="nt-reply" aria-live="polite" aria-atomic="true">
+        <Icon name="chat" />
+        <p>{valid ? message : en ? 'Enter two positive measurements with up to two decimal places.' : 'Ingresá dos medidas mayores que cero con hasta dos decimales.'}</p>
+      </div>
+    </div>
+  )
+}
+
 const areas = [
   ['pilar', 'Consultorios y profesionales', 'Practices and professionals'],
   ['sanMiguel', 'Comercios y cafeterías', 'Shops and cafés'],
@@ -433,6 +524,7 @@ const areas = [
   ['escobar', 'Viveros y paisajismo', 'Nurseries and landscaping'],
   ['tigre', 'Turismo y reservas', 'Tourism and bookings'],
   ['sanIsidro', 'Servicios con varias sedes', 'Multi-location services'],
+  ...localIDs.map(id => [id, ...localAreas[id].topic]),
 ]
 
 function AreaPlan({ en }) {
@@ -451,7 +543,11 @@ function AreaPlan({ en }) {
   const [service, plan] = paths[goal]
   return (
     <div className="nt-tool">
-      <Options title={en ? 'Location' : 'Localidad'} value={place} set={choose} choices={areas.map(([key]) => label(key, en))} />
+      <label className="nt-city">{en ? 'Location' : 'Localidad'}
+        <select aria-label={en ? 'Location' : 'Localidad'} value={place} onChange={event => choose(Number(event.target.value))}>
+          {areas.map(([key], index) => <option key={key} value={index}>{label(key, en)}</option>)}
+        </select>
+      </label>
       <Options title={en ? 'Goal' : 'Objetivo'} value={goal} set={select}
         choices={en ? ['Store visits', 'Quotes', 'Bookings'] : ['Visitas al local', 'Presupuestos', 'Reservas']} />
       <div className="nt-reply" aria-live="polite" aria-atomic="true">
@@ -471,7 +567,7 @@ function AreaLinks({ en }) {
     <section className="sp-bound nt-areas">
       <div className="fd-detail">
         <div className="fd-tag">{en ? 'Local guides' : 'Guías por localidad'}</div>
-        <h2>{en ? 'Six ways to reach your customers' : 'Seis formas de llegar a tus clientes'}<i>.</i></h2>
+        <h2>{en ? 'Find your area or industry' : 'Buscá tu zona o tu rubro'}<i>.</i></h2>
         <p>{en ? 'We visit by appointment. Each guide explores one business example and the decisions behind it.' : 'Coordinamos las visitas con cada negocio. Elegí un ejemplo por localidad o por rubro para ver cómo lo trabajaríamos.'}</p>
       </div>
       <div className="nt-locations">
@@ -486,8 +582,19 @@ function AreaLinks({ en }) {
   )
 }
 
-const demos = { zonaNorte: AreaPlan, nordelta: Brief, escobar: Reel, tigre: Boat, sanIsidro: Diary }
+const demos = {
+  zonaNorte: AreaPlan, nordelta: Brief, escobar: Reel, tigre: Boat, sanIsidro: Diary,
+  bellaVista: Seats, grandBourg: Arrival, delViso: Freight, tortuguitas: Rental,
+  sanFernando: Measurements, martinez: Measurements, vicenteLopez: Pickup,
+}
 const prompts = {
+  bellaVista: ['¿Cómo se reconoce el restaurante?', 'How will guests recognise the restaurant?'],
+  grandBourg: ['¿Es la sede correcta?', 'Is this the right branch?'],
+  delViso: ['¿De qué lado queda la obra?', 'Which way is the site?'],
+  tortuguitas: ['¿Dónde se entrega el equipo?', 'Where does the equipment go?'],
+  sanFernando: ['¿Cómo se coordina una visita?', 'How do you arrange a visit?'],
+  martinez: ['De la pantalla al showroom', 'From screen to showroom'],
+  vicenteLopez: ['¿Dónde retiro la compra?', 'Where can I pick it up?'],
   zonaNorte: ['¿Cómo coordinamos el rodaje?', 'How do we plan a shoot?'],
   nordelta: ['¿Showroom o visita a domicilio?', 'Showroom or home visit?'],
   escobar: ['Un calendario atado al stock', 'A calendar built around stock'],
@@ -525,7 +632,7 @@ export function NorthPage({ id, en = false, mx = false }) {
               : 'Es una simulación. No se envían mensajes ni se hacen reservas.'}
           </small>
         </div>
-        <Demo en={en} />
+        <Demo en={en} boat={id === 'sanFernando'} />
       </section>
       {id === 'zonaNorte' && <AreaLinks en={en} />}
       <section className="nt-road sp-bound">
@@ -536,6 +643,9 @@ export function NorthPage({ id, en = false, mx = false }) {
           </div>
           <h2>{prompts[id][lang]}</h2>
           <p>{data.local[lang]}</p>
+          {id === 'bellaVista' && <a className="fd-anchor" href={href('story-tredici', en)}>
+            {en ? 'Watch the Tredici shoot' : 'Ver el rodaje de Tredici'} ↗
+          </a>}
           <ToolNote id={id} en={en} />
           {reference && <a className="fd-anchor" href={reference[0]} rel="noopener noreferrer" target="_blank">
             {reference[1 + lang]} ↗
@@ -569,6 +679,10 @@ export function NorthPage({ id, en = false, mx = false }) {
           <a className="fd-anchor" href={href(project.route, en)}>
             {en ? 'See the project' : 'Ver el caso'} ↗
           </a>
+          {id === 'tortuguitas' && <p>
+            {en ? 'For a product catalogue example, see ' : 'Para ver cómo conectamos un reel de producto con el catálogo, mirá '}
+            <a className="fd-anchor" href={href('story-nataclor', en)}>Nataclor ↗</a>
+          </p>}
         </div>
       </section>
       <section className="fd-plan sp-bound">

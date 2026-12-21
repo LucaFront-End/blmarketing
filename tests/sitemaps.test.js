@@ -8,6 +8,12 @@ const pages = [false, true].flatMap((en) =>
   Object.keys(routes).map((id) => ({ id, en, url: origin + href(id, en) })),
 )
 const locs = (s) => [...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+test('Local feed contains the full set of Spanish area pages only', () => {
+  const files = sitemaps(pages)
+  const local = locs(files['sitemap-zonas.xml'])
+  assert.deepEqual(local, pages.filter(p => p.url.startsWith(origin + '/zonas/')).map(p => p.url))
+  assert.ok(local.length >= 14 && local.every(url => locs(files['sitemap-comercial.xml']).includes(url)))
+})
 test('The commercial coverage report isolates canonical ES pages from tools, articles and cases', () => {
   const urls = locs(sitemaps(pages)['sitemap-comercial.xml'])
   for (const id of ['home', 'meta', 'pilar', 'sanMiguel', 'zonaNorte', 'captacion', 'contact'])

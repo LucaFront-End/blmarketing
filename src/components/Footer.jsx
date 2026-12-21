@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { enquiryHref, fieldIDs, href, label, packageIDs, serviceIDs } from '../pages/routes.js'
+import { enquiryHref, menuFields, href, label, packageIDs, serviceIDs } from '../pages/routes.js'
 import { mail, whatsApp } from './Contact.jsx'
 import { Icon } from './Icon.jsx'
 import { Arrow } from './Header.jsx'
@@ -15,9 +15,10 @@ const groups = [
   { id: 'services', links: [...serviceIDs, 'gastro'] },
   { id: 'plans', links: packageIDs },
   { id: 'resources', title: ['Recursos', 'Resources'], links: ['blog', 'tools', 'measure'] },
-  { id: 'areas', title: ['Zonas', 'Areas'], links: fieldIDs.filter((id) => id !== 'gastro') },
+  { id: 'areas', title: ['Zonas', 'Areas'], links: menuFields.filter((id) => id !== 'gastro') },
 ]
 const names = {
+  zonaNorte: ['Zona Norte · Ver todas', 'Zona Norte · All areas'],
   marcas: ['Casos de redes', 'Social media cases'],
   'sitios-web': ['Proyectos web', 'Web projects'],
   resenas: ['Reseñas', 'Reviews'],

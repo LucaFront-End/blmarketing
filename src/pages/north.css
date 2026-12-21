@@ -1,3 +1,47 @@
+.nt-tortuguitas { --tint: #ffe9c7; --shade: #e7b875; --tone: #854411; }
+.nt-grandBourg { --tint: #d3f4ea; --shade: #79c9b5; --tone: #196958; }
+.nt-sanFernando { --tint: #d9edf9; --shade: #7cb6da; --tone: #14547e; }
+.nt-delViso { --tint: #fae3d9; --shade: #e4a28f; --tone: #8f432d; }
+.nt-bellaVista { --tint: #fde3eb; --shade: #e397b1; --tone: #8d3651; }
+.nt-martinez { --tint: #ece6fa; --shade: #bdaeeb; --tone: #574097; }
+.nt-vicenteLopez { --tint: #e5efce; --shade: #a6c27a; --tone: #435f1d; }
+.nt-city, .nt-size label {
+  display: grid;
+  font-weight: 650;
+  gap: .55rem;
+  min-width: 0;
+}
+.nt-size {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1em;
+  align-items: end;
+}
+.nt-size label:last-child:nth-child(3) { grid-column: 1 / -1; }
+.nt-size input, .nt-city select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #133b451f;
+  background: white;
+  border-radius: 1em;
+  font: inherit;
+  font-weight: 490;
+  color: var(--tone);
+  padding: .85em;
+  min-height: 48px;
+}
+.nt-size input:focus-visible, .nt-city select:focus-visible { outline: 2px solid var(--tone); }
+.nt-shots, .nt-tool .nt-checklist { display: grid; gap: .7em; list-style: none; padding: 0; margin: 0; }
+.nt-shots li, .nt-checklist li {
+  display: flex;
+  gap: .8em;
+  padding: 1em;
+  border-radius: 1em;
+  background: #ffffffd4;
+  line-height: 1.4;
+}
+.nt-shots b, .nt-checklist li::before { color: var(--tone); }
+.nt-checklist li::before { content: '✓'; }
 .nt-zonaNorte {
   --tint: #d7f4ec;
   --shade: #74cabe;
@@ -465,6 +509,7 @@
   rotate: -4deg;
 }
 .nt-escobar .nt-screen img,
+.nt:is(.nt-bellaVista,.nt-grandBourg,.nt-delViso,.nt-tortuguitas,.nt-vicenteLopez) .nt-screen img,
 .nt-zonaNorte .nt-screen img {
   width: 51%;
   aspect-ratio: 4/5;

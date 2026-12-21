@@ -70,6 +70,7 @@ export function performanceAt(page, p, calm = false) {
       bank = 0.77 * wave
       roll = -0.18 * Math.sin(p * 3 * Math.PI)
       break
+    case 'grandBourg':
     case 'escobar':
     case 'shoot':
     case 'film':
@@ -77,6 +78,7 @@ export function performanceAt(page, p, calm = false) {
       roll = -0.26 * loop
       bank = -wave
       break
+    case 'martinez':
     case 'sanIsidro':
     case 'web':
       grip = 1 - 0.64 * pulse(0.67, 0.13)
@@ -84,6 +86,7 @@ export function performanceAt(page, p, calm = false) {
       look = -0.26 * wave
       bank = 0.64 * loop
       break
+    case 'vicenteLopez':
     case 'social':
       spin = tau * s(0.26, 0.56)
       bank = 0.6 * loop
@@ -108,6 +111,7 @@ export function performanceAt(page, p, calm = false) {
       bank = 0.86 * wave
       roll = -loop * 0.23
       break
+    case 'tortuguitas':
     case 'google':
       bank = -0.84 * loop
       roll = 0.39 * loop
@@ -117,6 +121,21 @@ export function performanceAt(page, p, calm = false) {
       bank = 0.5 * loop
       look = -0.7 * s(0.21, 0.62)
       roll = -0.27 * wave
+      break
+    case 'bellaVista':
+      grip = 1 - 0.48 * pulse(0.42, 0.22)
+      bank = 0.68 * loop
+      roll = 0.15 * wave
+      break
+    case 'delViso':
+      bank = -0.65 * wave
+      look = -0.58 * loop
+      roll = 0.27 * loop
+      break
+    case 'sanFernando':
+      roll = -0.23 * Math.sin(3 * p * Math.PI)
+      bank = 0.58 * loop
+      grip = 1 - 0.41 * pulse(0.68, 0.17)
       break
     case 'cho':
       roll = 0.39 * loop

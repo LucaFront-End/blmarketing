@@ -1,0 +1,47 @@
+.local-orbit {
+  --orbit-progress: var(--flight, 0);
+  --orbit-side: color-mix(in srgb, var(--tone) 24%, var(--tint));
+  --orbit-paper: color-mix(in srgb, white 62%, var(--tint));
+  --orbit-pop: #ffae71;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  color: var(--tone);
+  background: radial-gradient(circle closest-side, var(--orbit-paper), var(--tint) 81%, transparent 81.4%);
+}
+.local-orbit .lo-dots {
+  transform-origin: 250px 250px;
+  transform: rotate(calc(-17deg + var(--orbit-progress) * 34deg));
+}
+.local-orbit .lo-main,
+.local-orbit .lo-float {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.local-orbit .lo-main {
+  transform: translateY(calc(7px - var(--orbit-progress) * 20px))
+    rotate(calc(-5deg + var(--orbit-progress) * 10deg));
+}
+.local-orbit .lo-float {
+  transform: translateY(calc(-9px + var(--orbit-progress) * 22px))
+    rotate(calc(6deg - var(--orbit-progress) * 10deg));
+}
+.local-orbit .lo-stack {
+  transform: translateY(calc(-76px + var(--orbit-progress) * 76px));
+}
+.local-orbit .lo-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(.89 - var(--orbit-progress) * .89);
+}
+.local-orbit .lo-truck {
+  transform: translateX(calc(var(--orbit-progress) * 110px));
+}
+.local-orbit .lo-wake {
+  transform: translateX(calc(14px - var(--orbit-progress) * 32px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .local-orbit {
+    --orbit-progress: 1;
+  }
+}

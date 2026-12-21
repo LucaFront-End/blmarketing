@@ -1,5 +1,57 @@
+import { industrialGuides } from './industrialGuides.js'
+import { retailGuides } from './retailGuides.js'
+import { visitGuides } from './visitGuides.js'
+
 // Local demos are hypothetical. Each portfolio reference describes a separate project.
 export const north = {
+  ...industrialGuides,
+  ...retailGuides,
+  ...visitGuides,
+  vicenteLopez: {
+    scene: 'social',
+    icon: 'toolbox',
+    next: 'martinez',
+    focus: ['Munro · Indumentaria', 'Munro · Apparel'],
+    example: ['Revisar el stock', 'Check stock'],
+    steps: {
+      es: [
+        ['La vidriera', 'Marketing digital en Vicente López', 'Viste el buzo en un reel. Antes de salir para Munro, querés saber si queda en tu talle y hasta qué hora te lo guardan.'],
+        ['La prueba', 'El mismo buzo en dos talles', 'Filmamos cómo cambia el largo de la manga y dónde cae el hombro. Desde el anuncio se abre la ficha de esa prenda en ese color.'],
+        ['El retiro', '¿Paso a buscarlo hoy?', 'Al reservar, la persona recibe la dirección y el límite del apartado. El local descuenta esa unidad antes de ofrecerla de nuevo.'],
+      ],
+      en: [
+        ['The window', 'Digital marketing in Vicente López', 'You saw a sweatshirt in a reel. Before heading to Munro, you want to know if your size is available and how long the shop can hold it.'],
+        ['The fit', 'One sweatshirt, two sizes', 'We film the sleeve length and shoulder seam on each size. The ad opens the exact product and colour in the shop.'],
+        ['Collection', 'Can I pick it up today?', 'Customers get the address and a collection deadline. Staff set the item aside so the last one isn’t sold twice.'],
+      ],
+    },
+    title: ['¿Cuántas prendas podés ofrecer hoy?', 'How many items can you offer today?'],
+    intro: [
+      'Elegí un solo talle y color. Partí del stock inicial y separá los apartados sin pagar, las ventas entregadas y los pedidos pagos que esperan retiro. Cada prenda entra una sola vez.',
+      'Pick one size and colour. Start with opening stock, then split unpaid holds, completed sales and paid orders awaiting collection. Count each item once.',
+    ],
+    local: [
+      'Para un local sobre Vélez Sarsfield, en el centro comercial de Munro, haríamos dos piezas. Una muestra el calce y permite elegir talle desde la tienda. En la otra, alguien del equipo sale a la vereda para mostrar la entrada y explicar dónde retirar. Si el depósito está en otra dirección, aclaramos cuál recibe al público.',
+      'For a shop on Vélez Sarsfield in Munro’s shopping district, we would film two clips. One shows the fit and links to size selection. In the second, a team member steps outside to show the entrance and explain collection. If the warehouse is elsewhere, we make clear which address welcomes customers.',
+    ],
+    ref: ['https://www.vicentelopez.gov.ar/gestion/avanza-el-plan-de-mejoras-en-espacio-publico-en-munro', 'El centro de Munro · Municipio de Vicente López', 'Central Munro · Vicente López council'],
+    services: [
+      ['social', 'En el reel anotamos el talle que lleva cada persona. En historias dejamos una guía para medir un buzo que ya te queda bien.', 'We label each size in the reel. A story shows how to measure a sweatshirt that already fits.'],
+      ['web', 'La ficha distingue disponibilidad en tienda y stock del depósito. Probamos qué pasa en el celular cuando se agota el último talle.', 'The product page separates store and warehouse inventory. We test the mobile experience when the last unit sells.'],
+      ['meta', 'Separamos los anuncios con retiro en Munro de los envíos a domicilio. Comparamos el costo por compra retirada y cuántos apartados se vencieron.', 'We run separate campaigns for Munro pickup and home delivery. We track cost per collected order and expired holds.'],
+    ],
+    project: {
+      route: 'story-cool', name: 'Cool Tejidos', image: 'rodajes/cool-a.webp',
+      note: [
+        'Una referencia de indumentaria de nuestro portafolio. En el reel de Cool Tejidos, la modelo gira y el tejido cambia de crudo a tostado. Las fotos permiten comparar las terminaciones.',
+        'A fashion example from our portfolio. In our reel for Cool Tejidos a turn takes the knit from cream to tan. The photos let you compare finishing details.',
+      ],
+    },
+    ask: [
+      'Pasanos el enlace de una prenda que quieras vender y contanos cómo reservás los talles. Coordinamos el rodaje en tu local desde nuestra base en Pilar.',
+      'Share one item you want to promote and tell us how you hold sizes. We plan the shoot at your store from our base in Pilar.',
+    ],
+  },
   zonaNorte: {
     scene: 'services',
     icon: 'world',

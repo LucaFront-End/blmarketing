@@ -1,4 +1,5 @@
 import { toolMeta } from '../tools/metadata.js'
+import { localEntries } from '../pages/localAreas.js'
 import { campaigns, picture } from '../pages/campaignData.js'
 import { webProjects, homeShot } from '../pages/webWork.js'
 import { productions } from '../pages/productionRoutes.js'
@@ -124,11 +125,16 @@ export function pageHead(id, en, existing) {
         : { applicationCategory: 'BusinessApplication', operatingSystem: 'Any' }),
     })
   }
+  const localMarkets = localEntries(({ name, district }) =>
+    [[name, district, 'Buenos Aires', 'Argentina'].filter(Boolean).join(', ')])
   const markets = {
+    ...localMarkets,
     nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
-    zonaNorte: ['Pilar', 'San Miguel', 'Muñiz', 'Escobar', 'Tigre', 'Nordelta', 'San Isidro'].map(
-      (city) => city + ', Buenos Aires, Argentina',
-    ),
+    zonaNorte: [
+      ...['Pilar', 'San Miguel', 'Muñiz', 'Escobar', 'Tigre', 'Nordelta', 'San Isidro'].map(
+        (city) => city + ', Buenos Aires, Argentina'),
+      ...Object.values(localMarkets).flat(),
+    ],
     escobar: ['Escobar, Buenos Aires, Argentina'],
     tigre: ['Tigre, Buenos Aires, Argentina'],
     sanIsidro: ['San Isidro, Buenos Aires, Argentina'],
@@ -180,6 +186,7 @@ export function pageHead(id, en, existing) {
   const image = article
     ? coverPath(id)
     : {
+        ...localEntries(({ cover }) => '/assets/' + cover),
         nordelta: '/assets/portadas/vel.webp',
         escobar: '/assets/rodajes/tarento-a.webp',
         tigre: '/assets/portadas/rut.webp',
