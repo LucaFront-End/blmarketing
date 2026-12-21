@@ -72,10 +72,10 @@ function BrandWorld({ children, en, step }) {
         <h3>{en ? 'Two countries. One team.' : 'Dos países. Un equipo.'}</h3>
         <p>
           {en
-            ? 'We coordinate shoots on location in Argentina and direct local teams in Mexico remotely.'
-            : 'Coordinamos rodajes en Argentina y dirigimos a distancia al equipo que graba en México.'}
+            ? 'We film in Pilar, San Miguel and Zona Norte. In Mexico, we direct your team remotely.'
+            : 'Filmamos en Pilar, San Miguel y Zona Norte. En México dirigimos los rodajes a distancia.'}
         </p>
-        <a href="#explorar">{en ? 'Meet the team' : 'Conocé cómo trabajamos'}</a>
+        <a href="#explorar">{en ? 'See how we work' : 'Conocé cómo trabajamos'}</a>
       </div>
       {children}
     </div>

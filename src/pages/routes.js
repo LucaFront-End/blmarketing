@@ -173,8 +173,8 @@ const intros = {
     'Remote digital marketing for companies in Mexico. See how we direct video shoots with your team, manage campaigns and build websites like Jasman.',
   ],
   about: [
-    'Somos una agencia de marketing digital que trabaja con marcas de Argentina y México. Planificamos, filmamos, diseñamos y medimos con vos.',
-    'We’re a digital marketing agency working with brands in Argentina and Mexico. We plan, shoot and design, then review the results with you.',
+    'Conocé a Brisa y Luca, el equipo de BL Marketing en Pilar. Filmamos en San Miguel y Zona Norte y dirigimos la producción en México a distancia.',
+    'Meet Brisa and Luca at BL Marketing in Pilar, Buenos Aires. We film in San Miguel and Zona Norte and direct video production remotely in Mexico.',
   ],
   services: [
     'Desde el primer reel hasta la búsqueda en Google. Elegí dónde querés crecer y mirá qué podemos hacer por tu marca.',

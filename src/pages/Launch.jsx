@@ -306,8 +306,8 @@ function Feature({ id, en, mx }) {
         <div className="jl-low">
           <p>
             {t(
-              'Una agencia entre Argentina y México. Juntamos a quienes filman, diseñan y gestionan tus campañas en una misma mesa.',
-              'One agency across Argentina and Mexico. Your filmmakers, designers and campaign specialists work together at the same table.',
+              'En BL Marketing trabajamos desde Pilar, Buenos Aires. Creamos contenido, campañas y sitios web para marcas de Argentina y México.',
+              'BL Marketing is based in Pilar, Buenos Aires. We create content, campaigns and websites for brands in Argentina and Mexico.',
             )}
           </p>
           <Jump target="#historia" en={en}>
@@ -436,15 +436,15 @@ function TakeTwo({ id, en, mx }) {
       ),
     ],
     about: [
-      t('Cómo nos organizamos', 'How we work together'),
-      t('Una mesa de trabajo', 'At the same table'),
+      t('El equipo de BL Marketing', 'The BL Marketing team'),
+      t('Brisa y Luca', 'Brisa and Luca'),
       t(
-        'Redes define los temas y los textos. Producción arma el guion y la lista de tomas. Web y pauta conectan cada pieza con una acción que se pueda medir.',
-        'Social plans the stories and copy. Production prepares scripts and shot lists. Web and ads connect each piece to a measurable action.',
+        'Brisa gestiona tus redes y coordina la producción de contenido. Luca desarrolla tu web y se ocupa de la pauta en Meta y Google.',
+        'Brisa manages your social media and coordinates content production. Luca builds your website and runs your Meta and Google ads.',
       ),
       t(
-        'Vos traés las preguntas de tus clientes y aprobás el calendario. Nosotros coordinamos al resto.',
-        'You bring customer questions and sign off on the calendar. We coordinate everything else.',
+        'Si lanzás una colección, el anuncio lleva a la ficha de la prenda que mostramos en el reel.',
+        'When you launch a collection, the ad takes shoppers straight to the item featured in the reel.',
       ),
     ],
   }
