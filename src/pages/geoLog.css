@@ -1,3 +1,4 @@
+.jn-prose .jn-lab:has(.jn-geo) { scroll-margin-top: 6rem; }
 .jn-geo label {
   display: grid;
   gap: .44em;

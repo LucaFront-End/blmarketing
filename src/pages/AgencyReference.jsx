@@ -53,7 +53,7 @@ export function AgencyReference({ en }) {
             <div>
               <h3><a href={href(service, en)}>{text[i]} <span aria-hidden="true">↗</span></a></h3>
               <p>{text[2 + i]}</p>
-              <a className="ar-open" href={href(example, en)}>{text[4 + i]} <span aria-hidden="true">→</span></a>
+              <a className="ar-open" href={href(example, en) + (example === 'geoCheck' ? '#practica' : '')}>{text[4 + i]} <span aria-hidden="true">→</span></a>
             </div>
           </li>
         ))}

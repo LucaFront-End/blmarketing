@@ -20,6 +20,8 @@
 .ar-proof li:first-child { padding-top: 0; }
 .ar-proof li > span { font-size: .85rem; color: var(--green); background: #def5ed; width: 2.45rem; border-radius: 50%; display: grid; place-items: center; aspect-ratio: 1; align-self: start; font-variant-numeric: tabular-nums; }
 .ar-proof h3 { font-size: clamp(1.25rem, 1.65vw, 1.72rem); line-height: 1.2; letter-spacing: -.035em; margin: .2rem 0; }
+.ar-proof h2 { scroll-margin-top: 8.5rem; }
+.ar-proof h3, .ar-proof .ar-open { text-wrap: balance; }
 .ar-proof h3 a span { color: var(--green); font-weight: 450; }
 .ar-open { display: inline-block; padding-block: .55rem; }
 .ar-proof a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
