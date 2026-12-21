@@ -3,6 +3,7 @@ import { enquiryHref, fieldIDs, href, label, packageIDs, serviceIDs } from '../p
 import { mail, whatsApp } from './Contact.jsx'
 import { Icon } from './Icon.jsx'
 import { Arrow } from './Header.jsx'
+import { AnalyticsPreference } from './AnalyticsPreference.jsx'
 import './footer.css'
 
 const groups = [
@@ -125,6 +126,7 @@ export function Footer({ en, page = 'home', mx = false }) {
         <FooterLinks en={en} page={page} contact={contact} mx={mx || page === 'mexico'} />
         <div className="bf-legal">
           {brand ? <span>© BL Marketing</span> : logo}
+          <AnalyticsPreference en={en} />
           <span><Icon name="world" /> Pilar, Buenos Aires · Argentina</span>
         </div>
       </div>

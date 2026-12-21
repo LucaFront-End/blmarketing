@@ -16,7 +16,7 @@ import './webFlight.css'
 import { flushSync } from 'react-dom'
 import { connectRoutes } from './navigation/router.js'
 import { selectScene } from './navigation/voyage.js'
-import { analytics, emit, pageEvent, measureContacts } from './measurement.js'
+import { emit, pageEvent, measureContacts } from './measurement.js'
 import { syncHead } from './navigation/head.js'
 import './navigation/skyway.css'
 import './desktop.css'
@@ -52,67 +52,6 @@ function prepare(id) {
   return Promise.all([loading, loadingTools, pending])
 }
 
-// Keep the initial SSR tree unchanged. The prompt exists only on the configured
-// public origin and lets visitors revise their choice at the end of each page.
-function AnalyticsPreference({ en }) {
-  const [open, setOpen] = React.useState(() => analytics.choice() === null)
-  const label = en ? 'Analytics preferences' : 'Preferencias de medición'
-  const button = {
-    background: '#e4f5ed',
-    color: '#11544a',
-    padding: '.65em 1.1em',
-    borderRadius: '2em',
-    fontSize: '.93rem',
-    fontWeight: 650,
-  }
-  function choose(value) {
-    analytics.choose(value)
-    setOpen(false)
-  }
-  return (
-    <>
-      <div style={{ textAlign: 'center', padding: '1rem' }}>
-        <button type="button" style={button} onClick={() => setOpen(true)}>
-          {label}
-        </button>
-      </div>
-      {open && (
-        <aside
-          aria-label={label}
-          style={{
-            position: 'fixed',
-            bottom: 'max(1rem, env(safe-area-inset-bottom))',
-            left: '1rem',
-            zIndex: 64,
-            width: 'min(23rem, calc(100vw - 2rem))',
-            color: '#152e35',
-            background: '#fff',
-            padding: '1.1rem',
-            borderRadius: '1.4rem',
-            boxShadow: '0 10px 44px #152e352b',
-          }}
-        >
-          <p style={{ marginBottom: '.8rem', fontSize: '1rem' }}>
-            {en
-              ? 'May we use Google Analytics cookies to measure visits, tool usage and contact clicks? You can change your choice at the bottom of the page.'
-              : '¿Nos permitís usar cookies de Google Analytics para medir visitas, uso de herramientas y clics de contacto? Podés cambiar tu elección al pie de la página.'}
-          </p>
-          <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap' }}>
-            <button type="button" style={button} onClick={() => choose(false)}>
-              {en ? 'Decline' : 'Rechazar'}
-            </button>
-            <button type="button" style={button} onClick={() => choose(true)}>
-              {en ? 'Accept' : 'Aceptar'}
-            </button>
-          </div>
-        </aside>
-      )}
-    </>
-  )
-}
-
-const preferenceRoot = analytics && createRoot(document.body.appendChild(document.createElement('div')))
-
 function ActiveTools(props) {
   return <Tools {...props} {...toolDetails.get(props.id)} />
 }
@@ -121,7 +60,6 @@ function page(id, en, restore, key) {
   syncHead(id, en)
   selectScene(id)
   emit(pageEvent(id, en))
-  preferenceRoot?.render(<AnalyticsPreference en={en} />)
   return id === 'home' ? (
     <App key={key} en={en} restore={restore} />
   ) : (

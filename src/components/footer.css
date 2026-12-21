@@ -246,6 +246,20 @@
 .bf-legal svg {
   width: 1.15em;
 }
+.bf-preferences {
+  font: inherit;
+  letter-spacing: inherit;
+  color: #40565a;
+  text-decoration: underline;
+  text-decoration-color: #40565a70;
+  text-underline-offset: 0.22em;
+  padding-block: 0.6em;
+  margin-block: -0.6em;
+}
+.bf-preferences:is(:hover,:focus-visible) {
+  color: var(--green);
+  text-decoration-color: currentColor;
+}
 .bf-launch:is(:hover,:focus-visible) .bf-return {
   background: var(--ink);
   color: white;
@@ -315,6 +329,8 @@
   .bf-map { grid-template-columns: 1fr 1fr; gap: 24px; overflow-wrap: anywhere; }
   .bf-map .bf-group { grid-area: auto; }
   .bf-legal { font-size: clamp(0.7rem,3.15vw,0.87rem); }
+  .bf-legal:has(.bf-preferences) { padding-block: 14px calc(7px + env(safe-area-inset-bottom)); gap: 4px; }
+  .bf-preferences { order: 1; margin: 0; width: 100%; min-height: 34px; text-align: left; }
   .bf-legal .bf-logo { width: 24vw; max-width: 105px; }
 }
 @media (max-width: 740px) and (scripting: enabled) {
