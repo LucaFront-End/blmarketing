@@ -4,6 +4,7 @@ import { href, label, serviceIDs } from './routes.js'
 import { serviceData } from './serviceData.js'
 import { ToolNote } from './ToolNote.jsx'
 import { MetaDecisions } from './MetaDecisions.jsx'
+import { sampleChats, sampleOrders } from './metaOrders.js'
 import gaoriVideo from '../reels/gaori.mp4?url'
 import cholitaVideo from '../reels/cholita.mp4?url'
 import { ServiceExample } from './BuyerExamples.jsx'
@@ -409,7 +410,7 @@ function ReelDemo(props) {
 function MetaDemo({ en, data, selected, update }) {
   const [metric, setMetric] = useState(0)
   const t = (es, eng) => (en ? eng : es)
-  const values = metric ? [3, 5] : [18, 12]
+  const values = metric ? sampleOrders : sampleChats
   return (
     <>
       <Lead data={data} />

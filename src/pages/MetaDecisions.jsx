@@ -1,27 +1,40 @@
 import React, { useState } from 'react'
 import { enquiryHref, href } from './routes.js'
+import { afterCancellations, sampleChats, sampleOrders } from './metaOrders.js'
 import './metaDecisions.css'
 
-// Same media spend for both ads. Compare cost per order, not cost per message.
 function OrderTest({ en }) {
-  const [orders, setOrders] = useState(5)
-  const difference = Math.round(Math.abs(3 / orders - 1) * 100)
+  const [cancelled, setCancelled] = useState(0)
+  const { deliveredA, deliveredB, change } = afterCancellations(cancelled)
   const t = (es, eng) => (en ? eng : es)
-  const result = orders === 3
-    ? t('Empate. Cada pedido cuesta lo mismo en ambos anuncios.', 'A tie. Both ads have the same cost per order.')
-    : t('Con B, cada pedido cuesta un ', 'With B, each order costs ') + difference +
-      (orders > 3 ? t('% menos que con A.', '% less than with A.') : t('% más que con A.', '% more than with A.'))
+  const result = change === null
+    ? t('Se cancelaron todos los pedidos de B. Sin entregas no podemos calcular el costo por pedido.', 'All orders from B were cancelled. With no deliveries, there’s no cost per delivered order to compare.')
+    : change === 0
+      ? t('Empate. Los dos anuncios cuestan lo mismo por entrega.', 'Both ads cost the same per delivered order.')
+      : t('Con B, gastás un ', 'With B, you spend ') + Math.abs(change) +
+        (change < 0 ? t('% menos en publicidad por entrega que con A.', '% less per delivery than with A.') : t('% más en publicidad por entrega que con A.', '% more per delivery than with A.'))
   return (
     <div className="md-test">
-      <div className="md-row">
-        <b>{t('Anuncio', 'Ad')}</b><span>WhatsApp</span><span>{t('Pedidos', 'Orders')}</span>
-      </div>
-      <div className="md-row"><b>A</b><span>36 chats</span><strong>3</strong></div>
-      <div className="md-row"><b>B</b><span>20 chats</span><strong>{orders}</strong></div>
+      <table aria-label={t('Pedidos entregados por anuncio', 'Delivered orders by ad')}>
+        <thead>
+          <tr>
+            <th scope="col">{t('Anuncio', 'Ad')}</th><th scope="col">Chats</th>
+            <th scope="col">{t('Pedidos', 'Orders')}</th><th scope="col">{t('Entregas', 'Delivered')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[deliveredA, deliveredB].map((delivered, i) => (
+            <tr key={i}>
+              <th scope="row">{i ? 'B' : 'A'}</th><td>{sampleChats[i]}</td>
+              <td>{sampleOrders[i]}</td><td><strong>{delivered}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <label>
-        {t('Cambiá los pedidos de B', 'Adjust orders from B')}
-        <input type="range" value={orders} min="1" max="10" step="1"
-          onChange={(e) => setOrders(Number(e.target.value))} />
+        {t('Cancelaciones de B', 'Cancelled orders from B')} <span aria-hidden="true">{cancelled} / {sampleOrders[1]}</span>
+        <input type="range" value={cancelled} min="0" max={sampleOrders[1]} step="1"
+          onChange={(e) => setCancelled(Number(e.target.value))} />
       </label>
       <output aria-live="polite">{result}</output>
     </div>
@@ -35,14 +48,14 @@ export function MetaDecisions({ en }) {
       <section className="md-block">
         <div>
           <span className="sv-small">{t('Simulación · Datos ficticios', 'Simulation · Sample data')}</span>
-          <h2>{t('¿Qué anuncio te conviene?', 'Which ad is worth keeping?')}</h2>
+          <h2>{t('¿Y si cancelan pedidos?', 'What if customers cancel?')}</h2>
           <p>{t(
-            'Imaginá que invertiste lo mismo en los dos anuncios de sushi. El primero generó más chats. Si los pedidos dejan el mismo margen, ¿en cuál pagaste menos por vender?',
-            'Imagine you spent the same amount on both sushi ads. The first one started more chats. If every order has the same margin, which ad cost less per sale?',
+            'El local entregó todos los pedidos del anuncio A. Mové el control para cancelar algunos de B y fijate cuándo cambia la decisión.',
+            'The restaurant delivered every order from ad A. Move the slider to cancel orders from B and see when your decision changes.',
           )}</p>
           <p>{t(
-            'Dividí la inversión de cada anuncio por los pedidos confirmados. Antes de subir el presupuesto, repetí la prueba en días comparables y descontá cancelaciones.',
-            'Divide each ad’s spend by its confirmed orders. Before increasing the budget, repeat the test on comparable days and account for cancellations.',
+            'Para saber cuánto pagaste en publicidad por cada entrega, dividí la inversión de cada anuncio por los pedidos que llegaron a destino. Los dos anuncios siguen con el mismo presupuesto.',
+            'Divide each ad’s spend by the orders actually delivered to find the ad cost per delivery. Both ads still have the same spend.',
           )}</p>
           <a className="bl-text-link" href={href('metaProfit', en)}>
             {t('Calcular la rentabilidad de mi campaña', 'Check my campaign’s profitability')} ↗
@@ -54,6 +67,18 @@ export function MetaDecisions({ en }) {
         <div>
           <span className="sv-small">{t('Antes de contratar', 'Before hiring an agency')}</span>
           <h2>{t('Publicidad en Facebook e Instagram', 'Facebook and Instagram ads')}<i>.</i></h2>
+          <p>{t(
+            'Así adaptaríamos la promoción de 24 piezas para un local de Pilar.',
+            'Here’s how we’d adapt the 24-piece offer for a restaurant in Pilar, Argentina.',
+          )}</p>
+          <p><strong>Facebook Ads.</strong> {t(
+            '«¿Pasás por Pilar a la vuelta del trabajo?» En el feed mostraríamos la caja completa y hasta qué hora podés pasar a buscarla.',
+            '“Passing through Pilar on your way home from work?” The feed ad would show the full box and the latest pickup time.',
+          )}</p>
+          <p><strong>Instagram Ads.</strong> {t(
+            'En un reel repartiríamos las piezas en dos platos para mostrar la porción. Al final, el mismo horario y un botón para reservar por WhatsApp.',
+            'In a Reel we’d split the pieces between two plates to show portion sizes, then show the same pickup hours and a WhatsApp reservation button.',
+          )}</p>
           <a className="bl-text-link" href={enquiryHref(en, 'meta')}>
             {t('Revisar mi campaña con BL', 'Review my campaign with BL')} ↗
           </a>
@@ -62,8 +87,15 @@ export function MetaDecisions({ en }) {
           <details open>
             <summary>{t('¿Qué hace una agencia de Facebook Ads?', 'What does a Facebook Ads agency do?')}</summary>
             <p>{t(
-              'En BL Marketing gestionamos anuncios en Facebook e Instagram desde Meta Ads. Definimos el público, producimos los anuncios y configuramos la medición. Cada semana cruzamos las consultas con los pedidos que registró tu equipo. En el informe separamos inversión, contactos útiles y costo por cliente.',
-              'BL Marketing manages Facebook and Instagram campaigns through Meta Ads. We select audiences, produce creative and set up tracking. Each week we check enquiries against orders your team logged. Reports separate spend, qualified contacts and cost per customer.',
+              'En BL Marketing gestionamos campañas de Meta Ads en Argentina. Acordamos a quién llegar, producimos las piezas y configuramos la medición. En el ejemplo de Pilar, te mostraríamos cuánto se invirtió en cada versión, qué pedidos pudimos asociar con ella y qué probaríamos en la siguiente tanda.',
+              'BL Marketing manages Meta Ads campaigns in Argentina. We agree on the audience, produce the ads and set up tracking. For the Pilar example, we’d show spend by version, which orders we could match to each one and what we’d test next.',
+            )}</p>
+          </details>
+          <details>
+            <summary>{t('¿Cómo comparo la propuesta de un consultor con la de una agencia?', 'How do I compare a consultant’s proposal with an agency’s?')}</summary>
+            <p>{t(
+              'Pedí a ambos un ejemplo de informe y una lista de tareas. ¿Quién filma y edita? ¿Quién revisa los pedidos con tu equipo? ¿Qué cambiaría si aumentan los chats y bajan las ventas? Con esas respuestas podés comparar los honorarios y el trabajo que quedaría a tu cargo.',
+              'Ask both for a sample report and a breakdown of responsibilities. Who films and edits? Who checks orders with your team? What would they change if chats rose but sales fell? Compare the fees alongside the work your team would still need to do.',
             )}</p>
           </details>
           <details>
