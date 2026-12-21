@@ -6,6 +6,7 @@ import { ToolNote } from './ToolNote.jsx'
 import { MetaDecisions } from './MetaDecisions.jsx'
 import gaoriVideo from '../reels/gaori.mp4?url'
 import cholitaVideo from '../reels/cholita.mp4?url'
+import { ServiceExample } from './BuyerExamples.jsx'
 import './services.css'
 import './journeys.css'
 
@@ -815,6 +816,7 @@ export function ServiceDetail({ id, en, mx }) {
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />
+      <ServiceExample id={id} en={en} mx={mx} />
       {id === 'seo' && <SearchEvidence en={en} />}
       {id !== 'social' && <Brief id={id} en={en} data={data} />}
       {id !== 'film' && <Next id={id} en={en} data={data} selected={selected} />}

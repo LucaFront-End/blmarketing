@@ -481,8 +481,8 @@ export function serviceData(en, mx = false) {
         ],
       ],
       why: t(
-        'La web de hasta cinco páginas incluida al iniciar incorpora SEO y GEO. También incluye una hora de capacitación.',
-        'The site included at signup covers up to five pages, SEO and GEO. You also get an hour of training.',
+        'La web de hasta cinco páginas incluye SEO y GEO iniciales y una hora de capacitación. Si querés seguimiento periódico de citas, acordamos por separado las preguntas y la frecuencia.',
+        'Your website includes up to five pages, initial SEO and GEO and an hour of training. For ongoing citation monitoring, we agree on questions and frequency separately.',
       ),
       caseNote: t(
         'Conocé el sitio que reúne destinos e itinerarios de viaje.',

@@ -45,7 +45,20 @@ const markets = {
   ...regionalCoverage,
   zonaNorte: Object.values(regionalCoverage).flat(),
   mexico: ['México'],
-  gastro: ['Argentina'],
+  gastro: ['Zona Norte, Buenos Aires, Argentina', 'Argentina'],
+  google: ['Pilar, Buenos Aires, Argentina', 'Zona Norte, Buenos Aires, Argentina', 'Argentina', 'México'],
+}
+
+// Each plan is also linked in the corresponding page's visible content.
+const relatedPlan = {
+  pilar: 'captacion', sanMiguel: 'captacion', gastro: 'captacion',
+  meta: 'captacion', google: 'escala', seo: 'escala',
+}
+const specialities = {
+  pilar: ['Producción de reels y gestión de Meta Ads', 'On-site reels and Meta Ads management'],
+  sanMiguel: ['Redes sociales y campañas de WhatsApp', 'Social media and WhatsApp campaigns'],
+  gastro: ['Marketing gastronómico', 'Restaurant marketing'],
+  seo: ['SEO y GEO con medición de citas', 'SEO and GEO with citation tracking'],
 }
 
 // Shared between the static build and each in-document navigation.
@@ -172,7 +185,15 @@ export function pageHead(id, en, existing) {
       '@id': url + '#service',
       mainEntityOfPage: { '@id': url + '#page' },
       name: fieldIDs.includes(id) ? name.split(' | ')[0] : label(id, en),
-      serviceType: serviceIDs.includes(id) ? label(id, en) : en ? 'Digital marketing' : 'Marketing digital',
+      serviceType: specialities[id]?.[+en] ?? (serviceIDs.includes(id) ? label(id, en) : en ? 'Digital marketing' : 'Marketing digital'),
+      ...(relatedPlan[id] && {
+        isRelatedTo: {
+          '@type': 'Service',
+          '@id': absolute(relatedPlan[id], en) + '#service',
+          name: label(relatedPlan[id], en),
+          url: absolute(relatedPlan[id], en),
+        },
+      }),
       description,
       url,
       areaServed: markets[id] ?? org.areaServed,

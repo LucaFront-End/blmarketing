@@ -7,6 +7,7 @@ import { reviews } from '../components/reviewData.js'
 import { href, label, enquiryHref } from './routes.js'
 import cholita from '../reels/cholita.mp4?url'
 import gaori from '../reels/gaori.mp4?url'
+import { LocalExample } from './LocalExamples.jsx'
 import './fields.css'
 import './fieldExamples.css'
 
@@ -637,6 +638,7 @@ export function FieldPage({ id, en }) {
       </PickReel.Provider>
       <WorkSample id={id} en={en} choice={choice} set={set} />
       <FieldGuide id={id} en={en} />
+      <LocalExample id={id} en={en} />
       <section className="fd-plan sp-bound">
         <div>
           <div className="fd-tag">{t('Plan Captación', 'Captación plan')}</div>
@@ -653,8 +655,8 @@ export function FieldPage({ id, en }) {
                   'Your team films and we edit, publish and manage Meta ads. Sign up and get a website of up to three pages with a form, WhatsApp and basic SEO.',
                 )
               : t(
-                  'Incluimos una o dos jornadas por mes en la zona acordada, gestión de redes y anuncios en Meta. Al contratar, te armamos una web de hasta tres páginas con WhatsApp, formulario y SEO básico.',
-                  'We include one or two shoots a month in the agreed area, social media management and Meta ads. Sign up and get a website of up to three pages with WhatsApp, a form and basic SEO.',
+                  'Elegís una o dos jornadas de filmación al mes en la zona acordada. Publicamos dos veces por semana, con cuatro reels al mes, y gestionamos hasta dos campañas en Meta. Al empezar te armamos sin cargo una web de hasta tres páginas con WhatsApp, formulario y SEO básico.',
+                  'Choose one or two shoots a month in the agreed area. We publish twice weekly, including four reels a month, and run up to two Meta campaigns. At signup you get a free website of up to three pages with WhatsApp, a form and basic SEO.',
                 )}
           </p>
           <p>

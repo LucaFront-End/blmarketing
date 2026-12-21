@@ -640,7 +640,7 @@ function Service({ id, en, mx }) {
   const keywords = {
     social: t('Planificación y diseño', 'Planning and design'),
     film: t('Guion, rodaje y edición', 'Script, filming and edit'),
-    meta: t('Facebook e Instagram · Argentina', 'Facebook and Instagram · Argentina'),
+    meta: mx ? t('Facebook e Instagram · México', 'Facebook and Instagram · Mexico') : t('Facebook e Instagram · Argentina', 'Facebook and Instagram · Argentina'),
     google: t('Campañas de búsqueda', 'Search campaigns'),
     web: t('Del diseño a la publicación', 'From design to launch'),
     seo: t('Tu sitio en buscadores e IA', 'Your site in search and AI'),
@@ -708,7 +708,11 @@ function Service({ id, en, mx }) {
           {keywords[id]}
         </Mark>
         <Title>{id === 'meta' ? t('Agencia de Meta Ads', 'Meta Ads agency') : label(id, en)}</Title>
-        <p>{intro(id, en)}</p>
+        <p>{mx && id === 'google'
+          ? t('Gestionamos Google Ads para empresas en México. Diseñamos la web y medimos qué búsquedas generan consultas por WhatsApp.', 'We run Google Ads for businesses in Mexico. We build the website and track which searches lead to WhatsApp enquiries.')
+          : mx && id === 'meta'
+            ? t('Gestionamos Facebook Ads e Instagram Ads en México. Con Captación creamos tu web y medimos contigo qué consultas de WhatsApp se convierten en ventas.', 'We manage Facebook and Instagram ads in Mexico. With Captación we build your website and check which WhatsApp enquiries become sales.')
+            : intro(id, en)}</p>
         <Jump en={en} target="#recorrido">
           {action[id]}
         </Jump>
