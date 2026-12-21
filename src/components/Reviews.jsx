@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Icon } from './Icon.jsx'
 import { ReviewStamp } from './ReviewStamp.jsx'
 import { reviews } from './reviewData.js'
 
@@ -157,8 +156,15 @@ export function Reviews({ en }) {
                   </div>
                   <blockquote>{body}</blockquote>
                   <div className="review-by">
-                    <span>
-                      <Icon name={item.icon} />
+                    <span className="review-logo" aria-hidden="true">
+                      <img
+                        src={'/assets/clientes/' + item.logo}
+                        style={item.logoStyle}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                      />
                     </span>
                     <b>{item.signature}</b>
                     <small aria-hidden="true">

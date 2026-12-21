@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { statSync } from 'node:fs'
 import { Group, PerspectiveCamera, Vector3 } from 'three'
 import { reviews } from '../src/components/reviewData.js'
 import { delivery, reviewTrack } from '../src/motion/reviewFlight.js'
@@ -12,10 +13,20 @@ test('all fifteen signed client stories include the original and an English tran
   assert.deepEqual(reviews.slice(-3).map(({ signature }) => signature), [
     'RutaXAsia 🇲🇽', 'Josepja 🇲🇽', 'Sutra México 🇲🇽',
   ])
-  for (const { signature, area, quote, icon } of reviews) {
-    assert.ok(signature.trim() && icon)
+  for (const { signature, area, quote } of reviews) {
+    assert.ok(signature.trim())
     assert.notEqual(quote[0], quote[1])
     for (const lang of [0, 1]) assert.ok(area[lang].trim() && quote[lang].trim())
+  }
+})
+
+test('each signature has its own locally served logo for the postcard', () => {
+  assert.equal(new Set(reviews.map(({ logo }) => logo)).size, reviews.length)
+  for (const { signature, logo, logoStyle } of reviews) {
+    assert.match(logo, /^[a-z0-9-]+\.(jpg|png|webp)$/)
+    const file = new URL('../public/assets/clientes/' + logo, import.meta.url)
+    assert.ok(statSync(file).size > 0, signature)
+    assert.ok(parseFloat(logoStyle.width) > 0, signature)
   }
 })
 
