@@ -6,7 +6,8 @@ import { northIDs, journalIDs, articleIDs, routes, href, enquiryHref } from '../
 import { blogPosts } from '../src/pages/blogPosts.js'
 import { editions, estimate, coverPath } from '../src/pages/editions.js'
 import { performanceAt } from '../src/pages/flight.js'
-import { directDifference, guideSheets } from '../src/pages/guideSheets.js'
+import { directDifference, guideSheets, geoSample, geoSheet, geoSummary } from '../src/pages/guideSheets.js'
+import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
 
 test('Delivery examples show both sides of the break-even threshold', () => {
@@ -19,11 +20,12 @@ test('Delivery examples show both sides of the break-even threshold', () => {
 test('Sales guides use their own publication date and reproducible bilingual worksheets', () => {
   for (const en of [false, true]) {
     const articles = pageHead('blog', en).schema['@graph'].find((item) => item['@type'] === 'Blog').blogPost
-    assert.equal(articles.filter(a => a.datePublished === '2026-12-21').length, 2)
+    assert.equal(articles.filter(a => a.datePublished === '2026-12-21').length, 3)
+    assert.deepEqual(Object.keys(guideSheets).sort(), ['chatSales', 'delivery', 'geoCheck'])
     for (const id of articleIDs) {
       const node = pageHead(id, en).schema['@graph'].find((item) => item['@type'] === 'BlogPosting')
       assert.equal(node.datePublished, guideSheets[id] ? '2026-12-21' : '2026-12-20')
-      if (!guideSheets[id]) continue
+      if (!guideSheets[id] || id === 'geoCheck') continue
       const [header, ...rows] = guideSheets[id].rows[+en]
       for (const row of rows) {
         assert.equal(row.length, header.length)
@@ -34,6 +36,48 @@ test('Sales guides use their own publication date and reproducible bilingual wor
       if (id === 'delivery') assert.deepEqual(results, [40000, 40000, 40000, 26400])
       if (id === 'chatSales') assert.deepEqual(rows.map(([,spend,,paid,refunds,,margin,lost]) =>
         (paid - refunds) * margin - spend - lost), [0, 30000])
+    }
+  }
+})
+
+test('GEO sample starts blank and counts both measures independently only for completed answers', () => {
+  for (const en of [false, true]) {
+    const rows = geoSample(en)
+    assert.deepEqual(geoSummary(rows), { reviewed: 0, mentions: null, citations: null })
+    assert.deepEqual(geoSummary([]), { reviewed: 0, mentions: null, citations: null })
+    assert.equal(rows.length, 3)
+    assert.equal(new Set(rows.map(row => row.question)).size, 3)
+    assert.deepEqual(guideSheets.geoCheck.rows[+en], geoSheet(rows, en))
+    for (const [i, row] of rows.entries()) {
+      assert.ok(row.question.includes('Benavídez'))
+      assert.deepEqual(guideSheets.geoCheck.rows[+en][i + 1], ['', '', row.question, 'Benavídez', '', '', '', ''])
+    }
+    rows[0].mention = 'yes'
+    rows[1].citation = 'yes'
+    assert.equal(geoSummary(rows).reviewed, 0)
+    rows[0].citation = 'no'
+    rows[1].mention = 'no'
+    assert.deepEqual(geoSummary(rows), { reviewed: 2, mentions: 0.5, citations: 0.5 })
+    rows[2] = { mention: 'yes', citation: 'yes' }
+    assert.deepEqual(geoSummary(rows), { reviewed: 3, mentions: 2 / 3, citations: 2 / 3 })
+    rows[1].citation = 'no'
+    assert.deepEqual(geoSummary(rows), { reviewed: 3, mentions: 2 / 3, citations: 1 / 3 })
+  }
+})
+
+test('Bilingual GEO CSV preserves edits and neutralises spreadsheet formulas in all free text', () => {
+  for (const en of [false, true]) {
+    const row = {
+      date: '2026-12-21', platform: 'Example', question: 'A, B; "C"', area: 'Pilar',
+      mention: 'yes', citation: 'no', url: 'https://example.org/', accuracy: en ? 'Partial' : 'Parciales',
+    }
+    const sheet = geoSheet([row], en)
+    assert.equal(sheet[0].length, 8)
+    assert.deepEqual(sheet[1], [row.date, row.platform, row.question, row.area, en ? 'Yes' : 'Sí', 'No', row.url, row.accuracy])
+    assert.ok(csv(sheet, en).includes(en ? ',"A, B; ""C""",' : ';"A, B; ""C""";'))
+    for (const text of ['=2+2', ' +1', '-123', '@text', '\ttext', '\r\n=1', '\u200b＝1']) {
+      const [, data] = geoSheet([Object.fromEntries(Object.keys(row).map(key => [key, text]))], en)
+      assert.deepEqual(data, [0, 1, 2, 3, 4, 5, 6, 7].map(i => i === 4 || i === 5 ? '' : "'" + text))
     }
   }
 })

@@ -6,6 +6,21 @@ const contacts = new Set(['click_whatsapp', 'click_email', 'preparar_mensaje'])
 const topics = new Set([...serviceIDs, ...packageIDs, ...fieldIDs])
 const tools = new Set(toolIDs.flatMap(id => [href(id, false), href(id, true)]))
 const pages = new Set(Object.keys(routes).flatMap(id => [href(id, false), href(id, true)]))
+const aiWindowMs = 30 * 60 * 1000
+// Exact assistant hosts. A general Google/Bing search, openai.com page or
+// social post is not evidence of an assistant referral.
+const assistants = new Map([
+  ['chatgpt.com', 'chatgpt'],
+  ['chat.openai.com', 'chatgpt'],
+  ['perplexity.ai', 'perplexity'],
+  ['gemini.google.com', 'gemini'],
+  ['copilot.microsoft.com', 'copilot'],
+  ['claude.ai', 'claude'],
+  ['grok.com', 'grok'],
+  ['chat.deepseek.com', 'deepseek'],
+  ['chat.mistral.ai', 'mistral'],
+])
+const assistantNames = new Set(assistants.values())
 
 // Strip everything except the referring site. Never pass through query strings,
 // contact information, outbound URLs, or the visitor's message.
@@ -16,6 +31,26 @@ function referringSite(value) {
   } catch {
     return ''
   }
+}
+
+// Only inspect the initial navigation. A copied UTM is a weaker signal and
+// cannot override another referrer, including a link from our own site.
+function assistantEntry(win) {
+  const navigation = win.performance?.getEntriesByType?.('navigation')?.[0]
+  if (navigation?.type && navigation.type !== 'navigate') return null
+  const params = new URLSearchParams(win.location.search)
+  if (/^(paid|cpc|ppc|cpm|sponsored)/i.test(params.get('utm_medium') || '')) return null
+  if (win.document.referrer) {
+    const site = referringSite(win.document.referrer)
+    const host = site && new URL(site).hostname.replace(/^www\./, '')
+    const source = assistants.get(host)
+    return source ? { ai_source: source, ai_signal: 'referrer' } : null
+  }
+  const tags = params.getAll('utm_source')
+  if (tags.length !== 1) return null
+  const tag = tags[0].trim().toLowerCase().replace(/^www\./, '')
+  const source = assistants.get(tag) || (assistantNames.has(tag) && tag)
+  return source ? { ai_source: source, ai_signal: 'utm_source' } : null
 }
 
 // The GA4 web stream must also have Enhanced Measurement turned OFF. The SPA
@@ -35,6 +70,16 @@ export function createAnalytics(win, id) {
   let page = null
   let sent = null
   let loaded = false
+  // No identifiers, storage or cross-tab attribution. An entry can explain
+  // clicks in this SPA document for at most 30 minutes, never a lead or sale.
+  let entry = preference === 'no' ? null : assistantEntry(win)
+  const expires = Date.now() + aiWindowMs
+  if (entry) win.addEventListener?.('pagehide', () => { entry = null }, { once: true })
+
+  function activeEntry() {
+    if (Date.now() >= expires) entry = null
+    return entry
+  }
   const privacy = {
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -69,11 +114,15 @@ export function createAnalytics(win, id) {
     if (preference !== 'yes' || !page || sent === page.page_location) return
     loadTag()
     command('event', 'page_view', { ...page, send_to: id })
+    if (!sent && activeEntry()) {
+      command('event', 'ai_referral', { ...page, ...entry, send_to: id })
+    }
     sent = page.page_location
   }
 
   function choose(yes) {
     preference = yes ? 'yes' : 'no'
+    if (!yes) entry = null
     try {
       win.localStorage.setItem(preferenceKey, preference)
     } catch {
@@ -91,6 +140,7 @@ export function createAnalytics(win, id) {
     if (!pages.has(data?.page_path)) return
     if (data.event === 'bl_page_view') {
       const url = domain + data.page_path
+      if (entry && !page) entry.ai_landing_path = data.page_path
       if (page?.page_location !== url) {
         page = {
           page_location: url,
@@ -106,9 +156,10 @@ export function createAnalytics(win, id) {
     ) {
       // An intent to copy, download or print. Never send the result or the form.
       command('event', 'tool_export_click', { ...page, send_to: id })
-    } else if (contacts.has(data.event) && loaded && preference === 'yes' && page) {
+    } else if (contacts.has(data.event) && loaded && preference === 'yes' && page?.page_location === domain + data.page_path) {
       command('event', data.event, {
         ...page,
+        ...(data.event === 'click_whatsapp' ? activeEntry() : null),
         send_to: id,
         market: ['ar', 'mx'].includes(data.market) ? data.market : 'other',
         service: topics.has(data.service) ? data.service : 'general',

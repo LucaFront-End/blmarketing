@@ -5,6 +5,11 @@ import './toolNote.css'
 // Each pair of brackets marks a link, in the order of the destination IDs.
 // Keep the example on the page where the reader faces that decision.
 const notes = {
+  geoCheck: [
+    ['keywordMap', 'landingAudit'],
+    'Guardá cada pregunta en tu [mapa de palabras clave]. Si una respuesta cita una página que no resuelve la duda, [revisá la página de destino] antes de repetir la consulta.',
+    'Add each question to your [keyword map]. If an answer cites a page that leaves the question unresolved, [review the landing page] before running the check again.',
+  ],
   joseCPaz: [
     ['wholesalePrice', 'reorderPoint'],
     'Revisá el [precio mayorista] y definí [cuándo reponer] los bultos que más rotan antes de ofrecer entregas semanales.',

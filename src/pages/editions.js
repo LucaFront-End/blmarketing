@@ -1,6 +1,15 @@
 // One cover, visual treatment and 3D scene for each edition.
 export const published = (id) => editions[id].date ?? '2026-12-20'
 export const editions = {
+  geoCheck: {
+    date: '2026-12-21',
+    scene: 'seo',
+    cover: 'rodajes/malbicho-b',
+    tone: '#e4e4ff',
+    dark: '#494981',
+    service: 'seo',
+    tool: ['Registrá las respuestas', 'Log your answers'],
+  },
   delivery: {
     date: '2026-12-21',
     scene: 'gao',

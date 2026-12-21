@@ -60,10 +60,17 @@ export function MetaDecisions({ en }) {
         </div>
         <div>
           <details open>
-            <summary>{t('¿Qué incluye la gestión de Meta Ads?', 'What does Meta Ads management cover?')}</summary>
+            <summary>{t('¿Qué hace una agencia de Facebook Ads?', 'What does a Facebook Ads agency do?')}</summary>
             <p>{t(
-              'Revisamos la cuenta, preparamos los anuncios y acordamos qué cuenta como venta. Cada semana cruzamos las consultas con los pedidos que registró tu equipo. En el informe separamos lo invertido, los contactos útiles y el costo por cliente.',
-              'We review your account, make the ads and agree on what counts as a sale. Each week we check enquiries against the orders your team logged. Reports separate spend, qualified contacts and cost per customer.',
+              'En BL Marketing gestionamos anuncios en Facebook e Instagram desde Meta Ads. Definimos el público, producimos los anuncios y configuramos la medición. Cada semana cruzamos las consultas con los pedidos que registró tu equipo. En el informe separamos inversión, contactos útiles y costo por cliente.',
+              'BL Marketing manages Facebook and Instagram campaigns through Meta Ads. We select audiences, produce creative and set up tracking. Each week we check enquiries against orders your team logged. Reports separate spend, qualified contacts and cost per customer.',
+            )}</p>
+          </details>
+          <details>
+            <summary>{t('¿Qué necesito para cambiar de agencia?', 'What do I need to switch agencies?')}</summary>
+            <p>{t(
+              'Antes del cambio, verificá que tu negocio conserve el control de la página, Instagram y la cuenta publicitaria. Pedí el historial de campañas y un registro de los pedidos del mismo período. En la primera revisión comparamos un anuncio con sus conversaciones y ventas. Para dar acceso al equipo usá permisos de Meta y conservá tu contraseña.',
+              'First verify your business controls its Page, Instagram profile and ad account. Request the campaign history and an order log for the same period. In the first review we match one ad to conversations and sales. Grant access through Meta permissions and keep your password private.',
             )}</p>
           </details>
           <details>

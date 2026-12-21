@@ -84,3 +84,104 @@ test('Explicit events include only safe metadata, never a form payload or a lead
   assert.deepEqual(events().map(v=>v[1]), ['page_view','click_whatsapp'])
   assert.doesNotMatch(JSON.stringify(win.dataLayer),/112233|PRIVATE|generate_lead|wa.me/)
 })
+
+const metaPage = pageEvent('meta', false)
+const whatsapp = contactEvent({ id: 'meta', en: false, target: 'https://wa.me/112233?text=PRIVATE' })
+
+test('Known assistant referrers get one entry event and keep WhatsApp tied to the original page', () => {
+  for (const [host, name] of [
+    ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'], ['www.perplexity.ai', 'perplexity'],
+    ['gemini.google.com', 'gemini'], ['copilot.microsoft.com', 'copilot'], ['claude.ai', 'claude'],
+    ['grok.com', 'grok'], ['chat.deepseek.com', 'deepseek'], ['chat.mistral.ai', 'mistral'],
+  ]) {
+    const { win, events } = browser('yes')
+    win.document.referrer = 'https://' + host + '/PRIVATE?chat=PRIVATE'
+    win.location.search = '?utm_source=chatgpt.com&message=PRIVATE'
+    const analytics = createAnalytics(win, id)
+    const landing = pageEvent('pilar', false)
+    analytics.track(landing)
+    analytics.track(landing)
+    win.location.search = '?utm_source=claude'
+    analytics.track(metaPage)
+    analytics.track({ ...whatsapp, ai_source: 'PRIVATE' })
+    assert.deepEqual(events().map(e => e[1]), ['page_view', 'ai_referral', 'page_view', 'click_whatsapp'])
+    for (const event of [events()[1][2], events()[3][2]]) {
+      assert.equal(event.ai_source, name)
+      assert.equal(event.ai_signal, 'referrer')
+      assert.equal(event.ai_landing_path, landing.page_path)
+    }
+    assert.equal(events()[3][2].page_location, origin + metaPage.page_path)
+    assert.doesNotMatch(JSON.stringify(win.dataLayer), /112233|PRIVATE|utm_source=|generate_lead|wa.me/)
+  }
+})
+
+test('An allowlisted UTM with no referrer stays separate from direct referrals and waits for consent', () => {
+  const { win, events, scripts } = browser()
+  win.document.referrer = ''
+  win.location.search = '?utm_source=ChatGPT.com&utm_campaign=PRIVATE'
+  const analytics = createAnalytics(win, id)
+  analytics.track(pageEvent('home', true))
+  win.location.search = ''
+  analytics.track(metaPage)
+  analytics.track(whatsapp)
+  assert.equal(scripts.length, 0)
+  assert.equal(win.dataLayer.length, 0)
+  analytics.choose(true)
+  analytics.choose(true)
+  analytics.track(whatsapp)
+  assert.deepEqual(events().map(e => e[1]), ['page_view', 'ai_referral', 'click_whatsapp'])
+  assert.equal(events()[1][2].page_referrer, '')
+  assert.equal(events()[1][2].ai_signal, 'utm_source')
+  assert.equal(events()[2][2].ai_source, 'chatgpt')
+  assert.equal(events()[2][2].ai_landing_path, '/en/')
+  assert.doesNotMatch(JSON.stringify(win.dataLayer), /PRIVATE|utm_source=/)
+})
+
+test('Non-assistants, internal links, spoofed sources and reloads never create attribution', () => {
+  for (const [referrer, search, type = 'navigate'] of [
+    ['https://www.google.com/', ''], ['https://bing.com/', ''], ['https://openai.com/', ''],
+    ['https://chatgpt.com.example.org/', ''], ['https://notclaude.ai/', ''], ['https://blog.google.com/', ''],
+    [origin + '/zonas/pilar/', '?utm_source=chatgpt.com'], ['https://www.google.com/', '?utm_source=gemini'],
+    ['', '?utm_source=chatgpt.com.example.org'], ['', '?utm_source=claude&email=PRIVATE&utm_source=chatgpt.com'],
+    ['', '?utm_source=perplexity.ai&utm_medium=cpc'], ['https://claude.ai/', '', 'back_forward'],
+    ['https://chatgpt.com/', '?utm_source=chatgpt.com', 'reload'], ['', ''],
+  ]) {
+    const { win, events } = browser('yes')
+    win.document.referrer = referrer
+    win.performance = { getEntriesByType: () => [{ type }] }
+    win.location.search = search
+    const analytics = createAnalytics(win, id)
+    analytics.track(pageEvent('home', false))
+    win.location.search = '?utm_source=chatgpt.com'
+    analytics.track(metaPage)
+    analytics.track(whatsapp)
+    assert.deepEqual(events().map(e => e[1]), ['page_view', 'page_view', 'click_whatsapp'])
+    assert.doesNotMatch(JSON.stringify(win.dataLayer), /ai_source|ai_landing_path|ai_signal|PRIVATE/)
+  }
+})
+
+test('Revocation, pagehide or the end of the 30 minute window clears attribution without losing subsequent clicks', t => {
+  const now = Date.now()
+  const clock = t.mock.method(Date, 'now', () => now)
+  for (const reason of ['revoked', 'pagehide', 'expired']) {
+    clock.mock.mockImplementation(() => now)
+    const { win, events } = browser('yes')
+    const listeners = new Map()
+    win.addEventListener = (type, listener) => listeners.set(type, listener)
+    win.document.referrer = 'https://claude.ai/'
+    const analytics = createAnalytics(win, id)
+    analytics.track(metaPage)
+    if (reason === 'revoked') {
+      analytics.choose(false)
+      analytics.track(whatsapp)
+      analytics.choose(true)
+    } else if (reason === 'pagehide') {
+      listeners.get('pagehide')()
+    } else {
+      clock.mock.mockImplementation(() => now + 30 * 60 * 1000)
+    }
+    analytics.track(whatsapp)
+    assert.deepEqual(events().map(e => e[1]), ['page_view', 'ai_referral', 'click_whatsapp'])
+    assert.equal(events()[2][2].ai_source, undefined)
+  }
+})

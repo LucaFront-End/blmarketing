@@ -1,4 +1,5 @@
 import { delivery, chatSales } from './salesGuides.js'
+import { geoCheck } from './geoGuide.js'
 
 const budget = {
   es: {
@@ -576,4 +577,4 @@ const maps = {
   related: ['sanIsidro', 'escobar', 'zonaNorte', 'seo'],
 }
 
-export const blogPosts = { delivery, chatSales, budget, shoot, tables, maps }
+export const blogPosts = { geoCheck, delivery, chatSales, budget, shoot, tables, maps }

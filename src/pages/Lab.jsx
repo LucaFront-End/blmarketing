@@ -3,6 +3,7 @@ import { estimate } from './editions.js'
 import { blogPosts } from './blogPosts.js'
 import { directDifference, guideSheets } from './guideSheets.js'
 import { csv } from '../tools/csv.js'
+import { GeoLog } from './GeoLog.jsx'
 
 const chatReview = [
   ['Usamos el mismo plazo y la misma definición de venta para A y B.', 'A and B share one review window and one definition of a sale.'],
@@ -211,6 +212,7 @@ function Calculator({ id, en }) {
 }
 
 export function Lab(props) {
+  if (props.id === 'geoCheck') return <GeoLog en={props.en} />
   if (guideSheets[props.id]) return (
     <>
       {props.id === 'delivery' ? <Courier {...props} /> : <Checklist {...props} />}

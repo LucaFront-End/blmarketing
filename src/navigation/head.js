@@ -28,6 +28,26 @@ const highlights = {
   rut: '/assets/ruta.jpg',
 }
 
+// These are areas served from Pilar. The directory and the individual pages
+// must describe exactly the same places, including the district when needed.
+const regionalCoverage = {
+  pilar: ['Pilar, Buenos Aires, Argentina'],
+  sanMiguel: ['San Miguel, Buenos Aires, Argentina', 'Muñiz, Buenos Aires, Argentina'],
+  escobar: ['Escobar, Buenos Aires, Argentina'],
+  tigre: ['Tigre, Buenos Aires, Argentina'],
+  nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
+  sanIsidro: ['San Isidro, Buenos Aires, Argentina'],
+  ...localEntries(({ name, district }) => [
+    [name, district, 'Buenos Aires', 'Argentina'].filter(Boolean).join(', '),
+  ]),
+}
+const markets = {
+  ...regionalCoverage,
+  zonaNorte: Object.values(regionalCoverage).flat(),
+  mexico: ['México'],
+  gastro: ['Argentina'],
+}
+
 // Shared between the static build and each in-document navigation.
 // Read the agency from the original JSON-LD so contact details have one source.
 export function pageHead(id, en, existing) {
@@ -44,6 +64,7 @@ export function pageHead(id, en, existing) {
     description: intro('home', en),
     areaServed: ['Argentina', 'México'],
     ...(agency?.contactPoint && { contactPoint: agency.contactPoint }),
+    ...(agency?.contactPoint?.telephone && { telephone: agency.contactPoint.telephone }),
     '@id': origin + '/#agency',
   }
   const site = {
@@ -62,32 +83,33 @@ export function pageHead(id, en, existing) {
         : ['work', 'plans', 'services', 'blog', 'tools'].includes(id)
           ? 'CollectionPage'
           : 'WebPage'
-  const crumbs = [...new Set(['home', groupOf(id), id])]
-  const graph = [
-    org,
-    {
-      '@type': pageType,
-      '@id': url + '#page',
-      name,
-      url,
-      description,
-      inLanguage: lang,
-      isPartOf: { '@id': site['@id'] },
-      publisher: { '@id': org['@id'] },
-      ...(id === 'home' && { mainEntity: { '@id': org['@id'] } }),
-    },
-    id === 'home'
-      ? site
-      : {
-          '@type': 'BreadcrumbList',
-          itemListElement: crumbs.map((key, j) => ({
-            '@type': 'ListItem',
-            position: j + 1,
-            name: label(key, en),
-            item: absolute(key, en),
-          })),
-        },
-  ]
+  const page = {
+    '@type': pageType,
+    '@id': url + '#page',
+    name,
+    url,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': site['@id'] },
+    publisher: { '@id': org['@id'] },
+  }
+  const graph = [org, page]
+  if (['home', 'about', 'contact'].includes(id)) page.mainEntity = { '@id': org['@id'] }
+  if (id !== 'home') {
+    const region = Object.hasOwn(regionalCoverage, id) ? ['zonaNorte'] : []
+    const crumbs = [...new Set(['home', groupOf(id), ...region, id])]
+    page.breadcrumb = { '@id': url + '#breadcrumb' }
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': page.breadcrumb['@id'],
+      itemListElement: crumbs.map((key, j) => ({
+        '@type': 'ListItem',
+        position: j + 1,
+        name: label(key, en),
+        item: absolute(key, en),
+      })),
+    })
+  }
   if (id === 'tools') {
     graph.push({
       '@type': 'ItemList',
@@ -125,33 +147,38 @@ export function pageHead(id, en, existing) {
         : { applicationCategory: 'BusinessApplication', operatingSystem: 'Any' }),
     })
   }
-  const localMarkets = localEntries(({ name, district }) =>
-    [[name, district, 'Buenos Aires', 'Argentina'].filter(Boolean).join(', ')])
-  const markets = {
-    ...localMarkets,
-    nordelta: ['Nordelta, Tigre, Buenos Aires, Argentina'],
-    zonaNorte: [
-      ...['Pilar', 'San Miguel', 'Muñiz', 'Escobar', 'Tigre', 'Nordelta', 'San Isidro'].map(
-        (city) => city + ', Buenos Aires, Argentina'),
-      ...Object.values(localMarkets).flat(),
-    ],
-    escobar: ['Escobar, Buenos Aires, Argentina'],
-    tigre: ['Tigre, Buenos Aires, Argentina'],
-    sanIsidro: ['San Isidro, Buenos Aires, Argentina'],
-    pilar: ['Pilar, Buenos Aires, Argentina'],
-    sanMiguel: ['San Miguel, Buenos Aires, Argentina', 'Muñiz, Buenos Aires, Argentina'],
-    mexico: ['México'],
-    gastro: ['Argentina'],
-  }
-  if (fieldIDs.includes(id) || serviceIDs.includes(id) || packageIDs.includes(id))
+  const directory = id === 'services' ? serviceIDs : id === 'plans' ? packageIDs : null
+  if (directory) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': url + '#catalog',
+      mainEntityOfPage: { '@id': url + '#page' },
+      name: label(id, en),
+      itemListElement: directory.map((key, j) => ({
+        '@type': 'ListItem',
+        position: j + 1,
+        item: {
+          '@type': 'Service',
+          '@id': absolute(key, en) + '#service',
+          name: label(key, en),
+          url: absolute(key, en),
+          provider: { '@id': org['@id'] },
+        },
+      })),
+    })
+  } else if (fieldIDs.includes(id) || serviceIDs.includes(id) || packageIDs.includes(id)) {
     graph.push({
       '@type': 'Service',
+      '@id': url + '#service',
+      mainEntityOfPage: { '@id': url + '#page' },
       name: fieldIDs.includes(id) ? name.split(' | ')[0] : label(id, en),
+      serviceType: serviceIDs.includes(id) ? label(id, en) : en ? 'Digital marketing' : 'Marketing digital',
       description,
       url,
-      areaServed: markets[id] ?? ['AR', 'MX'],
+      areaServed: markets[id] ?? org.areaServed,
       provider: { '@id': org['@id'] },
     })
+  }
 
   const website = webProjects[id]
   const campaign = campaigns[id]
@@ -162,6 +189,7 @@ export function pageHead(id, en, existing) {
       '@type': 'CreativeWork',
       '@id': url + '#project',
       name: projectName,
+      url,
       description,
       creator: { '@id': org['@id'] },
       mainEntityOfPage: { '@id': url + '#page' },
@@ -175,6 +203,7 @@ export function pageHead(id, en, existing) {
       '@type': 'CreativeWork',
       '@id': url + '#project',
       name: work.brand.name,
+      url,
       description,
       creator: { '@id': org['@id'] },
       mainEntityOfPage: { '@id': url + '#page' },
@@ -205,6 +234,7 @@ export function pageHead(id, en, existing) {
       description,
       url,
       articleSection: article.kicker,
+      citation: article.sources.map(({ label, url }) => ({ '@type': 'WebPage', name: label, url })),
       image: [origin + image],
       inLanguage: lang,
       datePublished: published(id),
@@ -216,6 +246,7 @@ export function pageHead(id, en, existing) {
     graph.push({
       '@type': 'Blog',
       '@id': url + '#journal',
+      mainEntityOfPage: { '@id': url + '#page' },
       url,
       name,
       description,
@@ -232,6 +263,11 @@ export function pageHead(id, en, existing) {
       })),
     })
   }
+  // Make the primary entity and its publisher resolvable from a single page,
+  // including when the first visit is to a local guide or a specific service.
+  const primary = graph.find((item) => item.mainEntityOfPage?.['@id'] === page['@id'])
+  if (primary) page.mainEntity = { '@id': primary['@id'] }
+  graph.push(site)
   return {
     lang,
     name,

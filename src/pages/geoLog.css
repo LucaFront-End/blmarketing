@@ -1,0 +1,58 @@
+.jn-geo label {
+  display: grid;
+  gap: .44em;
+  min-width: 0;
+  font-size: .92em;
+  font-weight: 630;
+  margin-top: 1em;
+}
+.jn-geo :is(select, input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .85em;
+  padding: .7em;
+  color: var(--ink);
+  background-color: #fff;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  font-weight: 480;
+}
+.jn-geo textarea {
+  resize: vertical;
+}
+.jn-geo :is(select, textarea, summary):focus-visible {
+  outline: 3px solid var(--jd);
+  outline-offset: 3px;
+}
+.jn-geo :is(.jn-geo-nav, .jn-geo-pair) {
+  display: grid;
+  gap: 0 1em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+}
+.jn-geo :is(summary, button) {
+  font-size: .92em;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--jd);
+}
+.jn-geo summary {
+  margin-top: 1.2em;
+}
+.jn-geo-nav button {
+  padding: .75em;
+  border-radius: 3em;
+  background: var(--ink);
+  color: white;
+  margin-top: .75em;
+}
+.jn-geo .jn-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .85em;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25em;
+}

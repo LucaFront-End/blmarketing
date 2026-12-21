@@ -51,6 +51,39 @@ export function FieldLinks({ en, id }) {
   )
 }
 
+// Link to the local exercise that illustrates this service, not the full area directory.
+const localExamples = {
+  social: [
+    ['vicenteLopez', 'Retiro en tienda en Vicente López', 'Store pickup in Vicente López'],
+    ['villaBallester', 'Campaña de regalos en Villa Ballester', 'Gift campaign in Villa Ballester'],
+  ],
+  film: [
+    ['grandBourg', 'Rodaje en un consultorio de Grand Bourg', 'Filming a clinic in Grand Bourg'],
+    ['maschwitz', 'Guion para una cafetería de Maschwitz', 'Café reel script in Maschwitz'],
+    ['acassuso', 'Video de una propiedad en Acassuso', 'Property tour in Acassuso'],
+  ],
+  web: [
+    ['martinez', 'Catálogo de muebles en Martínez', 'Furniture catalogue in Martínez'],
+    ['benavidez', 'Consulta por un salón en Benavídez', 'Venue enquiry in Benavídez'],
+    ['delViso', 'Pedido de materiales en Del Viso', 'Building supplies order in Del Viso'],
+  ],
+  google: [
+    ['tortuguitas', 'Cotizaciones industriales en Tortuguitas', 'Industrial quotes in Tortuguitas'],
+    ['generalPacheco', 'Retiros para tiendas en General Pacheco', 'Parcel pickups in General Pacheco'],
+    ['florida', 'Consultas para estudios en Florida, Vicente López', 'Professional enquiries in Florida, Vicente López'],
+  ],
+  meta: [
+    ['bellaVista', 'Reservas para restaurantes en Bella Vista', 'Restaurant bookings in Bella Vista'],
+    ['joseCPaz', 'Pedidos mayoristas en José C. Paz', 'Wholesale orders in José C. Paz'],
+    ['olivos', 'Pedidos para llevar en Olivos', 'Takeaway orders in Olivos'],
+  ],
+  seo: [
+    ['sanFernando', 'Búsquedas náuticas en San Fernando', 'Boat storage in San Fernando'],
+    ['garin', 'Fichas de productos industriales en Garín', 'Industrial product pages in Garín'],
+    ['donTorcuato', 'Cómo llegar al taller en Don Torcuato', 'Workshop directions in Don Torcuato'],
+  ],
+}
+
 const guidance = {
   social: [
     'story-cool',
@@ -165,12 +198,13 @@ export function NextStep({ id, en, mx }) {
     )
   }
   const g = guidance[id]
+  const examples = localExamples[id]
   const link = (key, text = label(key, en)) => <a href={href(key, en)}>{text}</a>
   if (g && !(id === 'captacion' && mx))
     return (
       <section className="br-context sp-bound">
         <h2>{g[2 + Number(en)]}</h2>
-        <div>
+        <div className={examples ? 'br-detail' : undefined}>
           <p>{g[4 + Number(en)]}</p>
           <div className="br-links">
             {link(g[0])}
@@ -183,16 +217,21 @@ export function NextStep({ id, en, mx }) {
               link('pilar', en ? 'Marketing a practice in Pilar' : 'Marketing para un consultorio en Pilar')}
             {id === 'seo' &&
               link('zonaNorte', en ? 'Marketing in northern Buenos Aires' : 'Marketing en Zona Norte')}
-            {id === 'google' && link('tortuguitas', en ? 'Industrial quotes in Tortuguitas' : 'Cotizaciones industriales en Tortuguitas')}
-            {id === 'film' && link('grandBourg', en ? 'Filming a clinic in Grand Bourg' : 'Rodaje en un consultorio de Grand Bourg')}
-            {id === 'meta' && link('bellaVista', en ? 'Restaurant bookings in Bella Vista' : 'Reservas para restaurantes en Bella Vista')}
-            {id === 'web' && link('martinez', en ? 'A furniture catalogue in Martínez' : 'Catálogo de muebles en Martínez')}
-            {id === 'social' && link('vicenteLopez', en ? 'Store pickup in Vicente López' : 'Retiro en tienda en Vicente López')}
-            {id === 'seo' && link('sanFernando', en ? 'Boat storage in San Fernando' : 'Búsquedas náuticas en San Fernando')}
             {id === 'captacion' && link('meta')}
             {['meta', 'google', 'captacion', 'seo'].includes(id) && link('measure')}
           </div>
         </div>
+        {examples && (
+          <div className="br-examples">
+            <h3>{en ? 'Local examples' : 'Ejemplos por localidad'}</h3>
+            {examples.map(([key, es, english]) => (
+              <a key={key} href={href(key, en)}>
+                {en ? english : es}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     )
   return (

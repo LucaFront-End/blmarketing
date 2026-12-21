@@ -763,6 +763,48 @@ function Next({ id, en, data, selected }) {
   )
 }
 
+function SearchEvidence({ en }) {
+  const t = (es, english) => (en ? english : es)
+  return (
+    <section className="md-block md-questions">
+      <div>
+        <span className="sv-small">{t('Visibilidad de marca', 'Brand visibility')}</span>
+        <h2>{t('¿Quién cita tu web?', 'Who cites your website?')}</h2>
+        <p>{t(
+          'GEO es la optimización para motores generativos. En BL Marketing revisamos qué dicen los asistentes de IA sobre tu negocio, de dónde sacan los datos y qué página conviene mejorar.',
+          'GEO stands for generative engine optimisation. At BL Marketing we check what AI assistants say about your business, which sources they use and which pages need work.',
+        )}</p>
+        <a className="bl-text-link" href={href('geoCheck', en) + '#practica'}>
+          {t('Probar la planilla de menciones y citas', 'Try the mentions and citations worksheet')} ↗
+        </a>
+      </div>
+      <div>
+        <details open>
+          <summary>{t('¿Cómo sabemos si una IA te recomienda?', 'How do we check for recommendations?')}</summary>
+          <p>{t(
+            'Buscamos como lo haría un comprador, sin escribir tu marca. Si pregunta por un salón en Benavídez para 80 personas y ChatGPT te sugiere, registramos la recomendación. También abrimos las fuentes para comprobar si enlazan a tu web o a un tercero.',
+            'We ask an unbranded buying question, such as which venues in Benavídez seat 80 guests. If ChatGPT suggests your venue, we log that recommendation and check whether the links go to your own website or a third party.',
+          )}</p>
+        </details>
+        <details>
+          <summary>{t('¿Qué hacemos si la información está mal?', 'What if the information is wrong?')}</summary>
+          <p>{t(
+            'Validamos el dato con tu equipo. Si el salón admite 80 personas solo al aire libre, indicamos por separado la capacidad bajo techo. Guardamos la página citada y repetimos la pregunta tras la actualización.',
+            'We verify the fact with you. If only the garden fits 80 guests, we list indoor capacity separately. We keep the cited URL and repeat the question after the update.',
+          )}</p>
+        </details>
+        <details>
+          <summary>{t('¿Qué mide el informe de SEO y GEO?', 'What does the SEO and GEO report track?')}</summary>
+          <p>{t(
+            'Separamos impresiones y clics en Google, menciones y enlaces en las respuestas revisadas, y visitas identificables desde asistentes. Junto con tu equipo, verificamos cuáles de esas visitas se pueden vincular a consultas y ventas.',
+            'We separate Google impressions and clicks, mentions and citations in the answers we checked, and visits with identifiable AI referrals. With your team we verify which visits can be tied to actual enquiries and sales.',
+          )}</p>
+        </details>
+      </div>
+    </section>
+  )
+}
+
 export function ServiceDetail({ id, en, mx }) {
   const [selected, update] = useState(0)
   const data = serviceData(en, mx)[id]
@@ -773,6 +815,7 @@ export function ServiceDetail({ id, en, mx }) {
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />
+      {id === 'seo' && <SearchEvidence en={en} />}
       {id !== 'social' && <Brief id={id} en={en} data={data} />}
       {id !== 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'web' && (

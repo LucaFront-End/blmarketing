@@ -201,8 +201,8 @@ const intros = {
     'We build fast websites that help customers explore your work, compare options and get in touch from their phones.',
   ],
   seo: [
-    'Trabajamos el posicionamiento de tu web en Google. Revisamos la estructura, los textos y las señales que ayudan a buscadores y asistentes de IA a interpretarla.',
-    'We organise your site so customers can find clear answers and search engines and AI assistants can interpret them.',
+    'Agencia de SEO y GEO en Argentina. Mejoramos la presencia de tu marca en Google y verificamos si ChatGPT y otros asistentes citan tu web al responder.',
+    'SEO and GEO services in Argentina. We improve search visibility and check whether ChatGPT and other AI assistants cite your pages accurately.',
   ],
   work: [
     'Explorá 35 marcas con las que trabajó nuestro equipo en redes sociales y conocé casos de producción audiovisual y diseño web de Argentina y México.',
@@ -283,7 +283,7 @@ const searchTitles = {
   web: ['Diseño de páginas web para empresas', 'Website design for businesses'],
   meta: ['Agencia de Meta Ads en Argentina · Facebook e Instagram', 'Meta Ads agency in Argentina · Facebook and Instagram'],
   google: ['Agencia de Google Ads en Argentina', 'Google Ads agency in Argentina'],
-  seo: ['Agencia SEO en Argentina y búsqueda con IA', 'SEO and AI search in Argentina'],
+  seo: ['Agencia SEO y GEO en Argentina · Google e IA', 'SEO and GEO agency in Argentina · AI search'],
   plans: ['Planes de marketing digital para empresas', 'Digital marketing plans for businesses'],
   contenido: ['Contenido para Instagram y Facebook', 'Content for Instagram and Facebook'],
   captacion: [

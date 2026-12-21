@@ -8,7 +8,7 @@ import { Lab } from './Lab.jsx'
 import { ToolNote } from './ToolNote.jsx'
 import './journal.css'
 
-const featured = ['delivery', 'chatSales', 'budget']
+const featured = ['geoCheck', 'delivery', 'chatSales']
 const next = {
   pilar: 'budget',
   google: 'budget',
@@ -29,7 +29,8 @@ const next = {
   escobar: 'maps',
   zonaNorte: 'maps',
   sanIsidro: 'maps',
-  seo: 'maps',
+  seo: 'geoCheck',
+  benavidez: 'geoCheck',
   web: 'maps',
 }
 const postFor = (id, en) => blogPosts[id][en ? 'en' : 'es']
@@ -344,6 +345,7 @@ function Article({ id, en }) {
         <section className="jn-tools">
           <h3>{en ? 'Put it to work' : 'Para llevarlo a la práctica'}</h3>
           {{
+            geoCheck: ['localSeo', 'serpPreview'],
             budget: ['adBudget', 'compareAds'],
             shoot: ['shootPlan', 'reelScript'],
             maps: ['localSeo', 'utmLink'],

@@ -21,6 +21,36 @@
   max-width: 52ch;
   line-height: 1.54;
 }
+.br-detail {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+.br-examples {
+  grid-column: 1;
+  margin-top: 1.75rem;
+}
+.br-examples h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.5rem;
+}
+.br-examples a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 44px;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-weight: 620;
+  line-height: 1.3;
+  color: var(--green);
+}
+.br-examples a:hover,
+.br-examples a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .br-links {
   display: flex;
   flex-wrap: wrap;
