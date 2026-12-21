@@ -120,7 +120,7 @@ for (const en of [false, true]) {
       .replace(target, () => '<div id="root">' + doc + '</div>')
     await mkdir('dist' + canonical, { recursive: true })
     await writeFile('dist' + canonical + 'index.html', isHome ? html : withSite(html, id))
-    pages.push({ id, en, url })
+    pages.push({ id, en, url, doc })
   }
 }
 for (const [filename, xml] of Object.entries(sitemaps(pages))) {
