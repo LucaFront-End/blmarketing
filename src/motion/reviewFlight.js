@@ -9,10 +9,12 @@ const skies = [
   [255, 205, 207],
   [176, 228, 249],
 ]
-// The six stops share a single fixed viewport. Extra height only applies
-// to text that genuinely needs vertical reading room.
+// Keep the full set close to three screens of travel. Leave any extra
+// reading room outside this budget for larger text and small viewports.
 export function reviewTrack(unit, count, extra) {
-  const step = Math.round(Math.max(240, Math.min(460, 0.42 * unit))) + extra
+  const budget = Math.max(1900, Math.min(3200, 2.9 * unit))
+  const gap = Math.min(460, Math.max(240, 0.42 * unit), budget / Math.max(1, count - 1))
+  const step = Math.round(gap) + extra
   return { step, count, hold: step * (count - 1) }
 }
 
@@ -107,10 +109,12 @@ export function postOffice(section) {
     readLetter(pose, mail, actor, stop, over, mobile)
     section.style.setProperty('--reaction', hit.toFixed(3))
     section.style.setProperty('--imprint', (quiet ? hit : 0).toFixed(3))
-    section.style.setProperty('--mail-phase', (quiet ? 0 : sweep).toFixed(3))
+    // The orbit is designed for a five-step arc. Swing back for later cards.
+    const orbit = 2.5 * (1 - Math.cos((sweep * Math.PI) / 5))
+    section.style.setProperty('--mail-phase', (quiet ? 0 : orbit).toFixed(3))
   }
   function light(dt) {
-    const target = skies[index] || skies[0]
+    const target = skies[index % skies.length] || skies[0]
     for (let k = 0; k < 3; k++) tint[k] += (target[k] - tint[k]) * (1 - Math.exp(-dt * 5))
     return tint
   }

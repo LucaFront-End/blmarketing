@@ -186,7 +186,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(22px, 4svh, 56px);
+  gap: clamp(18px, 3.4svh, 44px);
   min-width: 0;
   padding: var(--pad);
   border-radius: var(--round);
@@ -275,7 +275,7 @@
   color: var(--post-hue);
 }
 .post-stamp {
-  width: clamp(72px, min(8.5vw, 14svh), 144px);
+  width: calc(1.48 * var(--seal));
   position: absolute;
   right: -2.8%;
   top: -24%;
@@ -303,6 +303,16 @@
   text-wrap: pretty;
   font-size: clamp(1.45rem, min(2.47vw, 4.45svh), 3rem);
   overflow-wrap: anywhere;
+}
+.review-letters [data-length='medium'] blockquote {
+  font-size: clamp(1.1rem, min(2.1vw, 3.7svh), 2.1rem);
+  line-height: 1.2;
+}
+.review-letters [data-length='long'] blockquote {
+  font-size: clamp(1.03rem, min(1.79vw, 3.15svh), 1.9rem);
+  line-height: 1.24;
+  font-weight: 540;
+  letter-spacing: -0.028em;
 }
 .review-by {
   display: flex;
@@ -343,7 +353,7 @@
   color: #809098;
 }
 .post-index,
-.post-stops,
+.post-picker,
 .post-index button {
   display: flex;
   justify-content: center;
@@ -377,40 +387,37 @@
 .post-arrow:active {
   scale: 0.93;
 }
-.post-stops button {
-  width: clamp(26px, 2.5vw, 39px);
-  background: transparent;
-  transition: width 0.38s;
-}
-.post-stops button span {
-  width: 9px;
-  height: 9px;
-  border-radius: 8px;
-  background: #1b384c4a;
-  transition:
-    width 0.38s,
-    background 0.32s;
-}
-.post-stops button:hover span {
-  background: var(--post-hue);
-}
-.post-stops button[aria-pressed='true'] {
-  width: clamp(46px, 5vw, 73px);
-}
-.post-stops button[aria-pressed='true'] span {
+.post-picker {
   position: relative;
-  width: 80%;
-  background: #20304329;
-  overflow: hidden;
+  gap: 0.65em;
+  padding-inline: 1.25em;
+  height: clamp(44px, 4vw, 62px);
+  background: #ffffffb8;
+  border: 1px solid white;
+  border-radius: 3em;
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  transition: background 0.24s;
 }
-.post-stops button[aria-pressed='true'] span:after {
-  content: '';
+.post-picker:hover {
+  background: white;
+}
+.post-picker span:nth-child(2) {
+  display: none;
+}
+.post-picker:focus-within {
+  outline: 2px solid var(--post-hue);
+  outline-offset: 3px;
+}
+.post-picker select {
   position: absolute;
   inset: 0;
-  transform: scaleX(calc(0.27 + 0.73 * var(--through, 1)));
-  background: var(--post-hue);
-  transform-origin: left;
-  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
 }
 
 html:not(.directed) #resenas {
@@ -463,7 +470,7 @@ html:not(.directed) .review-space {
     text-align: center;
   }
   .review-space {
-    height: clamp(154px, 30.5svh, 318px);
+    height: min(25svh, 318px);
     margin: 0 0 min(2svh, 20px);
   }
   .mail-orbit {
@@ -473,11 +480,17 @@ html:not(.directed) .review-space {
     margin: 0;
   }
   .review-letters article {
-    gap: clamp(16px, 2.8svh, 29px);
+    gap: clamp(14px, 2svh, 25px);
   }
   .review-letters blockquote {
     font-size: clamp(1.13rem, min(5.2vw, 2.85svh), 1.55rem);
     line-height: 1.16;
+  }
+  .review-letters [data-length='medium'] blockquote {
+    font-size: clamp(1.05rem, min(4.9vw, 2.55svh), 1.35rem);
+  }
+  .review-letters [data-length='long'] blockquote {
+    font-size: clamp(1rem, min(4.36vw, 2.22svh), 1.25rem);
   }
   .review-by {
     font-size: 0.92rem;
@@ -487,7 +500,7 @@ html:not(.directed) .review-space {
     width: 2.25em;
   }
   .post-stamp {
-    width: clamp(52px, 15.6vw, 74px);
+    width: calc(1.45 * var(--seal));
   }
   .post-top > span {
     font-size: 0.81rem;
@@ -511,19 +524,16 @@ html:not(.directed) .review-space {
   }
 }
 @media (max-width: 365px) {
-  .post-stops button {
-    width: 23px;
-  }
-  .post-stops button[aria-pressed='true'] {
-    width: 36px;
+  .post-picker {
+    padding-inline: 0.85em;
   }
   .post-index {
     gap: 4px;
   }
 }
-@media (max-height: 730px) and (max-width: 740px) {
+@media (max-height: 780px) and (max-width: 740px) {
   .review-space {
-    height: 26svh;
+    height: 20svh;
   }
   .review-letters article {
     gap: 15px;
@@ -538,18 +548,29 @@ html:not(.directed) .review-space {
     margin-top: 22px;
   }
 }
-@media (max-height: 600px) and (max-width: 365px) and (orientation: portrait) {
-  .reviews {
+@media (max-height: 710px) and (max-width: 740px) and (orientation: portrait) {
+  .directed #resenas .act {
+    padding-block: var(--head) 1svh;
+  }
+  .directed .reviews {
+    grid-template-columns: 48% 52%;
+    grid-template-areas: 'title model' 'book book';
+    width: min(90%, 464px);
     --pad: 14px;
+    --seal: 31px;
+  }
+  #resenas .headline2 {
+    font-size: min(11vw, 6.4svh);
   }
   .review-space {
-    height: 24svh;
+    height: 18svh;
+    margin-bottom: 1svh;
   }
   .post-index {
     margin-top: 17px;
   }
   .review-letters article {
-    gap: 13px;
+    gap: 11px;
   }
   .review-letters blockquote {
     font-size: 1.05rem;
@@ -558,39 +579,113 @@ html:not(.directed) .review-space {
     font-size: 0.86rem;
   }
 }
-@media (max-height: 540px) and (orientation: landscape) {
-  .reviews {
-    --pad: 15px;
-    --seal: 29px;
-    grid-template-columns: 40% 56%;
-    grid-template-areas: 'title book' 'model book';
+@media (max-height: 530px) and (orientation: portrait) {
+  .directed .reviews {
+    --pad: 11px;
+    --seal: 25px;
   }
   .review-space {
-    height: 51svh;
+    height: 15svh;
+  }
+  .review-by {
+    padding-top: 6px;
+  }
+  .review-by > span {
+    display: none;
+  }
+  .review-letters article {
+    gap: 8px;
+  }
+  .review-letters [data-length='long'] blockquote {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .post-index {
+    margin-top: 12px;
+  }
+}
+/* On a landscape phone the navigation sits under the reader, leaving
+   the entire opposite column for the postcard. */
+@media (max-height: 620px) and (orientation: landscape) {
+  .directed #resenas .act {
+    padding-block: calc(var(--head) + 1svh) 2svh;
+  }
+  .directed .reviews {
+    --pad: clamp(10px, 3svh, 18px);
+    --seal: clamp(24px, 7svh, 40px);
+    width: min(93%, 69rem);
+    grid-template-columns: 35% 61%;
+    grid-template-areas: 'title book' 'model book' 'controls book';
+  }
+  .directed .review-book {
+    display: contents;
+  }
+  .review-pile {
+    grid-area: book;
+    margin-right: 3%;
+  }
+  .review-space {
+    height: 43svh;
     margin: 0;
   }
   #resenas .headline2 {
-    font-size: min(7.5vw, 12svh);
+    font-size: min(7.5vw, 11svh);
+    text-align: center;
   }
   .review-letters article {
-    gap: 16px;
+    gap: clamp(8px, 2.6svh, 16px);
   }
   .review-letters blockquote {
-    font-size: clamp(1rem, 2.27vw, 1.42rem);
+    font-size: clamp(1rem, 2.35vw, 1.45rem);
+  }
+  .review-letters [data-length='long'] blockquote {
+    font-size: clamp(0.94rem, 3.95svh, 1.25rem);
+    line-height: 1.2;
+  }
+  .post-top > span {
+    max-width: 74%;
   }
   .post-stamp {
-    width: 50px;
+    width: calc(var(--seal) * 1.45);
   }
   .post-index {
-    margin-top: 19px;
+    grid-area: controls;
+    margin-top: 0;
     gap: 4px;
   }
-  .post-stops button {
-    width: 23px;
+  .post-picker {
+    padding-inline: 0.65em;
+    gap: 0.3em;
+  }
+  .post-picker span:first-child {
+    display: none;
+  }
+  .post-picker span:nth-child(2) {
+    display: inline;
   }
   .review-by {
-    padding-top: 9px;
+    padding-top: 6px;
     font-size: 0.88rem;
+  }
+  .review-by > span {
+    display: none;
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .post-top > span {
+    font-size: 0.76rem;
+  }
+  .review-letters [data-length='long'] blockquote {
+    font-size: 0.9rem;
+  }
+  .post-index .post-arrow {
+    width: 38px;
+    min-height: 38px;
+  }
+  .post-picker {
+    font-size: 0.8rem;
+    padding-inline: 0.5em;
+    height: 38px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -599,8 +694,7 @@ html:not(.directed) .review-space {
   .mail-letter,
   .review-pile:before,
   .review-pile:after,
-  .post-stops button,
-  .post-stops button span {
+  .post-picker {
     animation: none;
     transition: none;
   }

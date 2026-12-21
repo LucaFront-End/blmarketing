@@ -291,6 +291,12 @@ function PlanOptions({ en, wa, selected, select, onReport }) {
 
 function FAQ({ en }) {
   const entries = en ? questions.en : questions.es
+  function backToQuestions(event) {
+    const item = event.currentTarget.closest('details')
+    item.open = false
+    item.querySelector('summary').focus({ preventScroll: true })
+  }
+
   return (
     <section className="bounds questions">
       <h2 className="headline2">
@@ -305,6 +311,10 @@ function FAQ({ en }) {
               <Icon name="plus" />
             </summary>
             <p>{answer}</p>
+            <button className="faq-back" type="button" onClick={backToQuestions}>
+              <span aria-hidden="true">←</span>
+              {en ? 'All questions' : 'Todas las preguntas'}
+            </button>
           </details>
         ))}
       </div>

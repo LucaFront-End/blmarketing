@@ -223,7 +223,7 @@ export function createPostcard() {
   card.add(new T.Mesh(stock, [face, rim]))
   let current = -1
   card.userData.setIndex = (index) => {
-    const n = Number.isInteger(index) && colours[index] ? index : 0
+    const n = Number.isInteger(index) && index >= 0 ? index % colours.length : 0
     if (n === current) return
     current = n
     const texture = print(n)

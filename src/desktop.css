@@ -129,16 +129,13 @@
   #planes .plan-actions {
     margin-top: 1em;
   }
-  .directed .questions {
-    padding-right: min(39vw, 44rem);
-  }
-  #home .questions h2 {
+  html:not(.directed) #home .questions h2 {
     font-size: 5rem;
   }
-  #home .questions summary {
+  html:not(.directed) #home .questions summary {
     font-size: 1.5rem;
   }
-  #home .questions details p {
+  html:not(.directed) #home .questions details p {
     font-size: 1.1875rem;
   }
   #contacto .contact h2 {

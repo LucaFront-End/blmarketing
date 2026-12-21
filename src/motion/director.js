@@ -166,12 +166,17 @@ export function createDirector(signal, listen) {
     const previous = points[active]
     const resized = width !== W || height !== H
     const location = resized && previous?.hold ? (scrollY - previous.at) / previous.step : -1
-    // Preserve the reading position in the catalogue and at the end of the call
-    // when a rotation reflows the taller mobile chapters above them.
+    // Hold the reading position when earlier chapters reflow. The FAQ can
+    // switch from inline to single-answer layout on a height change alone.
+    const readingFAQ = legs[active]?.wrap.id === 'preguntas' && resized
+    const largeResize = width !== W || Math.abs(height - H) > H * 0.25
+    // A second resize may arrive before the astronaut has settled and set
+    // "readable" again. The previous frame still knows the exact anchor.
+    const atFAQ = readingFAQ && (Math.abs(lastY - previous.at) < 2 || Math.abs(scrollY - previous.at) < 2)
     const keepScene =
-      (previous?.id === 0 || previous?.id === 7 || previous?.id === 9) &&
-      legs[active].screen.classList.contains('readable') &&
-      (width !== W || Math.abs(height - H) > H * 0.25)
+      atFAQ ||
+      ((readingFAQ || (largeResize && [0, 7, 9].includes(previous?.id))) &&
+        legs[active].screen.classList.contains('readable'))
     const sceneDepth = keepScene && previous.extra ? clamp(legs[active].offset / previous.extra, 0, 1) : 0
     W = width
     H = height
@@ -233,13 +238,15 @@ export function createDirector(signal, listen) {
         if (i === 7) {
           const seal = box('.letter-seal')
           const paper = box('.review-pile')
+          const stacked = pad.bottom <= paper.top + 1
           const top = screen.getBoundingClientRect().top
           return {
             ...pt,
             x: cx - size * 0.065,
             ...reviewTrack(unit, rails.get(7).buttons.length, extra),
-            paperX: paper.left + origin + paper.width * (W <= 740 ? 0.83 : 0.025),
-            paperY: paper.top - top + paper.height * (W <= 740 ? 0.02 : 0.65),
+            stacked,
+            paperX: paper.left + origin + paper.width * (stacked ? 0.83 : 0.025),
+            paperY: paper.top - top + paper.height * (stacked ? 0.02 : 0.65),
             sealX: seal.left + origin + seal.width * 0.5,
             sealY: seal.top - screen.getBoundingClientRect().top + seal.height * 0.5,
             diameter: seal.width,
@@ -287,7 +294,9 @@ export function createDirector(signal, listen) {
       const y = points[active].at + location * points[active].step
       if (Math.abs(y - scrollY) > 1) window.scrollTo({ top: y, behavior: 'instant' })
     }
-    if (keepScene && !document.querySelector('dialog[open]')) {
+    // Leave native scrolling alone when the address bar moves but the FAQ doesn't.
+    const sameStart = readingFAQ && previous.at === points[active].at
+    if (keepScene && !sameStart && !document.querySelector('dialog[open]')) {
       const target = points[active].at + sceneDepth * points[active].extra
       if (Math.abs(target - scrollY) > 1) window.scrollTo({ top: target, behavior: 'instant' })
     }
@@ -522,7 +531,7 @@ export function createDirector(signal, listen) {
       returning = replay = false
     }
     const actor = { x: x + idle.x, y: y + idle.y, size: span * idle.scale }
-    if (i === 7) post.move(dt, pose, actor, points[7], over, W <= 740, quiet, sample(points[7]).progress)
+    if (i === 7) post.move(dt, pose, actor, points[7], over, points[7].stacked, quiet, sample(points[7]).progress)
     else if (lo === 7 || hi === 7) post.leave()
     rig.stage.lens(curve(take.approach * 1.45))
     const pointer = i === 4 ? aimAtWeb(web, pose, frame.words, take) : 0

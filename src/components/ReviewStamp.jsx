@@ -132,8 +132,8 @@ const scenes = [Rings, Launch, Moons, Satellite, Sunset, Comet]
 
 export function ReviewStamp({ index }) {
   const id = 'bl-post-' + index + '-' + useId()
-  const Scene = scenes[index]
-  const [top, bottom] = skies[index]
+  const Scene = scenes[index % scenes.length]
+  const [top, bottom] = skies[index % skies.length]
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <defs>

@@ -1,39 +1,38 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Group, PerspectiveCamera, Vector3 } from 'three'
-import { reviews, reviewCopy } from '../src/components/reviewData.js'
+import { reviews } from '../src/components/reviewData.js'
 import { delivery, reviewTrack } from '../src/motion/reviewFlight.js'
 import { projectAt, projectAnchor } from '../src/motion/projectRail.js'
 import { createReviewStar, makePostmark } from '../src/objects/reviewStar.js'
 
-test('six bilingual BL tips remain until an approved quote and signature are supplied together', () => {
-  assert.equal(reviews.length, 6)
-  for (const lang of [0, 1]) {
-    assert.equal(new Set(reviews.map((item) => item.tip[lang])).size, 6)
-    for (const item of reviews) {
-      const example = { ...item, quote: null, signature: null }
-      const quote = ['Una cita', 'A quote']
-      assert.ok(example.tip[lang].trim())
-      assert.deepEqual(reviewCopy(example, lang), { live: false, body: example.tip[lang], by: null })
-      assert.equal(reviewCopy({ ...example, quote, signature: ' ' }, lang).live, false)
-      assert.equal(reviewCopy({ ...example, signature: 'BL' }, lang).live, false)
-      assert.equal(reviewCopy({ ...example, quote, signature: 'BL' }, lang).body, quote[lang])
-    }
+test('all fifteen signed client stories include the original and an English translation', () => {
+  assert.equal(reviews.length, 15)
+  assert.equal(new Set(reviews.map(({ signature }) => signature.trim())).size, reviews.length)
+  assert.deepEqual(reviews.slice(-3).map(({ signature }) => signature), [
+    'RutaXAsia 🇲🇽', 'Josepja 🇲🇽', 'Sutra México 🇲🇽',
+  ])
+  for (const { signature, area, quote, icon } of reviews) {
+    assert.ok(signature.trim() && icon)
+    assert.notEqual(quote[0], quote[1])
+    for (const lang of [0, 1]) assert.ok(area[lang].trim() && quote[lang].trim())
   }
 })
 
-test('all six stops can be selected and revisited on the same native scroll track', () => {
+test('every review can be selected and revisited within a bounded scroll track', () => {
+  const order = reviews.map((_, i) => i)
   for (const h of [375, 640, 844, 901, 1080])
     for (const extra of [0, 45, 106]) {
-      const pt = { at: 6000, extra, ...reviewTrack(h, 6, extra) }
+      const pt = { at: 6000, extra, ...reviewTrack(h, reviews.length, extra) }
       let prev = -1
-      for (const i of [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 5, 0]) {
+      for (const i of [...order, ...order.slice().reverse(), order.at(-1), 0]) {
         const sample = projectAt(pt, projectAnchor(pt, i), prev)
         assert.equal(sample.index, i)
         assert.equal(sample.shift, 0)
         prev = i
       }
-      assert.ok(pt.hold <= 5 * (Math.max(240, h * 0.42 + 1) + extra))
+      assert.ok(pt.step > extra)
+      assert.ok(pt.hold <= 3200 + reviews.length + extra * (reviews.length - 1))
     }
 })
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon.jsx'
 import { ReviewStamp } from './ReviewStamp.jsx'
-import { reviews, reviewCopy } from './reviewData.js'
+import { reviews } from './reviewData.js'
 
 const total = reviews.length
 const number = (n) => String(n).padStart(2, '0')
@@ -79,7 +79,6 @@ export function Reviews({ en }) {
   const home = useRef(null)
   const down = useRef(null)
   const locale = Number(en)
-  const current = reviewCopy(reviews[index], locale)
   useEffect(() => {
     const node = home.current
     const sync = (e) => setIndex(e.detail)
@@ -99,9 +98,9 @@ export function Reviews({ en }) {
     if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) turn(index + (dx < 0 ? 1 : -1))
   }
   return (
-    <section ref={home} className="bounds chapter reviews" data-post={index} aria-labelledby="review-title">
+    <section ref={home} className="bounds chapter reviews" data-post={index % 6} aria-labelledby="review-title">
       <h2 id="review-title" className="headline2">
-        {en ? 'Postcards' : 'Postales'}
+        {en ? 'Reviews' : 'Reseñas'}
         <i>.</i>
       </h2>
       <div className="review-space" aria-hidden="true">
@@ -121,32 +120,28 @@ export function Reviews({ en }) {
           }}
         >
           <div className="letter-seal" aria-hidden="true">
-            {current.live ? (
-              <svg viewBox="0 0 62 42">
-                <path
-                  fill="currentColor"
-                  d="M26 0C10 3 1 12 1 27c0 9 5 14 13 14s13-6 13-13c0-6-4-11-11-12 2-4 6-7 12-9ZM59 0C43 3 34 12 34 27c0 9 5 14 13 14s13-6 13-13c0-6-4-11-11-12 2-4 6-7 12-9Z"
-                />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
-                <path d="M21 38c0-8-8-8-8-18a15 15 0 0 1 30 0c0 10-8 10-8 18H21Zm1 7h12m-9 6h6M28 38V26l-5-5m5 5 5-5" />
-              </svg>
-            )}
+            <svg viewBox="0 0 62 42">
+              <path
+                fill="currentColor"
+                d="M26 0C10 3 1 12 1 27c0 9 5 14 13 14s13-6 13-13c0-6-4-11-11-12 2-4 6-7 12-9ZM59 0C43 3 34 12 34 27c0 9 5 14 13 14s13-6 13-13c0-6-4-11-11-12 2-4 6-7 12-9Z"
+              />
+            </svg>
           </div>
           <div className="review-letters" aria-live="polite" aria-atomic="true">
             {reviews.map((item, n) => {
-              const { live, body, by } = reviewCopy(item, locale)
+              const body = item.quote[locale]
               return (
                 <article
-                  key={n}
+                  key={item.signature}
+                  data-review={n}
+                  data-length={body.length > 185 ? 'long' : body.length > 125 ? 'medium' : 'short'}
                   aria-hidden={index !== n}
                   aria-label={(en ? 'Postcard ' : 'Postal ') + (n + 1) + (en ? ' of ' : ' de ') + total}
                 >
                   <div className="post-top">
-                    <span>{live ? item.area[locale] : en ? 'A tip from BL' : 'Una idea de BL'}</span>
+                    <span>{item.area[locale]}</span>
                     <div className="post-stamp" aria-hidden="true">
-                      <ReviewStamp index={n} />
+                      {index === n && <ReviewStamp index={n} />}
                       <svg
                         className="post-ink"
                         viewBox="0 0 104 40"
@@ -160,12 +155,12 @@ export function Reviews({ en }) {
                       </svg>
                     </div>
                   </div>
-                  <blockquote role={live ? undefined : 'presentation'}>{body}</blockquote>
+                  <blockquote>{body}</blockquote>
                   <div className="review-by">
                     <span>
                       <Icon name={item.icon} />
                     </span>
-                    <b>{by || item.area[locale]}</b>
+                    <b>{item.signature}</b>
                     <small aria-hidden="true">
                       {number(n + 1)} <span>/</span> {number(total)}
                     </small>
@@ -180,28 +175,27 @@ export function Reviews({ en }) {
           role="group"
           aria-label={en ? 'Choose a postcard' : 'Elegí una postal'}
           onKeyDown={(e) => {
-            if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+            if (e.target.tagName === 'SELECT' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
             e.preventDefault()
             const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + total) % total
             turn(next)
-            e.currentTarget.querySelectorAll('[data-review]')[next].focus({ preventScroll: true })
           }}
         >
           <Arrow back en={en} turn={() => turn(index - 1)} />
-          <div className="post-stops">
-            {reviews.map((item, n) => (
-              <button
-                key={n}
-                data-review={n}
-                type="button"
-                aria-pressed={index === n}
-                aria-label={(en ? 'Postcard ' : 'Postal ') + (n + 1) + ' · ' + item.area[locale]}
-                onClick={() => turn(n)}
-              >
-                <span />
-              </button>
-            ))}
-          </div>
+          <label className="post-picker">
+            <span>{en ? 'Choose a brand' : 'Elegí una marca'}</span>
+            <span>{en ? 'Brands' : 'Marcas'}</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <select value={index} onChange={(e) => turn(Number(e.target.value))}>
+              {reviews.map((item, n) => (
+                <option key={item.signature} value={n}>
+                  {number(n + 1)} · {item.signature}
+                </option>
+              ))}
+            </select>
+          </label>
           <Arrow en={en} turn={() => turn(index + 1)} />
         </div>
       </div>

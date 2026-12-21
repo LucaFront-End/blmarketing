@@ -24,7 +24,7 @@ const places = [
   ['serv-2', 'Diseño web', 'Web design'],
   ['proyectos', 'Proyectos', 'Work'],
   ['ideas', 'Campañas', 'Campaigns'],
-  ['resenas', 'Postales', 'Postcards'],
+  ['resenas', 'Reseñas', 'Reviews'],
   ['planes', 'Planes', 'Plans'],
   ['preguntas', 'Preguntas', 'FAQ'],
   ['contacto', 'Contacto', 'Contact'],
