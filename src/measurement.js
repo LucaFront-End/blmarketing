@@ -45,18 +45,16 @@ export function measureContacts() {
       const raw = a.getAttribute('href')
       if (!/^mailto:|^https:\/\/wa\.me\/|^\/(?:en\/contact|contacto)\//i.test(raw)) return
       const { id, en } = resolvePath(location.pathname)
-      const form = a.closest('.sp-composer')
+      // Both contact buttons share the same controls. A plan CTA carries its
+      // offer directly. Market describes the offer, not the visitor's location.
+      const form = a.closest('.sp-contact')?.querySelector('.sp-composer')
       const selected = form?.querySelector('[data-region]')?.selectedIndex
       const params = new URLSearchParams(location.search)
-      const market =
-        selected === undefined
-          ? params.get('pais') === 'mx'
-            ? 'mx'
-            : fieldIDs.includes(id)
-              ? 'ar'
-              : 'other'
-          : ['ar', 'mx', 'other'][selected]
-      const topic = form?.querySelector('[data-topic]')?.value || (form && params.get('proyecto'))
+      const market = ['ar', 'mx', 'other'][selected] ?? a.dataset.contactMarket ??
+        (params.get('pais') === 'mx' ? 'mx' : fieldIDs.includes(id) ? 'ar' : 'other')
+      const choice = form?.querySelector('[data-topic]')
+      const topic = a.dataset.contactService || choice?.value ||
+        (id === 'contact' && ((!choice && params.get('servicio')) || params.get('proyecto')))
       emit(contactEvent({ id, en, target: raw, market, topic }))
     },
     true,

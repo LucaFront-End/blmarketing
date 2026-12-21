@@ -75,6 +75,14 @@ export function pageHead(id, en, existing) {
     url: origin + '/',
     logo: origin + '/assets/bl.svg',
     description: intro('home', en),
+    location: {
+      '@type': 'City', name: 'Pilar',
+      containedInPlace: {
+        '@type': 'State', name: 'Buenos Aires',
+        containedInPlace: { '@type': 'Country', name: 'Argentina' },
+      },
+    },
+    sameAs: ['https://www.directoriopro.com/ar/servicio/bl-marketing'],
     areaServed: ['Argentina', 'México'],
     ...(agency?.contactPoint && { contactPoint: agency.contactPoint }),
     ...(agency?.contactPoint?.telephone && { telephone: agency.contactPoint.telephone }),
@@ -108,6 +116,11 @@ export function pageHead(id, en, existing) {
   }
   const graph = [org, page]
   if (['home', 'about', 'contact'].includes(id)) page.mainEntity = { '@id': org['@id'] }
+  if (id === 'about') {
+    page.mentions = ['pilar', 'sanMiguel', 'gastro', 'meta', 'google', 'seo'].map(key => ({
+      '@id': absolute(key, en) + '#service',
+    }))
+  }
   if (id !== 'home') {
     const region = Object.hasOwn(regionalCoverage, id) ? ['zonaNorte'] : []
     const crumbs = [...new Set(['home', groupOf(id), ...region, id])]

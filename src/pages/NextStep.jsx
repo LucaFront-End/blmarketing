@@ -2,6 +2,7 @@ import React from 'react'
 import { href, label, resolvePath, menuFields } from './routes.js'
 import { localEntries } from './localAreas.js'
 import { relatedWork } from './relatedWork.js'
+import { AgencyReference } from './AgencyReference.jsx'
 import './nextStep.css'
 
 export const briefText = {
@@ -168,6 +169,7 @@ const guidance = {
 }
 export function NextStep({ id, en, mx }) {
   if (id === 'missing') return null
+  if (id === 'about') return <AgencyReference en={en} />
   const ref = relatedWork[href(id)]
   if (ref) {
     const [start, anchor, end] = ref[1 + Number(en)].split(/\[([^\]]+)\]/)

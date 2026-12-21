@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { csv } from '../tools/csv.js'
-import { geoSample, geoSheet, geoSummary, guideSheets } from './guideSheets.js'
+import { addGeoRound, geoByPlatform, geoRound, geoSample, geoSheet, geoSummary, guideSheets } from './guideSheets.js'
 import './geoLog.css'
 
 function download(rows, en, name) {
@@ -19,6 +19,25 @@ export function GeoLog({ en }) {
   const t = (es, english) => en ? english : es
   const [rows, setRows] = useState(() => geoSample(en))
   const [index, setIndex] = useState(0)
+  const [need, setNeed] = useState('')
+  const [place, setPlace] = useState('')
+  const [notice, setNotice] = useState('')
+  const platforms = geoByPlatform(rows)
+  function prepare() {
+    const round = geoRound(need, place, en)
+    if (!round.length) {
+      setNotice(t('Completá la tarea y la localidad.', 'Enter a task and location.'))
+      return
+    }
+    const next = addGeoRound(rows, round, en)
+    if (!next.added) {
+      setNotice(t('Estas preguntas ya están en el registro.', 'These questions are already in your log.'))
+      return
+    }
+    setRows(next.rows)
+    setIndex(next.index)
+    setNotice(t(`Agregamos ${next.added} filas. Elegí una respuesta abajo para empezar.`, `Added ${next.added} rows. Select an answer below to start.`))
+  }
   const current = rows[index]
   const { reviewed, mentions, citations } = geoSummary(rows)
   const format = new Intl.NumberFormat(t('es-AR', 'en-GB'), { style: 'percent', maximumFractionDigits: 1 })
@@ -44,23 +63,49 @@ export function GeoLog({ en }) {
     : '/recursos/' + name
   return (
     <div className="jn-geo">
+      <div className="jn-builder">
+        <h3>{t('Armá una prueba para tu negocio', 'Set up a test for your business')}</h3>
+        <p>{t(
+          'Escribí qué busca tu cliente, sin nombrar tu marca. Vas a tener tres preguntas para probar en ChatGPT y en el Modo IA de Google.',
+          'Describe your customer’s task without naming your brand. Get three questions to try on both ChatGPT and Google AI Mode.',
+        )}</p>
+        <div className="jn-geo-pair">
+          <label>{t('Necesito…', 'I need to…')}
+            <input type="text" autoComplete="off" maxLength={120} placeholder={t('filmar reels en mi local', 'film reels in my store')}
+              value={need} onChange={e => { setNeed(e.target.value); setNotice('') }} />
+          </label>
+          <label>{t('¿Dónde?', 'Where?')}
+            <input type="text" autoComplete="off" maxLength={80} placeholder="Pilar, Buenos Aires"
+              value={place} onChange={e => { setPlace(e.target.value); setNotice('') }} />
+          </label>
+        </div>
+        <button type="button" onClick={prepare}>{t('Preparar preguntas', 'Prepare questions')} ↓</button>
+        <small role="status">{notice}</small>
+      </div>
       <p>{t(
-        'Usá una fila por respuesta. Cambiá las preguntas de ejemplo por las de tu negocio. Solo contamos las filas con un sí o un no en ambas preguntas de control.',
-        'Use one row per answer. Replace the examples with questions about your business. Only rows with a yes or no for both checks count.',
+        'Hacé cada prueba en una conversación nueva. Abrí las fuentes y completá los dos controles. Si no recibís una respuesta de IA, dejá la fila pendiente. Solo contamos las filas revisadas.',
+        'Run each test in a new conversation. Open the sources and answer both checks. If you get no AI response, leave it pending. Only reviewed rows count.',
       )}</p>
       <div className="jn-results" role="status" aria-atomic="true">
         <div>{t('Revisadas', 'Reviewed')}<b>{reviewed} / {rows.length}</b></div>
         <div>{t('Menciones', 'Mentions')}<b>{percent(mentions)}</b></div>
         <div>{t('Citas al sitio', 'Site citations')}<b>{percent(citations)}</b></div>
       </div>
+      {platforms.length > 1 && <ul className="jn-compare">
+        {platforms.map(group => (
+          <li key={group.platform}>
+            <strong>{group.platform || t('Sin plataforma', 'Platform missing')} · {group.reviewed}/{group.total}</strong>
+            <span>{t('Menciones', 'Mentions')} {percent(group.mentions)} · {t('Citas', 'Citations')} {percent(group.citations)}</span>
+          </li>
+        ))}
+      </ul>}
       <div className="jn-geo-nav">
         <label>
           {t('Respuesta', 'Answer')}
           <select value={index} onChange={event => setIndex(+event.target.value)}>
             {rows.map((row, i) => (
               <option key={i} value={i}>
-                {i + 1} · {row.platform || row.question || t('Sin pregunta', 'No question')}
-                {row.mention && row.citation ? ' ✓' : ''}
+                {row.mention && row.citation ? '✓ ' : ''}{i + 1} · {row.platform ? row.platform + ' · ' : ''}{row.question || t('Sin pregunta', 'No question')}
               </option>
             ))}
           </select>

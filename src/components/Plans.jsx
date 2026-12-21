@@ -131,7 +131,14 @@ function Offer({ plan, region, wa, en, onReport }) {
         ))}
       </dl>
       <div className="plan-actions">
-        <a className="btn" href={inquiry} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn"
+          href={inquiry}
+          data-contact-service={plan.id}
+          data-contact-market={remote ? 'mx' : 'ar'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon name="wa" />
           {en ? 'Request a proposal' : 'Pedir propuesta'}
         </a>

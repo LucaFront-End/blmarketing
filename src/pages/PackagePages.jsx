@@ -257,7 +257,14 @@ function NextStep({ plan, en, mx, detail = false }) {
         </p>
       </div>
       <div className="pk-links">
-        <a className="pk-primary" href={request(plan, en, mx)} target="_blank" rel="noopener noreferrer">
+        <a
+          className="pk-primary"
+          href={request(plan, en, mx)}
+          data-contact-service={plan.id}
+          data-contact-market={mx ? 'mx' : 'ar'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon name="wa" />
           {en ? 'Talk on WhatsApp' : 'Hablar por WhatsApp'}
         </a>
@@ -266,7 +273,7 @@ function NextStep({ plan, en, mx, detail = false }) {
             {en ? 'Compare plans' : 'Comparar paquetes'}
           </a>
         ) : (
-          <a className="pk-textlink" href={enquiryHref(en, plan.id, mx) + '#consulta'}>
+          <a className="pk-textlink" data-contact-market={mx ? 'mx' : 'ar'} href={enquiryHref(en, plan.id, mx) + '#consulta'}>
             {en ? 'Other ways to reach us' : 'Otras formas de contacto'}
           </a>
         )}

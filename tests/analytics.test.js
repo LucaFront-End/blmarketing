@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createAnalytics } from '../src/analytics.js'
-import { pageEvent, contactEvent } from '../src/measurement.js'
+import { pageEvent, contactEvent, measureContacts } from '../src/measurement.js'
 
 const origin = 'https://blmarketing.com.ar'
 const id = 'G-12345ABCDE'
@@ -87,6 +87,102 @@ test('Explicit events include only safe metadata, never a form payload or a lead
 
 const metaPage = pageEvent('meta', false)
 const whatsapp = contactEvent({ id: 'meta', en: false, target: 'https://wa.me/112233?text=PRIVATE' })
+
+test('Plan and contact clicks carry the selected offer, never the raw message or an inferred lead', t => {
+  const original = Object.fromEntries(['window', 'document', 'location'].map(name =>
+    [name, Object.getOwnPropertyDescriptor(globalThis, name)]))
+  t.after(() => {
+    for (const [name, descriptor] of Object.entries(original)) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor)
+      else delete globalThis[name]
+    }
+  })
+  let handler
+  globalThis.window = { dataLayer: [] }
+  globalThis.document = { addEventListener: (type, listener) => {
+    if (type === 'click') handler = listener
+  } }
+  measureContacts()
+  const click = (url, dataset = {}, fields, target = 'https://wa.me/112233?text=PRIVATE') => {
+    globalThis.location = new URL(url, origin)
+    const section = fields && { querySelector: s => s === '.sp-composer' && { querySelector: key => fields[key] } }
+    const link = {
+      dataset, getAttribute: () => target, hasAttribute: () => false,
+      closest: selector => selector === '.sp-contact' ? section : null,
+    }
+    const count = window.dataLayer.length
+    handler({ button: 0, target: { closest: () => link } })
+    assert.equal(window.dataLayer.length, count + 1)
+    return window.dataLayer.at(-1)
+  }
+  const ar = { contactService: 'captacion', contactMarket: 'ar' }
+  const mx = { contactService: 'escala', contactMarket: 'mx' }
+  const planClick = click('/paquetes/?pais=mx', ar)
+  const selected = { '[data-topic]': { value: 'google' }, '[data-region]': { selectedIndex: 0 } }
+  const unspecified = { '[data-topic]': { value: '' }, '[data-region]': { selectedIndex: 2 } }
+  for (const [event, service, market, kind = 'click_whatsapp'] of [
+    [planClick, 'captacion', 'ar'],
+    [click('/', mx), 'escala', 'mx'],
+    [click('/en/plans/escala/', mx), 'escala', 'mx'],
+    [click('/paquetes/', { contactMarket: 'ar' }, null, '/contacto/?servicio=contenido#consulta'),
+      'contenido', 'ar', 'preparar_mensaje'],
+    [click('/contacto/?pais=mx&servicio=meta', {}, selected), 'google', 'ar'],
+    [click('/en/contact/?servicio=meta', {}, unspecified), 'general', 'other'],
+    [click('/en/contact/?servicio=meta&pais=mx'), 'meta', 'mx'],
+    [click('/contacto/?proyecto=pilar', {}, unspecified), 'pilar', 'other'],
+    [click('/'), 'general', 'other'],
+    [click('/', { contactService: 'PRIVATE', contactMarket: 'PRIVATE' }), 'general', 'other'],
+  ]) {
+    assert.deepEqual([event.event, event.service, event.market], [kind, service, market])
+  }
+  const { win, events } = browser('yes')
+  win.document.referrer = 'https://chatgpt.com/'
+  const tracker = createAnalytics(win, id)
+  tracker.track(pageEvent('pilar', false))
+  tracker.track(pageEvent('plans', false))
+  tracker.track(planClick)
+  const last = events().at(-1)
+  assert.equal(last[1], 'click_whatsapp')
+  assert.equal(last[2].ai_landing_path, '/zonas/pilar/')
+  assert.equal(last[2].service, 'captacion')
+  assert.equal(last[2].market, 'ar')
+  assert.doesNotMatch(JSON.stringify([window.dataLayer, win.dataLayer]), /112233|PRIVATE|generate_lead|wa.me/)
+})
+
+test('Any paid tag excludes assistant attribution, even after an organic medium or with a real referrer', () => {
+  for (const referrer of ['', 'https://chatgpt.com/PRIVATE']) {
+    for (const tags of [
+      'utm_medium=organic&utm_medium=cpc', 'utm_medium=paid_social&utm_medium=referral',
+      'utm_medium=%20PPC', 'UTM_Medium=social-paid', 'utm_medium=organic&UtM_Medium=Sponsored',
+      'gclid=&gclid=PRIVATE', 'GBRAID=PRIVATE', 'wbraid=PRIVATE', 'msclkid=PRIVATE',
+    ]) {
+      const { win, events } = browser('yes')
+      win.document.referrer = referrer
+      win.location.search = '?utm_source=chatgpt.com&' + tags
+      const tracker = createAnalytics(win, id)
+      tracker.track(metaPage)
+      tracker.track(whatsapp)
+      assert.deepEqual(events().map(e => e[1]), ['page_view', 'click_whatsapp'], tags)
+      assert.doesNotMatch(JSON.stringify(win.dataLayer), /PRIVATE|ai_source|ai_signal|ai_landing_path|utm_|gclid/)
+    }
+  }
+})
+
+test('Without a referrer require a single source, allowing repeated non-paid mediums', () => {
+  for (const [tags, expected] of [
+    ['utm_medium=organic&utm_medium=referral', 'chatgpt'], ['utm_medium=unpaid', 'chatgpt'],
+    ['UTM_SOURCE=claude', undefined], ['utm_source=chatgpt.com', undefined],
+  ]) {
+    const { win, events } = browser('yes')
+    win.document.referrer = ''
+    win.location.search = '?utm_source=chatgpt.com&' + tags
+    const tracker = createAnalytics(win, id)
+    tracker.track(metaPage)
+    tracker.track(whatsapp)
+    assert.equal(events().filter(e => e[1] === 'ai_referral').length, expected ? 1 : 0)
+    assert.equal(events().at(-1)[2].ai_source, expected)
+  }
+})
 
 test('Known assistant referrers get one entry event and keep WhatsApp tied to the original page', () => {
   for (const [host, name] of [

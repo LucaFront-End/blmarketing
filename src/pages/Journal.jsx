@@ -274,7 +274,7 @@ function Article({ id, en }) {
       </aside>
       <div className="jn-prose" ref={body}>
         <div className="jn-author">
-          BL Marketing ·{' '}
+          {id === 'geoCheck' ? <a href={href('about', en)}>BL Marketing</a> : 'BL Marketing'} ·{' '}
           <time dateTime={published(id)}>
             {new Date(published(id) + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'es-AR', {
               day: 'numeric',

@@ -40,12 +40,38 @@
 .jn-geo summary {
   margin-top: 1.2em;
 }
-.jn-geo-nav button {
+.jn-geo .jn-geo-nav button,
+.jn-geo .jn-builder button {
   padding: .75em;
   border-radius: 3em;
   background: var(--ink);
   color: white;
   margin-top: .75em;
+}
+.jn-author a { text-decoration: underline; text-underline-offset: .2em; }
+.jn-builder {
+  padding-bottom: 1.25em;
+  border-bottom: 1px solid var(--line);
+  margin: 1.5em 0;
+}
+.jn-builder h3 { font-size: 1.2em; letter-spacing: -.025em; }
+.jn-geo .jn-builder p { margin: .55em 0 0; }
+.jn-geo .jn-builder button { padding-inline: 1.2em; }
+.jn-builder small:not(:empty) { margin-top: .75em; }
+.jn-geo .jn-compare {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .9em;
+}
+.jn-geo .jn-compare li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3em 1em;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: .8em 0;
+  overflow-wrap: anywhere;
 }
 .jn-geo .jn-download {
   display: flex;

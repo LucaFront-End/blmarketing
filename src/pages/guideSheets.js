@@ -27,6 +27,48 @@ export function geoSample(en) {
   return questions.map(question => ({ question, area: 'Benavídez' }))
 }
 
+// Each pair changes only the search platform. Leave observations blank until
+// the reader checks the actual answer, including whether a source links back.
+export function geoRound(need, place, en) {
+  const clean = text => text.trim().replace(/\s+/g, ' ').replace(/[.,;?!]+$/, '').trim()
+  const task = clean(need), area = clean(place)
+  if (!task || !area) return []
+  const questions = en ? [
+    `Who can I hire in ${area} to ${task}?`,
+    `I need to ${task} in ${area}. Which two providers would you compare and how do their services differ?`,
+    `I need to ${task} in ${area}. Who can show similar work? Link to the original examples.`,
+  ] : [
+    `¿A quién puedo contratar en ${area} para ${task}?`,
+    `Necesito ${task} en ${area}. ¿Qué dos opciones compararías y qué incluye cada una?`,
+    `Quiero ${task} en ${area}. ¿Quién tiene experiencia en trabajos similares? Pasame enlaces a ejemplos originales.`,
+  ]
+  return questions.flatMap(question => ['ChatGPT', en ? 'Google AI Mode' : 'Google Modo IA']
+    .map(platform => ({ question, area, platform })))
+}
+
+export function addGeoRound(rows, round, en) {
+  const initial = JSON.stringify(rows) === JSON.stringify(geoSample(en))
+  const previous = initial ? [] : rows
+  const key = row => [row.question, row.platform].map(s => s?.toLowerCase().trim()).join('\n')
+  const keys = new Set(previous.map(key))
+  const additions = round.filter(row => !keys.has(key(row)))
+  if (!additions.length) return { rows, added: 0 }
+  return { rows: [...previous, ...additions], index: previous.length, added: additions.length }
+}
+
+export function geoByPlatform(rows) {
+  const groups = new Map()
+  for (const row of rows) {
+    const platform = row.platform?.trim().replace(/\s+/g, ' ') || ''
+    const key = platform.toLowerCase()
+    if (!groups.has(key)) groups.set(key, { platform, entries: [] })
+    groups.get(key).entries.push(row)
+  }
+  return Array.from(groups.values(), ({ platform, entries }) => ({
+    platform, total: entries.length, ...geoSummary(entries),
+  }))
+}
+
 export function geoSummary(rows) {
   const answered = value => value === 'yes' || value === 'no'
   const checked = rows.filter(row => answered(row.mention) && answered(row.citation))

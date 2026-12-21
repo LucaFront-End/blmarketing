@@ -157,16 +157,16 @@ const intros = {
     'Learn how to distinguish clicks from real WhatsApp enquiries. Calculate conversion rates and download a free tracking spreadsheet.',
   ],
   pilar: [
-    'Agencia de marketing digital en Pilar, Buenos Aires. Filmamos reels en tu local y gestionamos Meta Ads. Conocé el caso de Laura Ybarra y la web incluida en Captación.',
-    'Digital marketing in Pilar, Buenos Aires. On-site reels and Meta Ads. Explore our work with Laura Ybarra and the website included in Captación.',
+    'En BL Marketing filmamos reels en Pilar, Buenos Aires, y gestionamos Meta Ads. Conocé el caso de Laura Ybarra y qué incluye el plan Captación.',
+    'BL Marketing films reels in Pilar, Buenos Aires, and runs Meta Ads. See our work with Laura Ybarra and what the Captación plan includes.',
   ],
   sanMiguel: [
-    'Redes sociales en San Miguel y Muñiz, Buenos Aires. Filmamos en tu local y armamos campañas de WhatsApp por sucursal. Mirá el trabajo para Alma de Barrio.',
-    'Social media, on-site filming and WhatsApp campaigns by branch in San Miguel and Muñiz, Buenos Aires. Explore our work for Alma de Barrio.',
+    'En BL Marketing gestionamos redes en San Miguel y Muñiz, Buenos Aires. Filmamos en cada local y armamos campañas de WhatsApp por sucursal.',
+    'BL Marketing manages social media in San Miguel and Muñiz, Buenos Aires. We film on site and run WhatsApp ads for each branch.',
   ],
   gastro: [
-    'Reels y publicidad para restaurantes de Zona Norte de Buenos Aires. Mirá el trabajo para Cholita, Gaori y Tarento y calculá el costo por mesa ocupada.',
-    'Restaurant reels and advertising in northern Buenos Aires. Watch our work for Cholita, Gaori and Tarento and calculate ad spend per seated party.',
+    'En BL Marketing filmamos reels para restaurantes de Zona Norte, Buenos Aires. Mirá los casos de Cholita, Gaori y Tarento y calculá el costo por mesa.',
+    'BL Marketing films reels for restaurants in northern Buenos Aires. See our work for Cholita, Gaori and Tarento and calculate ad spend per table.',
   ],
   mexico: [
     'Marketing digital a distancia para empresas en México. Descubre cómo producimos videos con tu equipo, administramos campañas y diseñamos sitios web como Jasman.',
@@ -189,20 +189,20 @@ const intros = {
     'Your business deserves a close-up. We script each shoot, direct the footage and tailor each edit to its channel.',
   ],
   meta: [
-    'Gestionamos Facebook Ads e Instagram Ads en Argentina. Con Captación armamos tu web y medimos con vos qué consultas de WhatsApp se convierten en ventas.',
-    'We manage Facebook and Instagram ads in Argentina. With Captación we also build your website and work with you to track which WhatsApp chats turn into sales.',
+    'Con Captación, BL Marketing gestiona Facebook Ads e Instagram Ads en Argentina, crea tu web y revisa con vos qué chats de WhatsApp generan ventas.',
+    'BL Marketing runs Facebook and Instagram ads in Argentina. With Captación, we build your website and check which WhatsApp chats lead to sales.',
   ],
   google: [
-    'Desde Pilar gestionamos Google Ads para negocios de Zona Norte de Buenos Aires. Diseñamos la web y medimos qué búsquedas generan consultas por WhatsApp.',
-    'Based in Pilar, we run Google Ads for businesses in northern Buenos Aires. We build the website and track which searches lead to WhatsApp enquiries.',
+    'En BL Marketing gestionamos Google Ads en Zona Norte, Buenos Aires. Con Escala creamos tu web y medimos qué búsquedas traen consultas por WhatsApp.',
+    'BL Marketing runs Google Ads in northern Buenos Aires. With Escala, we build your website and track which searches lead to WhatsApp enquiries.',
   ],
   web: [
     'Diseñamos páginas rápidas para que tus clientes puedan conocer tu trabajo, comparar opciones y contactarte desde el celular.',
     'We build fast websites that help customers explore your work, compare options and get in touch from their phones.',
   ],
   seo: [
-    'Agencia de SEO y GEO en Argentina. Medimos tu presencia en Google y ChatGPT con preguntas de clientes, citas a tu web y menciones de la competencia.',
-    'An SEO and GEO agency in Argentina. We track Google and ChatGPT visibility using buyer questions, links to your website and competitor mentions.',
+    'BL Marketing ofrece SEO y GEO en Argentina. Escala incluye la optimización inicial. El seguimiento de citas en Google y ChatGPT se acuerda aparte.',
+    'BL Marketing offers SEO and GEO in Argentina. Escala covers initial setup. Ongoing Google and ChatGPT citation tracking is optional.',
   ],
   work: [
     'Explorá 35 marcas con las que trabajó nuestro equipo en redes sociales y conocé casos de producción audiovisual y diseño web de Argentina y México.',

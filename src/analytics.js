@@ -39,14 +39,21 @@ function assistantEntry(win) {
   const navigation = win.performance?.getEntriesByType?.('navigation')?.[0]
   if (navigation?.type && navigation.type !== 'navigate') return null
   const params = new URLSearchParams(win.location.search)
-  if (/^(paid|cpc|ppc|cpm|sponsored)/i.test(params.get('utm_medium') || '')) return null
+  // A campaign builder may append a second tag. Check every value before
+  // crediting even a real assistant referrer. Do not persist ad identifiers.
+  const tags = []
+  for (const [key, value] of params) {
+    const name = key.trim().toLowerCase()
+    if (name === 'utm_source') tags.push(value)
+    if (name === 'utm_medium' && /(?:^|[\s_.-])(?:paid|cpc|ppc|cpm|sponsored)/i.test(value.trim())) return null
+    if (['gclid', 'gbraid', 'wbraid', 'msclkid'].includes(name) && value.trim()) return null
+  }
   if (win.document.referrer) {
     const site = referringSite(win.document.referrer)
     const host = site && new URL(site).hostname.replace(/^www\./, '')
     const source = assistants.get(host)
     return source ? { ai_source: source, ai_signal: 'referrer' } : null
   }
-  const tags = params.getAll('utm_source')
   if (tags.length !== 1) return null
   const tag = tags[0].trim().toLowerCase().replace(/^www\./, '')
   const source = assistants.get(tag) || (assistantNames.has(tag) && tag)
