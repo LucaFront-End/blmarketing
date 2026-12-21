@@ -32,7 +32,7 @@ function Film({ item, en }) {
       setSeen(
         inside &&
           !document.hidden &&
-          !document.querySelector('dialog[open],html[data-sailing],.bn-panel,.bl-nav[data-mobile=true]'),
+          !document.querySelector('dialog[open],html[data-sailing],.bn-panel:not([hidden]),.bl-nav[data-mobile=true]'),
       )
     const watch = new IntersectionObserver(
       ([hit]) => {
@@ -50,7 +50,7 @@ function Film({ item, en }) {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['data-mobile'],
+        attributeFilter: ['data-mobile', 'hidden'],
       })
     document.addEventListener('visibilitychange', refresh)
     return () => {

@@ -40,7 +40,7 @@ function useRail(host, frame) {
         inside &&
           !document.hidden &&
           !document.documentElement.hasAttribute('data-sailing') &&
-          !document.querySelector('.bl-nav[data-mobile="true"],dialog[open],.bl-nav .bn-panel'),
+          !document.querySelector('.bl-nav[data-mobile="true"],dialog[open],.bl-nav .bn-panel:not([hidden])'),
       )
     const view = new IntersectionObserver(
       (entries) => {
@@ -65,7 +65,7 @@ function useRail(host, frame) {
         attributes: true,
         childList: true,
         subtree: true,
-        attributeFilter: ['data-mobile'],
+        attributeFilter: ['data-mobile', 'hidden'],
       })
     document
       .querySelectorAll('dialog')

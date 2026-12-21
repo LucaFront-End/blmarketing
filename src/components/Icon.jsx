@@ -1,6 +1,17 @@
 import React from 'react'
 
 const drawings = {
+  book: (
+    <path d="M12 6C9 4 5.5 4 2.5 5v14c3-1 6.5-1 9.5 1 3-2 6.5-2 9.5-1V5C18.5 4 15 4 12 6Zm0 0v14" />
+  ),
+  toolbox: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="2" />
+      <rect x="3" y="14" width="7" height="7" rx="2" />
+      <rect x="14" y="14" width="7" height="7" rx="2" />
+      <path d="M17.5 3v7M14 6.5h7" />
+    </>
+  ),
   schedule: (
     <>
       <rect x="3" y="5" width="18" height="16" rx="4" />

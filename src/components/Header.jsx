@@ -13,6 +13,10 @@ import {
 import './navigation.css'
 
 const groups = { services: serviceIDs, work: caseIDs, plans: packageIDs }
+const resources = [
+  { id: 'blog', icon: 'book', detail: ['Guías de marketing y negocios', 'Marketing and business guides'] },
+  { id: 'tools', icon: 'toolbox', detail: ['Calculadoras, QR y plantillas', 'Calculators, QR codes and templates'] },
+]
 const illustrations = {
   services: 'camera',
   social: 'camera',
@@ -166,6 +170,50 @@ function Directory({ group, en, page, close }) {
   )
 }
 
+// Keep these two direct links in the initial HTML, including on articles
+// and tool pages. The disclosure itself has no separate destination.
+function Resources({ en, page, section, active, toggle, hover, close, hide }) {
+  return (
+    <div
+      className="bn-item bn-library"
+      data-selected={resources.some(({ id }) => id === section)}
+      onPointerEnter={(e) => hover(e, 'resources', 120)}
+      onBlur={(e) => {
+        if (active && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) hide()
+      }}
+    >
+      <button
+        type="button"
+        className="bn-resource-toggle"
+        aria-expanded={active}
+        aria-controls="bn-resources"
+        onClick={toggle}
+      >
+        <span>{en ? 'Resources' : 'Recursos'}</span>
+        <Chevron />
+      </button>
+      <div className="bn-panel bn-resources" id="bn-resources" hidden={!active}>
+        {resources.map(({ id, icon, detail }) => (
+          <a
+            key={id}
+            href={href(id, en)}
+            aria-current={page === id ? 'page' : undefined}
+            data-selected={id === section}
+            onClick={close}
+          >
+            <Icon name={icon} />
+            <span>
+              {id === 'tools' ? (en ? 'Free tools' : 'Herramientas gratis') : label(id, en)}
+              <small>{detail[+en]}</small>
+            </span>
+            <Arrow diagonal />
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function languageSuffix() {
   const current = new URLSearchParams(location.search)
   const params = new URLSearchParams()
@@ -182,10 +230,12 @@ export function Header({ en, page = 'home', mx = false }) {
   const [opened, setOpened] = useState('')
   const [suffix, setSuffix] = useState('')
   const head = useRef(null),
-    timer = useRef()
+    timer = useRef(),
+    hoverOpen = useRef('')
   const section = groupOf(page)
-  function show(key = '') {
+  function show(key = '', fromHover = false) {
     clearTimeout(timer.current)
+    hoverOpen.current = fromHover ? key : ''
     setOpened(key)
   }
   function close() {
@@ -195,8 +245,14 @@ export function Header({ en, page = 'home', mx = false }) {
   const hover = (e, id, delay) => {
     if (e.pointerType !== 'mouse' || matchMedia('(max-width: 819px)').matches) return
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => show(id), delay)
+    timer.current = setTimeout(() => show(id, true), delay)
   }
+  useEffect(() => {
+    if (mobile && opened === 'resources') {
+      const menu = head.current.querySelector('#site-map')
+      menu.scrollTop = menu.scrollHeight
+    }
+  }, [mobile, opened])
   useEffect(() => {
     const update = () => setSuffix(languageSuffix())
     update()
@@ -263,7 +319,7 @@ export function Header({ en, page = 'home', mx = false }) {
             <Icon name={mobile ? 'close' : 'menu'} />
           </button>
           <div role="navigation" id="site-map" aria-label={en ? 'Main navigation' : 'Navegación principal'}>
-            {['home', 'about', 'services', 'work', 'plans', 'blog', 'tools'].map((id) => {
+            {['home', 'about', 'services', 'work', 'plans'].map((id) => {
               const has = Boolean(groups[id]),
                 active = opened === id
               return (
@@ -293,10 +349,16 @@ export function Header({ en, page = 'home', mx = false }) {
                 </div>
               )
             })}
-            <a className="bn-mobile-contact" href={contactTarget} onClick={close}>
-              {label('contact', en)}
-              <Arrow diagonal />
-            </a>
+            <Resources
+              en={en}
+              page={page}
+              section={section}
+              active={opened === 'resources'}
+              hover={hover}
+              toggle={() => show(opened === 'resources' && hoverOpen.current !== 'resources' ? '' : 'resources')}
+              close={close}
+              hide={() => show()}
+            />
           </div>
           <div className="bn-end">
             <div className="bn-language">
