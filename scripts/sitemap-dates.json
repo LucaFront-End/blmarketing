@@ -1,5 +1,5 @@
 {
-  "revision": "8f49a75fd3153fbe197c5325ed774c145d4bc774",
+  "revision": "2e1d03275e22d040b9da15a49ed4437cecf4be7d",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -22,8 +22,8 @@
       "key": "bc7c0c1a213a3efe2140742a1422b6bb"
     },
     "/zonas/benavidez/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "8a8a133413f72fc7f61a9b437e3dbacd"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "8f03f33e24c5ef75272e3971294219d5"
     },
     "/zonas/olivos/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -42,8 +42,8 @@
       "key": "a4fdd7ae6fdac87eb595a3125f216e01"
     },
     "/zonas/bella-vista/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "bf5be5cef8bd9815026dc0050b1c9b40"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "f56256faefa2e5076ca15466113a6de7"
     },
     "/zonas/grand-bourg/": {
       "date": "2026-12-21T06:20:35.000Z",
@@ -69,9 +69,25 @@
       "date": "2026-12-22T05:03:40.000Z",
       "key": "1b31d4f76d6f31895d4544cc4f353aa6"
     },
+    "/observatorio/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "8502e9a6cef2f5659576b8e6c73af27a"
+    },
     "/observatorio/zona-norte/restaurantes/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "07d95bcc7d43fae78e91eb7e54cb60d2"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "e878b72020896dda0b2b9909f59a7ad9"
+    },
+    "/observatorio/zona-norte/clinicas-y-estetica/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "c881d85715617000afb363d879eab539"
+    },
+    "/observatorio/zona-norte/inmobiliarias/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "a3f5a6ef083558791027be2294eb12bb"
+    },
+    "/observatorio/zona-norte/construccion-y-arquitectura/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "5c6fc075e2a5faf58aa44cc711da0140"
     },
     "/herramientas/": {
       "date": "2026-12-20T18:25:22.000Z",
@@ -478,16 +494,16 @@
       "key": "2157532bee94d001a250b9f77de8a975"
     },
     "/portafolio/alma-de-barrio/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "228d7e74ffecb713c2696cee240d1342"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "b24d524b48a00df083dd9bcd9ef58d07"
     },
     "/portafolio/casa-nazaret/": {
       "date": "2026-12-21T05:32:02.000Z",
       "key": "f7a4aa1968e1bbaabff5beff63bcf982"
     },
     "/portafolio/malbicho/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "2d30502f6711afea7dfc9f77b6fb9215"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "b64484512fe880df506c583a1d44c440"
     },
     "/portafolio/cool-tejidos/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -530,8 +546,8 @@
       "key": "cba4cdebd42a75d1b4aacb5663ceb034"
     },
     "/portafolio/pitburger/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "d2c81d12155cfd8624a15b198524a712"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "b113956465dc1002c00dd166868725bc"
     },
     "/portafolio/tredici/": {
       "date": "2026-12-21T05:32:02.000Z",
@@ -734,8 +750,8 @@
       "key": "2fb49aa9a283533657d388f56fb5353e"
     },
     "/blog/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "38411588e40a14039e1c23f81122db05"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "5374791924d631981ef5e42ad9cfa0e9"
     },
     "/blog/como-saber-si-chatgpt-cita-mi-negocio/": {
       "date": "2026-12-21T22:48:21.000Z",
@@ -758,28 +774,28 @@
       "key": "daf5ae990f9a9cf731a24d682b010ddd"
     },
     "/blog/reservas-restaurantes-tigre-nordelta/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "04a566b1c6df99efe115071b0c249b02"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "ed05d3d19636cbb122f751ec9697c72e"
     },
     "/blog/seo-local-zona-norte-sin-local/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "3d775df6d038feeddd6c598cc96f1c2d"
     },
     "/zonas/zona-norte/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "baa25d2178512fc5d68fbf479e6ec9b7"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "e5ba3022b92f3ebe6c24ec4d2997bbfe"
     },
     "/zonas/nordelta/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "02f81d8d41b1ae45c8bba4c5b2d6ebf1"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "d3dda0d98f572a4a0fc39035de76bb51"
     },
     "/zonas/escobar/": {
       "date": "2026-12-22T05:03:40.000Z",
       "key": "a8c0bd02c9d167f3506ea0e04e4d5a5c"
     },
     "/zonas/tigre/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "89282774d8535593dae7bc8cd46670e1"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "3611b493cf823f02bcad8674abb9c0ed"
     },
     "/zonas/san-isidro/": {
       "date": "2026-12-21T06:38:19.000Z",
@@ -790,24 +806,24 @@
       "key": "2de73282c72453639561d64a99e812d3"
     },
     "/zonas/pilar/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "817984c8ca23c1559c5352a4413220ac"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "6ea8bec9b9ea134570bd42523ea07e54"
     },
     "/zonas/san-miguel/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "d7b5f151821a897f4a84f34eda024497"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "2c3996836ca1f9c3d81f66ab3ec301cf"
     },
     "/sectores/marketing-gastronomico/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "44be35e7b34f3334db9a922db449c379"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "b3883c6bf2cf83ba6e1c03e064722fe8"
     },
     "/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
       "key": "d4c6fb01f565b4d3963f22f7cc6d31da"
     },
     "/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "2dbba78a8e315d2ed9e5c8a663451ecd"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "f39bee92c702a04a9e532c1299fea03e"
     },
     "/nosotros/": {
       "date": "2026-12-21T22:50:39.000Z",
@@ -850,8 +866,8 @@
       "key": "f6a65579288a2f0c9763c69c7371d353"
     },
     "/portafolio/gaori-sushi/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "8c2476c1b8de172f3fc16c7fb981646f"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "c9cd34f873fe165a8f4dbc3b32306696"
     },
     "/portafolio/velvet-interiores/": {
       "date": "2026-12-21T05:32:02.000Z",
@@ -902,8 +918,8 @@
       "key": "01e9cc95a02180c5dd579da4ee14871e"
     },
     "/en/areas/benavidez/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "ac5c1597ad4daf4bf45126497d273253"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "8c3c0d2987c7d8e0b632379b863dd194"
     },
     "/en/areas/olivos/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -922,8 +938,8 @@
       "key": "3d7f3456b6ceb4b8f752713cd77b591f"
     },
     "/en/areas/bella-vista/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "df011bb9b3252898b04d375d8921c585"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "0ef8a300299b3f0d9fb13b8050053433"
     },
     "/en/areas/grand-bourg/": {
       "date": "2026-12-21T06:20:35.000Z",
@@ -949,9 +965,25 @@
       "date": "2026-12-22T05:03:40.000Z",
       "key": "ed46e25c1a1924b1051e3f7184d6a6c0"
     },
+    "/en/observatory/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "22d1177700bffe9c78c7044bf5ac6907"
+    },
     "/en/observatory/zona-norte/restaurants/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "486e6e487fb25bf32bf72e76b2e42462"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "f18a498f7bc6125a2df25d22c0425142"
+    },
+    "/en/observatory/zona-norte/clinics-and-aesthetics/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "4eac77789e122aba3a4358b58778e6d4"
+    },
+    "/en/observatory/zona-norte/real-estate/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "228e931616344c5fbeb1385211696153"
+    },
+    "/en/observatory/zona-norte/construction-and-architecture/": {
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "3843b6d01d8b63f96bfb8771869fff13"
     },
     "/en/tools/": {
       "date": "2026-12-20T18:25:22.000Z",
@@ -1358,16 +1390,16 @@
       "key": "5dc6b860f1000485d1786b587e808cce"
     },
     "/en/portfolio/alma-de-barrio/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "49b66dcdc8761f4ec6784276c47d87e1"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "bbb870b9f9cdf82b1f7d07aa567dbf3f"
     },
     "/en/portfolio/casa-nazaret/": {
       "date": "2026-12-21T05:32:02.000Z",
       "key": "eda8b2f33381c37ba10e96b9824cc5ef"
     },
     "/en/portfolio/malbicho/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "bfb2a729c3f988029f98b6082f4df0ec"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "e5df57696b40fa9aa74fdb79de863d9f"
     },
     "/en/portfolio/cool-tejidos/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -1410,8 +1442,8 @@
       "key": "bc09fd9d46f4af1b336b203e783d171b"
     },
     "/en/portfolio/pitburger/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "cd900fd5582eb6f55abaff3365ae9041"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "78e3a86c4f7653b6691f1c88a2f097ec"
     },
     "/en/portfolio/tredici/": {
       "date": "2026-12-21T05:32:02.000Z",
@@ -1614,8 +1646,8 @@
       "key": "229fdd49ae92c50c9cd1e1f11960da84"
     },
     "/en/blog/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "61fcabe5920491c67b73a349e0c5a72e"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "5923dd47a73f75734e015f2afe4fee83"
     },
     "/en/blog/check-if-chatgpt-cites-your-business/": {
       "date": "2026-12-21T22:48:21.000Z",
@@ -1638,28 +1670,28 @@
       "key": "a65f0ed15c9a0fee46ff90daea89f228"
     },
     "/en/blog/restaurant-bookings-tigre-nordelta/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "5f19a4879b876df0468ea4f6c9802e60"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "e5fe7853c79c33837915a69e593b9cdb"
     },
     "/en/blog/local-seo-zona-norte-without-storefront/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "df4e0bc6b4d0c14269563bd4885bd1d2"
     },
     "/en/areas/zona-norte/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "6fecc15d4414d2ed515db3db1944fc20"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "bd9872110139608987eabd20f47582f2"
     },
     "/en/areas/nordelta/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "eb18004b4e5a942a9831b1e420794064"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "afbb71df0e05bfd4539da6e34f759324"
     },
     "/en/areas/escobar/": {
       "date": "2026-12-22T05:03:40.000Z",
       "key": "902d1116b7f32f339b4f1dec71a9a35c"
     },
     "/en/areas/tigre/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "80c2e47a351fa18fc73b1e1e7e2ac04e"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "a402b2ec681bb090d3ba26fbe907bc71"
     },
     "/en/areas/san-isidro/": {
       "date": "2026-12-21T06:38:19.000Z",
@@ -1670,24 +1702,24 @@
       "key": "9e876b68514d17069b0c20171351bd96"
     },
     "/en/areas/pilar/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "4ec8175b2e8700e1d3436e5f6850da20"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "fc2a23342a2378c359096ba3d00ad62c"
     },
     "/en/areas/san-miguel/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "e8fa4270aae81c0caa7e92754c8541b7"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "3e93ee1bd5edd5342ae6d8ebcabc9a71"
     },
     "/en/industries/restaurant-marketing/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "b5790d12770265a3e4717bd4a9bd2344"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "4d719d6871e76b65042124249b83c558"
     },
     "/en/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
       "key": "fe91707dd1877f7b973f004ec03105b8"
     },
     "/en/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "81aa50c3a20333b543a37d3669206bc4"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "208c251c35b8757796fcea12db96e8c6"
     },
     "/en/about/": {
       "date": "2026-12-21T22:50:39.000Z",
@@ -1730,8 +1762,8 @@
       "key": "ce962481f25d23dbe7bb23ca9a7c4f8b"
     },
     "/en/portfolio/gaori-sushi/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "a3f82839ad972d79147b6ec40e1117ae"
+      "date": "2026-12-22T05:40:22.000Z",
+      "key": "f6f7b2743e99959aaaa1386d1fe7ea5a"
     },
     "/en/portfolio/velvet-interiores/": {
       "date": "2026-12-21T05:32:02.000Z",
