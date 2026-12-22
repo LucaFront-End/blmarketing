@@ -1,4 +1,8 @@
 {
+  "research": {"es":[["Páginas","páginas públicas relevadas."],["Rubros","rubros con su propio recorrido."],["Fuentes","bases descargables con sus fuentes."]],"en":[["Pages","public pages reviewed."],["Sectors","sectors with different journeys."],["Sources","downloads with original sources."]]},
+  "healthStudy": {"es":[["Turnos","permiten iniciar un pedido de turno."],["WhatsApp","ofrecen un acceso a WhatsApp."],["Horarios","publican el horario de la sede."]],"en":[["Bookings","offer an appointment request."],["WhatsApp","link to WhatsApp."],["Hours","publish branch opening hours."]]},
+  "estateStudy": {"es":[["Filtros","permiten filtrar la búsqueda."],["WhatsApp","ofrecen un acceso a WhatsApp."],["Tasación","invitan a pedir una tasación."]],"en":[["Filters","include search filters."],["WhatsApp","link to WhatsApp."],["Valuation","invite valuation requests."]]},
+  "buildStudy": {"es":[["Obras","muestran o enlazan proyectos."],["Lugar","identifican dónde está una obra."],["Cotizar","invitan a pedir un presupuesto."]],"en":[["Projects","show or link to projects."],["Place","identify a project location."],["Quotes","invite requests for a quote."]]},
   "observatory": {
     "es": [
       ["Carta", "mostraban la carta o un acceso al menú."],

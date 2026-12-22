@@ -1,3 +1,4 @@
+import { studyData, studyCSV } from '../pages/studyData.js'
 import { toolMeta } from '../tools/metadata.js'
 import { localEntries } from '../pages/localAreas.js'
 import { campaigns, picture } from '../pages/campaignData.js'
@@ -136,20 +137,29 @@ export function pageHead(id, en, existing) {
       })),
     })
   }
-  if (id === 'observatory') {
+  if (id === 'research') {
+    graph.push({
+      '@type': 'ItemList', '@id': url + '#estudios', name: name.split(' | ')[0],
+      itemListElement: Object.keys(studyData).map((slug,i)=>({
+        '@type':'ListItem', position:i+1, name:title(slug,en), url:absolute(slug,en),
+      })),
+    })
+  }
+  if (Object.hasOwn(studyData, id)) {
+    const study = studyData[id]
     graph.push({
       '@type': 'Dataset', '@id': url + '#dataset', name: name.split(' | ')[0],
       description, url, inLanguage: lang, creator: { '@id': org['@id'] },
       mainEntityOfPage: { '@id': page['@id'] },
-      spatialCoverage: ['Pilar', 'San Miguel', 'Tigre'].map(town => ({
+      spatialCoverage: study.districts.map(town => ({
         '@type': 'Place', name: town + ', Buenos Aires, Argentina',
       })),
       temporalCoverage: '2026-12-22', datePublished: '2026-12-22',
       measurementTechnique: en ? 'Manual review of public entry pages' : 'Revisión manual de páginas públicas de entrada',
-      variableMeasured: en ? ['Menu', 'Table reservations', 'WhatsApp', 'Booking-specific WhatsApp link'] : ['Carta', 'Reservas de mesa', 'WhatsApp', 'Enlace de WhatsApp para reservas'],
+      variableMeasured: study.labels.map(t=>t[+en]),
       distribution: {
         '@type': 'DataDownload', encodingFormat: 'text/csv',
-        contentUrl: origin + '/recursos/restaurantes-zona-norte-2026-' + (en ? 'en' : 'es') + '.csv',
+        contentUrl: origin + studyCSV(id,en),
       },
     })
   }

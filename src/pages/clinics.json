@@ -1,0 +1,482 @@
+[
+  {
+    "name": "San Isidro Policlínica Privada",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://sanisidropoliclinicaprivada.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "note": [
+      "La portada diferencia la reserva de un turno de la consulta del estado de un turno existente.",
+      "The home page separates new bookings from status checks for existing appointments."
+    ]
+  },
+  {
+    "name": "Centro Médico Santa Rita",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.cmsantarita.com.ar/cmsantarita/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "Se puede pedir turno por el portal o por WhatsApp. Los horarios publicados corresponden a servicios concretos.",
+      "Visitors can request appointments through the portal or WhatsApp. Published hours refer to specific services."
+    ]
+  },
+  {
+    "name": "Dra. Diana Cortinas",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.dradianacortinas.com/",
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "Las imágenes llevan a la guía de tratamientos. El horario figura junto a la dirección del consultorio.",
+      "Images link to the treatment guide. Opening hours appear next to the practice address."
+    ]
+  },
+  {
+    "name": "Giuliani Clínica Dermatológica",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://clinicagiuliani.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La portada incluye un formulario para solicitar una entrevista y un enlace independiente a WhatsApp.",
+      "The home page includes an initial consultation request form and a separate WhatsApp link."
+    ]
+  },
+  {
+    "name": "Centro Interdisciplinario Acassuso",
+    "locality": "Acassuso",
+    "district": "San Isidro",
+    "url": "https://centroacassuso.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "El menú separa evaluaciones, tratamientos y talleres. El contacto directo se hace por WhatsApp.",
+      "The menu separates assessments, treatments and workshops, with a direct WhatsApp contact link."
+    ]
+  },
+  {
+    "name": "Centro La Valle",
+    "locality": "Acassuso",
+    "district": "San Isidro",
+    "url": "https://www.centromedicolavalle.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La página distingue el pedido de asesoramiento de la opción para agendar por WhatsApp.",
+      "The site offers separate links for information requests and booking via WhatsApp."
+    ]
+  },
+  {
+    "name": "Centro Oftalmológico Centenario",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://oftalmologiacentenario.com.ar/pages/san-isidro",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La ficha de San Isidro permite elegir el tipo de consulta antes de abrir la agenda de esa sede.",
+      "The San Isidro page lets visitors select a consultation type before opening the local calendar."
+    ]
+  },
+  {
+    "name": "Dental San Isidro",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://dentalsanisidro.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La sección de preguntas frecuentes aclara la atención con turno previo y ofrece el contacto por WhatsApp.",
+      "The FAQ explains that appointments are required and provides a WhatsApp contact."
+    ]
+  },
+  {
+    "name": "Fertilidad San Isidro",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.fertilidadsanisidro.com/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "El sitio separa los turnos online de las guías para pacientes y del detalle de los tratamientos.",
+      "The site separates online booking from patient guides and treatment information."
+    ]
+  },
+  {
+    "name": "Lady Acassuso",
+    "locality": "Acassuso",
+    "district": "San Isidro",
+    "url": "https://www.institutolady.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El centro ofrece llamada y reserva por WhatsApp e indica por separado el horario de los sábados.",
+      "The center offers phone calls and WhatsApp booking and lists Saturday hours separately."
+    ]
+  },
+  {
+    "name": "V Studio Nordelta",
+    "locality": "Benavídez",
+    "district": "Tigre",
+    "url": "https://vstudionordelta.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El menú organiza los tratamientos por zona del rostro y el botón de reserva abre WhatsApp.",
+      "The menu groups treatments by area of the face. The booking button opens WhatsApp."
+    ]
+  },
+  {
+    "name": "Beauty Care Nordelta",
+    "locality": "Rincón de Milberg",
+    "district": "Tigre",
+    "url": "https://beautycare.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La página distingue el WhatsApp de Nordelta del de Belgrano y enlaza a AgendaPro.",
+      "The page lists separate WhatsApp links for Nordelta and Belgrano and links to AgendaPro."
+    ]
+  },
+  {
+    "name": "Ninin",
+    "locality": "Tigre",
+    "district": "Tigre",
+    "url": "https://ninin.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "La portada agrupa los tratamientos y enumera tres días de atención sin indicar las horas.",
+      "The home page groups treatments and lists three days of service without opening times."
+    ]
+  },
+  {
+    "name": "Ro Medical Nordelta",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://romedicalart.com/pages/medicina-estetica-nordelta",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La ficha de Nordelta reúne reservas por WhatsApp, horarios y opciones de estacionamiento.",
+      "The Nordelta page combines WhatsApp booking, opening hours and parking information."
+    ]
+  },
+  {
+    "name": "Centro Médico Villanueva",
+    "locality": "Dique Luján",
+    "district": "Tigre",
+    "url": "https://cmvillanueva.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "La reserva lleva a un portal externo. Hay dos números de WhatsApp escritos, sin enlace al chat.",
+      "Appointments use an external portal. The page lists two WhatsApp numbers without direct chat links."
+    ]
+  },
+  {
+    "name": "Consultorios del Casco",
+    "locality": "General Pacheco",
+    "district": "Tigre",
+    "url": "https://consultoriosdelcasco.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La solicitud de turnos abre un portal distinto del enlace general de WhatsApp.",
+      "The booking request opens a separate portal from the general WhatsApp link."
+    ]
+  },
+  {
+    "name": "Santa Paula Medicina",
+    "locality": "Tigre",
+    "district": "Tigre",
+    "url": "https://www.santapaulamedicina.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "note": [
+      "La página ofrece un formulario de turnos y distingue el horario del vacunatorio del horario general.",
+      "The page offers an appointment form and distinguishes vaccination hours from general opening times."
+    ]
+  },
+  {
+    "name": "VM Odontología",
+    "locality": "Rincón de Milberg",
+    "district": "Tigre",
+    "url": "https://www.vmodontologia.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Junto a las especialidades se puede pedir turno por WhatsApp y consultar en qué piso está el consultorio.",
+      "The site lists dental specialties, a WhatsApp booking option and the floor of the practice."
+    ]
+  },
+  {
+    "name": "Odontología Pacífico",
+    "locality": "General Pacheco",
+    "district": "Tigre",
+    "url": "https://www.odontologiapacifico.com/index",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La ficha del consultorio en Lirios del Talar incluye horario y un acceso para solicitar turno.",
+      "The Lirios del Talar office listing includes opening hours and an appointment request link."
+    ]
+  },
+  {
+    "name": "Centro Oftalmológico N Visión",
+    "locality": "General Pacheco",
+    "district": "Tigre",
+    "url": "https://www.oftalmologianvision.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El centro muestra dos franjas de atención por día y enlaza los turnos a WhatsApp.",
+      "The center shows two daily opening periods and routes appointment requests to WhatsApp."
+    ]
+  },
+  {
+    "name": "Bella Vita",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://esteticabellavita.com/consultorio-olivos/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La sede de Olivos ofrece reserva online y remite a la agenda para ver los horarios disponibles.",
+      "The Olivos branch offers online booking and directs visitors to its calendar for available times."
+    ]
+  },
+  {
+    "name": "NovaVita",
+    "locality": "Florida",
+    "district": "Vicente López",
+    "url": "https://www.novavita-clinic.com/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El formulario de contacto permite indicar qué tratamiento interesa y agregar un mensaje.",
+      "The contact form lets visitors specify a treatment and add a message."
+    ]
+  },
+  {
+    "name": "Dra. Varga",
+    "locality": "Florida Oeste",
+    "district": "Vicente López",
+    "url": "https://www.dravarga.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El botón «Agendar» abre WhatsApp. El pie muestra los horarios de jueves a sábado.",
+      "The booking button links to WhatsApp. Thursday through Saturday hours appear in the footer."
+    ]
+  },
+  {
+    "name": "Estética Vicente López",
+    "locality": "Florida",
+    "district": "Vicente López",
+    "url": "https://esteticavicentelopez.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El menú separa tratamientos faciales y corporales. «Agendar turno» lleva a la página de contacto.",
+      "The menu separates facial and body treatments. The booking link opens the contact page."
+    ]
+  },
+  {
+    "name": "Siempre Bella",
+    "locality": "Vicente López",
+    "district": "Vicente López",
+    "url": "https://siempre-bella.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La portada permite reservar por WhatsApp y abrir la ubicación de Av. Maipú en el mapa.",
+      "The home page links to WhatsApp for booking and to a map of the Av. Maipú location."
+    ]
+  },
+  {
+    "name": "Olivos Medical",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://olivosmedical.com.ar/sede-olivos/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La ficha de Olivos distingue el horario del centro del acceso a WhatsApp las 24 horas.",
+      "The Olivos page distinguishes clinic hours from the 24-hour WhatsApp contact."
+    ]
+  },
+  {
+    "name": "Centro Médico Cemepros",
+    "locality": "Vicente López",
+    "district": "Vicente López",
+    "url": "https://www.cemepro.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "Se puede elegir Vicente López en el selector de especialidades y acceder al portal de turnos.",
+      "Visitors can choose Vicente López in the specialties section and open the booking portal."
+    ]
+  },
+  {
+    "name": "Clínica Odontológica de los Ríos",
+    "locality": "Vicente López",
+    "district": "Vicente López",
+    "url": "https://clinicadelosrios.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La sección de contacto detalla cómo llegar, dónde estacionar y el horario de lunes a viernes.",
+      "The contact section lists directions, nearby parking and weekday hours."
+    ]
+  },
+  {
+    "name": "Clínica Olivos",
+    "locality": "Vicente López",
+    "district": "Vicente López",
+    "url": "https://red.swissmedical.com.ar/clinicas/olivos",
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "note": [
+      "La ficha distingue las guardias de 24 horas de los estudios con horarios específicos.",
+      "The clinic page separates 24-hour emergency care from tests offered at specific times."
+    ]
+  },
+  {
+    "name": "Dra. Angie Weiss",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.draangieweiss.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El botón para reservar la consulta dermatológica abre WhatsApp desde la portada.",
+      "Visitors can request a dermatology appointment via WhatsApp from the home page."
+    ]
+  }
+]

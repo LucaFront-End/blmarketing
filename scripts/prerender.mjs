@@ -5,6 +5,7 @@ import { sheets } from '../src/tools/sheets.js'
 import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
 import { guideSheets } from '../src/pages/guideSheets.js'
+import { studyData, studyCSV, studyRows } from '../src/pages/studyData.js'
 import { csvPath, exportRows } from '../src/pages/observatoryData.js'
 import { pageHead } from '../src/navigation/head.js'
 import { sitemaps } from './sitemaps.mjs'
@@ -40,6 +41,9 @@ function withSite(html, id) {
   )
 }
 await mkdir('dist/recursos', { recursive: true })
+for (const id of Object.keys(studyData)) {
+  for (const en of [false, true]) await writeFile('dist' + studyCSV(id, en), csv(studyRows(id, en), en))
+}
 for (const en of [false, true]) await writeFile('dist' + csvPath(en), csv(exportRows(en), en))
 for (const { slug, rows } of Object.values({...templates,...sheets, ...guideSheets})) {
   for (const lang of [0, 1])

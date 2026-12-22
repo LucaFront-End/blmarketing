@@ -72,6 +72,30 @@ export function performanceAt(page, p, calm = false) {
       look = -0.65 * wave
       bank = 0.84 * wave
       break
+    case 'research':
+      bank = 0.8 * loop
+      look = 0.48 * Math.sin(3 * Math.PI * p)
+      roll = -0.22 * wave
+      spin = -tau * s(0.27, 0.74)
+      break
+    case 'healthStudy':
+      bank = -0.44 * wave
+      look = -0.7 * pulse(0.48, 0.34)
+      roll = 0.11 * loop
+      grip = 1 - 0.48 * pulse(0.67, 0.14)
+      break
+    case 'estateStudy':
+      bank = 0.69 * wave
+      look = -0.43 * loop
+      roll = -0.17 * Math.sin(3 * Math.PI * p)
+      spin = tau * s(0.26, 0.60)
+      break
+    case 'buildStudy':
+      bank = -0.72 * loop
+      look = 0.65 * pulse(0.23, 0.2) - 0.5 * pulse(0.76, 0.22)
+      roll = -0.24 * wave
+      grip = 1 - 0.60 * pulse(0.33, 0.14)
+      break
     case 'observatory':
       bank = -0.77 * loop
       look = -0.52 * wave
@@ -222,6 +246,10 @@ export function performanceAt(page, p, calm = false) {
     : { bank, spin, look, grip, roll }
 }
 export const props = {
+  research: ['satellite','system','rocket'],
+  healthStudy: ['system','satellite','star'],
+  estateStudy: ['satellite','rocket','system'],
+  buildStudy: ['system','cinema','rocket'],
   observatory: ['gao', 'cho', 'satellite'],
   blog: ['cinema', 'satellite', 'rocket'],
   budget: ['rocket', 'system', 'star'],

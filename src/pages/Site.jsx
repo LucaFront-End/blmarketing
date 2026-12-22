@@ -20,7 +20,7 @@ import './site.css'
 import { Enquiries } from './Enquiries.jsx'
 import { FieldPage } from './FieldPage.jsx'
 import { NextStep, briefText } from './NextStep.jsx'
-import { fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.js'
+import { studyIDs, fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.js'
 import { NorthPage } from './NorthPage.jsx'
 import { Journal, ReadNext } from './Journal.jsx'
 import { Studio } from './Studio.jsx'
@@ -299,9 +299,10 @@ export function Site({ id, en, Tools }) {
   const isCase = isCasePage(id)
   const journal = journalIDs.includes(id)
   const resource = resourceIDs.includes(id)
-  const field = fieldIDs.includes(id) || id === 'measure' || id === 'observatory' || journal || resource
+  const research = id === 'research' || studyIDs.includes(id)
+  const field = fieldIDs.includes(id) || id === 'measure' || research || journal || resource
   let body
-  if (id === 'observatory') body = <Observatory en={en} />
+  if (research) body = <Observatory key={id} id={id} en={en} />
   else if (id === 'measure') body = <Enquiries en={en} />
   else if (resource) body = <Tools Studio={Studio} key={id} id={id} en={en} />
   else if (journal) body = <Journal key={id} id={id} en={en} />

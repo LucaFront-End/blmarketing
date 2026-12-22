@@ -15,7 +15,7 @@ import './navigation.css'
 
 const groups = { services: serviceIDs, work: caseIDs, plans: packageIDs }
 const resources = [
-  { id: 'observatory', icon: 'orbit', detail: ['Datos de Zona Norte', 'Research from Zona Norte'] },
+  { id: 'research', icon: 'orbit', detail: ['Datos de Zona Norte', 'Research from Zona Norte'] },
   { id: 'blog', icon: 'book', detail: ['Guías de marketing y negocios', 'Marketing and business guides'] },
   { id: 'tools', icon: 'toolbox', detail: ['Calculadoras, QR y plantillas', 'Calculators, QR codes and templates'] },
 ]

@@ -14,7 +14,7 @@ const groups = [
   },
   { id: 'services', links: [...serviceIDs, 'gastro'] },
   { id: 'plans', links: packageIDs },
-  { id: 'resources', title: ['Recursos', 'Resources'], links: ['blog', 'tools', 'observatory', 'measure'] },
+  { id: 'resources', title: ['Recursos', 'Resources'], links: ['blog', 'tools', 'research', 'measure'] },
   { id: 'areas', title: ['Zonas', 'Areas'], links: menuFields.filter((id) => id !== 'gastro') },
 ]
 const names = {

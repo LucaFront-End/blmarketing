@@ -1,3 +1,4 @@
+import { studyData,studyCSV,studyRows } from '../src/pages/studyData.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/pages/observatoryData.js'
@@ -23,15 +24,33 @@ test('the first edition has thirty traceable entries and three balanced samples'
   assert.equal(restaurants.filter(r => r.menu && r.book && r.wa).length, 19)
 })
 
+test('all current editions use unique sources, bilingual notes and checkable totals', () => {
+  const all = Object.values(studyData).flatMap(s=>s.rows)
+  assert.equal(all.length,190)
+  assert.equal(new Set(all.map(r=>r.url)).size,190)
+  const expected = [[80,70,72,37],[30,26,24,16],[30,25,27,23],[29,12,14,3]]
+  assert.deepEqual(Object.values(studyData).map(s=>s.totals),expected)
+  assert.ok(studyData.observatory.rows.every(r=>!r.flags[3] || (r.flags[2] && r.flags[1])))
+  for (const r of all) {
+    assert.ok(['https:', 'http:'].includes(new URL(r.url).protocol))
+    assert.ok(r.name && r.locality && r.district && r.note[0] && r.note[1])
+    assert.ok(r.flags.length===4 && r.flags.every(x=>typeof x==='boolean'))
+  }
+})
 for (const en of [false, true]) {
-  test('dataset and localized export match the directory at ' + href('observatory', en), () => {
-    const rows = exportRows(en)
-    assert.equal(rows.length, 31)
-    const dataset = pageHead('observatory', en).schema['@graph'].find(v => v['@type'] === 'Dataset')
-    assert.equal(new URL(dataset.url).pathname, href('observatory', en))
-    assert.equal(new URL(dataset.distribution.contentUrl).pathname, csvPath(en))
+  test('the archive keeps its original 30 rows and URL in ' + (en?'English':'Spanish'),()=>{
+    assert.equal(exportRows(en).length,31)
+    assert.notEqual(csvPath(en),studyCSV('observatory',en))
+    assert.deepEqual(exportRows(en).slice(1),studyRows('observatory',en).slice(1,31))
+  })
+  for (const [id,s] of Object.entries(studyData)) test('download matches ' + href(id, en), () => {
+    const rows = studyRows(id,en)
+    assert.equal(rows.length,s.rows.length+1)
+    const dataset = pageHead(id, en).schema['@graph'].find(v => v['@type'] === 'Dataset')
+    assert.equal(new URL(dataset.url).pathname, href(id, en))
+    assert.equal(new URL(dataset.distribution.contentUrl).pathname, studyCSV(id,en))
     assert.equal(dataset.distribution.encodingFormat, 'text/csv')
-    for (const [i, record] of restaurants.entries()) {
+    for (const [i, record] of s.rows.entries()) {
       const row = rows[i+1]
       assert.equal(row.length, 10)
       assert.equal(row[0], dataset.datePublished)

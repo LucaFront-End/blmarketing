@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Susana Saenz Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.saenzprop.com/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "«Buscá tu propiedad» lleva al catálogo. El menú también separa venta y alquiler.",
+      "The property search button opens the catalogue. Sales and rentals have separate menu links."
+    ]
+  },
+  {
+    "name": "Hispana Inmobiliaria",
+    "locality": "Del Viso",
+    "district": "Pilar",
+    "url": "https://www.hispana.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La búsqueda avanzada distingue barrios abiertos, cerrados y con vigilancia.",
+      "The advanced search distinguishes open, gated and guarded neighbourhoods."
+    ]
+  },
+  {
+    "name": "Azza Bienes Raíces",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.azzabienesraices.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Las propiedades destacadas muestran un código de referencia junto con dormitorios y baños.",
+      "Featured listings include a reference code, bedroom count and bathroom count."
+    ]
+  },
+  {
+    "name": "RIB Inmobiliaria",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://ribpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Se puede buscar por ubicación, operación y tipo de inmueble o recorrer los lanzamientos.",
+      "Visitors can search by location, transaction and property type or browse new developments."
+    ]
+  },
+  {
+    "name": "Teresa Urdapilleta Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.teresaurdapilleta.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "Además del mapa, el menú tiene accesos a barrios y countries como Pilará y Mayling.",
+      "Alongside the map, the menu links to individual gated communities, including Pilará and Mayling."
+    ]
+  },
+  {
+    "name": "Matias Di Risio Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.mdrpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El buscador tiene campos separados para localidad y barrio. El menú enlaza a «Tasar».",
+      "The search separates town and neighbourhood. The menu links to an appraisal page."
+    ]
+  },
+  {
+    "name": "D’Alessandro Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://daleprop.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La página destaca locales en Paseo Quinquela y tiene un botón para consultar por uno.",
+      "The homepage features retail spaces in Paseo Quinquela with a dedicated enquiry button."
+    ]
+  },
+  {
+    "name": "Haydeé Burgueño & Asoc.",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://burguenio.com/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "«Acceder a propiedades» aparece junto a los datos de la oficina de Pilar Centro.",
+      "The listings link appears next to the contact details for the Pilar Centro office."
+    ]
+  },
+  {
+    "name": "Carrete Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.carretepropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Las fichas de Santa Guadalupe indican ambientes y dormitorios por separado.",
+      "The Santa Guadalupe listings show total rooms and bedrooms separately."
+    ]
+  },
+  {
+    "name": "Santiago Jannot Propiedades",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.jannot.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El menú de propiedades ofrece accesos directos a casas, departamentos, locales y oficinas.",
+      "The property menu links directly to houses, flats, retail spaces and offices."
+    ]
+  },
+  {
+    "name": "Emilia Gutierrez Propiedades",
+    "locality": "Martínez",
+    "district": "San Isidro",
+    "url": "https://www.emiliagutierrezpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La búsqueda ofrece un selector de ambientes, desde uno hasta más de cinco.",
+      "The search includes a room selector ranging from one to more than five."
+    ]
+  },
+  {
+    "name": "Ibarra Propiedades",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://ibarraprop.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Las fichas de propiedades ofrecen consultas por WhatsApp y el menú tiene un botón para tasar.",
+      "Property cards offer WhatsApp enquiries, and the menu has an appraisal button."
+    ]
+  },
+  {
+    "name": "Andrade Inmobiliaria",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.andradeinmobiliaria.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El botón «Tasaciones en el día» abre WhatsApp con un mensaje sobre la tasación.",
+      "The same-day appraisal button links to WhatsApp with a prefilled appraisal request."
+    ]
+  },
+  {
+    "name": "Izrastzoff",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.izr.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El buscador permite elegir una zona y un barrio o ingresar el identificador de la publicación.",
+      "The search lets visitors choose an area and neighbourhood or enter a listing ID."
+    ]
+  },
+  {
+    "name": "Zanotti Propiedades",
+    "locality": "Acassuso",
+    "district": "San Isidro",
+    "url": "https://zanotti.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "note": [
+      "La zona geográfica se puede elegir junto con el tipo de inmueble y el importe.",
+      "The search combines geographic area, property type and price."
+    ]
+  },
+  {
+    "name": "Nueva Vista Propiedades",
+    "locality": "Acassuso",
+    "district": "San Isidro",
+    "url": "https://www.nuevavista.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El selector de ubicación muestra cuántas propiedades hay en cada localidad.",
+      "The location selector shows how many listings are available in each area."
+    ]
+  },
+  {
+    "name": "Morelli Propiedades",
+    "locality": "Martínez",
+    "district": "San Isidro",
+    "url": "https://morellipropiedades.com/",
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "El menú separa los alquileres temporarios y lleva a una página de búsqueda.",
+      "The menu separates short-term rentals and links to a dedicated search page."
+    ]
+  },
+  {
+    "name": "Mur Propiedades",
+    "locality": "Beccar",
+    "district": "San Isidro",
+    "url": "https://www.mur-propiedades.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "En portada aparecen un departamento y un PH en Beccar. También se puede buscar por código.",
+      "The homepage features a flat and a shared-lot home in Beccar, plus a search box for listing codes."
+    ]
+  },
+  {
+    "name": "Arrambide Propiedades",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://arrambide.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Para coordinar una tasación por WhatsApp, el formulario pide dirección, barrio y operación.",
+      "The appraisal form asks for an address, neighbourhood and transaction type before continuing on WhatsApp."
+    ]
+  },
+  {
+    "name": "Organización Acassuso Propiedades",
+    "locality": "Lomas de San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.org-acassuso.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El buscador distingue alquileres temporarios y tiene selectores de zona y barrio.",
+      "The search separates short-term rentals and includes area and neighbourhood selectors."
+    ]
+  },
+  {
+    "name": "Sonkin Propiedades",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.sonkinpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Además de elegir la operación y el tipo de inmueble, podés buscar por código.",
+      "You can search by listing code as well as by transaction and property type."
+    ]
+  },
+  {
+    "name": "Favaretto Negocios Inmobiliarios",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.inmobiliariafavaretto.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El buscador combina ciudad, moneda y cantidad de dormitorios.",
+      "The search combines city, currency and number of bedrooms."
+    ]
+  },
+  {
+    "name": "Sandra Marangoni Bienes Raíces",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.smarangoni.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "El menú separa el catálogo de las tasaciones y ofrece un acceso directo a WhatsApp.",
+      "The menu separates listings from appraisals and links directly to WhatsApp."
+    ]
+  },
+  {
+    "name": "Constantino Propiedades",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.constantinopropiedades.com/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "El buscador ofrece elegir entre pesos y dólares y alternar entre mapa y lista.",
+      "The search offers pesos or dollars and a choice of map or list view."
+    ]
+  },
+  {
+    "name": "Goncalvez Propiedades",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://goncalvezpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El formulario de tasación pide el domicilio, el barrio y el tipo de operación.",
+      "The appraisal form asks for the address, neighbourhood and transaction type."
+    ]
+  },
+  {
+    "name": "Labate Propiedades",
+    "locality": "Munro",
+    "district": "Vicente López",
+    "url": "https://labatepropiedadesmunro.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Las opciones de orden permiten comparar precios en pesos o en dólares y ver los últimos ingresos.",
+      "Sorting options include prices in pesos or dollars and the latest listings."
+    ]
+  },
+  {
+    "name": "Fonder Propiedades",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.fonderpropiedades.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "Entre las ubicaciones del buscador figuran Florida, Florida Oeste, La Lucila y Munro.",
+      "The location selector includes Florida, Florida Oeste, La Lucila and Munro."
+    ]
+  },
+  {
+    "name": "Carella Norte Propiedades",
+    "locality": "Olivos",
+    "district": "Vicente López",
+    "url": "https://www.carellanorte.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "El mapa tiene botones por tipo de inmueble y una opción para propiedades aptas para crédito.",
+      "The map has buttons for property types and a separate option for mortgage-eligible homes."
+    ]
+  },
+  {
+    "name": "López Fernández Propiedades",
+    "locality": "Munro",
+    "district": "Vicente López",
+    "url": "https://www.lopezfernandezprop.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El buscador permite combinar ubicación y tipo de inmueble, desde PH hasta oficinas.",
+      "Visitors can combine a location with a property type, including shared-lot homes and offices."
+    ]
+  },
+  {
+    "name": "Frumento Propiedades",
+    "locality": "Vicente López",
+    "district": "Vicente López",
+    "url": "https://www.frumento.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "note": [
+      "La sección de destacados tiene sus propias opciones para ver ventas o alquileres.",
+      "The featured listings section has separate options for sales and rentals."
+    ]
+  }
+]

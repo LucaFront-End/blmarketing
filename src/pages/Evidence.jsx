@@ -51,15 +51,17 @@ export function FieldNote({ id, en }) {
   const rel = related[id]
   if (!rel) return null
   const [zone, anchor] = rel
-  const title = zone
-    ? (en ? 'How do ten restaurants in ' + zone + ' take bookings?' : '¿Cómo se reserva en diez restaurantes de ' + zone + '?')
+  const t = (es,eng) => en ? eng : es
+  const catalogue = ['zonaNorte', 'blog'].includes(id)
+  const title = catalogue ? t('Zona Norte en 190 páginas', 'Zona Norte in 190 pages') : zone
+    ? (en ? 'How do restaurants in ' + zone + ' take bookings?' : '¿Cómo se reserva en restaurantes de ' + zone + '?')
     : (en ? 'From menu to table in Zona Norte' : 'De la carta a la mesa en Zona Norte')
   return (
-    <a className="ev-card sp-bound" href={href('observatory', en) + (anchor ? '#' + anchor : '')}>
-      <span className="ev-planet" aria-hidden="true"><span>30</span></span>
+    <a className="ev-card sp-bound" href={href(catalogue ? 'research' : 'observatory', en) + (anchor ? '#' + anchor : '')}>
+      <span className="ev-planet" aria-hidden="true"><span>{catalogue ? 190 : 100}</span></span>
       <span><small>{en ? 'BL Observatory · December 2026' : 'Observatorio BL · Diciembre 2026'}</small>
         <strong>{title}</strong>
-        {en ? 'Explore menus, booking options and WhatsApp links across 30 restaurants.' : 'Explorá la carta, las opciones de reserva y el acceso a WhatsApp en 30 restaurantes.'}
+        {catalogue ? t('Explorá gastronomía, salud y estética, inmobiliarias y construcción.', 'Explore food, clinics, real estate and construction.') : en ? 'Explore menus, booking options and WhatsApp links across 100 restaurants.' : 'Explorá la carta, las opciones de reserva y el acceso a WhatsApp en 100 restaurantes.'}
       </span><Arrow diagonal />
     </a>
   )

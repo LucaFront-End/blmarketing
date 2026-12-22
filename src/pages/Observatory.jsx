@@ -1,19 +1,17 @@
 import React, { useState } from 'react'
 import { Studio } from './Studio.jsx'
 import { Arrow } from '../components/Header.jsx'
-import { href } from './routes.js'
-import { restaurants, zones, metrics, tally, csvPath } from './observatoryData.js'
+import { href, label, studyIDs } from './routes.js'
+import { csvPath } from './observatoryData.js'
+import { studyData, overview, count, studyCSV } from './studyData.js'
+import { findings } from './studyFindings.js'
 import './observatory.css'
 
-const stats = tally(restaurants)
-const steps = ['menu', 'book', 'via']
-const allThree = restaurants.filter(r => r.menu && r.book && r.wa).length
-const districts = Object.entries(zones).map(([id, name]) => {
-  const rows = restaurants.filter(r => r.district === id)
-  return { id, name, rows, totals: tally(rows) }
-})
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const slug=s=>clean(s).replace(/ /g,'-')
+const size=Object.values(studyData).reduce((n,s)=>n+s.rows.length,0)
 
-function Flight({ en, step, onSelect, children, story }) {
+function Flight({ id, en, step, onSelect, children, story }) {
   function showStage(button, index) {
     const root = button.closest('.studio')
     const span = root.offsetHeight - root.firstElementChild.offsetHeight
@@ -24,13 +22,17 @@ function Flight({ en, step, onSelect, children, story }) {
     })
   }
   const t = (es, eng) => en ? eng : es
-  const key = steps[step]
+  const s=studyData[id]
+  const {h,caption,steps=[0,1,2]}=s||overview
+  const key=steps[step]
+  const dots=s?.rows.length||40
+  const total=s?s.totals[key]:[size,studyIDs.length,studyIDs.length][step]
   return (
     <div className="ob-flight">
       <div className="ob-title">
-        <span className="ob-over"><em /> {t('Observatorio BL', 'BL Observatory')} · 01</span>
-        <h1>{t('¿Hay mesa','A table')}<br/>{t('para dos','for two')}<i>?</i></h1>
-        <p>{t('Cómo se llega de la carta a la reserva en 30 restaurantes de Zona Norte.', 'From menu to booking at 30 restaurants in northern Buenos Aires.')}</p>
+        <span className="ob-over"><em /> {s?<a href={href('research',en)}>{t('Observatorio BL','BL Observatory')} ↗</a>:t('Observatorio BL','BL Observatory')} · {s? '0'+(studyIDs.indexOf(id)+1):'2026'}</span>
+        <h1>{h[en?2:0]}<br/>{h[en?3:1]}<i>{s?'?':'.'}</i></h1>
+        <p>{caption[+en]}</p>
         <a className="ob-btn" href="#datos">{t('Explorar los datos','Explore the data')} <span>↓</span></a>
       </div>
       <div className="ob-orbit" aria-hidden="true">
@@ -38,14 +40,17 @@ function Flight({ en, step, onSelect, children, story }) {
         <svg viewBox="0 0 400 400" className="ob-sketch">
           <circle cx="200" cy="200" r="167" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".5"/>
           <ellipse cx="200" cy="200" rx="199" ry="115" fill="none" stroke="currentColor" strokeWidth=".8" transform="rotate(-27 200 200)" opacity=".52"/>
-          {restaurants.map((r,n) => <circle key={r.name} cx="200" cy="18" r={r[key] ? 5 : 3}
-            transform={'rotate(' + (12*n) + ' 200 200)'} fill={r[key] ? 'currentColor' : 'white'} stroke="currentColor"/>)}
+          {Array.from({length:dots},(_,n)=>{
+            const hit=s?s.rows[n].flags[key]:n%3!==step
+            return <circle key={n} cx="200" cy="18" r={dots>50?2.8:hit?5:3}
+              transform={'rotate(' + (360*n/dots) + ' 200 200)'} fill={hit?'currentColor':'white'} stroke="currentColor"/>
+          })}
         </svg>
         <b className="ob-spark">✦</b><b className="ob-spark">✦</b>
       </div>
       {children}
       <div className="ob-counter" key={key}>
-        <div><strong>{stats[key]}</strong><span>/ 30</span></div>
+        <div><strong>{total}</strong>{s&&<span>/ {dots}</span>}</div>
         <p>{story[step][1]}</p>
       </div>
       <div className="ob-trail" role="group" aria-label={t('Elegí un indicador', 'Choose an indicator')}>
@@ -56,120 +61,147 @@ function Flight({ en, step, onSelect, children, story }) {
   )
 }
 
-function Directory({ en }) {
-  const t = (es, eng) => en ? eng : es
-  const [filter, setFilter] = useState('')
-  const [zone, setZone] = useState('')
-  const list = restaurants.filter(r => (!filter || r[filter]) && (!zone || r.district===zone))
-  return (
-    <section className="ob-dir" id="fuentes">
-      <span className="ob-over">{t('Datos y fuentes','Records and sources')}</span>
-      <h2>{t('Restaurante por restaurante','Restaurant by restaurant')}<i>.</i></h2>
-      <p>{t('Abrí cada ficha para ver qué encontramos y consultar la fuente. Un guion indica que no pudimos verificar esa opción en la página observada.', 'Open a record for notes and the original page. A dash means we could not verify the option on the page we reviewed.')}</p>
-      <div className="ob-tools">
-        <label>{t('Partido','District')}
-          <select value={zone} onChange={e=>setZone(e.target.value)}>
-            <option value="">{t('Todos','All districts')}</option>
-            {districts.map(d=><option value={d.id} key={d.id}>{d.name}</option>)}
-          </select>
-        </label>
-        <label>{t('Acceso observado','Option observed')}
-          <select value={filter} onChange={e=>setFilter(e.target.value)}>
-            <option value="">{t('Todas las fichas','All entries')}</option>
-            {Object.entries(metrics).map(([k,v])=><option key={k} value={k}>{v[+en]}</option>)}
-          </select>
-        </label>
-        <a href={csvPath(en)} download>{t('Descargar las 30 fichas','Download all 30')} · CSV ↓</a>
-      </div>
-      <div className="ob-head" aria-hidden="true">
-        <b>{t('Local','Place')}</b>
-        {Object.keys(metrics).map(k=><span key={k}>{k==='via' ? t('Reserva por WA','Book via WA') : k==='wa' ? 'WA' : metrics[k][+en]}</span>)}
-      </div>
-      <div className="ob-rows" role="region" aria-label={t('Fichas de restaurantes', 'Restaurant records')}>
-        {list.map(r=><details key={r.name}>
-          <summary>
-            <span><b>{r.name}</b><small>{r.locality}</small></span>
-            {Object.entries(metrics).map(([k,v])=><span key={k} className="ob-mark" data-hit={r[k]}>
-              <span className="sr">{v[+en]} · {r[k] ? t('Observado','Observed') : t('Sin verificar','Unverified')}</span>
-              <span aria-hidden="true">{r[k]?'✓':'—'}</span>
-            </span>)}
-            <span aria-hidden="true" className="ob-cross">+</span>
-          </summary>
-          <div><p>{r.note[+en]}</p>
-            <a href={r.url} target="_blank" rel="noopener noreferrer">{t('Ver página relevada','Visit source')} ↗</a></div>
-        </details>)}
-      </div>
-      <div className="ob-count"><span role="status">{list.length} {t('de','of')} 30</span>
-        <span>{t('WA significa WhatsApp.','WA stands for WhatsApp.')}</span>
-        <button onClick={()=>{setFilter('');setZone('')}}>{t('Quitar filtros','Clear filters')}</button>
-      </div>
-    </section>
-  )
+function Directory({ s,en }) {
+  const t=(a,b)=>en?b:a
+  const [filter,setFilter]=useState('')
+  const [zone,setZone]=useState('')
+  const [term,setTerm]=useState('')
+  const query=clean(term.trim())
+  const list=s.rows.filter(r=>(!zone||r.district===zone)&&(!filter||r.flags[Number(filter)])&&clean(r.name+' '+r.locality+' '+r.district).includes(query))
+  const total=s.rows.length
+  function reset(){setFilter('');setZone('');setTerm('')}
+  return <section className="ob-dir" id="fuentes">
+    <span className="ob-over">{t('Datos y fuentes','Records and sources')}</span>
+    <h2>{t('Explorá las fichas','Explore the records')}<i>.</i></h2>
+    <p>{t('Abrí una ficha para ver la observación y la página original. Una raya indica que no pudimos verificar esa opción en la página elegida. WA significa WhatsApp.', 'Open a record for its findings and source. A dash means we could not verify the option on that page. WA stands for WhatsApp.')}</p>
+    <div className="ob-tools">
+      <label>{t('Nombre o localidad','Name or location')}<input type="search" value={term} onChange={e=>setTerm(e.target.value)} placeholder={t('Buscar en las fichas','Search the records')}/></label>
+      <label>{t('Partido','District')}<select value={zone} onChange={e=>setZone(e.target.value)}>
+        <option value="">{t('Todos','All districts')}</option>
+        {s.districts.map(d=><option key={d}>{d}</option>)}
+      </select></label>
+      <label>{t('Acceso observado','Option observed')}<select value={filter} onChange={e=>setFilter(e.target.value)}>
+        <option value="">{t('Todas las fichas','All entries')}</option>
+        {s.labels.map((m,i)=><option key={i} value={i}>{m[+en]}</option>)}
+      </select></label>
+      <a href={studyCSV(s.id,en)} download>{t('Descargar las ','Download all ')+total+t(' fichas','')} · CSV ↓</a>
+    </div>
+    <div className="ob-count"><span role="status">{list.length} {t('de','of')} {total}</span>
+      <button onClick={reset}>{t('Quitar filtros','Clear filters')}</button></div>
+    <div className="ob-head" aria-hidden="true"><b>{t('Nombre','Name')}</b>
+      {s.short.map((m,i)=><span key={i} title={s.labels[i][+en]}>{m[+en]}</span>)}</div>
+    <div className="ob-rows">
+      {!list.length&&<p>{t('No encontramos coincidencias. Probá con otra localidad o quitá los filtros.', 'No matches. Try another location or clear the filters.')}</p>}
+      {list.map(r=><details key={r.name}><summary>
+        <span><b>{r.name}</b><small>{r.locality}</small></span>
+        {r.flags.map((hit,i)=><span key={i} className="ob-mark" data-hit={hit}>
+          <span className="sr">{s.labels[i][+en]} · {hit?t('Observado','Observed'):t('Sin verificar','Unverified')}</span>
+          <span aria-hidden="true">{hit?'✓':'—'}</span>
+        </span>)}
+        <span aria-hidden="true" className="ob-cross">+</span>
+      </summary>
+      <div><p>{r.note[+en]}</p>
+        <a href={r.url} target="_blank" rel="noopener noreferrer">{t('Ver página relevada','Visit source')} ↗</a>
+      </div></details>)}
+    </div>
+  </section>
 }
 
-export function Observatory({ en }) {
-  const t = (es, eng) => en ? eng : es
-  return (
-    <div className="ob-page">
-      <Studio id="observatory" en={en} stage={Flight} scene="services"/>
-      <div className="ob-bound">
-        <section id="datos">
-          <span className="ob-over"><em /> {t('Buenos Aires · 22 de diciembre de 2026','Buenos Aires · 22 December 2026')}</span>
-          <h2>{t('Un chat, ¿para qué?', 'What is the chat for?')}</h2>
-          <p>{t(
-            'En BL Marketing revisamos 30 páginas de restaurantes de Pilar, San Miguel y Tigre. Encontramos WhatsApp en ' + stats.wa + '. En ' + stats.via + ' el botón o el mensaje inicial del chat mencionaba la reserva de mesa. En las otras ' + (stats.wa-stats.via) + ' con WhatsApp, el enlace por sí solo no aclaraba si se podía reservar.',
-            'BL Marketing reviewed 30 restaurant pages in Pilar, San Miguel and Tigre. We found WhatsApp on ' + stats.wa + '. Of those, ' + stats.via + ' mentioned table bookings on the chat button or in its prefilled message. The other ' + (stats.wa-stats.via) + ' did not specify table bookings on the link itself.'
-          )}</p>
-          <p>{t(
-            'En ' + allThree + ' páginas coincidieron las tres opciones que buscamos primero. Había carta, una vía para iniciar una reserva y acceso a WhatsApp, aunque cada una podía llevar a un canal distinto.',
-            'On ' + allThree + ' pages we found all three options together. There was a menu, a way to start a reservation and access to WhatsApp, sometimes through different channels.'
-          )}</p>
-          <div className="ob-districts">
-            {districts.map(({id,name,rows,totals},index)=><article id={id} key={id}>
-              <small>0{index+1} / {rows.length} {t('locales','venues')}</small>
-              <h3>{name}</h3>
-              {Object.entries(metrics).map(([k,names])=><div className="ob-stat" key={k}>
-                <div>{names[+en]} <b>{totals[k]}/{rows.length}</b></div>
-                <div aria-hidden="true">{rows.map(r=><span key={r.name} data-hit={r[k]} />)}</div>
-              </div>)}
-            </article>)}
-          </div>
-          <p className="ob-fine">{t('Cada marca representa un local. Las categorías se superponen. La muestra es intencional y describe solo las páginas elegidas.', 'Each mark represents a venue. Categories overlap. This purposive sample describes only the pages selected.')}</p>
-          <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Ver los 30 locales','See all 30 venues')} ↓</a>
-          <a href="#metodo">{t('Cómo lo medimos','How we measured it')} ↘</a></div>
-        </section>
-        <section className="ob-lessons">
-          <span className="ob-over">{t('Tres decisiones de diseño','Three design decisions')}</span>
-          <h2>{t('Antes de pedir la mesa','Before booking')}<i>.</i></h2>
-          {[
-            ['María Luján Ristorante',t('Separá pedidos y reservas','Separate orders from bookings'),t('María Luján usa mensajes de WhatsApp diferentes según la intención. Si usás el mismo número, prepará dos textos, uno con fecha y cantidad de personas, otro con el detalle del pedido.', 'María Luján uses different WhatsApp messages for orders and bookings. If you share a number, prepare one message with a date and party size and another with the order.')],
-            ['Alma de Barrio',t('Conservá la sucursal elegida','Keep the chosen location'),t('Alma de Barrio identifica a Muñiz en la carta y permite seleccionar el local al reservar. Para probar tu recorrido, abrí el enlace de una sucursal y revisá en qué momento tenés que volver a elegirla.', 'Alma de Barrio identifies Muñiz on its menu and allows branch selection when booking. Open a link for one branch and note when customers need to select it again.')],
-            ['Don Giovanni Ristorante',t('Dale un lugar propio al restaurante','Make the restaurant easy to find'),t('En el Sheraton Pilar, Don Giovanni tiene una página con carta y reserva de mesa. Si compartís edificio o sitio con otro negocio, aclarar qué se reserva ayuda a elegir el botón correcto.', 'Don Giovanni has its own menu and table reservation page at Sheraton Pilar. If your venue shares a site with another business, label exactly what each button books.')],
-          ].map(([name,title,copy],i)=><article key={name}><strong>0{i+1}</strong><div><h3>{title}</h3><p>{copy}</p>
-            <a href={restaurants.find(r=>r.name===name).url} target="_blank" rel="noopener noreferrer">{name} ↗</a></div></article>)}
-        </section>
-        <Directory en={en}/>
-        <section id="metodo">
-          <span className="ob-over">{t('Ficha técnica · Edición 01','Method · Edition 01')}</span>
-          <h2>{t('Cómo lo medimos','How we measured it')}<i>.</i></h2>
-          <p>{t('El 22 de diciembre de 2026 elegimos diez restaurantes con atención en mesa por partido. Buscamos variedad de barrios y propuestas, con una página pública identificable para la sede. Incluimos páginas propias, perfiles de enlaces y cartas digitales. Los negocios sin una entrada pública verificable quedan fuera de la muestra.', 'On 22 December 2026 we selected ten table-service restaurants per district across different areas and types of cuisine. Each had an identifiable public entry page, such as a website, link hub or digital menu. Venues without a verifiable entry page were excluded.')}</p>
-          <ul>
-            <li><b>{t('Carta. ','Menu. ')}</b>{t('Listado de platos en la página o acceso identificado a una carta, incluso en PDF. Excluimos enlaces que devolvieron un error y pantallas que exigían un ingreso adicional.', 'A list of dishes on the page or an identifiable menu link, including PDFs. Broken links and additional sign-in gates were excluded.')}</li>
-            <li><b>{t('Reservas. ','Bookings. ')}</b>{t('Botón, enlace o formulario para iniciar una reserva de mesa. También contamos una instrucción de reserva junto al enlace al canal indicado. Excluimos números sin enlace y botones de delivery.', 'A table booking button, link or form. We included booking instructions next to a link to that channel. Plain phone numbers and delivery buttons were excluded.')}</li>
-            <li><b>WhatsApp. </b>{t('Acceso identificado al canal. En la última columna exigimos además que el enlace al chat indique reserva en su rótulo o mensaje inicial. Incluimos enlaces cortos y opciones alternativas. Excluimos formularios que piden completar datos antes de abrir el chat.', 'An identifiable WhatsApp option. The final column requires an explicit booking label or prefilled booking text on a chat link. Short links and alternate options count. Forms that require data entry first do not.')}</li>
-          </ul>
-          <p>{t('Revisamos las páginas públicas y sus enlaces. No realizamos pedidos, reservas ni envíos de mensajes. El recorrido cambia según el dispositivo y la sesión. No cronometramos tiempos ni medimos toques, disponibilidad, ventas o calidad de atención.', 'We reviewed public pages and links. We did not place orders, book tables or send messages. Journeys depend on device and login state. We did not measure elapsed time, taps, availability, sales or service quality.')}</p>
-          <p>{t('Alma de Barrio y Varvarco integran el portafolio de BL. Aplicamos el mismo criterio a las 30 páginas. Los datos son una fotografía de la fecha indicada y los accesos pueden cambiar.', 'Alma de Barrio and Varvarco are part of BL’s portfolio. We used the same criteria for all 30 pages. These results are a dated snapshot and links may change.')}</p>
-          <a href={csvPath(en)} download>{t('Descargar la base con las fuentes','Download the data with sources')} · CSV ↓</a>
-        </section>
-        <section className="ob-next">
-          <h2>{t('¿Cuántas mesas se ocuparon?', 'How many tables were filled?')}</h2>
-          <p>{t('Durante una semana anotá por separado consultas, reservas confirmadas y mesas que llegaron al salón. Compará el costo por mesa con la inversión de ese mismo período.', 'For one week, count enquiries, confirmed reservations and seated parties separately. Use ad spend from the same period to calculate cost per seated party.')}</p>
-          <div className="ob-links"><a className="ob-btn" href={href('gastro',en) + '#costo-mesa'}>{t('Calcular el costo por mesa','Calculate cost per table')} <Arrow diagonal/></a>
-            <a href={href('zonaNorte',en)}>{t('Explorar Zona Norte','Explore Zona Norte')} ↗</a>
-            <a href={href('gao',en)}>{t('Ver el caso Gaori','See the Gaori case')} ↗</a></div>
-        </section>
-      </div>
+function Collection({en,current}) {
+  const t=(a,b)=>en?b:a
+  return <section id={current?'estudios':'datos'}>
+    <span className="ob-over"><em/>{t('Zona Norte · Buenos Aires · Diciembre 2026','Zona Norte · Buenos Aires · December 2026')}</span>
+    <h2>{current?t('Otros estudios','More studies'):t('Cuatro recorridos','Four journeys')}<i>.</i></h2>
+    {!current&&<p>{t('¿Qué puede hacer alguien que entra a una página con una consulta concreta? En BL Marketing revisamos 190 páginas públicas. Elegí un rubro para ver el desglose por partido, abrir las fuentes o descargar los datos.', 'What can visitors do when they arrive with a specific question? BL Marketing reviewed 190 public pages. Choose a sector to see district totals, open sources or download the data.')}</p>}
+    <div className="ob-shelf">
+      {studyIDs.map((id,i)=>{
+        if(id===current)return null
+        const s=studyData[id]
+        const m=id==='observatory'?3:id==='buildStudy'?3:id==='healthStudy'?3:1
+        const last=s.totals[m]
+        return <a className="ob-edition" key={id} href={href(id,en)} style={{'--tint':s.color}}>
+          <small>0{i+1} / {s.first[+en]}</small>
+          <h3>{label(id,en)}</h3>
+          <div className="ob-mini"><strong>{last}</strong> / {s.rows.length}</div>
+          <p>{[t('indican la reserva en el enlace de WhatsApp.','label WhatsApp for bookings.'),t('muestran el horario de la sede.','publish branch hours.'),t('permiten filtrar la búsqueda.','offer property search filters.'),t('invitan a pedir un presupuesto.','invite a quote request.')][i]}</p>
+          <b>{t('Leer el estudio','Read the study')} <Arrow diagonal/></b>
+        </a>
+      })}
     </div>
-  )
+    {current&&<div className="ob-links"><a href={href('research',en)}>{t('Volver al Observatorio','Back to the observatory')} ↗</a></div>}
+  </section>
+}
+
+function Overview({en}){
+  const t=(a,b)=>en?b:a
+  return <><Collection en={en}/>
+    <section id="metodo"><span className="ob-over">{t('Para lectores y medios','For readers and journalists')}</span>
+      <h2>{t('Cómo leer los datos','Reading the data')}<i>.</i></h2>
+      <p>{t('El 22 de diciembre de 2026 revisamos 100 páginas de restaurantes y 30 de cada uno de los otros tres rubros. Elegimos páginas públicas identificables y registramos cuatro señales por sector. Las muestras son intencionales. Los resultados describen las páginas elegidas y no representan a todos los comercios de la región.', 'On 22 December 2026 we reviewed 100 restaurant pages and 30 in each other sector. We selected identifiable public pages and recorded four signals per sector. These purposive samples describe only the chosen pages and do not represent all businesses in the region.')}</p>
+      <p>{t('Para citar un dato, incluí el rubro, el tamaño de la muestra, la fecha y el enlace al estudio. Las definiciones cambian por sector. Un enlace de contacto no demuestra una venta, un turno ni una reserva confirmada.', 'When citing a figure, include the sector, sample size, date and link to the study. Definitions vary by sector. A contact link is not evidence of a sale or confirmed booking.')}</p>
+      <div className="ob-downloads">{studyIDs.map(id=><a key={id} href={studyCSV(id,en)} download>{label(id,en)} · CSV ↓</a>)}</div>
+    </section>
+    <section className="ob-next"><h2>{t('¿Viste un cambio?', 'Spotted a change?')}</h2><p>{t('Si una página cambió o querés consultar cómo contamos un dato, escribinos con el nombre de la ficha y la URL.', 'If a page has changed or you have a question about a record, tell us the name and URL.')}</p><a className="ob-btn" href={href('contact',en)}>{t('Hablar con BL','Talk to BL')} <Arrow diagonal/></a></section>
+  </>
+}
+
+function Study({s,en}){
+  const t=(a,b)=>en?b:a
+  const c=findings(s,en)
+  const total=s.rows.length
+  return <>
+    <section id="datos">
+      <span className="ob-over"><em/>{t('Buenos Aires · 22 de diciembre de 2026','Buenos Aires · 22 December 2026')}</span>
+      <h2>{c.question}{!c.question.endsWith('?')&&<i>.</i>}</h2>
+      <p>{c.finding}</p><p>{c.takeaway}</p>
+      <div className="ob-totals">{s.labels.map((v,i)=><div key={i}><strong>{s.totals[i]}<small> / {total}</small></strong>{v[+en]}</div>)}</div>
+      <p>{c.highlight||t('En '+s.all+' de estas '+total+' páginas verificamos las cuatro señales juntas.','We verified all four signals on '+s.all+' of these '+total+' pages.')}</p>
+      <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Explorar las fichas','Explore the records')} ↓</a><a href="#metodo">{t('Cómo lo medimos','Our method')} ↘</a><a href={studyCSV(s.id,en)} download>{t('Descargar datos','Get data')} · CSV ↓</a></div>
+    </section>
+    <section><span className="ob-over">{t('Desglose territorial','District breakdown')}</span>
+      <h2>{t('Por partido','By district')}<i>.</i></h2>
+      <p className="ob-fine">{t('Cada marca representa una ficha. Las categorías se superponen. El tamaño de la muestra figura en cada tarjeta.', 'Each mark represents one record. Categories overlap. Sample sizes are shown on each card.')}</p>
+      <div className="ob-districts">{s.districts.map(d=>{
+        const rows=s.rows.filter(r=>r.district===d)
+        return <article key={d} id={slug(d)}><small>{rows.length} {t('fichas','records')}</small><h3>{d}</h3>
+          {count(rows).map((n,i)=><div className="ob-stat" key={i}><div>{s.labels[i][+en]} <b>{n}/{rows.length}</b></div>
+            <div aria-hidden="true">{rows.map((r,j)=><span key={r.name} data-hit={j<n}/>)}</div></div>)}
+        </article>
+      })}</div>
+    </section>
+    <section className="ob-lessons">
+      <span className="ob-over">{t('Tres ejemplos reales','Three real examples')}</span><h2>{t('Qué podés probar','Ideas to try')}<i>.</i></h2>
+      {c.examples.map(([name,title,lesson],i)=>{
+        const example=s.rows.find(r=>r.name===name)
+        return <article key={name}><strong>0{i+1}</strong><div><h3>{title}</h3>
+          <p>{example.note[+en]} {lesson}</p><a href={example.url} target="_blank" rel="noopener noreferrer">{name} ↗</a>
+        </div></article>
+      })}
+    </section>
+    <section id="metodo">
+      <span className="ob-over">{t('Ficha técnica · BL Marketing','Method · BL Marketing')}</span>
+      <h2>{t('Cómo lo medimos','How we measured it')}<i>.</i></h2>
+      <p>{c.method}</p><ul>{s.labels.map((v,i)=><li key={i}><b>{v[+en]}. </b>{c.rules[i]}</li>)}</ul>
+      <p>{t('Muestra intencional del 22 de diciembre de 2026. Cada registro describe lo que pudimos verificar en la página enlazada ese día. La falta de una señal no implica que el negocio carezca del servicio. No enviamos consultas ni medimos respuestas, ventas o calidad de atención.', 'Purposive sample from 22 December 2026. Each record describes what we could verify on the linked page that day. An unverified signal does not mean the service is unavailable. We sent no enquiries and did not measure replies, sales or service quality.')}</p>
+      {c.disclosure&&<p>{c.disclosure}</p>}
+      {s.id==='observatory'&&<details className="ob-archive" id="edicion-01"><summary>{t('Muestra inicial de 30 restaurantes','Original 30-venue sample')}</summary>
+        <p>{t('En la muestra inicial de diez locales de Pilar, diez de San Miguel y diez de Tigre encontramos 25 cartas, 25 opciones de reserva y 25 accesos a WhatsApp. Diez enlaces de chat mencionaban la reserva. La ampliación suma 70 locales en la misma fecha. No es una comparación temporal.', 'Our initial ten venues each in Pilar, San Miguel and Tigre had 25 menus, 25 booking options and 25 WhatsApp links. Ten chats mentioned bookings. The extension adds 70 venues on the same date. This is not a time comparison.')}</p>
+        <a href={csvPath(en)} download>{t('Base inicial de 30 locales','Original 30 venues')} · CSV ↓</a>
+      </details>}
+    </section>
+    <Directory s={s} en={en}/>
+    <section className="ob-next"><h2>{c.next}</h2>
+      <p>{c.action}</p><div className="ob-links"><a className="ob-btn" href={href(c.to,en)+(c.anchor||'')}>{c.cta} <Arrow diagonal/></a>
+        <a href={href('zonaNorte',en)}>{t('Explorar Zona Norte','Explore Zona Norte')} ↗</a></div>
+    </section>
+    <Collection en={en} current={s.id}/>
+  </>
+}
+
+export function Observatory({id,en}){
+  const study=studyData[id]
+  return <div className="ob-page" style={{'--tint':study?.color||'#c4f2e0'}}>
+    <Studio id={id} en={en} stage={Flight} scene="services"/>
+    <div className="ob-bound">{study?<Study s={study} en={en}/>:<Overview en={en}/>}</div>
+  </div>
 }

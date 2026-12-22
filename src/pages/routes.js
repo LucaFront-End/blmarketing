@@ -20,7 +20,11 @@ export const toolIDs = Object.keys(toolMeta)
 export const resourceIDs = ['tools', ...toolIDs]
 export const routes = {
   ...localEntries(({ slug, name }) => ['zonas/' + slug, 'areas/' + slug, name, name]),
-  observatory: ['observatorio/zona-norte/restaurantes', 'observatory/zona-norte/restaurants', 'Observatorio', 'Observatory'],
+  research: ['observatorio','observatory','Observatorio','Observatory'],
+  observatory: ['observatorio/zona-norte/restaurantes','observatory/zona-norte/restaurants','Restaurantes','Restaurants'],
+  healthStudy: ['observatorio/zona-norte/clinicas-y-estetica','observatory/zona-norte/clinics-and-aesthetics','Clínicas y estética','Clinics and aesthetics'],
+  estateStudy: ['observatorio/zona-norte/inmobiliarias','observatory/zona-norte/real-estate','Inmobiliarias','Real estate'],
+  buildStudy: ['observatorio/zona-norte/construccion-y-arquitectura','observatory/zona-norte/construction-and-architecture','Construcción y arquitectura','Construction and architecture'],
   tools: ['herramientas', 'tools', 'Herramientas', 'Tools'],
   ...Object.fromEntries(
     toolIDs.map((id) => {
@@ -88,8 +92,9 @@ export const routes = {
   escala: ['paquetes/escala', 'plans/escala', 'Escala', 'Escala'],
   contact: ['contacto', 'contact', 'Contacto', 'Contact'],
 }
+export const studyIDs = ['observatory', 'healthStudy', 'estateStudy', 'buildStudy']
 export const groupOf = (id) =>
-  resourceIDs.includes(id)
+  studyIDs.includes(id) ? 'research' : resourceIDs.includes(id)
     ? 'tools'
     : journalIDs.includes(id)
       ? 'blog'
@@ -120,10 +125,11 @@ export function resolvePath(path) {
 }
 
 const intros = {
-  observatory: [
-    'Cómo encontrar la carta, reservar y llegar a WhatsApp en 30 restaurantes de Pilar, San Miguel y Tigre. Explorá el relevamiento de BL y descargá los datos.',
-    'Explore menu, reservation and WhatsApp options at 30 restaurants in Pilar, San Miguel and Tigre. Compare the three districts and download the data.',
-  ],
+  research: ['Cómo se pasa de mirar una web a pedir mesa, turno, tasación o presupuesto en Zona Norte. Cuatro estudios de BL con 190 fichas y datos descargables.','Four BL studies of 190 public pages in northern Buenos Aires. Explore restaurant bookings, appointments, valuations and quotes with original sources and downloads.'],
+  observatory: ['Revisamos 100 restaurantes de Zona Norte, Buenos Aires. Buscá por partido, compará cartas, reservas y WhatsApp y descargá la base con sus fuentes.','Explore menus, bookings and WhatsApp links at 100 restaurants in northern Buenos Aires. Filter by district and download the records with sources.'],
+  healthStudy: ['Cómo pedir turno y consultar horarios en 30 clínicas, consultorios y centros de estética de San Isidro, Tigre y Vicente López. Datos y fuentes por centro.','Check the appointment links, opening hours and contact options of 30 clinics, practices and beauty centres in San Isidro, Tigre and Vicente López.'],
+  estateStudy: ['Así se busca una propiedad o se pide una tasación en 30 inmobiliarias de Pilar, San Isidro y Vicente López. Filtros, acceso a WhatsApp y datos por agencia.','Search, filter and valuation options on the websites of 30 real estate agencies in Pilar, San Isidro and Vicente López. Browse the sources or download the data.'],
+  buildStudy: ['Qué muestran 30 constructoras y estudios de arquitectura vinculados a Pilar, San Isidro y Tigre. Obras, ubicación, WhatsApp y accesos para pedir presupuesto.','See how 30 builders and architecture studios linked to Pilar, San Isidro and Tigre present projects, show locations and invite quote requests.'],
   ...localEntries(({ intro }) => intro),
   tools: [
     '100 herramientas gratis para negocios. Calculá precios y pauta, creá códigos QR, optimizá fotos y descargá plantillas de marketing sin registrarte.',
@@ -263,7 +269,11 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
-  observatory: ['Reservas online en 30 restaurantes de Zona Norte', 'Online bookings at 30 Zona Norte restaurants'],
+  research: ['Observatorio digital de Zona Norte, Buenos Aires','Zona Norte digital observatory, Buenos Aires'],
+  observatory: ['Reservas online en 100 restaurantes de Zona Norte','Online bookings at 100 Zona Norte restaurants'],
+  healthStudy: ['Turnos en 30 clínicas y centros de estética de Zona Norte','Bookings at 30 clinics and beauty centres in Zona Norte'],
+  estateStudy: ['Búsqueda y tasación en 30 inmobiliarias de Zona Norte','Search and valuation at 30 real estate agencies in Zona Norte'],
+  buildStudy: ['Obras y presupuestos en 30 firmas de Zona Norte','Projects and quotes at 30 firms working in Zona Norte'],
   ...localEntries(({ name }) => {
     const place = name === 'Florida' ? 'Florida, Vicente López' : name
     return ['Agencia de marketing digital en ' + place, 'Digital marketing agency in ' + place]

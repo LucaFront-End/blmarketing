@@ -1,0 +1,982 @@
+[
+  {
+    "name": "Sudeste",
+    "district": "San Isidro",
+    "locality": "San Isidro",
+    "url": "https://sudesterestaurante.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La carta y las reservas tienen accesos separados. El mensaje para pedir mesa se distingue del de eventos.",
+      "The menu and reservations have separate links. Table and event enquiries use different messages."
+    ]
+  },
+  {
+    "name": "El Candado",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://www.elcandado.com.ar/",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El menú está en la navegación. La página indica un teléfono de reservas en texto y ofrece un botón de WhatsApp aparte.",
+      "The menu is in the navigation. The booking number is plain text and the WhatsApp button is separate."
+    ]
+  },
+  {
+    "name": "Sombra Sushi Bar",
+    "district": "Tigre",
+    "locality": "Nordelta",
+    "url": "https://linktr.ee/sushibar.sombra",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El perfil distingue las sedes para consultar el menú, abrir Woki o elegir el chat de Nordelta.",
+      "The profile separates the venues for menus, Woki bookings and Nordelta chat."
+    ]
+  },
+  {
+    "name": "Maíz",
+    "district": "Tigre",
+    "locality": "Rincón de Milberg",
+    "url": "https://linktr.ee/maiz.nordelta",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Se puede reservar por WhatsApp y abrir indicaciones para llegar. El enlace al menú devolvió un error.",
+      "The page offers WhatsApp bookings and directions. The menu link returned an error."
+    ]
+  },
+  {
+    "name": "Boquerón",
+    "district": "San Isidro",
+    "locality": "San Isidro",
+    "url": "https://linktr.ee/boqueronbuenacocina",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La sección de San Isidro agrupa la carta en PDF, los horarios y su propio botón de reservas antes de la sede de Cariló.",
+      "The San Isidro section groups the PDF menu, hours and booking button before the Cariló branch."
+    ]
+  },
+  {
+    "name": "Unido",
+    "district": "Tigre",
+    "locality": "Nordelta",
+    "url": "https://linktr.ee/restauranteunido",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La sede de Nordelta tiene menú propio y un chat compartido para reservas y retiro de pedidos.",
+      "Nordelta has a separate menu and a single chat for table bookings and takeaway."
+    ]
+  },
+  {
+    "name": "El Parrillero de San Isidro",
+    "district": "San Isidro",
+    "locality": "San Isidro",
+    "url": "https://linktr.ee/elparrillerodesanisidro",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Se puede ir directo a reservar por chat o abrir por separado las cartas de comidas y vinos.",
+      "Visitors can book by chat or open separate food and wine lists."
+    ]
+  },
+  {
+    "name": "El Chiringuito",
+    "district": "Escobar",
+    "locality": "Ingeniero Maschwitz",
+    "url": "https://grupochiringuito.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La portada ordena los locales de la calle Mendoza y permite diferenciar una reserva de un encargo de comida.",
+      "The home page groups venues on Calle Mendoza and distinguishes table bookings from food orders."
+    ]
+  },
+  {
+    "name": "Vivanco",
+    "district": "Tigre",
+    "locality": "Tigre",
+    "url": "https://vivanco.com.ar/restaurant",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El botón de mesa abre Woki. Los menús especiales, los shows y el chat tienen entradas separadas.",
+      "The table button opens Woki. Special menus, shows and chat have separate links."
+    ]
+  },
+  {
+    "name": "La Huella",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://lahuellasanisidro.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La parrilla muestra una selección de platos, enlaza la carta completa e incluye un formulario de reserva.",
+      "The grill lists selected dishes, links to the full menu and includes a booking form."
+    ]
+  },
+  {
+    "name": "Baires Grill",
+    "district": "Tigre",
+    "locality": "Nordelta",
+    "url": "https://www.bairesgrill.com.ar/sucursales/nordelta",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El menú, la sección de happy hour y la plataforma Woki se abren desde la página de Nordelta.",
+      "The Nordelta page links to the menu, happy hour and Woki bookings."
+    ]
+  },
+  {
+    "name": "Casa Aura",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://casaaura.com.ar/",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El menú tiene su propio enlace. El contacto para eventos privados aparece como otro recorrido en la portada.",
+      "The menu has its own link. Private events follow a different path from the home page."
+    ]
+  },
+  {
+    "name": "Tsunami Sushi & Woks",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://www.tsunamisushipilar.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La portada permite explorar rolls y woks, iniciar una reserva o ir al pedido en línea.",
+      "Visitors can explore rolls and wok dishes, start a table booking or order online."
+    ]
+  },
+  {
+    "name": "Ceres Resto Bar",
+    "district": "San Miguel",
+    "locality": "Bella Vista",
+    "url": "https://linktr.ee/ceres633",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La ficha ofrece un acceso a la carta digital y otro a WhatsApp junto al enlace a TikTok.",
+      "The profile provides links to the digital menu, WhatsApp and TikTok."
+    ]
+  },
+  {
+    "name": "El Peón Vieja Fonda",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://elpeonviejafonda.netlify.app/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La página enumera los platos por categoría y permite enviar una consulta de reserva desde el formulario.",
+      "Dishes are grouped by category and a form lets visitors submit a booking enquiry."
+    ]
+  },
+  {
+    "name": "Mezze Restaurante Árabe",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/mezzerestaurantearabe",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El botón que invita a reservar por WhatsApp aparece separado del enlace al menú de cocina árabe.",
+      "The WhatsApp booking button is separate from the link to the Arabic food menu."
+    ]
+  },
+  {
+    "name": "La Vineria Winebar",
+    "district": "Pilar",
+    "locality": "Del Viso",
+    "url": "https://www.lavineriawinebar.com.ar/",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El menú digital se distingue de la línea de asesoramiento por WhatsApp y la cotización de barras para eventos.",
+      "The digital menu is separate from the WhatsApp advice line and event bar quotes."
+    ]
+  },
+  {
+    "name": "MOLA Pizzeria Artigianale",
+    "district": "Pilar",
+    "locality": "Villa Rosa",
+    "url": "https://linktr.ee/mola.pizza",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La pizzería ofrece la carta en Drive y dos vías de pedido, WhatsApp y PedidosYa.",
+      "The pizzeria links to its menu on Drive and offers orders via WhatsApp and PedidosYa."
+    ]
+  },
+  {
+    "name": "Tinto y Soda",
+    "district": "Pilar",
+    "locality": "Del Viso",
+    "url": "https://linktr.ee/tintoysoda.laaldea",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El perfil diferencia La Aldea de Torres del Sol. Cada sede tiene carta general, menú para celíacos y vinos.",
+      "The profile separates La Aldea from Torres del Sol. Each has a main menu, gluten-free menu and wine list."
+    ]
+  },
+  {
+    "name": "Tierra Adentro",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/tierra.adentro.resto",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Además del menú ejecutivo y la versión en inglés, el perfil ofrece un chat para reservas y consultas.",
+      "The profile offers a set lunch menu, an English menu and a chat for bookings and enquiries."
+    ]
+  },
+  {
+    "name": "Monthy’s Roadhouse",
+    "district": "Pilar",
+    "locality": "Del Viso",
+    "url": "https://www.restomenuqr.com.ar/monthys/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La página separa desayunos y meriendas. Un botón de WhatsApp sirve para pedidos y reservas.",
+      "The site has a breakfast and afternoon menu. One WhatsApp button handles orders and bookings."
+    ]
+  },
+  {
+    "name": "Portal Café & Meals",
+    "district": "San Miguel",
+    "locality": "San Miguel",
+    "url": "https://portalbar.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "En la sección del café de D’Elía se muestran la carta y la reserva. El bar tiene otro WhatsApp.",
+      "The D’Elía café section offers its menu and booking link. The bar uses a different WhatsApp number."
+    ]
+  },
+  {
+    "name": "La Raquel",
+    "district": "San Miguel",
+    "locality": "San Miguel",
+    "url": "https://linktr.ee/LaRaquelLounge",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El perfil separa las reservas generales, la carta y las consultas por celebraciones y eventos.",
+      "The link page separates general bookings, the menu and private celebration enquiries."
+    ]
+  },
+  {
+    "name": "El Colorado",
+    "district": "Pilar",
+    "locality": "Manzanares",
+    "url": "https://linktr.ee/coloradoparillayvinos",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El chat está rotulado para reservas y retiro. No pudimos comprobar la carta en el destino enlazado.",
+      "The chat is labelled for bookings and pickup. We could not verify the linked menu."
+    ]
+  },
+  {
+    "name": "Tutto Tano",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/tutto.tano",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La opción de Pilar reúne reserva y retiro por WhatsApp y se diferencia de la de Palermo.",
+      "The Pilar option combines bookings and pickup via WhatsApp, separately from Palermo."
+    ]
+  },
+  {
+    "name": "Tucson",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/tucsonreservas",
+    "menu": false,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La lista de sucursales permite abrir Woki para reservar en Palmas de Pilar. Los chats de otras sedes quedan fuera del conteo.",
+      "The branch list opens Woki for Palmas de Pilar. Chats for other venues are excluded from the count."
+    ]
+  },
+  {
+    "name": "Pizzería Don Marino",
+    "district": "Escobar",
+    "locality": "Belén de Escobar",
+    "url": "https://linktr.ee/donmarino",
+    "menu": false,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Escobar tiene un botón de chat propio, distinto de los de La Lonja, Las Piedras y Caamaño.",
+      "Escobar has its own chat button, separate from La Lonja, Las Piedras and Caamaño."
+    ]
+  },
+  {
+    "name": "Malbicho",
+    "district": "San Miguel",
+    "locality": "Bella Vista",
+    "url": "https://linktr.ee/malbicho.bv",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Aunque el botón dice «Contactanos», el mensaje inicial pide reservar una mesa. La carta se consulta en Fudo.",
+      "The contact button opens a prefilled table booking message. The menu is on Fudo."
+    ]
+  },
+  {
+    "name": "La Real Marzzala",
+    "district": "Vicente López",
+    "locality": "Olivos",
+    "url": "https://larealmarzzala.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La página ofrece menú ejecutivo y dos formularios distintos para pedir una mesa o retirar un pedido.",
+      "The site has a set lunch menu and separate forms for booking a table and collecting an order."
+    ]
+  },
+  {
+    "name": "Dios Los Cría Patio",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/diosloscriapatio",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El perfil del patio norteño reúne consultas y reservas en un botón y enlaza el cancionero aparte.",
+      "The patio profile groups enquiries and bookings in one button and links to the songbook separately."
+    ]
+  },
+  {
+    "name": "Selvática",
+    "district": "Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/selvaticabsas",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "En Pilar, la opción de reservar abre un enlace distinto al de delivery. No pudimos verificar la carta enlazada.",
+      "Pilar has separate booking and delivery links. We could not verify the linked menu."
+    ]
+  },
+  {
+    "name": "La Parolaccia",
+    "district": "San Isidro",
+    "locality": "San Isidro",
+    "url": "https://www.laparolaccia.com/resto.php?id_resto=89",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La ficha de Libertador incluye carta, horarios del local y una opción de reserva en la web de la marca.",
+      "The Libertador page includes a menu, opening hours and a booking link on the brand website."
+    ]
+  },
+  {
+    "name": "Club Bar Bodegón",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://linktr.ee/clubbarbodegon",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha indica qué días se toman reservas por WhatsApp y deja la carta en un documento separado.",
+      "The profile specifies which days are open for WhatsApp bookings and provides a separate menu document."
+    ]
+  },
+  {
+    "name": "Como Siempre",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://linktr.ee/comosiemprerestobar",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Los menús de almuerzo, cena y cafetería se consultan por separado. WhatsApp figura en el área de contacto.",
+      "The lunch and dinner menu is separate from the café list. WhatsApp is in the contact section."
+    ]
+  },
+  {
+    "name": "Tribu BA",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://linktr.ee/triburestaurante",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha de Díaz de Solís combina carta, enlace de reservas por chat y mapa de la ubicación junto al río.",
+      "The Díaz de Solís profile combines the menu, booking chat and a riverside location map."
+    ]
+  },
+  {
+    "name": "Pizzería Popular",
+    "district": "Vicente López",
+    "locality": "Olivos",
+    "url": "https://linktr.ee/pizzeriapopular.olivos",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha de Olivos separa la reserva de mesa, la carta y el pedido por la plataforma de delivery.",
+      "The Olivos profile separates table bookings, the menu and delivery platform orders."
+    ]
+  },
+  {
+    "name": "Suculenta",
+    "district": "San Fernando",
+    "locality": "Victoria",
+    "url": "https://suculenta.com.ar/",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El WhatsApp se identifica para pedidos y la página ofrece un menú de almuerzo y otro de desayuno y merienda.",
+      "WhatsApp is labelled for orders. The page has separate lunch and breakfast or afternoon menus."
+    ]
+  },
+  {
+    "name": "Ishidan",
+    "district": "San Miguel",
+    "locality": "Muñiz",
+    "url": "https://ishidan.com.ar/novedad/sucursal-muniz-3",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La ficha de Muñiz publica la dirección de avenida Perón y acceso por categoría a sushi, platos y postres.",
+      "The Muñiz page gives the Avenida Perón address and category links for sushi, main dishes and desserts."
+    ]
+  },
+  {
+    "name": "1000 Rosa Negra",
+    "district": "San Isidro",
+    "locality": "San Isidro",
+    "url": "https://www.1000rosanegra.com.ar/",
+    "menu": false,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El sitio enlaza a Woki e indica que las reservas son para el mediodía. A la noche se atiende por orden de llegada.",
+      "The site links to Woki for lunch reservations and specifies walk-ins for dinner."
+    ]
+  },
+  {
+    "name": "Forno Rosso",
+    "district": "Vicente López",
+    "locality": "Vicente López",
+    "url": "https://www.fornorosso.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El sitio muestra las pizzas y diferencia el formulario de reserva del pedido por sucursal.",
+      "The site presents pizzas and separates the booking form from branch-specific orders."
+    ]
+  },
+  {
+    "name": "Páru",
+    "district": "Tigre",
+    "locality": "Nordelta",
+    "url": "https://reservas.paru.com.ar/",
+    "menu": false,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La página de reservas incluye un acceso a OpenTable para la sede de Nordelta, identificado por dirección.",
+      "The booking page identifies the Nordelta branch by address and links to OpenTable."
+    ]
+  },
+  {
+    "name": "Burger54",
+    "district": "San Isidro",
+    "locality": "Martínez",
+    "url": "https://burger54.com.ar/san-isidro/",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La ficha de la avenida del Libertador enlaza el menú y tiene un formulario general de contacto por sucursal.",
+      "The Avenida del Libertador page links to the menu and has a general contact form by branch."
+    ]
+  },
+  {
+    "name": "Lo de Pepe Club",
+    "district": "Vicente López",
+    "locality": "La Lucila",
+    "url": "https://lodepepe.club/",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La portada ofrece carta y WhatsApp e indica atención por orden de llegada.",
+      "The home page offers a menu and WhatsApp and states that guests are seated on arrival."
+    ]
+  },
+  {
+    "district": "General San Martín",
+    "name": "Sintaxis Villa Ballester",
+    "locality": "Villa Ballester",
+    "url": "https://www.sintaxisglutenfree.com/locales",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha de Ballester enlaza su propia carta en PDF. El botón «Reservar» abre WhatsApp.",
+      "The Ballester listing links to its own PDF menu. The booking button opens WhatsApp."
+    ]
+  },
+  {
+    "district": "General San Martín",
+    "name": "Mi Barrio Hamburguesería",
+    "locality": "Villa Ballester",
+    "url": "https://linktr.ee/mbhargentina",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La carta está dividida en dos archivos. El listado de WhatsApp permite elegir el salón de Ballester.",
+      "The menu is split into two files. The WhatsApp list includes a separate Villa Ballester contact."
+    ]
+  },
+  {
+    "district": "General San Martín",
+    "name": "Koffin",
+    "locality": "Villa Ballester",
+    "url": "https://linktr.ee/koffincoffeehouse",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La carpeta del menú separa comida y bebida. Para dejar una opinión, se elige entre Ballester y Florida.",
+      "The menu folder separates food from drinks. Review links are specific to Ballester and Florida."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Piso Cero Terrace",
+    "locality": "Vicente López",
+    "url": "https://pisoceroterrace.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La reserva de mesa va a Meitre. El enlace de WhatsApp prepara una consulta general.",
+      "Table bookings go to Meitre. The WhatsApp link prepares a general inquiry."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "La Pianca",
+    "locality": "Vicente López",
+    "url": "https://linktr.ee/lapiancaoficial",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Un solo botón de WhatsApp reúne pedidos y reservas. La carta de verano tiene un enlace aparte.",
+      "One WhatsApp button covers both orders and bookings. The summer menu has a separate link."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Möoi al Río",
+    "locality": "Vicente López",
+    "url": "https://mooirestaurant.com.ar/locales/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha de Möoi al Río usa el mismo chat para el teléfono publicado y el botón «Hacer una reserva».",
+      "Möoi al Río uses the same WhatsApp chat for its listed number and its booking button."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Le Pain Quotidien Olivos",
+    "locality": "Olivos",
+    "url": "https://www.lepainquotidien.com/ar/es/stores/Olivos",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La ficha del puerto de Olivos separa el menú de los pedidos en línea y muestra los horarios por día.",
+      "The Olivos waterfront page separates the menu from online ordering and lists daily hours."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Weiss Olivos",
+    "locality": "Olivos",
+    "url": "https://weissburger.com/locales/weiss-olivos/",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La sección «Burgers» detalla los ingredientes. La ficha de Olivos indica los horarios y enlaza el delivery.",
+      "The Burgers section lists ingredients. The Olivos page shows hours and links to delivery."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Emily Daniels Bar",
+    "locality": "Vicente López",
+    "url": "https://linktr.ee/BarEmilyDaniels",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La carta digital aparece antes de la agenda de espectáculos. Las entradas a shows se ofrecen por separado.",
+      "The digital menu appears before the events calendar. Show tickets have separate links."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Parador Antares Vicente López",
+    "locality": "Vicente López",
+    "url": "https://www.cervezaantares.com/locales",
+    "menu": false,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El listado permite filtrar por zona y abrir el mapa del parador de Av. Maipú.",
+      "The branch list lets visitors filter by region and open the map for the Av. Maipú location."
+    ]
+  },
+  {
+    "district": "Vicente López",
+    "name": "Restaurante El Sol",
+    "locality": "Munro",
+    "url": "https://queresto.com/restaurantelsol",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La carta ordena los platos por categoría. El enlace de WhatsApp abre un mensaje de consulta sobre el menú.",
+      "The menu groups dishes by category. The WhatsApp link opens an inquiry about the menu."
+    ]
+  },
+  {
+    "district": "Escobar",
+    "name": "Temple Maschwitz",
+    "locality": "Ingeniero Maschwitz",
+    "url": "https://temple.com.ar/locales",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La página de locales muestra cómo llegar a Maschwitz y enlaza la carta general. No se verificó una reserva para esa sede.",
+      "The locations page links to directions for Maschwitz and the general menu. A booking option for this branch could not be verified."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Gato Blanco",
+    "locality": "Delta de Tigre",
+    "url": "https://gatoblanco.ar/",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El teléfono de reservas tiene enlace propio. El ícono de WhatsApp indica otro número. La sección de preguntas describe la cocina.",
+      "The reservation number has its own phone link. The WhatsApp icon points to a different number. The FAQ describes the food."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Kanoo Restó",
+    "locality": "Delta de Tigre",
+    "url": "https://kanoo.com.ar/gastronomia/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La sección de gastronomía enlaza la carta de SoyMenu. El formulario de reservas pide fecha y cantidad de personas.",
+      "The dining page links to the menu on SoyMenu. The booking form asks for a date and party size."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Viva el Delta",
+    "locality": "Delta de Tigre",
+    "url": "https://vivaeldelta.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El formulario permite elegir entre mesa, cabaña y experiencia. El sitio menciona WhatsApp para retirar pedidos, sin enlace al chat en la portada.",
+      "The form offers separate options for tables, cabins and experiences. The homepage mentions WhatsApp for pickup but has no direct chat link."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Alpenhaus",
+    "locality": "Delta de Tigre",
+    "url": "https://alpenhaus.com.ar/portfolio/restaurante/",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El restaurante indica que acepta reservas por WhatsApp. El botón y su mensaje inicial son de contacto general.",
+      "The restaurant invites guests to book through WhatsApp. The button and prefilled message are for general enquiries."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Bistró del Muelle · Bajos del Paraná",
+    "locality": "Delta de Tigre",
+    "url": "https://www.bajosdelparana.com.ar/bistro",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El botón «Ver menú» lleva a las imágenes de la carta. El contacto del complejo figura en otra sección.",
+      "The menu button opens images of the menu. Contact information for the complex is in a separate section."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Timón Dorado",
+    "locality": "Delta de Tigre",
+    "url": "https://linktr.ee/timondorado_",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Separa los chats de cabañas y restaurante. El segundo abre un mensaje de reserva con espacio para completar la fecha.",
+      "Cabins and the restaurant have separate chats. The restaurant link opens a booking message with a blank for the date."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Restaurante de Hostería Atelier",
+    "locality": "Delta de Tigre",
+    "url": "https://hosteriaatelier.com.ar/",
+    "menu": false,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "Describe cómo se sirven el almuerzo y la cena en la hostería. El tarifario corresponde al alojamiento.",
+      "The inn describes its lunch and dinner service. Its rate page covers accommodation."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Restaurante Las Glorias",
+    "locality": "Tigre",
+    "url": "https://linktr.ee/LasGloriasCelestinos",
+    "menu": false,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Los botones de WhatsApp distinguen consultas y retiro de pedidos. El enlace del menú devolvió un error durante la revisión.",
+      "WhatsApp buttons distinguish enquiries from pickup orders. The menu link returned an error during the review."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Hatsu Sushi Nordelta",
+    "locality": "Rincón de Milberg",
+    "url": "https://www.hatsusushi.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El bloque de Nordelta enlaza su carta y un botón de reserva en línea que abre WhatsApp con la sucursal elegida.",
+      "The Nordelta section links to its own menu and an online reservation button that opens WhatsApp with the branch name."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "La Farola de Tigre",
+    "locality": "Tigre",
+    "url": "https://freecupon.com.ar/farola/menu-tigre.php",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La carta de Tigre agrupa los platos por categoría y muestra precios. Los chats del perfil de la marca corresponden a otras sucursales.",
+      "The Tigre menu lists dishes by category and includes prices. The brand profile’s chat links belong to other branches."
+    ]
+  },
+  {
+    "district": "Tigre",
+    "name": "Muelle",
+    "locality": "Tigre",
+    "url": "https://linktr.ee/muelle.ba",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El restaurante de Albanueva ofrece la carta en SoyMenu y un botón de reservas que abre WhatsApp.",
+      "The Albanueva restaurant offers its menu on SoyMenu and a reservations button that opens WhatsApp."
+    ]
+  },
+  {
+    "district": "San Fernando",
+    "name": "Clásico Sport",
+    "locality": "San Fernando",
+    "url": "https://linktr.ee/clasicosportsf",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El perfil separa la carta en PDF del acceso a PedidosYa y ofrece un WhatsApp de contacto.",
+      "The profile separates its PDF menu from the PedidosYa ordering link and offers a general WhatsApp contact."
+    ]
+  },
+  {
+    "district": "San Fernando",
+    "name": "Bordolino Bodegón Cervecero",
+    "locality": "Victoria",
+    "url": "https://linktr.ee/bordolinobodegon",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El botón dice «WhatsApp». Al abrir el enlace, el mensaje ya indica que la persona quiere reservar en Bordolino.",
+      "The button says “WhatsApp”. The prefilled message specifies a reservation at Bordolino."
+    ]
+  },
+  {
+    "district": "San Fernando",
+    "name": "PÏBA Buenavista",
+    "locality": "San Fernando",
+    "url": "https://linktr.ee/pibabuenavista",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Ofrece dos botones de WhatsApp. Uno prepara un pedido para retirar y el otro prepara una reserva. La carta incluye un menú de mediodía.",
+      "Two WhatsApp buttons prepare different messages for pickup orders and reservations. The menu folder includes a lunch menu."
+    ]
+  },
+  {
+    "district": "San Fernando",
+    "name": "Haus Buenavista",
+    "locality": "San Fernando",
+    "url": "https://linktr.ee/haus.buenavista",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Un botón reúne delivery y reservas por WhatsApp. Al revisar las cartas de ambos turnos, Google Drive pidió iniciar sesión.",
+      "One WhatsApp button covers delivery and bookings. Google Drive required sign-in to view both menus during the review."
+    ]
+  }
+]

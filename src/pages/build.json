@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Estudio Jota",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.estudiojota.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "note": [
+      "La portada reúne una galería de obras y un botón para pedir presupuesto.",
+      "The homepage pairs a project gallery with a button to request a quote."
+    ]
+  },
+  {
+    "name": "Pamela Martos Estudio",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://pamestudio.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "El estudio de Pilar organiza sus trabajos en interiores, exteriores, proyectos y exhibiciones.",
+      "The Pilar studio groups its work into interiors, exteriors, projects and exhibitions."
+    ]
+  },
+  {
+    "name": "NaturArq",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://naturarq.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "La sección de proyectos acompaña la descripción de servicios y el acceso a asesoramiento por WhatsApp.",
+      "The projects section sits alongside service descriptions and a WhatsApp link for advice."
+    ]
+  },
+  {
+    "name": "Cantiere",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.cantiere.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La selección inicial ubica Casa ST - 332 en el barrio Santo Tomás de Pilar.",
+      "The featured projects place Casa ST - 332 in the Santo Tomás neighborhood of Pilar."
+    ]
+  },
+  {
+    "name": "CM Espacio y Arquitectura",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.cmespacioyarquitectura.com/",
+    "flags": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "El estudio de Pilar ofrece un formulario de presupuesto personalizado y un acceso a WhatsApp.",
+      "The Pilar studio offers a tailored quote form and a WhatsApp link."
+    ]
+  },
+  {
+    "name": "Wilson Arquitectura",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://www.wilsonarquitectura.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La galería indica localidad y año de cada vivienda, como Casa Inti en Manzanares.",
+      "The gallery lists locations and years for homes such as Casa Inti in Manzanares."
+    ]
+  },
+  {
+    "name": "Guzmán Arquitectura",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://guzmanarquitectura.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "La galería del estudio de Pilar identifica viviendas en los barrios Las Condes y Los Arces.",
+      "The Pilar studio’s gallery labels homes in the Las Condes and Los Arces neighborhoods."
+    ]
+  },
+  {
+    "name": "OnHome",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://onhome.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La ficha en portada de Casa El Portal, en Pilar, incluye año, superficie y tipo de obra.",
+      "The homepage lists the year, floor area and type of work for Casa El Portal in Pilar."
+    ]
+  },
+  {
+    "name": "Constructora Pilar",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://constructorapilar.online/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "La reseña de obras describe dos viviendas en Pilar y otras construcciones según el sistema utilizado.",
+      "The project history describes two homes in Pilar and other builds by construction method."
+    ]
+  },
+  {
+    "name": "La Posta Construcciones",
+    "locality": "Pilar",
+    "district": "Pilar",
+    "url": "https://lapostaconstrucciones.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "La empresa de Pilar detalla qué incluye cada modalidad de construcción y enlaza sus proyectos.",
+      "The Pilar builder explains what each construction option includes and links to its projects."
+    ]
+  },
+  {
+    "name": "Rodríguez Orsini",
+    "locality": "Béccar",
+    "district": "San Isidro",
+    "url": "https://www.rodriguezorsini.com/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El estudio de Béccar separa el acceso a proyectos de los servicios de cálculo estructural.",
+      "The Béccar studio separates its projects link from its structural engineering services."
+    ]
+  },
+  {
+    "name": "GOP Arquitectos",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://estudiogop.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El menú distingue los proyectos generales de la arquitectura comercial.",
+      "The menu separates the general project portfolio from commercial architecture."
+    ]
+  },
+  {
+    "name": "Estudio 44",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://estudio44.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "La portada identifica La Clementina y Agathis 6 como proyectos de San Isidro.",
+      "The homepage places the La Clementina and Agathis 6 projects in San Isidro."
+    ]
+  },
+  {
+    "name": "Estudio HA",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://ha-estudio.com/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El menú separa proyectos y mobiliario. La ficha de la obra Alsina en San Isidro describe una terraza verde.",
+      "The menu separates projects from furniture. The Alsina project page describes a green terrace in San Isidro."
+    ]
+  },
+  {
+    "name": "Estudio Noûs",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://www.estudionous.com/es",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "La portada enlaza los proyectos. La ficha de Casa CP en San Isidro detalla sus 275 m².",
+      "The homepage links to projects. The Casa CP page gives the floor area of the San Isidro home as 275 m²."
+    ]
+  },
+  {
+    "name": "Gonzalo Bardach",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://gonzalobardach.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El Parque Lineal del Hipódromo de San Isidro figura entre las obras de urbanismo.",
+      "The urban design section lists a linear park at San Isidro Racecourse."
+    ]
+  },
+  {
+    "name": "GMARQ",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://gmarq.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "La portada distingue casas y concursos. La ficha de Casa Martínez ubica la obra en San Isidro.",
+      "The homepage separates houses and competitions. The Casa Martínez project page places the house in San Isidro."
+    ]
+  },
+  {
+    "name": "Estudio Iglesias",
+    "locality": "San Isidro",
+    "district": "San Isidro",
+    "url": "https://arquitectoiglesias.com.ar/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El estudio de San Isidro presenta Casa Ecuestre en Costa Esmeralda y enlaza su galería.",
+      "The San Isidro studio features Casa Ecuestre in Costa Esmeralda and links to its gallery."
+    ]
+  },
+  {
+    "name": "Parentella / Sánchez Gómez Arquitectos",
+    "locality": "Martínez",
+    "district": "San Isidro",
+    "url": "https://psg.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "Desde Proyectos se accede a Pindó Martínez, un conjunto de diez casas en el Barrio Alemán.",
+      "The projects section includes Pindó Martínez, a group of ten houses in Barrio Alemán."
+    ]
+  },
+  {
+    "name": "Martín Zanotti Arquitecto",
+    "locality": "Martínez",
+    "district": "San Isidro",
+    "url": "https://www.martinzanotti.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El menú separa obras y exposiciones. La ficha de Casa Avellaneda en Martínez acredita arquitectura e interiorismo.",
+      "The menu separates projects and exhibitions. The Casa Avellaneda page credits architecture and interiors in Martínez."
+    ]
+  },
+  {
+    "name": "Estudio Galera",
+    "locality": "Tigre",
+    "district": "Tigre",
+    "url": "https://estudiogalera.com/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "Casa Ferraro figura en portada. Su ficha ubica la obra en un barrio náutico del partido de Tigre.",
+      "Casa Ferraro appears on the homepage. Its project page places the house in a waterfront community in Tigre district."
+    ]
+  },
+  {
+    "name": "Santiago Cordeyro Arquitectos",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://santiagocordeyro.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "La portada enlaza el portafolio. La ficha de Casa AB sitúa la obra en El Golf, Nordelta.",
+      "The homepage links to the portfolio. The Casa AB project page identifies El Golf in Nordelta as the site."
+    ]
+  },
+  {
+    "name": "Drault Arquitectos",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://www.draultarquitectos.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "El menú separa obras construidas y en ejecución. La ficha de Casa BL indica Lagos del Golf, Nordelta.",
+      "The menu distinguishes completed and ongoing work. The Casa BL page lists Lagos del Golf in Nordelta."
+    ]
+  },
+  {
+    "name": "Fritz + Fritz Arquitectos",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://fritzmasfritz.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "note": [
+      "El menú distingue tres tipos de proyecto. La ficha de Casa Bevi identifica la obra en El Golf, Nordelta.",
+      "The menu lists three project categories. The Casa Bevi page places the house in El Golf, Nordelta."
+    ]
+  },
+  {
+    "name": "Loustau Arquitectos",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://www.loustauarquitectos.com.ar/",
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "note": [
+      "Casa T aparece en la portada. Su ficha describe una vivienda de hormigón en El Golf, Nordelta.",
+      "Casa T appears on the homepage. Its page describes a concrete house in El Golf, Nordelta."
+    ]
+  },
+  {
+    "name": "A+N Arquitectura",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://an-estudio.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El listado de obras incluye Casa Nordelta y permite comparar ubicación, tipología y año de proyecto.",
+      "The project list includes Casa Nordelta and shows each project’s location, type and year."
+    ]
+  },
+  {
+    "name": "JIT Arquitectos",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://jitarquitectos.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "La obra de El Yacht, en Nordelta, figura con año, superficie cubierta y alcance de los trabajos.",
+      "The El Yacht project in Nordelta lists its year, covered floor area and scope of work."
+    ]
+  },
+  {
+    "name": "GMB Urbanismo Creativo",
+    "locality": "Nordelta",
+    "district": "Tigre",
+    "url": "https://gmburbanismo.com.ar/",
+    "flags": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "note": [
+      "La empresa de Nordelta presenta el proyecto Don Joaquín con ubicación y etapas en Benavídez.",
+      "The Nordelta firm shows the location and phases of the Don Joaquín development in Benavídez."
+    ]
+  },
+  {
+    "name": "Souto S.A.",
+    "locality": "Tigre",
+    "district": "Tigre",
+    "url": "https://www.soutosa.com/",
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "note": [
+      "El portafolio de la constructora de Tigre identifica puentes y obras de infraestructura en Nordelta.",
+      "The Tigre builder’s portfolio identifies bridges and infrastructure projects in Nordelta."
+    ]
+  },
+  {
+    "name": "Nosotros Construimos · Lago16",
+    "locality": "Tigre",
+    "district": "Tigre",
+    "url": "https://nosotrosconstruimos.com.ar/",
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "note": [
+      "La empresa de Tigre ofrece simular una vivienda en 3D y pedir una cotización desde el inicio.",
+      "The Tigre company offers a 3D home simulator and a quote request from the homepage."
+    ]
+  }
+]

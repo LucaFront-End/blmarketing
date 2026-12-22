@@ -40,11 +40,19 @@ El equipo realiza producciones en los negocios de sus clientes en Pilar, San Mig
 
 ## Observatorio de Zona Norte
 
-- [Reservas en 30 restaurantes de Pilar, San Miguel y Tigre](https://blmarketing.com.ar/observatorio/zona-norte/restaurantes/) · Relevamiento de BL del 22 de diciembre de 2026 con criterios, fuentes por restaurante y datos descargables. Muestra intencional de diez locales por partido.
+- [Índice de estudios](https://blmarketing.com.ar/observatorio/) · 190 páginas relevadas por BL el 22 de diciembre de 2026 en Buenos Aires, Argentina. Muestras intencionales con fuentes y CSV.
+- [100 restaurantes](https://blmarketing.com.ar/observatorio/zona-norte/restaurantes/) · Carta, reservas de mesa y WhatsApp. Incluye la muestra inicial de 30.
+- [30 clínicas y centros de estética](https://blmarketing.com.ar/observatorio/zona-norte/clinicas-y-estetica/) · Turnos y horarios por sede.
+- [30 inmobiliarias](https://blmarketing.com.ar/observatorio/zona-norte/inmobiliarias/) · Catálogos, búsqueda y tasaciones.
+- [30 constructoras y estudios](https://blmarketing.com.ar/observatorio/zona-norte/construccion-y-arquitectura/) · Proyectos, ubicaciones y pedidos de presupuesto.
 
 ## English
 
-- [Zona Norte restaurant study](https://blmarketing.com.ar/en/observatory/zona-norte/restaurants/) · Menu, booking and WhatsApp options across 30 selected venues. Includes the method, sources and a CSV download.
+- [Zona Norte observatory](https://blmarketing.com.ar/en/observatory/) · Four studies of 190 public pages in northern Buenos Aires. Each study includes sources, methods and a CSV.
+- [Restaurants](https://blmarketing.com.ar/en/observatory/zona-norte/restaurants/) · Menu and booking links at 100 venues.
+- [Clinics and aesthetics](https://blmarketing.com.ar/en/observatory/zona-norte/clinics-and-aesthetics/) · Appointments and hours at 30 centres.
+- [Real estate](https://blmarketing.com.ar/en/observatory/zona-norte/real-estate/) · Search and valuations at 30 agencies.
+- [Construction and architecture](https://blmarketing.com.ar/en/observatory/zona-norte/construction-and-architecture/) · Projects and quote requests at 30 firms.
 
 - [About BL Marketing](https://blmarketing.com.ar/en/about/): team and coverage in Argentina and Mexico.
 - [100 free marketing tools](https://blmarketing.com.ar/en/tools/): calculators, generators and downloadable templates.
