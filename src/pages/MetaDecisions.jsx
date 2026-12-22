@@ -76,8 +76,8 @@ export function MetaDecisions({ en }) {
             '“Passing through Pilar on your way home from work?” The feed ad would show the full box and the latest pickup time.',
           )}</p>
           <p><strong>Instagram Ads.</strong> {t(
-            'En un reel repartiríamos las piezas en dos platos para mostrar la porción. Al final, el mismo horario y un botón para reservar por WhatsApp.',
-            'In a Reel we’d split the pieces between two plates to show portion sizes, then show the same pickup hours and a WhatsApp reservation button.',
+            'En un reel repartiríamos las piezas en dos platos para mostrar la porción. Cerraríamos con el horario y un botón para pedir por WhatsApp.',
+            'In a Reel we’d split the pieces between two plates to show portion sizes, then show the pickup hours and a button to order on WhatsApp.',
           )}</p>
           <a className="bl-text-link" href={enquiryHref(en, 'meta')}>
             {t('Revisar mi campaña con BL', 'Review my campaign with BL')} ↗
@@ -89,6 +89,21 @@ export function MetaDecisions({ en }) {
             <p>{t(
               'En BL Marketing gestionamos campañas de Meta Ads en Argentina. Acordamos a quién llegar, producimos las piezas y configuramos la medición. En el ejemplo de Pilar, te mostraríamos cuánto se invirtió en cada versión, qué pedidos pudimos asociar con ella y qué probaríamos en la siguiente tanda.',
               'BL Marketing manages Meta Ads campaigns in Argentina. We agree on the audience, produce the ads and set up tracking. For the Pilar example, we’d show spend by version, which orders we could match to each one and what we’d test next.',
+            )}</p>
+          </details>
+          <details>
+            <summary>{t('¿Cómo sé si vendí por Facebook Ads o por Instagram Ads?', 'How do I tell Facebook Ads sales from Instagram Ads sales?')}</summary>
+            <p>{t(
+              'Probá ambos anuncios desde el celular. Para el combo, el chat podría abrir con «Vi las 24 piezas en Facebook. ¿Puedo pasar a las 20?» En el reel usá el mismo mensaje con Instagram. Para reservar una mesa, ofrecé otro acceso que pida día y cantidad de personas.',
+              'Try both ads on your phone. For pickup, the chat could open with “I saw the 24-piece box on Facebook. Can I pick it up at 8 pm?” Use the same message with Instagram for the Reel. Give table bookings a separate link asking for the date and party size.',
+            )}</p>
+            <p>{t(
+              'En el registro del local, anotá la fuente junto al número de pedido y marcá si se entregó. Si el cliente cambió el mensaje y no podés identificar el origen, dejalo sin atribuir. ',
+              'Log the source next to the order number and mark whether it was delivered. If the customer edited the message and the source is unclear, leave it unattributed. ',
+            )}<a href={href('measure', en)}>{t('Ver cómo registrar consultas y ventas', 'See how to log enquiries and sales')}</a>.</p>
+            <p>{t('En nuestra ', 'In our ')}<a href={href('observatory', en)}>{t('muestra de 24 restaurantes de Pilar', 'sample of 24 restaurants in Pilar')}</a>{t(
+              ', 17 páginas tenían WhatsApp y en 9 el botón o el mensaje indicaba que servía para reservar. Revisamos los accesos públicos, sin hacer pedidos.',
+              ', 17 pages linked to WhatsApp and 9 explicitly mentioned bookings in the button or prefilled message. We checked public links without placing orders.',
             )}</p>
           </details>
           <details>
