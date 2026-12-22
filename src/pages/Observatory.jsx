@@ -13,7 +13,16 @@ const districts = Object.entries(zones).map(([id, name]) => {
   return { id, name, rows, totals: tally(rows) }
 })
 
-function Flight({ en, step, children, story }) {
+function Flight({ en, step, onSelect, children, story }) {
+  function showStage(button, index) {
+    const root = button.closest('.studio')
+    const span = root.offsetHeight - root.firstElementChild.offsetHeight
+    if (span <= 1) return onSelect(index)
+    window.scrollTo({
+      top: window.scrollY + root.getBoundingClientRect().top + (index ? span * (index + .5) / 3 : 0),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
   const t = (es, eng) => en ? eng : es
   const key = steps[step]
   return (
@@ -39,8 +48,9 @@ function Flight({ en, step, children, story }) {
         <div><strong>{stats[key]}</strong><span>/ 30</span></div>
         <p>{story[step][1]}</p>
       </div>
-      <div className="ob-trail" aria-hidden="true">
-        {steps.map((x,i) => <span key={x} data-here={i===step}>0{i+1} · {story[i][0]}</span>)}
+      <div className="ob-trail" role="group" aria-label={t('Elegí un indicador', 'Choose an indicator')}>
+        {steps.map((x,i) => <button type="button" key={x} aria-pressed={i===step} data-here={i===step}
+          onClick={e=>showStage(e.currentTarget,i)}>0{i+1} · {story[i][0]}</button>)}
       </div>
     </div>
   )
