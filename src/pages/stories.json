@@ -1,4 +1,16 @@
 {
+  "observatory": {
+    "es": [
+      ["Carta", "mostraban la carta o un acceso al menú."],
+      ["Reservas", "ofrecían una opción para iniciar una reserva."],
+      ["WhatsApp", "tenían un enlace de WhatsApp específico para reservar."]
+    ],
+    "en": [
+      ["Menu", "showed a menu or a way to open one."],
+      ["Bookings", "offered a way to start a table booking."],
+      ["WhatsApp", "had a WhatsApp link specifically for bookings."]
+    ]
+  },
   "services": {
     "es": [
       [

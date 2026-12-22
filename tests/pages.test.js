@@ -35,7 +35,7 @@ test('Each page has distinct English and Spanish paths and can load directly', (
   const paths = new Set()
   assert.equal(
     pages.length,
-    54 + fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length + resourceIDs.length,
+    55 + fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length + resourceIDs.length,
   )
   for (const en of [true, false]) {
     const titles = new Set()
@@ -55,7 +55,7 @@ test('Each page has distinct English and Spanish paths and can load directly', (
   }
   assert.equal(
     paths.size,
-    108 + (fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length + resourceIDs.length) * 2,
+    110 + (fieldIDs.length + webIDs.length + campaignIDs.length + journalIDs.length + resourceIDs.length) * 2,
   )
   assert.equal(resolvePath('/no-such-service/').id, 'missing')
   assert.throws(() => href('unknown'))

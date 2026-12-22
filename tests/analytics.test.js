@@ -23,6 +23,25 @@ test('Export intent needs consent, an active tool page and no payload', () => {
   assert.doesNotMatch(JSON.stringify(win.dataLayer), /PRIVATE/)
 })
 
+test('Service clicks are limited to the active tool and known services, with consent', () => {
+  const { win, events } = browser()
+  const analytics = createAnalytics(win, id)
+  const page = pageEvent('adMatches', false)
+  const click = { ...page, event: 'tool_service_click', service: 'google', text: 'PRIVATE' }
+  analytics.track(page)
+  analytics.track(click)
+  assert.equal(events().length, 0)
+  analytics.choose(true)
+  analytics.track(click)
+  analytics.track({ ...click, service: 'PRIVATE' })
+  analytics.track({ ...click, page_path: '/' })
+  analytics.choose(false)
+  analytics.track(click)
+  assert.deepEqual(events().map(e => e[1]), ['page_view', 'tool_service_click'])
+  assert.equal(events().at(-1)[2].service, 'google')
+  assert.doesNotMatch(JSON.stringify(win.dataLayer), /PRIVATE/)
+})
+
 function browser(saved) {
   const scripts = []
   const win = {

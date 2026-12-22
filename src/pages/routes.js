@@ -20,6 +20,7 @@ export const toolIDs = Object.keys(toolMeta)
 export const resourceIDs = ['tools', ...toolIDs]
 export const routes = {
   ...localEntries(({ slug, name }) => ['zonas/' + slug, 'areas/' + slug, name, name]),
+  observatory: ['observatorio/zona-norte/restaurantes', 'observatory/zona-norte/restaurants', 'Observatorio', 'Observatory'],
   tools: ['herramientas', 'tools', 'Herramientas', 'Tools'],
   ...Object.fromEntries(
     toolIDs.map((id) => {
@@ -119,6 +120,10 @@ export function resolvePath(path) {
 }
 
 const intros = {
+  observatory: [
+    'Cómo encontrar la carta, reservar y llegar a WhatsApp en 30 restaurantes de Pilar, San Miguel y Tigre. Explorá el relevamiento de BL y descargá los datos.',
+    'Explore menu, reservation and WhatsApp options at 30 restaurants in Pilar, San Miguel and Tigre. Compare the three districts and download the data.',
+  ],
   ...localEntries(({ intro }) => intro),
   tools: [
     '100 herramientas gratis para negocios. Calculá precios y pauta, creá códigos QR, optimizá fotos y descargá plantillas de marketing sin registrarte.',
@@ -258,6 +263,7 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
+  observatory: ['Reservas online en 30 restaurantes de Zona Norte', 'Online bookings at 30 Zona Norte restaurants'],
   ...localEntries(({ name }) => {
     const place = name === 'Florida' ? 'Florida, Vicente López' : name
     return ['Agencia de marketing digital en ' + place, 'Digital marketing agency in ' + place]

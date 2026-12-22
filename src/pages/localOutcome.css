@@ -1,0 +1,104 @@
+.nt .bl-outcome {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 50fr);
+  align-items: center;
+  gap: 7%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 4.5vw, 5rem);
+  overflow-wrap: anywhere;
+}
+.nt .bl-outcome h2 {
+  font-size: clamp(1.7rem, 2.8vw, 3.15rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.nt .bl-outcome p {
+  color: #3c555b;
+  font-size: clamp(1rem, 1.12vw, 1.2rem);
+  line-height: 1.48;
+  margin: 1em 0 0;
+  text-wrap: pretty;
+}
+.nt .bl-outcome .fd-tag {
+  margin-bottom: .9rem;
+  font-size: 1rem;
+}
+.bl-outcome-panel {
+  padding: clamp(1.15rem, 2.2vw, 2rem);
+  background: var(--tint);
+  background: color-mix(in srgb, var(--tint) 70%, white);
+  border-radius: 1.6rem;
+}
+.bl-outcome-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+.bl-outcome-counts label {
+  min-width: 0;
+  line-height: 1.3;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bl-outcome-counts input {
+  display: block;
+  margin-top: .5rem;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border-radius: .85rem;
+  border: 1px solid var(--shade);
+  padding: .6rem .8rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.bl-outcome-counts input:focus-visible {
+  outline: 3px solid var(--tone);
+  outline-offset: 2px;
+}
+.bl-outcome-counts input[aria-invalid="true"] {
+  border-color: #943c35;
+}
+.bl-outcome-value {
+  color: var(--tone);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .8rem;
+  min-height: 2.4rem;
+  margin: .65rem 0 .4rem;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.bl-outcome-value strong {
+  font-size: 1.6rem;
+  letter-spacing: -.04em;
+}
+.bl-outcome-track {
+  background: #fff;
+  height: .4rem;
+  border-radius: 2rem;
+}
+.bl-outcome-track div {
+  transform-origin: left;
+  border-radius: inherit;
+  height: 100%;
+  background: var(--tone);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bl-outcome-track div { transition: transform .28s var(--ease); }
+}
+@media (max-width: 850px) {
+  .nt .bl-outcome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .bl-outcome-counts { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "district": "pilar",
+    "name": "Estación 1888",
+    "locality": "Manzanares",
+    "url": "https://estacion1888.com/",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La página indica que las reservas se toman por WhatsApp. La sección de cocina describe la propuesta del restaurante.",
+      "The booking section specifies WhatsApp. The food section describes the restaurant."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Al Estribo Parrilla",
+    "locality": "La Lonja",
+    "url": "https://linktr.ee/alestriboparrillapilar",
+    "menu": false,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El perfil indica que toma reservas por WhatsApp. El botón solo dice «WhatsApp». No pudimos verificar la carta en el enlace publicado.",
+      "The profile says to book by WhatsApp. The button itself only says “WhatsApp”. We could not verify the menu at the linked destination."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Don Giovanni Ristorante",
+    "locality": "Pilar",
+    "url": "https://www.sheraton-pilar.com.ar/don-giovanni/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "En la página del Sheraton Pilar, el restaurante separa la carta, la reserva de mesa y las consultas por WhatsApp.",
+      "The hotel page separates its restaurant menu, table bookings and WhatsApp enquiries."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Trufa",
+    "locality": "Pilar",
+    "url": "https://trufa.com.ar/index.html#trufa-pilar",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La sección del KOS Pilar Hotel separa los menús de día y noche. Al reservar se elige entre el restaurante y el rooftop.",
+      "The page distinguishes lunch and dinner menus. Guests choose between the restaurant and rooftop when booking."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Kansas Grill & Bar",
+    "locality": "Pilar",
+    "url": "https://www.kansasgrillandbar.com.ar/locales_pilar.php",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "En la ficha del kilómetro 43,5 se llega al menú general. Para reservar se elige Pilar entre las sucursales.",
+      "The branch page links to a shared menu. The booking page lets guests select Pilar."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "SushiClub",
+    "locality": "Pilar",
+    "url": "https://www.sushiclub.com.ar/nuestros_espacios.php?provincia=3#collapse14",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "El local del kilómetro 42,5 diferencia la carta de salón de los pedidos en línea y ofrece un acceso a reservas.",
+      "The branch distinguishes its dining room menu from online orders and offers a booking option."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Olivier Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/olivierpilar",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Ofrece cartas de restaurante y brunch en español e inglés. El mismo botón de WhatsApp reúne reservas y consultas.",
+      "Separate restaurant and brunch menus are offered in two languages. One WhatsApp link covers bookings and enquiries."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "The Food Truck Store",
+    "locality": "Pilar",
+    "url": "https://www.thefoodtruckstore.com.ar/sucursales",
+    "menu": false,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La sede del kilómetro 50,6 publica un mapa y un WhatsApp para retirar pedidos. Ese botón no se contabilizó como reserva de mesa.",
+      "The branch offers a map and a WhatsApp link for collection orders. We did not count it as a table booking."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "La Cabrera Pilar",
+    "locality": "Pilar",
+    "url": "https://linktr.ee/lacabrerapilar",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El perfil de Pilar distingue la carta general del menú de mediodía y ofrece reservas por WhatsApp.",
+      "The Pilar profile separates the lunch menu from the full menu and offers table bookings on WhatsApp."
+    ]
+  },
+  {
+    "district": "pilar",
+    "name": "Rock&Feller’s",
+    "locality": "Pilar",
+    "url": "https://rockandfellers.com.ar/index.php",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La carta y el formulario de reservas permiten elegir la sede de Las Magnolias. La reserva se inicia dentro del sitio.",
+      "The menu and reservation form let guests select Las Magnolias. Booking starts on the site."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Bodegón Abundancia",
+    "locality": "San Miguel",
+    "url": "https://carta-abundancia.netlify.app/",
+    "menu": true,
+    "book": false,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La carta abre directamente con buscador de platos, dirección y horarios.",
+      "The entry page is a searchable menu with opening hours and an address."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Don Valentín",
+    "locality": "San Miguel",
+    "url": "https://donvalentinparrilla.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": false,
+    "via": false,
+    "note": [
+      "La portada de la parrilla ofrece elegir mesa y ver la carta en dos controles separados.",
+      "The grill offers separate controls for picking a table and viewing the menu."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Libre Café",
+    "locality": "San Miguel",
+    "url": "https://linktr.ee/cafelibre",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El perfil separa los almuerzos de la carta general y deriva la reserva de mesa a Voucheroo.",
+      "The profile distinguishes lunch from the general menu and links to Voucheroo for reservations."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Alma de Barrio",
+    "locality": "Muñiz",
+    "url": "https://almadebarriocafe.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El menú identifica a Muñiz. Para reservar, la página siguiente permite elegir esa sucursal.",
+      "The menu identifies Muñiz. The reservation page lets customers choose that branch."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Figo Bodegón",
+    "locality": "Muñiz",
+    "url": "https://linktr.ee/figo.bodegon",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La carta se consulta en un PDF integrado. El botón de reservas abre WhatsApp.",
+      "An embedded PDF shows the menu. The reservation link opens WhatsApp."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Magoya",
+    "locality": "Muñiz",
+    "url": "https://magoyaresto.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "«Reservar» lleva a los datos de contacto. Allí se distinguen el teléfono de reservas y el número de WhatsApp.",
+      "The booking link leads to contact details. The restaurant distinguishes its reservation phone line from WhatsApp."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Sushi Katsu",
+    "locality": "Muñiz",
+    "url": "https://sushikatsu.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Para el local de Muñiz, el formulario permite elegir San Miguel y preparar la reserva por WhatsApp.",
+      "The form lets customers select San Miguel and prepare a WhatsApp reservation for the Muñiz location."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Varvarco",
+    "locality": "Muñiz",
+    "url": "https://varvarco.com.ar/sucursales/#sanmiguel",
+    "menu": false,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La ficha publica el WhatsApp del local. El menú de San Miguel pasa por una pantalla con ingreso de invitado.",
+      "The branch has a WhatsApp link. Its menu requires an additional guest entry step."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Nosara",
+    "locality": "Bella Vista",
+    "url": "https://linktr.ee/nosaracafe",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La ficha distingue la carta de Bella Vista y reúne pedidos y reservas de esa sede en un mismo enlace.",
+      "The profile lists a separate Bella Vista menu and one link for both orders and bookings."
+    ]
+  },
+  {
+    "district": "san-miguel",
+    "name": "Suteki",
+    "locality": "Bella Vista",
+    "url": "https://suteki.com.ar/bella-vista/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La carta del salón se distingue de la de delivery. Se puede empezar una reserva en la página o consultar por WhatsApp.",
+      "The dining and delivery menus are separate. Guests can start booking on the site or enquire by WhatsApp."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Chapaleo",
+    "locality": "Tigre",
+    "url": "https://chapaleo.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Separa la reserva por Woki del WhatsApp de consultas. La carta se ofrece en línea y en PDF.",
+      "Guests can book with Woki or ask a question on WhatsApp. The menu is available online and as a PDF."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "María Luján Ristorante",
+    "locality": "Tigre",
+    "url": "https://www.marialujan.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Distingue reservar de hacer un pedido por WhatsApp con mensajes diferentes. La carta abre en SoyMenu.",
+      "Different WhatsApp messages distinguish reservations from orders. SoyMenu hosts the menu."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Tero",
+    "locality": "Benavídez",
+    "url": "https://www.teroresto.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La selección de platos se lee en la misma página. Para reservar mesa propone WhatsApp y para eventos usa un formulario distinto.",
+      "Dishes are listed on the page. Guests book tables through WhatsApp and enquire about events on a separate form."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "De Vera Cocina & Grill",
+    "locality": "Benavídez",
+    "url": "https://www.deveragrill.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "El sitio del local de Torrepueblo distingue el menú de las reservas. La sección de reservas ofrece WhatsApp y teléfono.",
+      "The Torrepueblo restaurant separates its menu from its reservation page, which offers WhatsApp and phone contact."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Bahía Restó",
+    "locality": "Nordelta",
+    "url": "https://hotelwyndhamnordelta.com/bahia-resto/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "El restaurante tiene su propio botón para reservar por WhatsApp, separado de la reserva de habitaciones del hotel.",
+      "The restaurant has its own WhatsApp booking button separate from the hotel reservation system."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Bahía Domenico",
+    "locality": "Nordelta",
+    "url": "https://bahiadomenico.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La reserva tiene una página propia y la carta permite elegir entre distintos menús. El contacto por WhatsApp aparece por separado.",
+      "The menu, booking and WhatsApp links serve different purposes. The menu page offers several options."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Sinchi Sushi",
+    "locality": "Nordelta",
+    "url": "https://sinchisushi.com.ar/sucursales/",
+    "menu": true,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "La página de sucursales separa el WhatsApp del restaurante de los de delivery. La portada general de la marca incluye una opción de reserva.",
+      "Branch listings distinguish the restaurant contact from delivery numbers. The general homepage has a booking option."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Isla Centenario",
+    "locality": "Delta de Tigre",
+    "url": "https://islacentenario.com.ar/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "La página de reservas permite elegir entre reservar en línea y coordinar la mesa y el cruce en lancha por WhatsApp.",
+      "Guests can book a table and coordinate the boat crossing via WhatsApp. Online booking is also available."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Raigal Restó",
+    "locality": "Delta de Tigre",
+    "url": "https://raigalresto.com/",
+    "menu": true,
+    "book": true,
+    "wa": true,
+    "via": true,
+    "note": [
+      "Permite leer la carta en la misma página y abrir WhatsApp con un mensaje de reserva. También explica cómo llegar en lancha.",
+      "The menu is on the page and a link opens a WhatsApp booking message. The site also explains how to arrive by boat."
+    ]
+  },
+  {
+    "district": "tigre",
+    "name": "Delta en Kayak",
+    "locality": "Delta de Tigre",
+    "url": "https://deltaenkayak.com.ar/restaurante/",
+    "menu": false,
+    "book": false,
+    "wa": true,
+    "via": false,
+    "note": [
+      "Describe los platos y publica horarios. Indica que las reservas se coordinan por teléfono. El botón de WhatsApp es de consultas y el de reserva general lleva a paseos.",
+      "The site describes the food and hours, with phone instructions for table bookings. The booking button is for tours and WhatsApp is for general questions."
+    ]
+  }
+]

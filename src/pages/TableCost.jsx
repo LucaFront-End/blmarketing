@@ -41,7 +41,7 @@ export function TableCost({ en }) {
   }
   const changed = Object.keys(example).some(key => values[key] !== example[key])
   return (
-    <div className="table-cost" role="group" aria-label={label}>
+    <div id="costo-mesa" className="table-cost" role="group" aria-label={label}>
       <div className="table-cost-top">
         <span>{changed ? (en ? 'Your figures' : 'Tus datos') : (en ? 'Sample figures' : 'Datos de ejemplo')} · ARS</span>
         <button type="button" disabled={!changed} onClick={() => setValues(example)}>

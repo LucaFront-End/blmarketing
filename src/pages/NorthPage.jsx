@@ -8,6 +8,7 @@ import { LocalOrbit } from './LocalOrbit.jsx'
 import { Seats, Freight, Pickup } from './LocalNumbers.jsx'
 import { activities } from './LocalActivities.jsx'
 import { ToolNote } from './ToolNote.jsx'
+import { LocalOutcome } from './LocalOutcome.jsx'
 import './fields.css'
 import './north.css'
 
@@ -720,6 +721,7 @@ export function NorthPage({ id, en = false, mx = false }) {
           ))}
         </ol>
       </section>
+      <LocalOutcome key={id} id={id} en={en} />
       <section className="nt-case sp-bound">
         <a href={href(project.route, en)} className="nt-screen" aria-label={project.name}>
           <img loading="lazy" decoding="async" src={'/assets/' + project.image} alt="" />

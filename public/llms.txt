@@ -38,7 +38,13 @@ El equipo realiza producciones en los negocios de sus clientes en Pilar, San Mig
 - [Costo por consulta calificada](https://blmarketing.com.ar/herramientas/costo-por-lead-calificado/): calculadora para evaluar la calidad de los contactos de una campaña.
 - [¿ChatGPT cita a tu negocio?](https://blmarketing.com.ar/blog/como-saber-si-chatgpt-cita-mi-negocio/): preguntas por servicio y localidad y registro de menciones y citas por plataforma.
 
+## Observatorio de Zona Norte
+
+- [Reservas en 30 restaurantes de Pilar, San Miguel y Tigre](https://blmarketing.com.ar/observatorio/zona-norte/restaurantes/) · Relevamiento de BL del 22 de diciembre de 2026 con criterios, fuentes por restaurante y datos descargables. Muestra intencional de diez locales por partido.
+
 ## English
+
+- [Zona Norte restaurant study](https://blmarketing.com.ar/en/observatory/zona-norte/restaurants/) · Menu, booking and WhatsApp options across 30 selected venues. Includes the method, sources and a CSV download.
 
 - [About BL Marketing](https://blmarketing.com.ar/en/about/): team and coverage in Argentina and Mexico.
 - [100 free marketing tools](https://blmarketing.com.ar/en/tools/): calculators, generators and downloadable templates.

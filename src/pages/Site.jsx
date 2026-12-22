@@ -24,6 +24,8 @@ import { fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.js'
 import { NorthPage } from './NorthPage.jsx'
 import { Journal, ReadNext } from './Journal.jsx'
 import { Studio } from './Studio.jsx'
+import { Observatory } from './Observatory.jsx'
+import { FieldNote, ClientQuote } from './Evidence.jsx'
 
 function About({ en }) {
   const t = (a, b) => (en ? b : a)
@@ -297,9 +299,10 @@ export function Site({ id, en, Tools }) {
   const isCase = isCasePage(id)
   const journal = journalIDs.includes(id)
   const resource = resourceIDs.includes(id)
-  const field = fieldIDs.includes(id) || id === 'measure' || journal || resource
+  const field = fieldIDs.includes(id) || id === 'measure' || id === 'observatory' || journal || resource
   let body
-  if (id === 'measure') body = <Enquiries en={en} />
+  if (id === 'observatory') body = <Observatory en={en} />
+  else if (id === 'measure') body = <Enquiries en={en} />
   else if (resource) body = <Tools Studio={Studio} key={id} id={id} en={en} />
   else if (journal) body = <Journal key={id} id={id} en={en} />
   else if (northIDs.includes(id)) body = <NorthPage key={id} id={id} en={en} mx={market.mx} />
@@ -345,6 +348,8 @@ export function Site({ id, en, Tools }) {
           <Studio id={id} en={en} mx={market.mx} />
         )}
         {body}
+        {isCase && <ClientQuote id={id} en={en} />}
+        <FieldNote id={id} en={en} />
         {!journal && <ReadNext id={id} en={en} />}
         {id === 'contact' && <Studio id={id} en={en} mx={market.mx} />}
         {!field && <NextStep id={id} en={en} mx={market.mx} />}

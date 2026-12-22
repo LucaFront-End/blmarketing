@@ -15,6 +15,21 @@ import { csv } from './csv.js'
 import { Generator, Copy } from './Generators.jsx'
 import './tools.css'
 
+// A next step for tools where there is a direct continuation in a BL service.
+const applyWith = {
+  metaProfit: ['meta', 'Llevá el margen al presupuesto de Meta Ads', 'Plan Meta Ads spend from your margin'],
+  compareAds: ['meta', 'Cómo elegir qué anuncio seguir mostrando', 'How to choose which ad to keep running'],
+  roasFloor: ['meta', 'Cómo revisamos ventas de Meta Ads', 'How we review sales from Meta Ads'],
+  frequency: ['meta', 'Cuándo renovar las piezas de una campaña', 'When to refresh your ad creative'],
+  adMatches: ['google', 'Usá estas concordancias en una campaña de búsqueda', 'Apply these match types to a search campaign'],
+  keywordClean: ['google', 'Convertí la lista en grupos de anuncios', 'Turn the list into ad groups'],
+  seoClicks: ['seo', 'Cómo elegir qué página mejorar primero', 'How to choose which page to improve first'],
+  serpPreview: ['seo', 'Revisá qué preguntas responde tu página', 'Check which questions your page answers'],
+  productSchema: ['web', 'Cómo organizar las fichas de una tienda', 'Plan your shop’s product pages'],
+  waLink: ['web', 'Dónde ubicar WhatsApp en una página de venta', 'Where to put WhatsApp on a sales page'],
+  reelScript: ['film', 'Del guion a un rodaje en tu local', 'From your script to an on-site shoot'],
+  contentCalendar: ['social', 'Cómo pasar del calendario a las publicaciones', 'From a content plan to published posts'],
+}
 const types = {
   calculator: ['Calculadoras', 'Calculators', 'Calculadora', 'Calculator'],
   generator: ['Generadores', 'Generators', 'Generador', 'Generator'],
@@ -459,9 +474,10 @@ function Detail({ id, en, item, Panel }) {
           <a className="tk-guide" href={href(item.guide, en)}>
             {label(item.guide, en)} <Arrow diagonal />
           </a>
-          {['metaProfit', 'compareAds', 'roasFloor', 'frequency'].includes(id) && (
-            <a className="tk-guide" href={href('meta', en)}>
-              {en ? 'How BL manages Meta Ads' : 'Cómo gestionamos campañas de Meta Ads'} <Arrow diagonal />
+          {applyWith[id] && (
+            <a className="tk-guide" href={href(applyWith[id][0], en)}
+              onClick={() => analytics?.track({ event: 'tool_service_click', service: applyWith[id][0], page_path: href(id, en) })}>
+              {applyWith[id][1 + Number(en)]} <Arrow diagonal />
             </a>
           )}
         </aside>

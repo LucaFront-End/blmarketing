@@ -72,6 +72,12 @@ export function performanceAt(page, p, calm = false) {
       look = -0.65 * wave
       bank = 0.84 * wave
       break
+    case 'observatory':
+      bank = -0.77 * loop
+      look = -0.52 * wave
+      spin = tau * s(0.48, 0.84)
+      roll = -0.19 * Math.sin(p * Math.PI * 3)
+      break
     case 'measure':
       bank = -0.55 * loop
       look = 0.48 * wave
@@ -216,6 +222,7 @@ export function performanceAt(page, p, calm = false) {
     : { bank, spin, look, grip, roll }
 }
 export const props = {
+  observatory: ['gao', 'cho', 'satellite'],
   blog: ['cinema', 'satellite', 'rocket'],
   budget: ['rocket', 'system', 'star'],
   maps: ['satellite', 'system', 'star'],

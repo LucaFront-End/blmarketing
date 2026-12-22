@@ -158,6 +158,11 @@ export function createAnalytics(win, id) {
       }
       view()
     } else if (
+      data.event === 'tool_service_click' && loaded && preference === 'yes' &&
+      tools.has(data.page_path) && page?.page_location === domain + data.page_path && serviceIDs.includes(data.service)
+    ) {
+      command('event', 'tool_service_click', { ...page, service: data.service, send_to: id })
+    } else if (
       data.event === 'tool_export_click' && loaded && preference === 'yes' &&
       tools.has(data.page_path) && page?.page_location === domain + data.page_path
     ) {

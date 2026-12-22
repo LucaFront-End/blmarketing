@@ -1,3 +1,4 @@
+import { WebChoice } from './Evidence.jsx'
 import React, { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon.jsx'
 import { href, label, serviceIDs } from './routes.js'
@@ -814,6 +815,7 @@ export function ServiceDetail({ id, en, mx }) {
     <div id="explorar" className={'sv-wrap sv-' + id + '-detail'} style={{ '--sv-tint': data.color }}>
       <Demo id={id} en={en} selected={selected} data={data} update={update} />
       {id === 'meta' && <MetaDecisions en={en} />}
+      {id === 'web' && <WebChoice en={en} />}
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />
