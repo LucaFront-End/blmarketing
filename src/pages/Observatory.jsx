@@ -135,8 +135,8 @@ export function Observatory({ en }) {
             </article>)}
           </div>
           <p className="ob-fine">{t('Cada marca representa un local. Las categorías se superponen. La muestra es intencional y describe solo las páginas elegidas.', 'Each mark represents a venue. Categories overlap. This purposive sample describes only the pages selected.')}</p>
-          <nav><a className="ob-btn" href="#fuentes">{t('Ver los 30 locales','See all 30 venues')} ↓</a>
-          <a href="#metodo">{t('Cómo lo medimos','How we measured it')} ↘</a></nav>
+          <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Ver los 30 locales','See all 30 venues')} ↓</a>
+          <a href="#metodo">{t('Cómo lo medimos','How we measured it')} ↘</a></div>
         </section>
         <section className="ob-lessons">
           <span className="ob-over">{t('Tres decisiones de diseño','Three design decisions')}</span>
@@ -165,9 +165,9 @@ export function Observatory({ en }) {
         <section className="ob-next">
           <h2>{t('¿Cuántas mesas se ocuparon?', 'How many tables were filled?')}</h2>
           <p>{t('Durante una semana anotá por separado consultas, reservas confirmadas y mesas que llegaron al salón. Compará el costo por mesa con la inversión de ese mismo período.', 'For one week, count enquiries, confirmed reservations and seated parties separately. Use ad spend from the same period to calculate cost per seated party.')}</p>
-          <nav><a className="ob-btn" href={href('gastro',en) + '#costo-mesa'}>{t('Calcular el costo por mesa','Calculate cost per table')} <Arrow diagonal/></a>
+          <div className="ob-links"><a className="ob-btn" href={href('gastro',en) + '#costo-mesa'}>{t('Calcular el costo por mesa','Calculate cost per table')} <Arrow diagonal/></a>
             <a href={href('zonaNorte',en)}>{t('Explorar Zona Norte','Explore Zona Norte')} ↗</a>
-            <a href={href('gao',en)}>{t('Ver el caso Gaori','See the Gaori case')} ↗</a></nav>
+            <a href={href('gao',en)}>{t('Ver el caso Gaori','See the Gaori case')} ↗</a></div>
         </section>
       </div>
     </div>

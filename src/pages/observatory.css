@@ -51,7 +51,7 @@
 .ob-bound h2{font-size:clamp(2.35rem,5.1vw,5rem);line-height:1;letter-spacing:-.067em;font-weight:730;max-width:18ch;margin:.26em 0}
 .ob-bound h3{font-size:clamp(1.55rem,2.25vw,2.25rem);letter-spacing:-.052em;line-height:1.08}
 .ob-bound :is(p,li){font-size:clamp(1.06rem,1.43vw,1.31rem);max-width:67ch;letter-spacing:-.019em;line-height:1.49;margin:.9em 0}
-.ob-bound :is(nav,.ob-tools,.ob-count){display:flex;flex-wrap:wrap;align-items:center;gap:1.35em;margin-top:2.1em}
+.ob-bound :is(.ob-links,.ob-tools,.ob-count){display:flex;flex-wrap:wrap;align-items:center;gap:1.35em;margin-top:2.1em}
 .ob-bound a:not(.ob-btn),.ob-count button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;color:var(--ob-green);font-weight:670}
 .ob-bound a:not(.ob-btn):hover{color:var(--ink)}
 .ob-districts{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:clamp(24px,3.6vw,46px)}
