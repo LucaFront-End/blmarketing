@@ -4,7 +4,7 @@ import { Arrow } from '../components/Header.jsx'
 import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
 import { studyData, overview, count, studyCSV } from './studyData.js'
-import { findings } from './studyFindings.js'
+import { findings, menuBookingGroups } from './studyFindings.js'
 import './observatory.css'
 
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -145,6 +145,25 @@ function Overview({en}){
   </>
 }
 
+function RestaurantGraphic({rows,en}) {
+  const [both,menu,book,neither] = menuBookingGroups(rows)
+  const png = '/recursos/carta-reserva-zona-norte-2026-' + (en ? 'en' : 'es') + '.png'
+  const t = (es,eng) => en ? eng : es
+  return <details className="ob-archive ob-graphic">
+    <summary>{t('¿Cuántas páginas permiten ver la carta y pedir mesa?', 'How many pages offer both a menu and a booking option?')}</summary>
+    <p>{t(
+      `En ${both} de las ${rows.length} páginas encontramos ambas opciones. En ${menu} verificamos solo la carta y en ${book} solo una vía para iniciar una reserva. En las ${neither} restantes no pudimos verificar ninguna de las dos.`,
+      `We found both options on ${both} of the ${rows.length} pages. We could verify only a menu on ${menu} pages and only a booking option on ${book}. We could verify neither on the remaining ${neither}.`,
+    )}</p>
+    <img src={png} width="2480" height="1420" alt="" loading="lazy" decoding="async" />
+    <p className="ob-fine">{t(
+      'Cada marca representa una página de la muestra. No hicimos reservas. Podés usar la infografía en tu nota o presentación.',
+      'Each mark represents one page in the sample. We did not make bookings. You can use the chart in your article or presentation.',
+    )}</p>
+    <a href={png} download>{t('Descargar infografía','Download chart')} · PNG ↓</a>
+  </details>
+}
+
 function Study({s,en}){
   const t=(a,b)=>en?b:a
   const c=findings(s,en)
@@ -157,6 +176,7 @@ function Study({s,en}){
       <div className="ob-totals">{s.labels.map((v,i)=><div key={i}><strong>{s.totals[i]}<small> / {total}</small></strong>{v[+en]}</div>)}</div>
       <p>{c.highlight||t('En '+s.all+' de estas '+total+' páginas verificamos las cuatro señales juntas.','We verified all four signals on '+s.all+' of these '+total+' pages.')}</p>
       <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Explorar las fichas','Explore the records')} ↓</a><a href="#metodo">{t('Cómo lo medimos','Our method')} ↘</a><a href={studyCSV(s.id,en)} download>{t('Descargar datos','Get data')} · CSV ↓</a></div>
+      {s.id==='observatory' && <RestaurantGraphic rows={s.rows} en={en} />}
     </section>
     <section><span className="ob-over">{t('Desglose territorial','District breakdown')}</span>
       <h2>{t('Por partido','By district')}<i>.</i></h2>

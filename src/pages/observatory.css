@@ -172,6 +172,8 @@
 .ob-downloads{display:grid;gap:22px;margin-top:32px}
 .ob-archive{margin-top:1.5em;padding:1.5em;background:#e9f5ef;border-radius:20px}
 .ob-archive summary{cursor:pointer;font-weight:700}
+.ob-graphic img{display:block;width:100%;max-width:62rem;height:auto;border-radius:1rem;margin:1.25em 0}
+.ob-graphic p.ob-fine{margin-bottom:1.25em}
 .ob-next+.ob-bound,.ob-next+section{margin-top:48px}
 .ob-shelf .ob-edition:hover{transform:translateY(-4px)}
 @media(max-width:990px){.ob-totals{grid-template-columns:repeat(2,1fr)}.ob-tools a{margin-left:0}}

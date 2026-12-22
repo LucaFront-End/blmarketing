@@ -1,3 +1,11 @@
+export function menuBookingGroups(rows) {
+  const totals = [0, 0, 0, 0]
+  for (const {flags: [menu, booking]} of rows) {
+    totals[(menu ? 0 : 2) + (booking ? 0 : 1)]++
+  }
+  return totals
+}
+
 export function findings(study, en) {
   const t=(a,b)=>en?b:a
   const [a,b,w,d]=study.totals

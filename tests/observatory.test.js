@@ -1,9 +1,21 @@
 import { studyData,studyCSV,studyRows } from '../src/pages/studyData.js'
+import { menuBookingGroups } from '../src/pages/studyFindings.js'
+import { readFileSync as readGraphic } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/pages/observatoryData.js'
 import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
+
+test('Both downloadable restaurant graphics reflect the four mutually exclusive groups', () => {
+  const groups = menuBookingGroups(studyData.observatory.rows)
+  assert.deepEqual(groups, [57, 23, 13, 7], 'Update both graphics if the underlying sample changes')
+  for (const lang of ['es', 'en']) {
+    const file = readGraphic(new URL('../public/recursos/carta-reserva-zona-norte-2026-' + lang + '.png', import.meta.url))
+    assert.equal(file.toString('ascii', 1, 4), 'PNG')
+    assert.deepEqual([file.readUInt32BE(16), file.readUInt32BE(20)], [2480, 1420])
+  }
+})
 
 test('the first edition has thirty traceable entries and three balanced samples', () => {
   assert.equal(restaurants.length, 30)
