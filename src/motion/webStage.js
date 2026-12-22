@@ -36,9 +36,13 @@ export function webStage(root) {
   const pin = root.querySelector('.wf-target')
   let value = NaN,
     last = -1
-  function measure(unit, W, H, extra) {
-    const track = projectTrack(unit * 0.78, slides.length + 1, extra)
-    anchor.style.top = track.step + 'px'
+  function measure(unit, W, H, extra, touchGap) {
+    // Only the introduction has overflowing text. Each website then occupies
+    // exactly one screen, independently of the length of the introduction.
+    const track = touchGap
+      ? { step: touchGap, hold: touchGap * slides.length, count: slides.length + 1, introOnly: true }
+      : projectTrack(unit * 0.78, slides.length + 1, extra)
+    anchor.style.top = track.step + (track.introOnly ? extra : 0) + 'px'
     // Measure layout independently of the parent's animated entrance scale.
     const surface = pin.parentElement
     const x = surface.parentElement.offsetLeft + surface.offsetLeft + pin.offsetLeft
@@ -61,7 +65,7 @@ export function webStage(root) {
     for (const node of slides) node.removeAttribute('style')
   }
   function update(pt, dt, pixels, selected, quiet, over, settle, which) {
-    const where = clamp((pixels - pt.at - pt.extra * 0.5) / pt.step, 0, slides.length)
+    const where = clamp((pixels - pt.at - pt.extra * (pt.introOnly ? 1 : 0.5)) / pt.step, 0, slides.length)
     // When a wheel tick ends at a handoff, finish that handoff without moving the page.
     const goal = mix(where, which, settle)
     value = Number.isFinite(value) ? followElapsed(value, goal, dt, 9, quiet ? 55 : 18) : goal

@@ -9,10 +9,12 @@ const skies = [
   [255, 205, 207],
   [176, 228, 249],
 ]
-// Keep the full set close to three screens of travel. Leave any extra
-// reading room outside this budget for larger text and small viewports.
-export function reviewTrack(unit, count, extra) {
-  const budget = Math.max(1900, Math.min(3200, 2.9 * unit))
+// Reserve more space per postcard under a finger than under a mouse wheel.
+// Additional reading room is outside this budget for larger text.
+export function reviewTrack(unit, count, extra, touch = false) {
+  const budget = touch
+    ? Math.max(2400, Math.min(4200, 4.2 * unit))
+    : Math.max(1900, Math.min(3200, 2.9 * unit))
   const gap = Math.min(460, Math.max(240, 0.42 * unit), budget / Math.max(1, count - 1))
   const step = Math.round(gap) + extra
   return { step, count, hold: step * (count - 1) }

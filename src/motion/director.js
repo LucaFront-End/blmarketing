@@ -8,6 +8,7 @@ import { burn, newExhibit, updateExhibit, bindExhibit, fitExhibit } from './exhi
 import { postOffice, reviewTrack } from './reviewFlight.js'
 import { footerFlight, footerPose } from './footerPilot.js'
 import { projectTrack, projectAnchor, projectAt } from './projectRail.js'
+import { supportsTouchRail, syncTouchStops, touchFrame, touchMedia } from './touchRail.js'
 const mix = (a, b, u) => a + (b - a) * u
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
 const palette = [
@@ -126,6 +127,7 @@ export function createDirector(signal, listen) {
   const steps = [...document.querySelectorAll('.atlas button')]
   const legs = [...document.querySelectorAll('.leg')].map((wrap) => ({
     wrap,
+    pins: [],
     screen: wrap.querySelector('.act'),
     dock: wrap.querySelector('.dock'),
     offset: 0,
@@ -144,9 +146,24 @@ export function createDirector(signal, listen) {
     y = NaN,
     span = NaN,
     rest = NaN
+  const coarse = matchMedia(touchMedia)
+  const canSnap = supportsTouchRail()
+  let touch = false,
+    followingFinger = false,
+    previousUnit
+  // Keep the longer flights for deliberate menu jumps. A swipe can take
+  // over immediately, even while a link-triggered animation is in progress.
+  listen(document, 'touchmove', (event) => {
+    if (event.touches.length === 1) followingFinger = true
+  }, { passive: true, capture: true })
+  listen(document, 'click', (event) => {
+    if (event.target.closest?.('a[href*="#"], .atlas button')) followingFinger = false
+  }, { capture: true })
   function set(on) {
     if (doc.classList.contains('directed') === on) return
     doc.classList.toggle('directed', on)
+    doc.classList.remove('touch-rail')
+    touch = followingFinger = false
     glide = newGlide()
     Object.assign(exhibit, newExhibit())
     post.reset()
@@ -159,6 +176,7 @@ export function createDirector(signal, listen) {
     stopped = 1
     rest = NaN
     for (const leg of legs) {
+      syncTouchStops(leg, null)
       leg.screen.inert = false
       leg.wrap.classList.remove('present')
       leg.wrap.style.removeProperty('height')
@@ -172,12 +190,20 @@ export function createDirector(signal, listen) {
   }
   function layout(width, height) {
     const previous = points[active]
-    const resized = width !== W || height !== H
-    const location = resized && previous?.hold ? (scrollY - previous.at) / previous.step : -1
+    touch = coarse.matches && canSnap
+    doc.classList.toggle('touch-rail', touch)
+    // The address bar changes innerHeight during a swipe. Keep the distances
+    // in small viewport units and use the live height only for the camera.
+    const unit = parseFloat(getComputedStyle(world).minHeight) || height
+    const resized = width !== W || (touch ? unit !== previousUnit : height !== H)
+    let location = -1
+    if (resized && previous?.hold) {
+      location = touch ? projectAt(previous, scrollY).index : (scrollY - previous.at) / previous.step
+    }
     // Hold the reading position when earlier chapters reflow. The FAQ can
     // switch from inline to single-answer layout on a height change alone.
     const readingFAQ = legs[active]?.wrap.id === 'preguntas' && resized
-    const largeResize = width !== W || Math.abs(height - H) > H * 0.25
+    const largeResize = resized && (width !== W || Math.abs(height - H) > H * 0.25)
     // A second resize may arrive before the astronaut has settled and set
     // "readable" again. The previous frame still knows the exact anchor.
     const atFAQ = readingFAQ && (Math.abs(lastY - previous.at) < 2 || Math.abs(scrollY - previous.at) < 2)
@@ -188,16 +214,14 @@ export function createDirector(signal, listen) {
     const sceneDepth = keepScene && previous.extra ? clamp(legs[active].offset / previous.extra, 0, 1) : 0
     W = width
     H = height
-    // Measure the small viewport for distances only. The phone address
-    // bar can move while swiping without shifting all five earlier gaps.
-    const unit = parseFloat(getComputedStyle(world).minHeight) || H
-    const gap = Math.round(clamp(0.93 * unit, 535, 1160))
+    previousUnit = unit
+    const gap = Math.round(clamp(0.93 * unit, touch ? 360 : 535, 1160))
     let mark = 0
     const rects = legs.map(({ screen, dock, offset }, i) => {
       const r = dock.getBoundingClientRect()
       let size = r.width,
         y = r.top + r.height * 0.5 + offset
-      const extra = Math.max(0, screen.offsetHeight - H)
+      const extra = Math.max(0, screen.offsetHeight - (touch && i !== legs.length - 1 ? Math.round(unit) : H))
       const box = (selector) => screen.querySelector(selector).getBoundingClientRect()
       // Derive safe areas from the real typography and current locale.
       if (i === 1) {
@@ -208,7 +232,10 @@ export function createDirector(signal, listen) {
         size = Math.min(size, slot.width / 1.285, slot.height / 1.29)
         return { x: centerX - size * 0.012, y: centerY + 0.018 * size, size, extra }
       }
-      if (i === 4) return { x: r.left + r.width / 2, y, size, extra, ...websites.measure(unit, W, H, extra) }
+      if (i === 4) return {
+        x: r.left + r.width / 2, y, size, extra,
+        ...websites.measure(unit, W, H, extra, touch ? gap : 0),
+      }
       if (i === 5) {
         const pad = box('.project-stage')
         // The entire button, including empty space over the palm, is a target.
@@ -251,7 +278,7 @@ export function createDirector(signal, listen) {
           return {
             ...pt,
             x: cx - size * 0.065,
-            ...reviewTrack(unit, rails.get(7).buttons.length, extra),
+            ...reviewTrack(unit, rails.get(7).buttons.length, extra, touch),
             stacked,
             paperX: paper.left + origin + paper.width * (stacked ? 0.83 : 0.025),
             paperY: paper.top - top + paper.height * (stacked ? 0.02 : 0.65),
@@ -298,7 +325,9 @@ export function createDirector(signal, listen) {
       const extent = r.extra + (r.hold || 0) + (i === legs.length - 1 ? H : gap)
       mark += extent
       css(legs[i].wrap, 'height', extent + 'px')
-      return { ...r, at, id: i - 1 }
+      const point = { ...r, at, id: i - 1 }
+      syncTouchStops(legs[i], touch ? point : null, H)
+      return point
     })
     // Keep the same project on rotation. Ordinary wheel and touch events
     // only read the native position and never capture or cancel scrolling.
@@ -307,7 +336,7 @@ export function createDirector(signal, listen) {
       location <= previous.count - 1 &&
       (previous.step !== points[active].step || previous.at !== points[active].at)
     ) {
-      const y = points[active].at + location * points[active].step
+      const y = projectAnchor(points[active], location)
       if (Math.abs(y - scrollY) > 1) window.scrollTo({ top: y, behavior: 'instant' })
     }
     // Leave native scrolling alone when the address bar moves but the FAQ doesn't.
@@ -364,18 +393,25 @@ export function createDirector(signal, listen) {
       velocity = bank = drift = 0
     }
     stopped = Math.abs(scrollY - lastY) < 0.51 ? stopped + dt : 0
-    // Land even when the reader stops halfway. Never move the scrollbar.
-    if (touring || Math.floor(rest) !== read.index) rest = NaN
-    else if (read.phase < 0.01 || read.phase > 0.99) rest = NaN
-    const progress = read.index + resumeProgress(read.phase, rest - read.index)
-    if (!touring && stopped >= 0.405) rest = physical
-    const wanted = ascending ? physical : mix(progress, Math.round(physical), touring ? 0 : curve((stopped - 0.105) / 0.29))
     lastY = scrollY
-    const { lo, hi, p, pace } = advance(glide, wanted, Math.round(physical), points.length - 1, dt, quiet)
+    const swiping = touch && followingFinger && !touring && !ascending
+    // Mouse wheels can stop halfway. On touch the browser settles at the
+    // actual stop, so a second timed landing would fight a slow drag.
+    let wanted = physical
+    if (swiping || ascending) rest = NaN
+    else {
+      if (touring || Math.floor(rest) !== read.index || read.phase < 0.01 || read.phase > 0.99) rest = NaN
+      const progress = read.index + resumeProgress(read.phase, rest - read.index)
+      if (!touring && stopped >= 0.405) rest = physical
+      wanted = mix(progress, Math.round(physical), touring ? 0 : curve((stopped - 0.105) / 0.29))
+    }
+    const { lo, hi, p, pace } = swiping
+      ? touchFrame(glide, physical, points.length - 1, dt)
+      : advance(glide, wanted, Math.round(physical), points.length - 1, dt, quiet)
     const move = maneuver(lo, hi, p, pace)
     const a = points[lo],
       b = points[hi]
-    const frame = transition(p),
+    const frame = transition(p, swiping),
       q = frame.travel
     const i = p < 0.5 ? lo : hi
     const leg = legs[i],
@@ -399,7 +435,7 @@ export function createDirector(signal, listen) {
             i === 4,
             quiet,
             over,
-            i === 4 && !touring ? curve((stopped - 0.13) / 0.22) : 0,
+            i === 4 && !touring && !swiping ? curve((stopped - 0.13) / 0.22) : 0,
             Math.max(0, rails.get(4).current),
           )
         : null
@@ -581,10 +617,12 @@ export function createDirector(signal, listen) {
     rig.pose(pose)
     if (pointer > 0) hangAtTip(actor, web, rig.project(0), pointer)
     // Open the chapter only once the pilot has arrived and turned to face it.
-    const arrived = i === 10 && over > 0
+    const reading = swiping && (p === 0 || p === 1)
+    const arrived = reading || (i === 10 && over > 0)
       ? 1
       : 1 - curve((Math.abs(x - landing.x) / W + Math.abs(y - landing.y) / H - 0.026) / 0.118)
-    const engaged = item < 0 ? 1 : take.index === item ? curve((take.approach - 0.38) / 0.48) : 0
+    // On touch the prop can finish settling while the reader sees the text.
+    const engaged = swiping || item < 0 ? 1 : take.index === item ? curve((take.approach - 0.38) / 0.48) : 0
     const ready =
       frame.words * (i === 4 ? Math.max(arrived * engaged, curve(web.open * 9)) : arrived * engaged)
     css(leg.screen, '--show', ready.toFixed(3))

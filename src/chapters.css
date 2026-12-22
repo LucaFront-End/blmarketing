@@ -170,6 +170,27 @@ html.directed {
   scroll-padding: 0;
   overflow-anchor: none;
 }
+/* The browser owns swipes. Programmed journeys must still be able to visit
+   intermediate pixels, including the return flight from the footer. */
+html.directed.touch-rail:not(.touring, [data-liftoff], [data-sailing]) {
+  scroll-snap-type: y mandatory;
+}
+html.studio-rail:not([data-liftoff], [data-sailing]) {
+  scroll-snap-type: y proximity;
+}
+.studio > .flight-stop {
+  scroll-margin-top: calc(-1 * var(--head));
+}
+.flight-stop {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.directed.touch-rail .leg > .act {
+  min-height: 100svh;
+}
 .directed body {
   overflow-x: clip;
 }

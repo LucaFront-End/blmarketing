@@ -19,14 +19,14 @@ export function readRail(stops, pixels) {
   const phase = next ? clamp((pixels - departure) / Math.max(1, next.at - departure)) : 0
   return { index, shift, phase }
 }
-export function transition(phase) {
+export function transition(phase, touch = false) {
   const p = clamp(phase),
     d = Math.min(p, 1 - p)
   const travel = curve((p - 0.135) / 0.73)
   return {
     travel,
-    words: 1 - curve((d - 0.026) / 0.143),
-    detail: 1 - curve((d - 0.005) / 0.105),
+    words: 1 - (touch ? curve((d - 0.09) / 0.245) : curve((d - 0.026) / 0.143)),
+    detail: 1 - (touch ? curve((d - 0.06) / 0.215) : curve((d - 0.005) / 0.105)),
     scale: 1 + 0.148 * Math.sin(Math.PI * travel),
     turn: curve((p - 0.075) / 0.85),
     proximity: 1 - curve((d - 0.075) / 0.249),

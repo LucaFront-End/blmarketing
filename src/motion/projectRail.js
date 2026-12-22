@@ -8,12 +8,15 @@ export function projectTrack(height, count, extra) {
 }
 
 export function projectAnchor(point, index) {
-  return point.at + point.step * clamp(index, 0, point.count - 1)
+  const step = clamp(index, 0, point.count - 1)
+  return point.at + point.step * step + (point.introOnly && step > 0 ? point.extra : 0)
 }
 
 export function projectAt(point, y, previous = -1) {
-  const { at, step, extra, count, hold } = point
-  const x = clamp(y - at, 0, hold + extra)
+  const { at, step, count, hold } = point
+  const intro = point.introOnly ? point.extra : 0
+  const extra = point.extra - intro
+  const x = clamp(y - at - intro, 0, hold + extra)
   const halfGap = (step - extra) / 2
   const raw = (x + halfGap) / step
   // A few pixels of hysteresis keep trackpad momentum from firing two
@@ -28,6 +31,6 @@ export function projectAt(point, y, previous = -1) {
   return {
     index,
     progress: clamp((x - start) / Math.max(1, end - start), 0, 1),
-    shift: clamp(x - index * step, 0, extra),
+    shift: point.introOnly ? clamp(y - at, 0, intro) : clamp(x - index * step, 0, extra),
   }
 }

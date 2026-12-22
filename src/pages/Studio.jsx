@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { PagePilot } from './PagePilot.jsx'
 import { caseIDs, label, packageIDs } from './routes.js'
 import { track, clamp, visualProgress } from './flight.js'
+import { supportsTouchRail, syncTouchStops, touchMedia } from '../motion/touchRail.js'
 import chapters from './stories.json'
 import './studio.css'
 import { CaseFlights } from './CaseFlights.jsx'
@@ -32,6 +33,9 @@ export function Studio({ id, en, mx, scene, stage, content }) {
     const el = root.current
     const pin = el.firstElementChild
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const coarse = matchMedia(touchMedia)
+    const rail = { wrap: el, pins: [] }
+    const html = document.documentElement
     let raf = 0,
       prev = 0,
       shown = null,
@@ -76,19 +80,35 @@ export function Studio({ id, en, mx, scene, stage, content }) {
         raf = requestAnimationFrame(draw)
       }
     }
-    const observer = new ResizeObserver(queue)
+    // Only stop momentum inside a full-height, three-scene sequence. Short
+    // layouts switch to an ordinary article with manual controls.
+    const measure = () => {
+      const h = pin.offsetHeight
+      const distance = el.offsetHeight - h
+      const enabled = coarse.matches && !reduced.matches && supportsTouchRail()
+        && h > 0 && distance >= h && getComputedStyle(pin).position === 'sticky'
+      const stops = enabled ? { at: 0, extra: 0, step: distance / 2, count: 3 } : null
+      syncTouchStops(rail, stops, h)
+      html.classList.toggle('studio-rail', enabled)
+      queue()
+    }
+    const observer = new ResizeObserver(measure)
     observer.observe(pin)
     observer.observe(el)
     window.addEventListener('scroll', queue, { passive: true })
-    window.addEventListener('resize', queue)
-    reduced.addEventListener('change', queue)
+    window.addEventListener('resize', measure)
+    reduced.addEventListener('change', measure)
+    coarse.addEventListener('change', measure)
     draw(performance.now())
     return () => {
       cancelAnimationFrame(raf)
       observer.disconnect()
       window.removeEventListener('scroll', queue)
-      window.removeEventListener('resize', queue)
-      reduced.removeEventListener('change', queue)
+      window.removeEventListener('resize', measure)
+      reduced.removeEventListener('change', measure)
+      coarse.removeEventListener('change', measure)
+      html.classList.remove('studio-rail')
+      syncTouchStops(rail, null)
       visualProgress.delete(el)
     }
   }, [])
