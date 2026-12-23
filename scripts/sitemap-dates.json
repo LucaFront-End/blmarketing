@@ -1,5 +1,5 @@
 {
-  "revision": "32a9d5ddae06df6d5ef2d82ea88d5214dbc226ff",
+  "revision": "495a64c4388d00cea9bae273aedbc1110e30660e",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -86,8 +86,8 @@
       "key": "097c71ec48cdaafc11c1ab72051cc545"
     },
     "/observatorio/zona-norte/construccion-y-arquitectura/": {
-      "date": "2026-12-23T14:50:07.000Z",
-      "key": "f8fc5f75899beaf9b4a6efb0a3260544"
+      "date": "2026-12-23T19:51:04.000Z",
+      "key": "6d25c2a07cdcf506af23b97c03e0973f"
     },
     "/herramientas/": {
       "date": "2026-12-20T18:25:22.000Z",
@@ -982,8 +982,8 @@
       "key": "b1c184e4f820203d1da1a7232197f778"
     },
     "/en/observatory/zona-norte/construction-and-architecture/": {
-      "date": "2026-12-23T14:50:07.000Z",
-      "key": "2f4145a4401e85b4e541d9fc39f647fc"
+      "date": "2026-12-23T19:51:04.000Z",
+      "key": "1b6b285e7c99351f46c8e0584a4d5b3c"
     },
     "/en/tools/": {
       "date": "2026-12-20T18:25:22.000Z",
