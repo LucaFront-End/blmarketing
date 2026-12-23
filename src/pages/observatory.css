@@ -62,6 +62,7 @@
 .ob-districts small{font-size:.95rem;font-weight:570}
 .ob-districts h3{margin:.35em 0 1em}
 .ob-stat{margin-top:1.16em}
+.ob-pair{padding-top:1em;border-top:1px solid var(--line)}
 .ob-stat>div{display:flex;gap:4px}
 .ob-stat>div:first-child{justify-content:space-between;font-size:clamp(.89rem,1.05vw,1.03rem);font-weight:540;line-height:1.23;margin-bottom:.48em}
 .ob-stat span{flex:1;height:9px;border-radius:5px;background:#ffffffd9}
@@ -170,6 +171,14 @@
 .ob-mini strong{display:inline}
 .ob-mini{margin-bottom:.45em}
 .ob-downloads{display:grid;gap:22px;margin-top:32px}
+.ob-usage{scroll-margin-top:var(--head,76px)}
+.ob-ref{margin-top:1.6rem;background:#e6eeff;border-radius:28px;padding:clamp(20px,3vw,38px)}
+.ob-ref h3{margin:0}
+.ob-ref p{user-select:all;overflow-wrap:anywhere;font-size:clamp(1rem,1.2vw,1.15rem)}
+.ob-ref .ob-links{margin-top:1rem}
+.ob-ref button{border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.ob-ref [role=status]:not(:empty){display:block;margin-top:.7rem}
+@media print{.ob-ref .ob-links,.ob-ref [role=status]{display:none}}
 .ob-archive{margin-top:1.5em;padding:1.5em;background:#e9f5ef;border-radius:20px}
 .ob-archive summary{cursor:pointer;font-weight:700}
 .ob-graphic img{display:block;width:100%;max-width:62rem;height:auto;border-radius:1rem;margin:1.25em 0}

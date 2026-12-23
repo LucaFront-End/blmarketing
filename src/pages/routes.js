@@ -5,6 +5,7 @@ import { blogPosts } from './blogPosts.js'
 import { webProjects, webRoutes } from './webWork.js'
 import { productionIDs, productionRoutes, previewText } from './productionRoutes.js'
 // One route table for the browser, the static build, the sitemap and language links.
+export const publicOrigin = 'https://blmarketing.com.ar'
 const regionIDs = ['zonaNorte', 'nordelta', 'escobar', 'tigre', 'sanIsidro']
 export const northIDs = [...regionIDs, ...localIDs]
 export const menuFields = ['pilar', 'sanMiguel', ...regionIDs, 'gastro', 'mexico']

@@ -6,6 +6,22 @@ export function menuBookingGroups(rows) {
   return totals
 }
 
+// Intersections must use the same record for both indicators.
+const pairs = {
+  observatory: [0, 1, 'Carta y vía de reserva', 'Menu and booking option'],
+  healthStudy: [1, 3, 'Solicitud de turno y horario', 'Appointment request and hours'],
+  estateStudy: [1, 3, 'Filtros y pedido de tasación', 'Search filters and valuation request'],
+  buildStudy: [0, 3, 'Obras y pedido de presupuesto', 'Projects and quote request'],
+}
+
+export function pairedFinding(id, rows, en) {
+  const [a, b, esLabel, enLabel] = pairs[id]
+  return {
+    label: en ? enLabel : esLabel,
+    hits: rows.filter(r => r.flags[a] && r.flags[b]).length,
+  }
+}
+
 export function findings(study, en) {
   const t=(a,b)=>en?b:a
   const [a,b,w,d]=study.totals

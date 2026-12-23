@@ -1,5 +1,5 @@
 import { studyData,studyCSV,studyRows } from '../src/pages/studyData.js'
-import { menuBookingGroups } from '../src/pages/studyFindings.js'
+import { menuBookingGroups, pairedFinding } from '../src/pages/studyFindings.js'
 import { readFileSync as readGraphic } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,6 +7,7 @@ import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/
 import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
 import { studyNote } from '../src/pages/studyNotes.js'
+import { studyCitation, studyUsage } from '../src/pages/studyUsage.js'
 
 test('commercial guides point to the correct study and use the district denominator', () => {
   for (const [id, study, anchor, sample, figures] of [
@@ -27,6 +28,18 @@ test('commercial guides point to the correct study and use the district denomina
     }
   }
   assert.equal(studyNote('contact',false), null)
+})
+
+test('paired findings are reproducible at both the district and study level', () => {
+  for (const [id, expected] of Object.entries({observatory:57, healthStudy:15, estateStudy:20, buildStudy:2})) {
+    const {rows,districts} = studyData[id]
+    for (const en of [true,false]) {
+      assert.equal(pairedFinding(id,rows,en).hits, expected)
+      assert.equal(districts.reduce((sum,d) => sum + pairedFinding(id,rows.filter(r=>r.district===d),en).hits,0),expected)
+    }
+  }
+  const pilar = studyData.observatory.rows.filter(row => row.district === 'Pilar')
+  assert.deepEqual([pairedFinding('observatory',pilar,false).hits,pilar.length], [12,24])
 })
 
 test('Both downloadable restaurant graphics reflect the four mutually exclusive groups', () => {
@@ -81,6 +94,15 @@ for (const en of [false, true]) {
     const rows = studyRows(id,en)
     assert.equal(rows.length,s.rows.length+1)
     const dataset = pageHead(id, en).schema['@graph'].find(v => v['@type'] === 'Dataset')
+    assert.equal(dataset.isAccessibleForFree, true)
+    assert.equal(dataset.license['@type'], 'CreativeWork')
+    const usage = studyUsage(en)
+    assert.equal(dataset.license.url, 'https://blmarketing.com.ar' + href('research', en) + '#' + usage.id)
+    assert.equal(dataset.license.name, usage.name)
+    assert.match(usage.id, /2026-12$/)
+    const citation = studyCitation(s, en)
+    assert.ok(citation.includes(dataset.name) && citation.endsWith(dataset.url))
+    assert.ok(citation.includes(s.rows.length + (en ? ' pages reviewed' : ' páginas relevadas')))
     assert.equal(new URL(dataset.url).pathname, href(id, en))
     assert.equal(new URL(dataset.distribution.contentUrl).pathname, studyCSV(id,en))
     assert.equal(dataset.distribution.encodingFormat, 'text/csv')

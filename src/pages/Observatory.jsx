@@ -4,7 +4,8 @@ import { Arrow } from '../components/Header.jsx'
 import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
 import { studyData, overview, count, studyCSV } from './studyData.js'
-import { findings, menuBookingGroups } from './studyFindings.js'
+import { findings, menuBookingGroups, pairedFinding } from './studyFindings.js'
+import { studyCitation, studyUsage } from './studyUsage.js'
 import './observatory.css'
 
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -134,15 +135,55 @@ function Collection({en,current}) {
 
 function Overview({en}){
   const t=(a,b)=>en?b:a
+  const usage=studyUsage(en)
   return <><Collection en={en}/>
     <section id="metodo"><span className="ob-over">{t('Para lectores y medios','For readers and journalists')}</span>
       <h2>{t('Cómo leer los datos','Reading the data')}<i>.</i></h2>
       <p>{t('El 22 de diciembre de 2026 revisamos 100 páginas de restaurantes y 30 de cada uno de los otros tres rubros. Elegimos páginas públicas identificables y registramos cuatro señales por sector. Las muestras son intencionales. Los resultados describen las páginas elegidas y no representan a todos los comercios de la región.', 'On 22 December 2026 we reviewed 100 restaurant pages and 30 in each other sector. We selected identifiable public pages and recorded four signals per sector. These purposive samples describe only the chosen pages and do not represent all businesses in the region.')}</p>
-      <p>{t('Para citar un dato, incluí el rubro, el tamaño de la muestra, la fecha y el enlace al estudio. Las definiciones cambian por sector. Un enlace de contacto no demuestra una venta, un turno ni una reserva confirmada.', 'When citing a figure, include the sector, sample size, date and link to the study. Definitions vary by sector. A contact link is not evidence of a sale or confirmed booking.')}</p>
+      <p>{t('Las definiciones cambian por sector. Un enlace de contacto no demuestra una venta, un turno ni una reserva confirmada.', 'Definitions vary by sector. A contact link is not evidence of a sale or confirmed booking.')}</p>
       <div className="ob-downloads">{studyIDs.map(id=><a key={id} href={studyCSV(id,en)} download>{label(id,en)} · CSV ↓</a>)}</div>
+    </section>
+    <section id={usage.id} className="ob-usage">
+      <span className="ob-over">{usage.name}</span>
+      <h2>{t('Cómo citar los datos','How to cite the data')}<i>.</i></h2>
+      <p>{t('Podés consultar y descargar las cuatro bases sin costo, analizar las fichas y citar cifras en una nota, un informe o una presentación. Indicá el rubro, la fecha del relevamiento y el tamaño de la muestra. Si usás un dato de un partido, contá solo las páginas de ese partido.',
+        'You can access and download all four datasets free of charge, analyse the records and cite figures in an article, report or presentation. Include the sector, review date and sample size. For district figures, use only the pages reviewed in that district.')}</p>
+      <p>{t('Por ejemplo, en 12 de las 24 páginas de restaurantes del partido de Pilar que revisamos el 22 de diciembre de 2026 encontramos la carta y una vía para reservar.',
+        'For example, 12 of the 24 restaurant pages reviewed in Pilar district on 22 December 2026 showed both a menu and a way to book.')}{' '}
+        <a href={href('observatory',en)+'#pilar'}>{t('Ver el desglose de Pilar','See the Pilar breakdown')} ↗</a>
+      </p>
+      <p>{t('Mencioná al Observatorio de BL Marketing como fuente. En cada estudio podés copiar la referencia con su enlace. Para reproducir una base completa o consultar otros usos, ',
+        'Credit the BL Marketing Observatory. Each study includes a reference you can copy with its URL. To republish a full dataset or ask about other uses, ')}
+        <a href={href('contact',en)}>{t('consultanos','contact us')}</a>.
+      </p>
+      <p className="ob-fine">{t('Estas condiciones se aplican a las fichas de BL de esta edición. Los textos, marcas e imágenes de las páginas relevadas pertenecen a sus respectivos titulares.',
+        'These terms apply to BL’s records for this edition. Text, brands and images on the sites reviewed belong to their respective owners.')}</p>
     </section>
     <section className="ob-next"><h2>{t('¿Viste un cambio?', 'Spotted a change?')}</h2><p>{t('Si una página cambió o querés consultar cómo contamos un dato, escribinos con el nombre de la ficha y la URL.', 'If a page has changed or you have a question about a record, tell us the name and URL.')}</p><a className="ob-btn" href={href('contact',en)}>{t('Hablar con BL','Talk to BL')} <Arrow diagonal/></a></section>
   </>
+}
+
+function Reference({study,en}) {
+  const [copied,setCopied]=useState('')
+  const t=(a,b)=>en?b:a
+  const citation=studyCitation(study,en)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(citation)
+      setCopied(t('Referencia copiada','Reference copied'))
+    } catch {
+      setCopied(t('Seleccioná el texto de arriba para copiarlo.','Select the text above to copy it.'))
+    }
+  }
+  return <aside className="ob-ref" aria-label={t('Referencia del estudio','Study reference')}>
+    <h3>{t('Para citar este estudio','Cite this study')}</h3>
+    <p dir="ltr">{citation}</p>
+    <div className="ob-links">
+      <button type="button" className="ob-btn" onClick={copy}>{t('Copiar referencia','Copy reference')}</button>
+      <a href={studyUsage(en).path}>{t('Cómo usar los datos','How to use the data')} ↗</a>
+    </div>
+    <span role="status">{copied}</span>
+  </aside>
 }
 
 function RestaurantGraphic({rows,en}) {
@@ -168,6 +209,7 @@ function Study({s,en}){
   const t=(a,b)=>en?b:a
   const c=findings(s,en)
   const total=s.rows.length
+  const pair=pairedFinding(s.id,s.rows,en)
   return <>
     <section id="datos">
       <span className="ob-over"><em/>{t('Buenos Aires · 22 de diciembre de 2026','Buenos Aires · 22 December 2026')}</span>
@@ -177,15 +219,19 @@ function Study({s,en}){
       <p>{c.highlight||t('En '+s.all+' de estas '+total+' páginas verificamos las cuatro señales juntas.','We verified all four signals on '+s.all+' of these '+total+' pages.')}</p>
       <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Explorar las fichas','Explore the records')} ↓</a><a href="#metodo">{t('Cómo lo medimos','Our method')} ↘</a><a href={studyCSV(s.id,en)} download>{t('Descargar datos','Get data')} · CSV ↓</a></div>
       {s.id==='observatory' && <RestaurantGraphic rows={s.rows} en={en} />}
+      <Reference key={s.id + en} study={s} en={en}/>
     </section>
     <section><span className="ob-over">{t('Desglose territorial','District breakdown')}</span>
       <h2>{t('Por partido','By district')}<i>.</i></h2>
-      <p className="ob-fine">{t('Cada marca representa una ficha. Las categorías se superponen. El tamaño de la muestra figura en cada tarjeta.', 'Each mark represents one record. Categories overlap. Sample sizes are shown on each card.')}</p>
+      <p>{t('En la misma página','On the same page')} · <b>{pair.hits}/{total}</b> · {pair.label}</p>
+      <p className="ob-fine">{t('Cada marca representa una ficha. Las categorías se superponen. La última fila cuenta las páginas donde verificamos ambas señales juntas.', 'Each mark represents one record. Categories overlap. The last row counts pages where we verified both signals together.')}</p>
       <div className="ob-districts">{s.districts.map(d=>{
         const rows=s.rows.filter(r=>r.district===d)
+        const localPair=pairedFinding(s.id,rows,en)
         return <article key={d} id={slug(d)}><small>{rows.length} {t('fichas','records')}</small><h3>{d}</h3>
           {count(rows).map((n,i)=><div className="ob-stat" key={i}><div>{s.labels[i][+en]} <b>{n}/{rows.length}</b></div>
             <div aria-hidden="true">{rows.map((r,j)=><span key={r.name} data-hit={j<n}/>)}</div></div>)}
+          <div className="ob-stat ob-pair"><div>{localPair.label} <b>{localPair.hits}/{rows.length}</b></div></div>
         </article>
       })}</div>
     </section>

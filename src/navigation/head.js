@@ -1,4 +1,5 @@
 import { studyData, studyCSV } from '../pages/studyData.js'
+import { studyUsage } from '../pages/studyUsage.js'
 import { toolMeta } from '../tools/metadata.js'
 import { localEntries } from '../pages/localAreas.js'
 import { campaigns, picture } from '../pages/campaignData.js'
@@ -7,6 +8,7 @@ import { productions } from '../pages/productionRoutes.js'
 import { blogPosts } from '../pages/blogPosts.js'
 import { published, coverPath } from '../pages/editions.js'
 import {
+  publicOrigin as origin,
   routes,
   articleIDs,
   caseIDs,
@@ -20,7 +22,6 @@ import {
   packageIDs,
 } from '../pages/routes.js'
 
-const origin = 'https://blmarketing.com.ar'
 const absolute = (id, en) => origin + href(id, en)
 const highlights = {
   cho: '/assets/m_cholitaigg.jpg',
@@ -147,9 +148,12 @@ export function pageHead(id, en, existing) {
   }
   if (Object.hasOwn(studyData, id)) {
     const study = studyData[id]
+    const usage = studyUsage(en)
     graph.push({
       '@type': 'Dataset', '@id': url + '#dataset', name: name.split(' | ')[0],
       description, url, inLanguage: lang, creator: { '@id': org['@id'] },
+      isAccessibleForFree: true,
+      license: { '@type': 'CreativeWork', name: usage.name, url: origin + usage.path },
       mainEntityOfPage: { '@id': page['@id'] },
       spatialCoverage: study.districts.map(town => ({
         '@type': 'Place', name: town + ', Buenos Aires, Argentina',
