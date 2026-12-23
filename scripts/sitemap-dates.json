@@ -1,5 +1,5 @@
 {
-  "revision": "dcf1dced844afea9081dd2c120a44b67b7f3be03",
+  "revision": "0246fc715cbd3c8eab69ae30cfee3ad47be72d3f",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -34,8 +34,8 @@
       "key": "45b9748d71bed6edf867488ee4f40f5f"
     },
     "/zonas/acassuso/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "8609e15a7e0f44afd6879d207c5cf072"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "723a194b1f8d67d297a64562e2e01e36"
     },
     "/zonas/villa-ballester/": {
       "date": "2026-12-21T06:38:19.000Z",
@@ -54,8 +54,8 @@
       "key": "a9a0c4b23ee6bfc2e826cf9ba469bd92"
     },
     "/zonas/del-viso/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "8b95a712976a9dc7cd675ae92e76fcdd"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "9ea35419f9c46f31a75d008f35272048"
     },
     "/zonas/san-fernando/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -786,8 +786,8 @@
       "key": "e5ba3022b92f3ebe6c24ec4d2997bbfe"
     },
     "/zonas/nordelta/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "d3dda0d98f572a4a0fc39035de76bb51"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "b81028be56fd2185d6001a653709c060"
     },
     "/zonas/escobar/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -798,8 +798,8 @@
       "key": "3611b493cf823f02bcad8674abb9c0ed"
     },
     "/zonas/san-isidro/": {
-      "date": "2026-12-21T06:38:19.000Z",
-      "key": "e4c73f0b79ece2c1288c57230cc3d7db"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "53720d81be1cc19a69d0e5b615f6f63d"
     },
     "/guias/medir-consultas-whatsapp/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -846,16 +846,16 @@
       "key": "6d34d3f6e951d15dfa75a449ec1a2913"
     },
     "/servicios/google-ads/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "f62e0248066eaea0f06cb22088008919"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "23f316d1370a02321e38f4d6489b8db1"
     },
     "/servicios/diseno-web/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "1604230a3c708c9cb3031ca6b7eb0cc7"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "a6b1f0a5feba5190a856cd4d3906ca77"
     },
     "/servicios/seo-geo/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "4db48a845f3dc254396005058670168d"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "4fe2c0164c39794a5bff75906401bece"
     },
     "/portafolio/": {
       "date": "2026-12-19T22:22:39.000Z",
@@ -930,8 +930,8 @@
       "key": "c1d96fa57d1dd6e6f39bf0007609d9e1"
     },
     "/en/areas/acassuso/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "50545ffe953799fd70a02046803f995e"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "1e1302af90819d44067bfc650fdf4248"
     },
     "/en/areas/villa-ballester/": {
       "date": "2026-12-21T06:38:19.000Z",
@@ -950,8 +950,8 @@
       "key": "977a59303a45ec5652df8d999f22e25b"
     },
     "/en/areas/del-viso/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "9f6002125c7dd0a8d9c1a5e7359d3de8"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "1f4674378c5ce066de13b1d2cb19863f"
     },
     "/en/areas/san-fernando/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -1682,8 +1682,8 @@
       "key": "bd9872110139608987eabd20f47582f2"
     },
     "/en/areas/nordelta/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "afbb71df0e05bfd4539da6e34f759324"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "e66c9b2c1051dc5006b60bae5d2ef12a"
     },
     "/en/areas/escobar/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -1694,8 +1694,8 @@
       "key": "a402b2ec681bb090d3ba26fbe907bc71"
     },
     "/en/areas/san-isidro/": {
-      "date": "2026-12-21T06:38:19.000Z",
-      "key": "ab8fb52b15b2eeb451aa85a9a22379d0"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "874e749cf1c00b9b40b4c399791f143e"
     },
     "/en/guides/track-whatsapp-enquiries/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -1742,16 +1742,16 @@
       "key": "06fe20c03230ae6ee5b7d9204299771a"
     },
     "/en/services/google-ads/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "587dec1fcb3042b8fa6021c0b193fe17"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "8f5239dbbe20dac769a69f629a2db15d"
     },
     "/en/services/web-design/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "9b40be2559440ff91e8d4666c464a6d0"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "2148357d99f8941a49ad72de432208e3"
     },
     "/en/services/seo-geo/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "b8372b450701ddb69d16716ac5434379"
+      "date": "2026-12-23T04:42:10.000Z",
+      "key": "e69b88a53cb6a5850223f67449dae3ff"
     },
     "/en/portfolio/": {
       "date": "2026-12-19T22:22:39.000Z",
