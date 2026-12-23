@@ -1,5 +1,5 @@
 {
-  "revision": "c85ea07d1a2a7e4e0746976eb19ab54808adc5ee",
+  "revision": "32a9d5ddae06df6d5ef2d82ea88d5214dbc226ff",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -74,20 +74,20 @@
       "key": "7f909f03284f4412ca0f8fdd0411327b"
     },
     "/observatorio/zona-norte/restaurantes/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "82d8689d148cb4189d24a25eb068d425"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "163e00928417df2df0bfd3478e36750e"
     },
     "/observatorio/zona-norte/clinicas-y-estetica/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "3b9c2e23ed2f70624e475833b7a3fa37"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "d2b5b1ccecb01419a48034f1d115bec0"
     },
     "/observatorio/zona-norte/inmobiliarias/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "1e9f0b7d8f17adcb1f6e7d65f99d9e49"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "097c71ec48cdaafc11c1ab72051cc545"
     },
     "/observatorio/zona-norte/construccion-y-arquitectura/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "7828ab2fdcdd6316d753bc310e03a56b"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "f8fc5f75899beaf9b4a6efb0a3260544"
     },
     "/herramientas/": {
       "date": "2026-12-20T18:25:22.000Z",
@@ -970,20 +970,20 @@
       "key": "2198781b3db93f74406d8be1b8e75f44"
     },
     "/en/observatory/zona-norte/restaurants/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "0252b9db2634271910fd01374f6ccf96"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "76b8a22854c097fadcd1ae05f947b609"
     },
     "/en/observatory/zona-norte/clinics-and-aesthetics/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "fe6a5a85605ad2a82a0ca7328c46a1ae"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "81128c792f5d682b6a7cd1a8eeb03b34"
     },
     "/en/observatory/zona-norte/real-estate/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "07f9d5ac71f3c109e9d289b07b92737d"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "b1c184e4f820203d1da1a7232197f778"
     },
     "/en/observatory/zona-norte/construction-and-architecture/": {
-      "date": "2026-12-23T09:42:58.000Z",
-      "key": "f9b546f2ae974cb2fe32a2e3526880b5"
+      "date": "2026-12-23T14:50:07.000Z",
+      "key": "2f4145a4401e85b4e541d9fc39f647fc"
     },
     "/en/tools/": {
       "date": "2026-12-20T18:25:22.000Z",
