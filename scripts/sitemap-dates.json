@@ -1,5 +1,5 @@
 {
-  "revision": "0246fc715cbd3c8eab69ae30cfee3ad47be72d3f",
+  "revision": "c85ea07d1a2a7e4e0746976eb19ab54808adc5ee",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -70,24 +70,24 @@
       "key": "1b31d4f76d6f31895d4544cc4f353aa6"
     },
     "/observatorio/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "8502e9a6cef2f5659576b8e6c73af27a"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "7f909f03284f4412ca0f8fdd0411327b"
     },
     "/observatorio/zona-norte/restaurantes/": {
-      "date": "2026-12-22T13:53:54.000Z",
-      "key": "e8aeb34b1c3e86bf1804ba47fa47319c"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "82d8689d148cb4189d24a25eb068d425"
     },
     "/observatorio/zona-norte/clinicas-y-estetica/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "c881d85715617000afb363d879eab539"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "3b9c2e23ed2f70624e475833b7a3fa37"
     },
     "/observatorio/zona-norte/inmobiliarias/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "a3f5a6ef083558791027be2294eb12bb"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "1e9f0b7d8f17adcb1f6e7d65f99d9e49"
     },
     "/observatorio/zona-norte/construccion-y-arquitectura/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "5c6fc075e2a5faf58aa44cc711da0140"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "7828ab2fdcdd6316d753bc310e03a56b"
     },
     "/herramientas/": {
       "date": "2026-12-20T18:25:22.000Z",
@@ -966,24 +966,24 @@
       "key": "ed46e25c1a1924b1051e3f7184d6a6c0"
     },
     "/en/observatory/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "22d1177700bffe9c78c7044bf5ac6907"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "2198781b3db93f74406d8be1b8e75f44"
     },
     "/en/observatory/zona-norte/restaurants/": {
-      "date": "2026-12-22T13:53:54.000Z",
-      "key": "fd5a906c7c120f10dd78b55945635680"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "0252b9db2634271910fd01374f6ccf96"
     },
     "/en/observatory/zona-norte/clinics-and-aesthetics/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "4eac77789e122aba3a4358b58778e6d4"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "fe6a5a85605ad2a82a0ca7328c46a1ae"
     },
     "/en/observatory/zona-norte/real-estate/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "228e931616344c5fbeb1385211696153"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "07f9d5ac71f3c109e9d289b07b92737d"
     },
     "/en/observatory/zona-norte/construction-and-architecture/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "3843b6d01d8b63f96bfb8771869fff13"
+      "date": "2026-12-23T09:42:58.000Z",
+      "key": "f9b546f2ae974cb2fe32a2e3526880b5"
     },
     "/en/tools/": {
       "date": "2026-12-20T18:25:22.000Z",
