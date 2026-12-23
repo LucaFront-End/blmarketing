@@ -3,9 +3,9 @@ import { Studio } from './Studio.jsx'
 import { Arrow } from '../components/Header.jsx'
 import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
-import { studyData, overview, count, studyCSV } from './studyData.js'
+import { studyData, overview, count, studyCSV, studyZIP } from './studyData.js'
 import { findings, menuBookingGroups, pairedFinding } from './studyFindings.js'
-import { studyCitation, studyUsage } from './studyUsage.js'
+import { studyCitation, studyLimits, studyUsage } from './studyUsage.js'
 import './observatory.css'
 
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -175,13 +175,18 @@ function Reference({study,en}) {
       setCopied(t('Seleccioná el texto de arriba para copiarlo.','Select the text above to copy it.'))
     }
   }
-  return <aside className="ob-ref" aria-label={t('Referencia del estudio','Study reference')}>
-    <h3>{t('Para citar este estudio','Cite this study')}</h3>
+  return <aside id={en?'press':'prensa'} className="ob-ref" aria-label={t('Referencia y descarga del estudio','Citation and study download')}>
+    <h3>{t('Para descargar y citar','Download and cite')}</h3>
     <p dir="ltr">{citation}</p>
     <div className="ob-links">
-      <button type="button" className="ob-btn" onClick={copy}>{t('Copiar referencia','Copy reference')}</button>
+      <a className="ob-btn" href={studyZIP(study.id,en)} download>
+        <span>{t('Descargar informe y fichas','Download report and records')}</span>
+        <span>ZIP <span aria-hidden="true">↓</span></span>
+      </a>
+      <button type="button" onClick={copy}>{t('Copiar referencia','Copy reference')}</button>
       <a href={studyUsage(en).path}>{t('Cómo usar los datos','How to use the data')} ↗</a>
     </div>
+    <small className="ob-files">{t('El ZIP incluye las '+study.rows.length+' fichas en CSV y un informe en TXT con resultados, método y fuentes.', 'The ZIP includes all '+study.rows.length+' records as a CSV and a text report with results, methods and sources.')}</small>
     <span role="status">{copied}</span>
   </aside>
 }
@@ -248,7 +253,7 @@ function Study({s,en}){
       <span className="ob-over">{t('Ficha técnica · BL Marketing','Method · BL Marketing')}</span>
       <h2>{t('Cómo lo medimos','How we measured it')}<i>.</i></h2>
       <p>{c.method}</p><ul>{s.labels.map((v,i)=><li key={i}><b>{v[+en]}. </b>{c.rules[i]}</li>)}</ul>
-      <p>{t('Muestra intencional del 22 de diciembre de 2026. Cada registro describe lo que pudimos verificar en la página enlazada ese día. La falta de una señal no implica que el negocio carezca del servicio. No enviamos consultas ni medimos respuestas, ventas o calidad de atención.', 'Purposive sample from 22 December 2026. Each record describes what we could verify on the linked page that day. An unverified signal does not mean the service is unavailable. We sent no enquiries and did not measure replies, sales or service quality.')}</p>
+      <p>{studyLimits(en)}</p>
       {c.disclosure&&<p>{c.disclosure}</p>}
       {s.id==='observatory'&&<details className="ob-archive" id="edicion-01"><summary>{t('Muestra inicial de 30 restaurantes','Original 30-venue sample')}</summary>
         <p>{t('En la muestra inicial de diez locales de Pilar, diez de San Miguel y diez de Tigre encontramos 25 cartas, 25 opciones de reserva y 25 accesos a WhatsApp. Diez enlaces de chat mencionaban la reserva. La ampliación suma 70 locales en la misma fecha. No es una comparación temporal.', 'Our initial ten venues each in Pilar, San Miguel and Tigre had 25 menus, 25 booking options and 25 WhatsApp links. Ten chats mentioned bookings. The extension adds 70 venues on the same date. This is not a time comparison.')}</p>

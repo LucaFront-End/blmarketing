@@ -270,12 +270,14 @@ export const studyData = Object.fromEntries(Object.entries(pages).map(([id, rows
 export function studyCSV(id,en) {
   return '/recursos/' + studyData[id].csv + '-zona-norte-2026-' + (en?'en':'es') + '.csv'
 }
+export const studyZIP = (id,en) => studyCSV(id,en).replace(/\.csv$/, '.zip')
+export const studyDate = '2026-12-22'
 export function studyRows(id,en) {
   const s=studyData[id]
   const first=en? ['Date','District','Location','Name','Entry page'] : ['Fecha','Partido','Localidad','Nombre','Página de entrada']
   return [
     [...first,...s.labels.map(l=>l[+en]), en ? 'Finding' : 'Observación'],
-    ...s.rows.map(r=>['2026-12-22', r.district, r.locality, r.name, r.url,
+    ...s.rows.map(r=>[studyDate, r.district, r.locality, r.name, r.url,
       ...r.flags.map(v=>v ? (en?'Observed':'Observado') : (en?'Not verified':'Sin verificar')), r.note[+en]]),
   ]
 }

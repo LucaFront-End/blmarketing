@@ -52,8 +52,8 @@
 .ob-bound h3{font-size:clamp(1.55rem,2.25vw,2.25rem);letter-spacing:-.052em;line-height:1.08}
 .ob-bound :is(p,li){font-size:clamp(1.06rem,1.43vw,1.31rem);max-width:67ch;letter-spacing:-.019em;line-height:1.49;margin:.9em 0}
 .ob-bound :is(.ob-links,.ob-tools,.ob-count){display:flex;flex-wrap:wrap;align-items:center;gap:1.35em;margin-top:2.1em}
-.ob-bound a:not(.ob-btn),.ob-count button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;color:var(--ob-green);font-weight:670}
-.ob-bound a:not(.ob-btn):hover{color:var(--ink)}
+.ob-bound a:not(.ob-btn),.ob-count button,.ob-ref button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;color:var(--ob-green);font-weight:670}
+.ob-bound a:not(.ob-btn):hover,.ob-ref button:hover{color:var(--ink)}
 .ob-districts{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:clamp(24px,3.6vw,46px)}
 .ob-districts article{background:var(--mint);padding:clamp(18px,2.5vw,37px);border-radius:32px;scroll-margin-top:26px}
 .ob-districts article:nth-child(2){background:var(--ob-blue)}
@@ -174,9 +174,13 @@
 .ob-usage{scroll-margin-top:var(--head,76px)}
 .ob-ref{margin-top:1.6rem;background:#e6eeff;border-radius:28px;padding:clamp(20px,3vw,38px)}
 .ob-ref h3{margin:0}
+.ob-ref{scroll-margin-top:100px}
+.ob-ref .ob-files{display:block;margin-top:1rem;line-height:1.5;font-size:.95rem;color:var(--ink)}
 .ob-ref p{user-select:all;overflow-wrap:anywhere;font-size:clamp(1rem,1.2vw,1.15rem)}
-.ob-ref .ob-links{margin-top:1rem}
-.ob-ref button{border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.ob-ref .ob-links{margin-top:1rem;gap:.65rem 1.35rem}
+.ob-ref .ob-btn{max-width:100%;text-wrap:balance}
+.ob-ref .ob-btn>span:nth-child(2){white-space:nowrap;font-size:.85em}
+.ob-ref button{border:0;background:none;cursor:pointer;font-family:inherit;font-size:1rem;padding:0;min-height:44px}
 .ob-ref [role=status]:not(:empty){display:block;margin-top:.7rem}
 @media print{.ob-ref .ob-links,.ob-ref [role=status]{display:none}}
 .ob-archive{margin-top:1.5em;padding:1.5em;background:#e9f5ef;border-radius:20px}
