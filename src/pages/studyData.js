@@ -2,7 +2,7 @@ import { restaurants, zones } from './observatoryData.js'
 import extra from './restaurantExtension.json' with { type: 'json' }
 import healthStudy from './clinics.json' with { type: 'json' }
 import estateStudy from './realty.json' with { type: 'json' }
-import buildStudy from './build.json' with { type: 'json' }
+import construction from './build.json' with { type: 'json' }
 
 const metadata = {
   "research": {
@@ -259,6 +259,19 @@ const food = restaurants.concat(extra).map(r=>({
   name:r.name, url:r.url, locality:r.locality, district:zones[r.district] || r.district,
   flags:[r.menu,r.book,r.wa,r.via], note:r.note,
 }))
+// Keep the reason for each WhatsApp mark in the web card and its CSV note.
+const buildStudy = construction.map(r => {
+  if (!r.chat) return r
+  const channel = r.chat === 'widget'
+    ? ['El botón de WhatsApp se carga con Joinchat.', 'The WhatsApp button loads through Joinchat.']
+    : ['Hay un enlace a WhatsApp en la portada.', 'The home page links to WhatsApp.']
+  return { ...r, note: r.note.map((text, i) => text + ' ' + channel[i]) }
+})
+export function matchesSignal(row, filter) {
+  if (!filter) return true
+  if (filter === 'link' || filter === 'widget') return row.chat === filter
+  return row.flags[Number(filter)]
+}
 const pages = { observatory:food, healthStudy, estateStudy, buildStudy }
 export const count = list => [0,1,2,3].map(i=>list.filter(r=>r.flags[i]).length)
 export const studyData = Object.fromEntries(Object.entries(pages).map(([id, rows])=>{

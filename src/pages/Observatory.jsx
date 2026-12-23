@@ -3,7 +3,7 @@ import { Studio } from './Studio.jsx'
 import { Arrow } from '../components/Header.jsx'
 import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
-import { studyData, overview, count, studyCSV, studyZIP } from './studyData.js'
+import { studyData, overview, count, studyCSV, studyZIP, matchesSignal } from './studyData.js'
 import { findings, menuBookingGroups, pairedFinding } from './studyFindings.js'
 import { studyCitation, studyLimits, studyUsage } from './studyUsage.js'
 import './observatory.css'
@@ -68,7 +68,7 @@ function Directory({ s,en }) {
   const [zone,setZone]=useState('')
   const [term,setTerm]=useState('')
   const query=clean(term.trim())
-  const list=s.rows.filter(r=>(!zone||r.district===zone)&&(!filter||r.flags[Number(filter)])&&clean(r.name+' '+r.locality+' '+r.district).includes(query))
+  const list=s.rows.filter(r=>(!zone||r.district===zone)&&matchesSignal(r,filter)&&clean(r.name+' '+r.locality+' '+r.district).includes(query))
   const total=s.rows.length
   function reset(){setFilter('');setZone('');setTerm('')}
   return <section className="ob-dir" id="fuentes">
@@ -84,6 +84,10 @@ function Directory({ s,en }) {
       <label>{t('Acceso observado','Option observed')}<select value={filter} onChange={e=>setFilter(e.target.value)}>
         <option value="">{t('Todas las fichas','All entries')}</option>
         {s.labels.map((m,i)=><option key={i} value={i}>{m[+en]}</option>)}
+        {s.id==='buildStudy'&&<optgroup label={t('Tipo de acceso a WhatsApp','WhatsApp access type')}>
+          <option value="link">{t('WhatsApp por enlace','WhatsApp link')}</option>
+          <option value="widget">{t('WhatsApp con Joinchat','WhatsApp via Joinchat')}</option>
+        </optgroup>}
       </select></label>
       <a href={studyCSV(s.id,en)} download>{t('Descargar las ','Download all ')+total+t(' fichas','')} · CSV ↓</a>
     </div>

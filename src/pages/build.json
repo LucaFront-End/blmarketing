@@ -29,7 +29,8 @@
     "note": [
       "El estudio de Pilar organiza sus trabajos en interiores, exteriores, proyectos y exhibiciones.",
       "The Pilar studio groups its work into interiors, exteriors, projects and exhibitions."
-    ]
+    ],
+    "chat": "widget"
   },
   {
     "name": "NaturArq",
@@ -43,9 +44,10 @@
       false
     ],
     "note": [
-      "La sección de proyectos acompaña la descripción de servicios y el acceso a asesoramiento por WhatsApp.",
-      "The projects section sits alongside service descriptions and a WhatsApp link for advice."
-    ]
+      "Debajo de «Proyectos» hay una galería de nueve imágenes. «Escribinos y te asesoramos» abre una consulta general.",
+      "A nine-image gallery sits below the “Proyectos” heading. “Escribinos y te asesoramos” offers general advice."
+    ],
+    "chat": "link"
   },
   {
     "name": "Cantiere",
@@ -61,7 +63,8 @@
     "note": [
       "La selección inicial ubica Casa ST - 332 en el barrio Santo Tomás de Pilar.",
       "The featured projects place Casa ST - 332 in the Santo Tomás neighborhood of Pilar."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "CM Espacio y Arquitectura",
@@ -75,9 +78,10 @@
       true
     ],
     "note": [
-      "El estudio de Pilar ofrece un formulario de presupuesto personalizado y un acceso a WhatsApp.",
-      "The Pilar studio offers a tailored quote form and a WhatsApp link."
-    ]
+      "El estudio de Pilar ofrece un formulario específico para solicitar un presupuesto personalizado.",
+      "The Pilar studio offers a dedicated form to request a tailored quote."
+    ],
+    "chat": "link"
   },
   {
     "name": "Wilson Arquitectura",
@@ -93,7 +97,8 @@
     "note": [
       "La galería indica localidad y año de cada vivienda, como Casa Inti en Manzanares.",
       "The gallery lists locations and years for homes such as Casa Inti in Manzanares."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "Guzmán Arquitectura",
@@ -125,7 +130,8 @@
     "note": [
       "La ficha en portada de Casa El Portal, en Pilar, incluye año, superficie y tipo de obra.",
       "The homepage lists the year, floor area and type of work for Casa El Portal in Pilar."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "Constructora Pilar",
@@ -139,8 +145,8 @@
       false
     ],
     "note": [
-      "La reseña de obras describe dos viviendas en Pilar y otras construcciones según el sistema utilizado.",
-      "The project history describes two homes in Pilar and other builds by construction method."
+      "La reseña de obras describe dos viviendas en Pilar. El enlace «consultar por wattsap» no mostraba un destino de chat.",
+      "The portfolio describes two homes in Pilar. The “consultar por wattsap” link had no chat destination."
     ]
   },
   {
@@ -157,7 +163,8 @@
     "note": [
       "La empresa de Pilar detalla qué incluye cada modalidad de construcción y enlaza sus proyectos.",
       "The Pilar builder explains what each construction option includes and links to its projects."
-    ]
+    ],
+    "chat": "widget"
   },
   {
     "name": "Rodríguez Orsini",
@@ -203,8 +210,8 @@
       false
     ],
     "note": [
-      "La portada identifica La Clementina y Agathis 6 como proyectos de San Isidro.",
-      "The homepage places the La Clementina and Agathis 6 projects in San Isidro."
+      "La portada ubica La Clementina y Agathis 6 en San Isidro. Indica un número para WhatsApp sin enlace de apertura verificable.",
+      "The home page places La Clementina and Agathis 6 in San Isidro. It lists a WhatsApp number without a verifiable chat link."
     ]
   },
   {
@@ -253,7 +260,8 @@
     "note": [
       "El Parque Lineal del Hipódromo de San Isidro figura entre las obras de urbanismo.",
       "The urban design section lists a linear park at San Isidro Racecourse."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "GMARQ",
@@ -285,7 +293,8 @@
     "note": [
       "El estudio de San Isidro presenta Casa Ecuestre en Costa Esmeralda y enlaza su galería.",
       "The San Isidro studio features Casa Ecuestre in Costa Esmeralda and links to its gallery."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "Parentella / Sánchez Gómez Arquitectos",
@@ -381,7 +390,8 @@
     "note": [
       "El menú distingue tres tipos de proyecto. La ficha de Casa Bevi identifica la obra en El Golf, Nordelta.",
       "The menu lists three project categories. The Casa Bevi page places the house in El Golf, Nordelta."
-    ]
+    ],
+    "chat": "widget"
   },
   {
     "name": "Loustau Arquitectos",
@@ -413,7 +423,8 @@
     "note": [
       "El listado de obras incluye Casa Nordelta y permite comparar ubicación, tipología y año de proyecto.",
       "The project list includes Casa Nordelta and shows each project’s location, type and year."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "JIT Arquitectos",
@@ -429,7 +440,8 @@
     "note": [
       "La obra de El Yacht, en Nordelta, figura con año, superficie cubierta y alcance de los trabajos.",
       "The El Yacht project in Nordelta lists its year, covered floor area and scope of work."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "GMB Urbanismo Creativo",
@@ -461,7 +473,8 @@
     "note": [
       "El portafolio de la constructora de Tigre identifica puentes y obras de infraestructura en Nordelta.",
       "The Tigre builder’s portfolio identifies bridges and infrastructure projects in Nordelta."
-    ]
+    ],
+    "chat": "link"
   },
   {
     "name": "Nosotros Construimos · Lago16",
@@ -477,6 +490,7 @@
     "note": [
       "La empresa de Tigre ofrece simular una vivienda en 3D y pedir una cotización desde el inicio.",
       "The Tigre company offers a 3D home simulator and a quote request from the homepage."
-    ]
+    ],
+    "chat": "link"
   }
 ]

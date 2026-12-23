@@ -1,4 +1,4 @@
-import { studyData,studyCSV,studyRows } from '../src/pages/studyData.js'
+import { studyData,studyCSV,studyRows,matchesSignal } from '../src/pages/studyData.js'
 import { menuBookingGroups, pairedFinding } from '../src/pages/studyFindings.js'
 import { readFileSync as readGraphic } from 'node:fs'
 import test from 'node:test'
@@ -8,6 +8,22 @@ import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
 import { studyNote } from '../src/pages/studyNotes.js'
 import { studyCitation, studyUsage } from '../src/pages/studyUsage.js'
+
+test('construction chat filters explain every recorded contact without changing the sample', () => {
+  const {rows}=studyData.buildStudy
+  const select=key=>rows.filter(r=>matchesSignal(r,key))
+  assert.equal(select('').length,30)
+  assert.equal(select('0').length,29)
+  assert.equal(select('2').length,14)
+  assert.equal(select('link').length,11)
+  assert.deepEqual(select('widget').map(r=>r.name),['Pamela Martos Estudio','La Posta Construcciones','Fritz + Fritz Arquitectos'])
+  assert.deepEqual(new Set([...select('link'),...select('widget')]),new Set(select('2')))
+  for (const en of [false,true]) {
+    const data=studyRows('buildStudy',en)
+    assert.equal(data.filter(r=>r.at(-1).includes('Joinchat')).length,3)
+    assert.match(data.find(r=>r[3]==='NaturArq').at(-1),/nueve imágenes|nine-image/)
+  }
+})
 
 test('commercial guides point to the correct study and use the district denominator', () => {
   for (const [id, study, anchor, sample, figures] of [

@@ -92,6 +92,7 @@ export function findings(study, en) {
     }
     default: return {
       question:t('Del proyecto al presupuesto','From portfolio to quote'),
+      disclosure:chatReview(study, en),
       finding:t('En '+a+' de las 30 portadas encontramos obras o un enlace para verlas. En '+b+' se podía ubicar una obra concreta. Solo '+d+' invitaban explícitamente a pedir una cotización desde esa misma página.', 'Of 30 home pages, '+a+' showed or linked to projects and '+b+' named a specific project location. Only '+d+' explicitly invited visitors to request a quote there.'),
       takeaway:t('Para alguien que ya tiene un terreno, la localidad, la superficie y el alcance de una obra ayudan a decidir si vale la pena consultar por algo similar.', 'For someone with a plot of land, location, floor area and scope help determine whether a project is a useful reference.'),
       examples:[
@@ -101,7 +102,7 @@ export function findings(study, en) {
       ],
       method:t('Revisamos diez portadas por partido vinculadas a Pilar, San Isidro y Tigre. La referencia geográfica puede ser una sede, una zona de contacto o una obra documentada. El partido asignado no implica que la firma tenga oficina allí. Para los cuatro indicadores solo contamos lo que aparece en la portada.', 'We reviewed ten home pages per district linked to Pilar, San Isidro and Tigre. The location may be an office, contact area or documented project. A district does not imply a local office. We scored only the four signals on the home page.'),
       rules:[
-        t('Proyecto, galería de obras o enlace explícito al portafolio.', 'A project, gallery or explicit portfolio link.'),
+        t('Proyecto, galería de obras o enlace explícito al portafolio. En NaturArq contamos las nueve imágenes que se ven debajo de «Proyectos». Un título solo no alcanza.', 'A project, gallery or explicit portfolio link. At NaturArq we counted the nine images below “Proyectos”. A heading alone would not qualify.'),
         t('Barrio, localidad o partido asociado a una obra concreta en portada. La dirección de la oficina no cuenta.', 'A neighbourhood, town or district attached to a specific project on the home page. Office addresses are excluded.'),
         t('Enlace o botón de chat con destino de WhatsApp configurado.', 'A link or chat control with a configured WhatsApp destination.'),
         t('Botón, enlace o formulario para cotizar o pedir presupuesto. Un contacto general queda fuera.', 'A button, link or form to get a quote or estimate. General contact links are excluded.'),
@@ -111,4 +112,12 @@ export function findings(study, en) {
       to:'web',cta:t('Planificar un sitio de obras','Plan a project portfolio'),
     }
   }
+}
+
+function chatReview({ rows, totals }, en) {
+  const links = rows.filter(r => r.chat === 'link').length
+  const widgets = rows.filter(r => r.chat === 'widget').length
+  return en
+    ? 'On 23 December we checked how visitors could reach WhatsApp on the ' + totals[2] + ' home pages offering it. We found ' + links + ' with a link and ' + widgets + ' with a button loaded by Joinchat. Filter the records to see either group. We excluded plain phone numbers and empty links.'
+    : 'El 23 de diciembre revisamos cómo se accede a WhatsApp en las ' + totals[2] + ' portadas que lo ofrecían. En ' + links + ' había un enlace y en ' + widgets + ' el botón se cargaba con Joinchat. El filtro de las fichas permite ver cada grupo. Un teléfono escrito o un enlace vacío quedan fuera del recuento.'
 }
