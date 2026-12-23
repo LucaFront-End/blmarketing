@@ -6,6 +6,28 @@ import assert from 'node:assert/strict'
 import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/pages/observatoryData.js'
 import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
+import { studyNote } from '../src/pages/studyNotes.js'
+
+test('commercial guides point to the correct study and use the district denominator', () => {
+  for (const [id, study, anchor, sample, figures] of [
+    ['acassuso','estateStudy','#san-isidro',10,[8,10]],
+    ['sanIsidro','healthStudy','#san-isidro',10,[8,6]],
+    ['delViso','buildStudy','#pilar',10,[5]],
+    ['nordelta','buildStudy','#tigre',10,[10,4]],
+    ['google','buildStudy','',30,[29,3]],
+    ['web','estateStudy','',30,[30,23]],
+    ['seo','healthStudy','',30,[26,16]],
+  ]) {
+    for (const en of [false, true]) {
+      const card = studyNote(id,en)
+      assert.equal(card.url, href(study,en) + anchor)
+      assert.equal(card.n, sample)
+      const values = card.detail.match(/\d+/g).map(Number).sort()
+      assert.deepEqual(values, [...figures,sample].sort())
+    }
+  }
+  assert.equal(studyNote('contact',false), null)
+})
 
 test('Both downloadable restaurant graphics reflect the four mutually exclusive groups', () => {
   const groups = menuBookingGroups(studyData.observatory.rows)

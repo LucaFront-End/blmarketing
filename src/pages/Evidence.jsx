@@ -1,6 +1,7 @@
 import React from 'react'
 import { reviews } from '../components/reviewData.js'
 import { href } from './routes.js'
+import { studyNote } from './studyNotes.js'
 import { Arrow } from '../components/Header.jsx'
 import './evidence.css'
 
@@ -42,26 +43,31 @@ export function ClientQuote({ id, en }) {
 
 const related = {
   pilar: ['Pilar', 'pilar'], sanMiguel: ['San Miguel', 'san-miguel'],
-  tigre: ['Tigre', 'tigre'], nordelta: ['Tigre', 'tigre'], benavidez: ['Tigre', 'tigre'],
+  tigre: ['Tigre', 'tigre'], benavidez: ['Tigre', 'tigre'],
   bellaVista: ['San Miguel', 'san-miguel'], zonaNorte: [], gastro: [], gao: [], tables: [], blog: [],
   'story-alma': [], 'story-malbicho': [], 'story-pitburger': [],
 }
 
 export function FieldNote({ id, en }) {
+  const study = studyNote(id, en)
   const rel = related[id]
-  if (!rel) return null
-  const [zone, anchor] = rel
+  if (!rel && !study) return null
+  const [zone, anchor] = rel || []
   const t = (es,eng) => en ? eng : es
   const catalogue = ['zonaNorte', 'blog'].includes(id)
   const title = catalogue ? t('Zona Norte en 190 páginas', 'Zona Norte in 190 pages') : zone
     ? (en ? 'How do restaurants in ' + zone + ' take bookings?' : '¿Cómo se reserva en restaurantes de ' + zone + '?')
     : (en ? 'From menu to table in Zona Norte' : 'De la carta a la mesa en Zona Norte')
+  const detail = catalogue
+    ? t('Explorá gastronomía, salud y estética, inmobiliarias y construcción.', 'Explore food, clinics, real estate and construction.')
+    : t('Explorá la carta, las opciones de reserva y el acceso a WhatsApp en 100 restaurantes.', 'Explore menus, booking options and WhatsApp links across 100 restaurants.')
+  const url = href(catalogue ? 'research' : 'observatory', en) + (anchor ? '#' + anchor : '')
   return (
-    <a className="ev-card sp-bound" href={href(catalogue ? 'research' : 'observatory', en) + (anchor ? '#' + anchor : '')}>
-      <span className="ev-planet" aria-hidden="true"><span>{catalogue ? 190 : 100}</span></span>
+    <a className="ev-card sp-bound" href={study?.url ?? url}>
+      <span className="ev-planet" aria-hidden="true"><span>{study?.n ?? (catalogue ? 190 : 100)}</span></span>
       <span><small>{en ? 'BL Observatory · December 2026' : 'Observatorio BL · Diciembre 2026'}</small>
-        <strong>{title}</strong>
-        {catalogue ? t('Explorá gastronomía, salud y estética, inmobiliarias y construcción.', 'Explore food, clinics, real estate and construction.') : en ? 'Explore menus, booking options and WhatsApp links across 100 restaurants.' : 'Explorá la carta, las opciones de reserva y el acceso a WhatsApp en 100 restaurantes.'}
+        <strong>{study?.title ?? title}</strong>
+        {study?.detail ?? detail}
       </span><Arrow diagonal />
     </a>
   )
