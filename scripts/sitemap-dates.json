@@ -1,5 +1,5 @@
 {
-  "revision": "9cd5b2654d300a6a2108a5f74e8d6e46bb348d65",
+  "revision": "7e172841c8e68287ea7db384742c895fb496ed84",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -14,8 +14,8 @@
       "key": "a8a7f77421cac5cafd0e880284447853"
     },
     "/zonas/garin/": {
-      "date": "2026-12-21T06:38:19.000Z",
-      "key": "6dda9f4d9178667be8c181b7743fde97"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "5a0e331595872113e2470bc720ef41e8"
     },
     "/zonas/ingeniero-maschwitz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -58,8 +58,8 @@
       "key": "9ea35419f9c46f31a75d008f35272048"
     },
     "/zonas/san-fernando/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "7468608a9674d041e6c4e13b84639cdb"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "cf8b21d8c51131a29ab67a7d350fd7c4"
     },
     "/zonas/martinez/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -754,28 +754,28 @@
       "key": "5374791924d631981ef5e42ad9cfa0e9"
     },
     "/blog/como-saber-si-chatgpt-cita-mi-negocio/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "866a6da0caa23f91c508d2bbab5be895"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "c1e03b9cf1f848d9d0d949e5da30d1b5"
     },
     "/blog/delivery-app-o-whatsapp/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "b9afb3737d991c348009c38c0a79cca9"
     },
     "/blog/meta-ads-whatsapp-medir-ventas/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "6bf3097ac75adaf1b52261645cfcd617"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "4df0cb12ab79796b52aeae75fb3686c2"
     },
     "/blog/cuanto-invertir-google-ads-pilar/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "3d28d301401a8de478b3eca1de03869c"
     },
     "/blog/filmar-reels-san-miguel-muniz/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "daf5ae990f9a9cf731a24d682b010ddd"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "74d9f5390fa0bf2eae5e4f8577efd61d"
     },
     "/blog/reservas-restaurantes-tigre-nordelta/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "ed05d3d19636cbb122f751ec9697c72e"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "0e10452b1d18a4a6d865491c0074394f"
     },
     "/blog/seo-local-zona-norte-sin-local/": {
       "date": "2026-12-21T18:45:06.000Z",
@@ -910,8 +910,8 @@
       "key": "80112221bf5f53745df1d617189e2c90"
     },
     "/en/areas/garin/": {
-      "date": "2026-12-21T06:38:19.000Z",
-      "key": "3c8453c73b61a177e80ea6cd8a522b67"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "22ba6cd0cf56b4529c7102a62470e270"
     },
     "/en/areas/ingeniero-maschwitz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -954,8 +954,8 @@
       "key": "1f4674378c5ce066de13b1d2cb19863f"
     },
     "/en/areas/san-fernando/": {
-      "date": "2026-12-22T05:03:40.000Z",
-      "key": "363bc9ea249e1bd51312a863b082c18c"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "537bc1e383885d15e568743248dc8ef0"
     },
     "/en/areas/martinez/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -1650,28 +1650,28 @@
       "key": "5923dd47a73f75734e015f2afe4fee83"
     },
     "/en/blog/check-if-chatgpt-cites-your-business/": {
-      "date": "2026-12-21T22:48:21.000Z",
-      "key": "051853e6a835527fa95530d1e60b3590"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "fa3aa87134b55df13cbb5cb67f255a27"
     },
     "/en/blog/delivery-app-or-whatsapp/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "65bc76575fe32ab734e4e6d77359c75b"
     },
     "/en/blog/meta-ads-whatsapp-track-sales/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "c1c5505500c9550c903c85e823eb26f1"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "88407434d2849bb7ba3ce863f10336a9"
     },
     "/en/blog/google-ads-budget-pilar/": {
       "date": "2026-12-21T18:45:06.000Z",
       "key": "e4c65eadd42ad73bf4b465ca1cb83772"
     },
     "/en/blog/shoot-reels-san-miguel-muniz/": {
-      "date": "2026-12-21T18:45:06.000Z",
-      "key": "a65f0ed15c9a0fee46ff90daea89f228"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "6f561cbc5b29a8f42573570cbe383b74"
     },
     "/en/blog/restaurant-bookings-tigre-nordelta/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "e5fe7853c79c33837915a69e593b9cdb"
+      "date": "2026-12-24T17:41:24.000Z",
+      "key": "b1a311c42b484c8d5630702081066860"
     },
     "/en/blog/local-seo-zona-norte-without-storefront/": {
       "date": "2026-12-21T18:45:06.000Z",
