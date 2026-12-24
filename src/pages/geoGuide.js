@@ -56,6 +56,11 @@ export const geoCheck = {
       },
       {
         title: 'Qué corregir en la página',
+        example: {
+          area: 'sanFernando',
+          text: '¿Hay lugar el sábado para una lancha de 6,5 m de largo y 2,3 m de ancho? Si la página solo publica las medidas admitidas y el asistente asegura que hay cupo, marcá la disponibilidad como dato sin respaldo. En la web, explicá quién confirma la fecha y qué medidas necesita.',
+          action: 'Armar la consulta para una guardería náutica en San Fernando',
+        },
         paragraphs: [
           'Supongamos que la web anuncia capacidad para 100 personas. La respuesta de la IA dice que entran 80 si llueve, pero el salón tiene lugar para 60 bajo techo. La fuente es correcta y el dato, equivocado. En este ejemplo ficticio conviene publicar la capacidad de cada espacio junto al tipo de armado.',
           'Un texto útil sería “Con mesas y pista, el jardín admite 100 invitados y el salón cubierto, 60. Para una fiesta de 80 personas hay que confirmar una carpa adicional”. Sumá un plano y la fecha de revisión. Para el acceso, describí el recorrido que verificaste y cualquier escalón. No deduzcas accesibilidad a partir de una foto.',
@@ -115,6 +120,11 @@ export const geoCheck = {
       },
       {
         title: 'Decide which detail to fix',
+        example: {
+          area: 'sanFernando',
+          text: 'Try asking “Is there space this Saturday for a boat 6.5 m long and 2.3 m wide?” If a page only lists size limits and the assistant claims a berth is available, mark availability as unsupported. Explain on the page who confirms the date and which measurements they need.',
+          action: 'Build a boat storage enquiry for San Fernando',
+        },
         paragraphs: [
           'Imagine the venue advertises room for 100. An AI answer says 80 people can fit if it rains, yet the indoor space only seats 60. The link is right and the claim is wrong. In this example the missing detail is capacity by space and layout.',
           'Try wording like “With tables and a dance floor, our garden seats 100 and our indoor hall seats 60. Parties of 80 need a separate marquee reservation.” Include a floor plan and the date you checked the information. Describe the accessible route you actually inspected, including any steps. A photo alone cannot establish accessibility.',

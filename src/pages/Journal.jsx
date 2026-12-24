@@ -331,6 +331,12 @@ function Article({ id, en }) {
                 ))}
               </ul>
             )}
+            {s.example && (
+              <p className="jn-example">
+                {s.example.text}{' '}
+                <a href={href(s.example.area, en)}>{s.example.action}</a>.
+              </p>
+            )}
             {i === post.sections.length - 1 && <ToolNote id={id} en={en} />}
           </section>
         ))}

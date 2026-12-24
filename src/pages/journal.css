@@ -610,6 +610,15 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+.jn-article .jn-example a {
+  color: #135e4b;
+  font-weight: 660;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.jn-article .jn-example a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
 .jn-courier label, .jn-courier output, .jn-download {
   display: block;
   margin-top: 1.2em;

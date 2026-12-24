@@ -194,6 +194,11 @@ const shoot = {
       },
       {
         title: 'Hacé la prueba antes de guardar el equipo',
+        example: {
+          area: 'grandBourg',
+          text: 'Si filmás la entrada de un consultorio, probá el video con alguien que llega al último turno. ¿Todavía se distingue el número de la puerta cuando apagan la luz de la vidriera de al lado? Cambiá la hora y la forma de llegar para ver qué tendrías que volver a grabar.',
+          action: 'Probar el guion de llegada en Grand Bourg',
+        },
         paragraphs: [
           'Pasale el celular sin sonido a alguien que no estuvo en el rodaje. Preguntale qué pediría, en qué sucursal lo buscaría y qué le falta saber. Todavía tenés unos minutos para grabar el plano que resuelva la duda.',
           'Al editar, separá el material en tres carpetas por pregunta. Después de publicar, anotá durante una semana qué consultan por mensaje. Si persiste la confusión entre sucursales, probá mostrar el barrio en la primera toma y repetilo en el enlace de pedido.',
@@ -257,6 +262,11 @@ const shoot = {
       },
       {
         title: 'Check the footage before packing up',
+        example: {
+          area: 'grandBourg',
+          text: 'If you’re filming the entrance to a clinic, show the clip to someone coming in for the last appointment. Can they still spot the street number after the shop next door switches off its lights? Change the lighting and how the visitor arrives to see which shots to retake.',
+          action: 'Try the Grand Bourg clinic shot list',
+        },
         paragraphs: [
           'Hand the phone to someone who missed the shoot and turn the sound off. Ask what they would order, which branch they would visit and what they still need to know. There is still time to capture a missing detail.',
           'When editing, sort clips into folders named after the three questions. For a week after publishing, keep a tally of questions in messages. If people still mix up the two branches, try putting the neighbourhood in the opening shot and repeating it on the order link.',
@@ -286,6 +296,11 @@ const tables = {
     sections: [
       {
         title: 'Elegí el hueco exacto del salón',
+        example: {
+          area: 'bellaVista',
+          text: 'Probá con un turno de 32 lugares. Si reservaron 26 personas y faltaron 3, quedaron 9 lugares vacíos. Solo 6 estaban libres antes de abrir. ¿Te conviene anunciar esos 6 o confirmar primero las reservas para recuperar mesas a tiempo?',
+          action: 'Simular otro turno en el restaurante de Bella Vista',
+        },
         paragraphs: [
           'Sacá del sistema los últimos cuatro miércoles comparables. Para la franja de las 20, contá cuántos comensales podías recibir y cuántos vinieron. Marcá feriados, tormentas y eventos privados para que una noche rara no defina la campaña.',
           'Si tenés dos locales, hacé una cuenta por sede. En Tigre centro, una pareja que termina un paseo puede necesitar saber si llega caminando. En Nordelta, alguien que organiza una cena familiar puede querer confirmar el acceso y si hay mesas para seis. Probá esas preguntas con el equipo de recepción antes de escribir el anuncio.',
@@ -359,6 +374,11 @@ const tables = {
     sections: [
       {
         title: 'Find the precise gap in your dining room',
+        example: {
+          area: 'bellaVista',
+          text: 'Say you have 32 seats, reservations for 26 diners and 3 no-shows. You ended up with 9 empty seats, but only 6 were available before opening. Would you advertise those 6 or confirm bookings first to free up tables in time?',
+          action: 'Try a different sitting at the Bella Vista restaurant',
+        },
         paragraphs: [
           'Pull the last four comparable Wednesdays from your booking system. For the 8 pm sitting, count available seats and actual diners. Flag holidays, storms and private events so one unusual evening does not drive the campaign.',
           'Run the numbers separately for each location. In central Tigre, a couple finishing a day out may want to know if they can walk to dinner. In Nordelta, someone organising a family meal may ask about access and tables for six. Check these assumptions with the host before writing the ad.',

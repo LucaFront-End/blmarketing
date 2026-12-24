@@ -16,7 +16,7 @@ const notes = {
     'Check your [wholesale price] and decide [when to reorder] fast-moving cases before offering weekly deliveries.',
   ],
   garin: [
-    ['productAudit', 'b2bPersona'],
+    ['b2bPersona', 'productAudit'],
     'Con el [perfil del comprador industrial] a mano, revisá la [ficha de producto] como si tuvieras que pedir una cotización para planta.',
     'Use the [business buyer profile] and check the [product page] as if you were requesting a quote for your plant.',
   ],
@@ -86,7 +86,7 @@ const notes = {
     'Check the [product page] for measurements and make a [WhatsApp link] that includes the model name.',
   ],
   sanFernando: [
-    ['leadQuality', 'landingAudit'],
+    ['landingAudit', 'leadQuality'],
     'Revisá si la [página de destino] pide las medidas necesarias y medí el [costo por consulta calificada].',
     'Check that your [landing page] asks for the dimensions you need and track [cost per qualified enquiry].',
   ],

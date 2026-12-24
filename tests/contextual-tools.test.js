@@ -46,6 +46,21 @@ test('Contextual links are visible in initial HTML in both languages, without in
     assert.ok(destinations[id].includes('reorderPoint'), id)
   }
   assert.doesNotMatch(render(false, 'story-miguel'), /bl-tool-note/)
+  // Check link order as well as the set of tools. Both URLs can be valid
+  // while the buyer profile and the product checklist open in reverse.
+  assert.deepEqual(destinations.garin, ['b2bPersona', 'productAudit'])
+  assert.deepEqual(destinations.sanFernando, ['landingAudit', 'leadQuality'])
+  for (const [article, area] of Object.entries({
+    shoot: 'grandBourg', tables: 'bellaVista', chatSales: 'joseCPaz', geoCheck: 'sanFernando',
+  })) {
+    for (const en of [false, true]) {
+      const html = render(en, article)
+      const examples = [...html.matchAll(/<p class="jn-example">[\s\S]*?<a href="([^"]+)">([^<]+)<\/a>/g)]
+      assert.equal(examples.length, 1, href(article, en))
+      assert.equal(examples[0][1], href(area, en))
+      assert.ok(examples[0][2].length > 12)
+    }
+  }
   for (const [id, [question, answer]] of Object.entries(answers)) {
     assert.ok(toolIDs.includes(id))
     for (const en of [false, true]) {

@@ -152,6 +152,11 @@ export const chatSales = {
       },
       {
         title: 'Un registro que pueda usar el local',
+        example: {
+          area: 'joseCPaz',
+          text: 'Un ejemplo mayorista. Una pizzería pide 45 unidades por WhatsApp. Vendés cajas de 12 y exigís un mínimo de 5 cajas. Antes de contar el chat como una oportunidad, preguntá si le sirve recibir 60. Si no le sirve, anotá «mínimo de compra» para revisar qué prometía el anuncio.',
+          action: 'Probar el pedido a la distribuidora de José C. Paz',
+        },
         paragraphs: [
           'Anotá un código de conversación, la fecha, el anuncio identificado, el estado y el pedido. Evitá guardar nombres, teléfonos o conversaciones completas en una planilla compartida. Si hubo varios contactos por el mismo pedido, contalo una vez.',
           'Si el anuncio pasa por tu web, usá parámetros de campaña para distinguir las visitas en Analytics. Esa visita sola no confirma que alguien escribió. Si el anuncio abre WhatsApp directamente, revisá la referencia disponible en el chat. Cuando no puedas identificarla, dejá el origen como desconocido.',
@@ -203,6 +208,11 @@ export const chatSales = {
       },
       {
         title: 'A log that works in the shop',
+        example: {
+          area: 'joseCPaz',
+          text: 'Take a wholesale enquiry. A pizzeria asks for 45 units over WhatsApp. You sell cases of 12 with a five-case minimum. Before counting the chat as a qualified lead, ask whether they can take 60 units. If they can’t, log “minimum order” and check what the ad promised.',
+          action: 'Try placing a sample order with the José C. Paz distributor',
+        },
         paragraphs: [
           'Record a chat ID, date, ad reference, status and order ID. Keep names, phone numbers and chat transcripts out of a shared sheet. Count each order once even if it took several messages.',
           'If the ad leads to your site, campaign parameters can distinguish visits in Analytics. A visit alone does not confirm a message. For ads going straight to WhatsApp, check any ad reference shown in the conversation. Leave the source unknown when you cannot establish it.',
