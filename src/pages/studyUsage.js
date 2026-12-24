@@ -1,4 +1,37 @@
 import { href, publicOrigin, title } from './routes.js'
+import { pairedFinding } from './studyFindings.js'
+
+export const districtAnchor = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-')
+
+// Keep the local sample and the exact source together when a figure is shared.
+export function districtCitation(study, district, en) {
+  const rows = study.rows.filter(r => r.district === district)
+  if (!rows.length) return ''
+  const { hits } = pairedFinding(study.id, rows, en)
+  const [sector, observation] = {
+    observatory: [
+      ['páginas de restaurantes', 'acceso a la carta y una vía para reservar'],
+      ['restaurant pages', 'a menu and a booking option'],
+    ],
+    estateStudy: [
+      ['páginas de inmobiliarias', 'filtros de búsqueda y una opción para pedir una tasación'],
+      ['real estate agency pages', 'search filters and a way to request a valuation'],
+    ],
+    healthStudy: [
+      ['páginas de clínicas y centros de estética', 'una vía para pedir turno y el horario de atención de la sede'],
+      ['clinic and beauty centre pages', 'an appointment request option and opening hours'],
+    ],
+    buildStudy: [
+      ['portadas de constructoras y estudios de arquitectura', 'obras o enlaces a proyectos junto con una opción para pedir presupuesto'],
+      ['construction and architecture home pages', 'projects or project links alongside an invitation to request a quote'],
+    ],
+  }[study.id][+en]
+  const source = publicOrigin + href(study.id, en) + '#' + districtAnchor(district)
+  const finding = en
+    ? `On 22 December 2026 the BL Marketing Observatory found ${observation} on ${hits} of the ${rows.length} ${sector} reviewed for ${district} district.`
+    : `El 22 de diciembre de 2026, el Observatorio de BL Marketing registró ${observation} en ${hits} de las ${rows.length} ${sector} relevadas para el partido de ${district}.`
+  return finding + ' ' + source
+}
 
 export function studyLimits(en) {
   return en

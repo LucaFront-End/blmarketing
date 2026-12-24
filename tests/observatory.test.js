@@ -1,5 +1,5 @@
 import { studyData,studyCSV,studyRows,matchesSignal } from '../src/pages/studyData.js'
-import { menuBookingGroups, pairedFinding } from '../src/pages/studyFindings.js'
+import { hasBothSignals, menuBookingGroups, pairedFinding } from '../src/pages/studyFindings.js'
 import { readFileSync as readGraphic } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,7 +7,28 @@ import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/
 import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
 import { studyNote } from '../src/pages/studyNotes.js'
-import { studyCitation, studyUsage } from '../src/pages/studyUsage.js'
+import { districtAnchor, districtCitation, studyCitation, studyUsage } from '../src/pages/studyUsage.js'
+
+test('district citations and matching records share the same sample and bilingual URL fragment', () => {
+  const fields = {observatory:[0,1],healthStudy:[1,3],estateStudy:[1,3],buildStudy:[0,3]}
+  assert.equal(districtAnchor('General San Martín'), 'general-san-martin')
+  for (const s of Object.values(studyData)) {
+    const [first, second] = fields[s.id]
+    assert.equal(districtCitation(s, 'Otro', false), '')
+    for (const district of s.districts) {
+      const rows = s.rows.filter(r => r.district === district)
+      const matches = rows.filter(r => r.flags[first] && r.flags[second])
+      assert.deepEqual(rows.filter(r => hasBothSignals(s.id, r)), matches)
+      for (const en of [true,false]) {
+        const text = districtCitation(s, district, en)
+        assert.ok(text.includes(district) && text.includes('2026'))
+        assert.ok(text.includes(matches.length + (en ? ' of the ' : ' de las ') + rows.length + ' '))
+        assert.ok(text.endsWith('https://blmarketing.com.ar' + href(s.id,en) + '#' + districtAnchor(district)))
+      }
+    }
+  }
+  assert.match(districtCitation(studyData.buildStudy,'San Isidro',false), /0 de las 10 portadas/)
+})
 
 test('construction chat filters explain every recorded contact without changing the sample', () => {
   const {rows}=studyData.buildStudy

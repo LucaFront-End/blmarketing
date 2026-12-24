@@ -4,12 +4,11 @@ import { Arrow } from '../components/Header.jsx'
 import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
 import { studyData, overview, count, studyCSV, studyZIP, matchesSignal } from './studyData.js'
-import { findings, menuBookingGroups, pairedFinding } from './studyFindings.js'
-import { studyCitation, studyLimits, studyUsage } from './studyUsage.js'
+import { findings, hasBothSignals, menuBookingGroups, pairedFinding } from './studyFindings.js'
+import { districtAnchor, districtCitation, studyCitation, studyLimits, studyUsage } from './studyUsage.js'
 import './observatory.css'
 
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const slug=s=>clean(s).replace(/ /g,'-')
 const size=Object.values(studyData).reduce((n,s)=>n+s.rows.length,0)
 
 function Flight({ id, en, step, onSelect, children, story }) {
@@ -62,28 +61,30 @@ function Flight({ id, en, step, onSelect, children, story }) {
   )
 }
 
-function Directory({ s,en }) {
+function Directory({ s,en,selection,setSelection }) {
   const t=(a,b)=>en?b:a
-  const [filter,setFilter]=useState('')
-  const [zone,setZone]=useState('')
-  const [term,setTerm]=useState('')
+  const {filter,zone,term}=selection
   const query=clean(term.trim())
-  const list=s.rows.filter(r=>(!zone||r.district===zone)&&matchesSignal(r,filter)&&clean(r.name+' '+r.locality+' '+r.district).includes(query))
+  const sample=zone?s.rows.filter(r=>r.district===zone):s.rows
+  const list=sample.filter(r=>
+    (filter==='both'?hasBothSignals(s.id,r):matchesSignal(r,filter))&&
+    clean(r.name+' '+r.locality+' '+r.district).includes(query))
   const total=s.rows.length
-  function reset(){setFilter('');setZone('');setTerm('')}
+  function reset(){setSelection({filter:'',zone:'',term:''})}
   return <section className="ob-dir" id="fuentes">
     <span className="ob-over">{t('Datos y fuentes','Records and sources')}</span>
     <h2>{t('Explorá las fichas','Explore the records')}<i>.</i></h2>
     <p>{t('Abrí una ficha para ver la observación y la página original. Una raya indica que no pudimos verificar esa opción en la página elegida. WA significa WhatsApp.', 'Open a record for its findings and source. A dash means we could not verify the option on that page. WA stands for WhatsApp.')}</p>
     <div className="ob-tools">
-      <label>{t('Nombre o localidad','Name or location')}<input type="search" value={term} onChange={e=>setTerm(e.target.value)} placeholder={t('Buscar en las fichas','Search the records')}/></label>
-      <label>{t('Partido','District')}<select value={zone} onChange={e=>setZone(e.target.value)}>
+      <label>{t('Nombre o localidad','Name or location')}<input type="search" value={term} onChange={e=>setSelection({...selection,term:e.target.value})} placeholder={t('Buscar en las fichas','Search the records')}/></label>
+      <label>{t('Partido','District')}<select value={zone} onChange={e=>setSelection({...selection,zone:e.target.value})}>
         <option value="">{t('Todos','All districts')}</option>
         {s.districts.map(d=><option key={d}>{d}</option>)}
       </select></label>
-      <label>{t('Acceso observado','Option observed')}<select value={filter} onChange={e=>setFilter(e.target.value)}>
+      <label>{t('Acceso observado','Option observed')}<select value={filter} onChange={e=>setSelection({...selection,filter:e.target.value})}>
         <option value="">{t('Todas las fichas','All entries')}</option>
         {s.labels.map((m,i)=><option key={i} value={i}>{m[+en]}</option>)}
+        <option value="both">{pairedFinding(s.id,s.rows,en).label}</option>
         {s.id==='buildStudy'&&<optgroup label={t('Tipo de acceso a WhatsApp','WhatsApp access type')}>
           <option value="link">{t('WhatsApp por enlace','WhatsApp link')}</option>
           <option value="widget">{t('WhatsApp con Joinchat','WhatsApp via Joinchat')}</option>
@@ -91,11 +92,11 @@ function Directory({ s,en }) {
       </select></label>
       <a href={studyCSV(s.id,en)} download>{t('Descargar las ','Download all ')+total+t(' fichas','')} · CSV ↓</a>
     </div>
-    <div className="ob-count"><span role="status">{list.length} {t('de','of')} {total}</span>
+    <div className="ob-count"><span role="status">{list.length} {t('de','of')} {sample.length}{zone&&' · '+zone}</span>
       <button onClick={reset}>{t('Quitar filtros','Clear filters')}</button></div>
     <div className="ob-head" aria-hidden="true"><b>{t('Nombre','Name')}</b>
       {s.short.map((m,i)=><span key={i} title={s.labels[i][+en]}>{m[+en]}</span>)}</div>
-    <div className="ob-rows">
+    <div className="ob-rows" key={zone+'-'+filter}>
       {!list.length&&<p>{t('No encontramos coincidencias. Probá con otra localidad o quitá los filtros.', 'No matches. Try another location or clear the filters.')}</p>}
       {list.map(r=><details key={r.name}><summary>
         <span><b>{r.name}</b><small>{r.locality}</small></span>
@@ -214,7 +215,33 @@ function RestaurantGraphic({rows,en}) {
   </details>
 }
 
+function DistrictActions({study,en,district,hits,setSelection}) {
+  const [status,setStatus]=useState('')
+  const t=(a,b)=>en?b:a
+  const citation=districtCitation(study,district,en)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(citation)
+      setStatus('copied')
+    } catch {
+      setStatus('manual')
+    }
+  }
+  return <div className="ob-actions">
+    <a href="#fuentes" onClick={()=>setSelection({term:'',zone:district,filter:hits?'both':''})}>
+      {hits ? t('Ver coincidencias','See matches') : t('Ver muestra','See sample')}
+      <span className="sr"> · {district}</span> ↓
+    </a>
+    <button type="button" onClick={copy}>{t('Copiar dato','Copy figure')}<span className="sr"> · {district}</span></button>
+    <span role="status">
+      {status==='copied'&&t('Dato y fuente copiados','Figure and source copied')}
+      {status==='manual'&&<>{t('Seleccioná el texto para copiarlo.','Select the text to copy it.')} <span className="ob-select">{citation}</span></>}
+    </span>
+  </div>
+}
+
 function Study({s,en}){
+  const [selection,setSelection]=useState({filter:'',zone:'',term:''})
   const t=(a,b)=>en?b:a
   const c=findings(s,en)
   const total=s.rows.length
@@ -237,10 +264,11 @@ function Study({s,en}){
       <div className="ob-districts">{s.districts.map(d=>{
         const rows=s.rows.filter(r=>r.district===d)
         const localPair=pairedFinding(s.id,rows,en)
-        return <article key={d} id={slug(d)}><small>{rows.length} {t('fichas','records')}</small><h3>{d}</h3>
+        return <article key={d} id={districtAnchor(d)}><small>{rows.length} {t('fichas','records')}</small><h3>{d}</h3>
           {count(rows).map((n,i)=><div className="ob-stat" key={i}><div>{s.labels[i][+en]} <b>{n}/{rows.length}</b></div>
             <div aria-hidden="true">{rows.map((r,j)=><span key={r.name} data-hit={j<n}/>)}</div></div>)}
           <div className="ob-stat ob-pair"><div>{localPair.label} <b>{localPair.hits}/{rows.length}</b></div></div>
+          <DistrictActions study={s} en={en} district={d} hits={localPair.hits} setSelection={setSelection}/>
         </article>
       })}</div>
     </section>
@@ -264,7 +292,7 @@ function Study({s,en}){
         <a href={csvPath(en)} download>{t('Base inicial de 30 locales','Original 30 venues')} · CSV ↓</a>
       </details>}
     </section>
-    <Directory s={s} en={en}/>
+    <Directory s={s} en={en} selection={selection} setSelection={setSelection}/>
     <section className="ob-next"><h2>{c.next}</h2>
       <p>{c.action}</p><div className="ob-links"><a className="ob-btn" href={href(c.to,en)+(c.anchor||'')}>{c.cta} <Arrow diagonal/></a>
         <a href={href('zonaNorte',en)}>{t('Explorar Zona Norte','Explore Zona Norte')} ↗</a></div>
@@ -277,6 +305,6 @@ export function Observatory({id,en}){
   const study=studyData[id]
   return <div className="ob-page" style={{'--tint':study?.color||'#c4f2e0'}}>
     <Studio id={id} en={en} stage={Flight} scene="services"/>
-    <div className="ob-bound">{study?<Study s={study} en={en}/>:<Overview en={en}/>}</div>
+    <div className="ob-bound">{study?<Study key={id} s={study} en={en}/>:<Overview en={en}/>}</div>
   </div>
 }

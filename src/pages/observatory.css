@@ -154,6 +154,14 @@
 .ob-districts article:nth-child(3n+2){background:#e3eaff}
 .ob-districts article:nth-child(3n+3){background:#ffe6d5}
 .ob-districts article:target{scroll-margin-top:var(--head)}
+.ob-districts article{min-width:0}
+.ob-actions{display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center;font-size:.91rem;margin-top:.5rem}
+.ob-actions a,.ob-actions button{display:inline-flex;align-items:center;min-height:44px;gap:.25em}
+.ob-actions button{color:var(--ink);font:inherit;font-weight:670;border:1px solid var(--line);border-radius:24px;background:#ffffff70;padding:0 .85rem;cursor:pointer}
+.ob-actions button:hover{background:white}
+.ob-actions [role=status]:not(:empty){width:100%;margin-top:.5em;font-size:.88rem;line-height:1.45}
+.ob-select{display:block;user-select:all;overflow-wrap:anywhere;margin-top:.4em}
+@media print{.ob-actions{display:none}}
 .ob-stat>div:first-child b{white-space:nowrap}
 .ob-totals,.ob-shelf{display:grid;gap:16px;margin-top:34px}
 .ob-totals{grid-template-columns:repeat(4,1fr)}

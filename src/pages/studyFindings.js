@@ -14,11 +14,16 @@ const pairs = {
   buildStudy: [0, 3, 'Obras y pedido de presupuesto', 'Projects and quote request'],
 }
 
+export function hasBothSignals(id, row) {
+  const [a, b] = pairs[id]
+  return row.flags[a] && row.flags[b]
+}
+
 export function pairedFinding(id, rows, en) {
-  const [a, b, esLabel, enLabel] = pairs[id]
+  const [, , esLabel, enLabel] = pairs[id]
   return {
     label: en ? enLabel : esLabel,
-    hits: rows.filter(r => r.flags[a] && r.flags[b]).length,
+    hits: rows.filter(r => hasBothSignals(id, r)).length,
   }
 }
 
