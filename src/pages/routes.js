@@ -270,6 +270,9 @@ export const intro = (id, en) =>
         ? previewText(id, en)
         : intros[id][en ? 1 : 0]
 const searchTitles = {
+  about: ['Brisa y Luca, el equipo de marketing en Pilar', 'Brisa and Luca, our marketing team in Pilar'],
+  work: ['Portafolio de redes sociales, reels y diseño web', 'Social media, video and web design portfolio'],
+  contact: ['Contacto por WhatsApp · Primera charla de marketing', 'Contact our team on WhatsApp · First marketing call'],
   research: ['Observatorio digital de Zona Norte, Buenos Aires','Zona Norte digital observatory, Buenos Aires'],
   observatory: ['Reservas online en 100 restaurantes de Zona Norte','Online bookings at 100 Zona Norte restaurants'],
   healthStudy: ['Turnos en 30 clínicas y centros de estética de Zona Norte','Bookings at 30 clinics and beauty centres in Zona Norte'],
@@ -333,10 +336,6 @@ export const title = (id, en) => {
             ? en
               ? 'Monthly marketing plans'
               : 'Paquetes de marketing'
-            : id === 'work'
-              ? en
-                ? 'Portfolio and case studies'
-                : 'Portafolio y casos de éxito'
-              : name
+            : name
   return context + ' | BL Marketing'
 }

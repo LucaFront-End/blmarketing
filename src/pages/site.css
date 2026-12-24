@@ -300,6 +300,22 @@
 .sp-composer .sp-actions {
   grid-column: 1/-1;
 }
+.sp-contact .sp-pin p + p {
+  margin-top: 0.65em;
+}
+.sp-contact .sp-call-tip {
+  grid-column: 1/-1;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: #e4f6f1;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.sp-call-tip strong {
+  display: block;
+  margin-bottom: 0.2em;
+}
 .sp-composer :is(input, textarea, select) {
   font: inherit;
   font-weight: 460;

@@ -107,6 +107,9 @@ function About({ en }) {
               'We are based in Pilar and visit San Miguel, Muñiz and other towns in northern Buenos Aires. We agree on travel, scripts and shot lists before each shoot.',
             )}
           </p>
+          <a className="sp-textlink" href={href('zonaNorte', en)}>
+            {t('Dónde filmamos en Zona Norte', 'Where we film in Zona Norte')} <Arrow diagonal />
+          </a>
         </div>
         <div>
           <b>MX</b>
@@ -120,6 +123,9 @@ function About({ en }) {
               'We direct your team remotely. You receive guidance on lighting, framing and camera movement. BL takes care of the edit.',
             )}
           </p>
+          <a className="sp-textlink" href={href('mexico', en)}>
+            {t('Cómo producimos a distancia', 'How remote shoots work')} <Arrow diagonal />
+          </a>
         </div>
       </section>
       <section className="sp-bound sp-wall" aria-labelledby="marcas">
@@ -145,6 +151,49 @@ function About({ en }) {
       </section>
     </>
   )
+}
+
+const callTips = {
+  general: [
+    'Pensá en una consulta real. ¿Cómo te encontró esa persona y qué le faltó para comprar?',
+    'Think of a recent enquiry. How did that person find you, and what kept them from buying?',
+  ],
+  social: [
+    'Elegí una publicación que te trajo consultas. ¿Qué te preguntaron después de verla?',
+    'Pick a post that brought in enquiries. What did people ask after seeing it?',
+  ],
+  film: [
+    'Contanos dónde podríamos filmar y qué parte del trabajo vale la pena mostrar en cámara.',
+    'Tell us where you could film and which part of your process customers should see.',
+  ],
+  meta: [
+    'Si ya hacés anuncios, pensá cuántos chats llegaron el último mes y cuántos terminaron en ventas.',
+    'If you already run ads, think about how many chats they started last month and how many led to sales.',
+  ],
+  google: [
+    '¿Qué buscaría alguien que hoy necesita tu servicio? Sumá la zona y un trabajo que preferís evitar.',
+    'What would a customer search for today? Include your service area and one job you’d turn down.',
+  ],
+  web: [
+    'Elegí una tarea, como pedir un presupuesto. ¿En qué paso se traban tus clientes desde el celular?',
+    'Pick a task, like requesting a quote. Where do your customers get stuck on their phones?',
+  ],
+  seo: [
+    'Traé una pregunta frecuente de tus clientes y la página que te gustaría que encontraran al buscarla.',
+    'Bring a question your customers often ask and the page you want them to find when they search.',
+  ],
+  contenido: [
+    'Pensá en tu próximo lanzamiento. ¿Qué día sale y qué fotos o videos ya tenés para anunciarlo?',
+    'Think of your next launch. When is it, and what photos or videos do you already have?',
+  ],
+  captacion: [
+    'Elegí una oferta concreta. ¿Qué dato tendría que incluir el primer mensaje para que puedas cotizar?',
+    'Pick one offer. What would a customer need to include in their first message for you to quote a price?',
+  ],
+  escala: [
+    'Compará dos canales del último mes. ¿Cuál te trajo más consultas y en cuál cerraste más ventas?',
+    'Compare two channels from last month. Which brought more enquiries, and which led to more sales?',
+  ],
 }
 
 function Enquiry({ en }) {
@@ -183,14 +232,20 @@ function Enquiry({ en }) {
           <i>.</i>
         </h2>
         <p>
+          {t(
+            'En la primera charla vemos qué querés vender, en qué zona y cómo te llegan las consultas. Con eso elegimos qué probar primero.',
+            'On our first call we’ll talk about what you sell, where your customers are and how they reach you. Then we’ll pick a first step together.',
+          )}
+        </p>
+        <p>
           {mail
             ? t(
                 'Elegí un canal para abrir el mensaje. Podés revisarlo y editarlo antes de enviarlo.',
                 'Choose a channel to open the message. You can review and edit it before sending.',
               )
             : t(
-                'Contanos qué necesitás. Podés revisar y editar el mensaje en WhatsApp antes de enviarlo.',
-                'Tell us what you need. You can review and edit the message on WhatsApp before sending it.',
+                'Podés revisar y editar el mensaje en WhatsApp antes de enviarlo.',
+                'You can review and edit the message in WhatsApp before sending it.',
               )}
         </p>
         {mail && (
@@ -240,9 +295,14 @@ function Enquiry({ en }) {
             ))}
           </select>
         </label>
+        <p id="call-tip" className="sp-call-tip" aria-live="polite" aria-atomic="true">
+          <strong>{t('Para aprovechar los 20 minutos', 'Make the most of your 20 minutes')}</strong>
+          {(callTips[topic] ?? callTips.general)[+en]}
+        </p>
         <label>
           {t('¿Qué te gustaría lograr?', 'What would you like to achieve?')}
           <textarea
+            aria-describedby="call-tip"
             rows="3"
             maxLength="450"
             value={detail}
