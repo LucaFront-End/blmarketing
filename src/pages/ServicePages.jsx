@@ -5,6 +5,7 @@ import { href, label, serviceIDs } from './routes.js'
 import { serviceData } from './serviceData.js'
 import { ToolNote } from './ToolNote.jsx'
 import { MetaDecisions } from './MetaDecisions.jsx'
+import { SearchCoverage } from './SearchCoverage.jsx'
 import { sampleChats, sampleOrders } from './metaOrders.js'
 import gaoriVideo from '../reels/gaori.mp4?url'
 import cholitaVideo from '../reels/cholita.mp4?url'
@@ -814,6 +815,7 @@ export function ServiceDetail({ id, en, mx }) {
   return (
     <div id="explorar" className={'sv-wrap sv-' + id + '-detail'} style={{ '--sv-tint': data.color }}>
       <Demo id={id} en={en} selected={selected} data={data} update={update} />
+      {id === 'google' && <SearchCoverage en={en} mx={mx} />}
       {id === 'meta' && <MetaDecisions en={en} />}
       {id === 'web' && <WebChoice en={en} />}
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}

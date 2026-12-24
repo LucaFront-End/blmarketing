@@ -205,8 +205,8 @@ const intros = {
     'BL Marketing runs Facebook and Instagram ads in Argentina. With Captación, we build your website and check which WhatsApp chats lead to sales.',
   ],
   google: [
-    'En BL Marketing gestionamos Google Ads en Zona Norte, Buenos Aires. Con Escala creamos tu web y medimos qué búsquedas traen consultas por WhatsApp.',
-    'BL Marketing runs Google Ads in northern Buenos Aires. With Escala, we build your website and track which searches lead to WhatsApp enquiries.',
+    'Desde Pilar, Zona Norte, BL Marketing gestiona Google Ads en Argentina. Con Escala armamos tu web y medimos qué consultas llegan a presupuesto.',
+    'From Pilar in northern Buenos Aires, BL Marketing manages Google Ads in Argentina. With Escala, we build your site and track which enquiries lead to quotes.',
   ],
   web: [
     'Diseñamos páginas rápidas para que tus clientes puedan conocer tu trabajo, comparar opciones y contactarte desde el celular.',
@@ -299,7 +299,7 @@ const searchTitles = {
   film: ['Producción de reels para empresas en Zona Norte', 'On-location video production in Buenos Aires'],
   web: ['Diseño de páginas web para empresas', 'Website design for businesses'],
   meta: ['Agencia de Meta Ads en Argentina · Facebook e Instagram', 'Meta Ads agency in Argentina · Facebook and Instagram'],
-  google: ['Google Ads y diseño web en Zona Norte, Buenos Aires', 'Google Ads and web design in northern Buenos Aires'],
+  google: ['Agencia de Google Ads en Argentina · Zona Norte', 'Google Ads agency in Argentina · Northern Buenos Aires'],
   seo: ['Agencia SEO y GEO en Argentina · Google y ChatGPT', 'SEO and GEO agency in Argentina · Google and ChatGPT'],
   plans: ['Planes de marketing digital para empresas', 'Digital marketing plans for businesses'],
   contenido: ['Contenido para Instagram y Facebook', 'Content for Instagram and Facebook'],

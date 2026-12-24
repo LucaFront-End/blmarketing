@@ -1,0 +1,34 @@
+.coverage-panel {
+  padding: clamp(1.2rem, 3vw, 3.1rem);
+  border-radius: clamp(1.65rem, 3vw, 3.6rem);
+  background: linear-gradient(145deg, #eaf8ff, #d9ebff);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.coverage-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 1em;
+  margin: 1.35em 0 .45em;
+}
+.coverage-fields label {font-weight: 650; font-size: max(.875rem, .84em);}
+.coverage-fields label:first-child {grid-column: 1 / -1;}
+.coverage-fields input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #79969f;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 1.12em);
+  padding: .55em .72em;
+  border-radius: .85em;
+  margin-top: .4em;
+}
+.coverage-panel :focus-visible { outline: 3px solid #185c8c; outline-offset: 2px; }
+.coverage-panel output { display: grid; gap: .55em; margin-block: 1.3em; }
+.coverage-panel output span {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35em;}
+.coverage-panel output span:last-child {padding-top: .7em; border-top: 1px solid var(--sv-rule); font-weight: 700;}
+.coverage-panel summary {font-weight: 650; cursor: pointer; padding-block: .7em;}

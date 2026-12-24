@@ -641,7 +641,7 @@ function Service({ id, en, mx }) {
     social: t('Planificación y diseño', 'Planning and design'),
     film: t('Guion, rodaje y edición', 'Script, filming and edit'),
     meta: mx ? t('Facebook e Instagram · México', 'Facebook and Instagram · Mexico') : t('Facebook e Instagram · Argentina', 'Facebook and Instagram · Argentina'),
-    google: t('Campañas de búsqueda', 'Search campaigns'),
+    google: t('Agencia de publicidad en Google', 'Google Ads agency'),
     web: t('Del diseño a la publicación', 'From design to launch'),
     seo: t('Tu sitio en buscadores e IA', 'Your site in search and AI'),
   }
