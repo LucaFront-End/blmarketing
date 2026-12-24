@@ -288,9 +288,20 @@ export const studyDate = '2026-12-22'
 export function studyRows(id,en) {
   const s=studyData[id]
   const first=en? ['Date','District','Location','Name','Entry page'] : ['Fecha','Partido','Localidad','Nombre','Página de entrada']
+  // Keep the first ten columns stable for readers comparing earlier downloads.
+  const withReferences = id === 'buildStudy'
+  const refs = withReferences ? [
+    ...s.labels.map(l => (en ? 'Evidence · ' : 'Referencia · ') + l[+en]),
+    en ? 'Additional district source (not scored)' : 'Fuente territorial adicional (sin puntuar)',
+  ] : []
   return [
-    [...first,...s.labels.map(l=>l[+en]), en ? 'Finding' : 'Observación'],
+    [...first,...s.labels.map(l=>l[+en]), en ? 'Finding' : 'Observación', ...refs],
     ...s.rows.map(r=>[studyDate, r.district, r.locality, r.name, r.url,
-      ...r.flags.map(v=>v ? (en?'Observed':'Observado') : (en?'Not verified':'Sin verificar')), r.note[+en]]),
+      ...r.flags.map(v=>v ? (en?'Observed':'Observado') : (en?'Not verified':'Sin verificar')), r.note[+en],
+      ...(withReferences ? [
+        ...r.evidence.map(item => item?.[+en] ?? (en ? 'Not verified on this page' : 'Sin verificar en esta portada')),
+        r.districtSource || (en ? 'No additional source recorded' : 'Sin fuente adicional registrada'),
+      ] : []),
+    ]),
   ]
 }

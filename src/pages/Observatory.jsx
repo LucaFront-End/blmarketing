@@ -107,6 +107,17 @@ function Directory({ s,en,selection,setSelection }) {
         <span aria-hidden="true" className="ob-cross">+</span>
       </summary>
       <div><p>{r.note[+en]}</p>
+        {r.evidence && <dl className="ob-evidence">
+          {r.evidence.map((item,i) => item && <div key={i}>
+            <dt>{s.labels[i][+en]}</dt><dd>{item[+en]}</dd>
+          </div>)}
+          {r.districtSource && <div>
+            <dt>{t('Vínculo territorial','District connection')}</dt>
+            <dd><a href={r.districtSource} target="_blank" rel="noopener noreferrer">
+              {t('Fuente adicional para ','Additional source for ')}{r.district} ↗
+            </a> · {t('sin puntuar','not scored')}</dd>
+          </div>}
+        </dl>}
         <a href={r.url} target="_blank" rel="noopener noreferrer">{t('Ver página relevada','Visit source')} ↗</a>
       </div></details>)}
     </div>

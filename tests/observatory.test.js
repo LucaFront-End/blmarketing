@@ -30,6 +30,36 @@ test('district citations and matching records share the same sample and bilingua
   assert.match(districtCitation(studyData.buildStudy,'San Isidro',false), /0 de las 10 portadas/)
 })
 
+test('construction records distinguish homepage evidence from district sources in both languages', () => {
+  const {rows, totals} = studyData.buildStudy
+  assert.deepEqual(totals, [29, 12, 14, 3])
+  assert.equal(rows.filter(row => row.districtSource).length, 13)
+  for (const en of [false, true]) {
+    const [headers, ...data] = studyRows('buildStudy', en)
+    assert.equal(headers.length, 15)
+    assert.equal(new Set(data.map(r => r[4])).size, 30)
+    rows.forEach((row, i) => {
+      assert.equal(row.evidence.length, 4)
+      row.flags.forEach((observed, j) => {
+        const ref = data[i][10 + j]
+        assert.equal(Boolean(row.evidence[j]), observed, row.name)
+        if (observed) {
+          assert.ok(ref.length >= 10)
+          assert.equal(ref, row.evidence[j][+en])
+          assert.doesNotMatch(ref, /\d{8}|javascript:|[?&]phone=|@/)
+        } else assert.equal(ref, en ? 'Not verified on this page' : 'Sin verificar en esta portada')
+      })
+      if (row.districtSource) {
+        assert.equal(data[i][14], row.districtSource)
+        assert.equal(new URL(row.districtSource).hostname, new URL(row.url).hostname)
+      }
+    })
+    const ha = data.find(r => r[3] === 'Estudio HA')
+    assert.ok(ha[14].includes('/alsina/'))
+    assert.equal(ha[6], en ? 'Not verified' : 'Sin verificar')
+  }
+})
+
 test('construction chat filters explain every recorded contact without changing the sample', () => {
   const {rows}=studyData.buildStudy
   const select=key=>rows.filter(r=>matchesSignal(r,key))
@@ -41,8 +71,8 @@ test('construction chat filters explain every recorded contact without changing 
   assert.deepEqual(new Set([...select('link'),...select('widget')]),new Set(select('2')))
   for (const en of [false,true]) {
     const data=studyRows('buildStudy',en)
-    assert.equal(data.filter(r=>r.at(-1).includes('Joinchat')).length,3)
-    assert.match(data.find(r=>r[3]==='NaturArq').at(-1),/nueve imágenes|nine-image/)
+    assert.equal(data.filter(r=>r[9].includes('Joinchat')).length,3)
+    assert.match(data.find(r=>r[3]==='NaturArq')[9],/nueve imágenes|nine-image/)
   }
 })
 
@@ -145,11 +175,11 @@ for (const en of [false, true]) {
     assert.equal(dataset.distribution.encodingFormat, 'text/csv')
     for (const [i, record] of s.rows.entries()) {
       const row = rows[i+1]
-      assert.equal(row.length, 10)
+      assert.equal(row.length, id==='buildStudy' ? 15 : 10)
       assert.equal(row[0], dataset.datePublished)
       assert.equal(row[3], record.name)
       assert.equal(row[4], record.url)
-      assert.equal(row.at(-1), record.note[+en])
+      assert.equal(row[9], record.note[+en])
       assert.ok(row.every(v => v.length && !/^[=+@-]/.test(v)))
     }
   })

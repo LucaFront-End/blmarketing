@@ -88,6 +88,11 @@
 .ob-rows details[open] .ob-cross{rotate:45deg}
 .ob-rows details>div{padding:0 18px 22px}
 .ob-rows details p{margin-top:0;max-width:58ch;font-size:1rem}
+.ob-evidence{margin:1em 0;max-width:68ch;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.ob-evidence>div{display:grid;grid-template-columns: minmax(9em,32%) minmax(0,1fr);gap:.16em 1em;padding:.65em 0;border-top:1px solid var(--line)}
+.ob-evidence dt{font-weight:680;color:#254942}
+.ob-evidence dd{margin:0}
+@media(max-width:620px){.ob-evidence>div{grid-template-columns:1fr}}
 .ob-mark>span:last-child{display:inline-grid;place-items:center;width:1.9em;aspect-ratio:1;border-radius:50%;color:#547670}
 .ob-mark[data-hit=true]>span:last-child{background:#cbf1df;color:#054837;font-weight:700}
 .ob-count{font-size:.95rem;justify-content:space-between}

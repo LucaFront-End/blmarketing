@@ -13,6 +13,18 @@
     "note": [
       "La portada reúne una galería de obras y un botón para pedir presupuesto.",
       "The homepage pairs a project gallery with a button to request a quote."
+    ],
+    "evidence": [
+      [
+        "Galería «Nuestras obras» y enlace «Proyectos»",
+        "“Nuestras obras” gallery and “Proyectos” link"
+      ],
+      null,
+      null,
+      [
+        "Botón «¡Pedinos presupuesto!» que lleva a Contacto",
+        "“¡Pedinos presupuesto!” button leading to Contacto"
+      ]
     ]
   },
   {
@@ -30,7 +42,19 @@
       "El estudio de Pilar organiza sus trabajos en interiores, exteriores, proyectos y exhibiciones.",
       "The Pilar studio groups its work into interiors, exteriors, projects and exhibitions."
     ],
-    "chat": "widget"
+    "chat": "widget",
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /proyectos/",
+        "“Proyectos” link to /proyectos/"
+      ],
+      null,
+      [
+        "Botón Joinchat con destino configurado",
+        "Joinchat button with a configured destination"
+      ],
+      null
+    ]
   },
   {
     "name": "NaturArq",
@@ -47,7 +71,19 @@
       "Debajo de «Proyectos» hay una galería de nueve imágenes. «Escribinos y te asesoramos» abre una consulta general.",
       "A nine-image gallery sits below the “Proyectos” heading. “Escribinos y te asesoramos” offers general advice."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Nueve imágenes de la galería bajo «Proyectos»",
+        "Nine gallery images under “Proyectos”"
+      ],
+      null,
+      [
+        "Enlace «Escribinos y te asesoramos» a wa.link",
+        "“Escribinos y te asesoramos” link to wa.link"
+      ],
+      null
+    ]
   },
   {
     "name": "Cantiere",
@@ -64,7 +100,22 @@
       "La selección inicial ubica Casa ST - 332 en el barrio Santo Tomás de Pilar.",
       "The featured projects place Casa ST - 332 in the Santo Tomás neighborhood of Pilar."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Enlace «Proyectos» a #projects",
+        "“Proyectos” link to #projects"
+      ],
+      [
+        "Casa ST - 332 · Barrio Santo Tomás, Pilar",
+        "Casa ST - 332 · Barrio Santo Tomás, Pilar"
+      ],
+      [
+        "Enlace «WhatsApp Directo» a wa.me",
+        "“WhatsApp Directo” link to wa.me"
+      ],
+      null
+    ]
   },
   {
     "name": "CM Espacio y Arquitectura",
@@ -81,7 +132,19 @@
       "El estudio de Pilar ofrece un formulario específico para solicitar un presupuesto personalizado.",
       "The Pilar studio offers a dedicated form to request a tailored quote."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      null,
+      null,
+      [
+        "Enlace de chat a api.whatsapp.com/send",
+        "Chat link to api.whatsapp.com/send"
+      ],
+      [
+        "Formulario «Solicita un presupuesto personalizado sin cargo»",
+        "Form headed “Solicita un presupuesto personalizado sin cargo”"
+      ]
+    ]
   },
   {
     "name": "Wilson Arquitectura",
@@ -98,7 +161,22 @@
       "La galería indica localidad y año de cada vivienda, como Casa Inti en Manzanares.",
       "The gallery lists locations and years for homes such as Casa Inti in Manzanares."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Enlace «Ver Proyectos» a #proyectos",
+        "“Ver Proyectos” link to #proyectos"
+      ],
+      [
+        "Casa Inti · Manzanares, Pilar · 2023",
+        "Casa Inti · Manzanares, Pilar · 2023"
+      ],
+      [
+        "Enlace «Contactanos por WhatsApp» a wa.me",
+        "“Contactanos por WhatsApp” link to wa.me"
+      ],
+      null
+    ]
   },
   {
     "name": "Guzmán Arquitectura",
@@ -114,6 +192,18 @@
     "note": [
       "La galería del estudio de Pilar identifica viviendas en los barrios Las Condes y Los Arces.",
       "The Pilar studio’s gallery labels homes in the Las Condes and Los Arces neighborhoods."
+    ],
+    "evidence": [
+      [
+        "Galería de viviendas con títulos de imagen",
+        "House gallery with image titles"
+      ],
+      [
+        "Títulos de imagen «Vivienda Barrio Las Condes» y «Vivienda Barrio Los Arces»",
+        "Image titles “Vivienda Barrio Las Condes” and “Vivienda Barrio Los Arces”"
+      ],
+      null,
+      null
     ]
   },
   {
@@ -131,7 +221,22 @@
       "La ficha en portada de Casa El Portal, en Pilar, incluye año, superficie y tipo de obra.",
       "The homepage lists the year, floor area and type of work for Casa El Portal in Pilar."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Sección «Obras», ficha Casa El Portal",
+        "“Obras” section, Casa El Portal card"
+      ],
+      [
+        "Casa El Portal · El Portal de Pilar · 2021",
+        "Casa El Portal · El Portal de Pilar · 2021"
+      ],
+      [
+        "Enlace a wa.me junto al contacto de WhatsApp",
+        "Link to wa.me in the WhatsApp contact details"
+      ],
+      null
+    ]
   },
   {
     "name": "Constructora Pilar",
@@ -147,6 +252,18 @@
     "note": [
       "La reseña de obras describe dos viviendas en Pilar. El enlace «consultar por wattsap» no mostraba un destino de chat.",
       "The portfolio describes two homes in Pilar. The “consultar por wattsap” link had no chat destination."
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos realizados» a /proyectos-realizados",
+        "“Proyectos realizados” link to /proyectos-realizados"
+      ],
+      [
+        "Texto sobre obras en el barrio El Cazador, Escobar",
+        "Project description naming El Cazador in Escobar"
+      ],
+      null,
+      null
     ]
   },
   {
@@ -164,7 +281,19 @@
       "La empresa de Pilar detalla qué incluye cada modalidad de construcción y enlaza sus proyectos.",
       "The Pilar builder explains what each construction option includes and links to its projects."
     ],
-    "chat": "widget"
+    "chat": "widget",
+    "evidence": [
+      [
+        "Enlace «Proyectos» a #proyectos",
+        "“Proyectos” link to #proyectos"
+      ],
+      null,
+      [
+        "Botón «Abrir chat» de Joinchat",
+        "“Abrir chat” button from Joinchat"
+      ],
+      null
+    ]
   },
   {
     "name": "Rodríguez Orsini",
@@ -180,6 +309,15 @@
     "note": [
       "El estudio de Béccar separa el acceso a proyectos de los servicios de cálculo estructural.",
       "The Béccar studio separates its projects link from its structural engineering services."
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a #works",
+        "“Proyectos” link to #works"
+      ],
+      null,
+      null,
+      null
     ]
   },
   {
@@ -196,6 +334,15 @@
     "note": [
       "El menú distingue los proyectos generales de la arquitectura comercial.",
       "The menu separates the general project portfolio from commercial architecture."
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a #projects",
+        "“Proyectos” link to #projects"
+      ],
+      null,
+      null,
+      null
     ]
   },
   {
@@ -212,6 +359,18 @@
     "note": [
       "La portada ubica La Clementina y Agathis 6 en San Isidro. Indica un número para WhatsApp sin enlace de apertura verificable.",
       "The home page places La Clementina and Agathis 6 in San Isidro. It lists a WhatsApp number without a verifiable chat link."
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /#proyectos",
+        "“Proyectos” link to /#proyectos"
+      ],
+      [
+        "La Clementina · San Isidro",
+        "La Clementina · San Isidro"
+      ],
+      null,
+      null
     ]
   },
   {
@@ -228,7 +387,17 @@
     "note": [
       "El menú separa proyectos y mobiliario. La ficha de la obra Alsina en San Isidro describe una terraza verde.",
       "The menu separates projects from furniture. The Alsina project page describes a green terrace in San Isidro."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /proyectos/",
+        "“Proyectos” link to /proyectos/"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://ha-estudio.com/alsina/"
   },
   {
     "name": "Estudio Noûs",
@@ -244,7 +413,17 @@
     "note": [
       "La portada enlaza los proyectos. La ficha de Casa CP en San Isidro detalla sus 275 m².",
       "The homepage links to projects. The Casa CP page gives the floor area of the San Isidro home as 275 m²."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /es/proyectos",
+        "“Proyectos” link to /es/proyectos"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://www.estudionous.com/es/proyectos/casa-cp?category=Residencial"
   },
   {
     "name": "Gonzalo Bardach",
@@ -261,7 +440,23 @@
       "El Parque Lineal del Hipódromo de San Isidro figura entre las obras de urbanismo.",
       "The urban design section lists a linear park at San Isidro Racecourse."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Enlace «Obras» a #projects",
+        "“Obras” link to #projects"
+      ],
+      [
+        "Parque Lineal Hipódromo de San Isidro · Urbanismo",
+        "Parque Lineal Hipódromo de San Isidro · Urbanismo"
+      ],
+      [
+        "Enlace de chat a api.whatsapp.com/send",
+        "Chat link to api.whatsapp.com/send"
+      ],
+      null
+    ],
+    "districtSource": "https://gonzalobardach.com/estudio/"
   },
   {
     "name": "GMARQ",
@@ -277,7 +472,17 @@
     "note": [
       "La portada distingue casas y concursos. La ficha de Casa Martínez ubica la obra en San Isidro.",
       "The homepage separates houses and competitions. The Casa Martínez project page places the house in San Isidro."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlaces «Casas» y «Proyectos»",
+        "“Casas” and “Proyectos” links"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://gmarq.com.ar/casas/casa-martinez/"
   },
   {
     "name": "Estudio Iglesias",
@@ -294,7 +499,22 @@
       "El estudio de San Isidro presenta Casa Ecuestre en Costa Esmeralda y enlaza su galería.",
       "The San Isidro studio features Casa Ecuestre in Costa Esmeralda and links to its gallery."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Enlace «Ver la obra» a obras/",
+        "“Ver la obra” link to obras/"
+      ],
+      [
+        "Casa Ecuestre · Costa Esmeralda, Buenos Aires",
+        "Casa Ecuestre · Costa Esmeralda, Buenos Aires"
+      ],
+      [
+        "Enlace «Escribinos por WhatsApp» a wa.me",
+        "“Escribinos por WhatsApp” link to wa.me"
+      ],
+      null
+    ]
   },
   {
     "name": "Parentella / Sánchez Gómez Arquitectos",
@@ -310,7 +530,17 @@
     "note": [
       "Desde Proyectos se accede a Pindó Martínez, un conjunto de diez casas en el Barrio Alemán.",
       "The projects section includes Pindó Martínez, a group of ten houses in Barrio Alemán."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /proyectos/",
+        "“Proyectos” link to /proyectos/"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://psg.com.ar/proyecto/concurso-distrito-dock-central-plp-2/"
   },
   {
     "name": "Martín Zanotti Arquitecto",
@@ -326,7 +556,17 @@
     "note": [
       "El menú separa obras y exposiciones. La ficha de Casa Avellaneda en Martínez acredita arquitectura e interiorismo.",
       "The menu separates projects and exhibitions. The Casa Avellaneda page credits architecture and interiors in Martínez."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlace «Obras» a /obras/",
+        "“Obras” link to /obras/"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://www.martinzanotti.com.ar/portfolio-items/avellaneda/"
   },
   {
     "name": "Estudio Galera",
@@ -342,7 +582,17 @@
     "note": [
       "Casa Ferraro figura en portada. Su ficha ubica la obra en un barrio náutico del partido de Tigre.",
       "Casa Ferraro appears on the homepage. Its project page places the house in a waterfront community in Tigre district."
-    ]
+    ],
+    "evidence": [
+      [
+        "Casa Ferraro y enlace «Obras» a /obras/",
+        "Casa Ferraro and “Obras” link to /obras/"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://estudiogalera.com/portfolio/casa-ferraro/"
   },
   {
     "name": "Santiago Cordeyro Arquitectos",
@@ -358,7 +608,17 @@
     "note": [
       "La portada enlaza el portafolio. La ficha de Casa AB sitúa la obra en El Golf, Nordelta.",
       "The homepage links to the portfolio. The Casa AB project page identifies El Golf in Nordelta as the site."
-    ]
+    ],
+    "evidence": [
+      [
+        "Enlace «Portfolio» a /portfolio/",
+        "“Portfolio” link to /portfolio/"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://santiagocordeyro.com.ar/portfolio/casa-ab-2/"
   },
   {
     "name": "Drault Arquitectos",
@@ -374,7 +634,17 @@
     "note": [
       "El menú separa obras construidas y en ejecución. La ficha de Casa BL indica Lagos del Golf, Nordelta.",
       "The menu distinguishes completed and ongoing work. The Casa BL page lists Lagos del Golf in Nordelta."
-    ]
+    ],
+    "evidence": [
+      [
+        "Galería de proyectos con Casa UP y Casa BL",
+        "Project gallery showing Casa UP and Casa BL"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://www.draultarquitectos.com.ar/proyectos/casa-bl_pro7"
   },
   {
     "name": "Fritz + Fritz Arquitectos",
@@ -391,7 +661,20 @@
       "El menú distingue tres tipos de proyecto. La ficha de Casa Bevi identifica la obra en El Golf, Nordelta.",
       "The menu lists three project categories. The Casa Bevi page places the house in El Golf, Nordelta."
     ],
-    "chat": "widget"
+    "chat": "widget",
+    "evidence": [
+      [
+        "Enlace «Proyectos» a /proyectos/",
+        "“Proyectos” link to /proyectos/"
+      ],
+      null,
+      [
+        "Botón Joinchat con etiqueta «Contacto de WhatsApp»",
+        "Joinchat button labelled “Contacto de WhatsApp”"
+      ],
+      null
+    ],
+    "districtSource": "https://fritzmasfritz.com.ar/casa-bevi/"
   },
   {
     "name": "Loustau Arquitectos",
@@ -407,7 +690,17 @@
     "note": [
       "Casa T aparece en la portada. Su ficha describe una vivienda de hormigón en El Golf, Nordelta.",
       "Casa T appears on the homepage. Its page describes a concrete house in El Golf, Nordelta."
-    ]
+    ],
+    "evidence": [
+      [
+        "Casa T y enlace «Proyectos»",
+        "Casa T and “Proyectos” link"
+      ],
+      null,
+      null,
+      null
+    ],
+    "districtSource": "https://www.loustauarquitectos.com.ar/proyecto-1_casa-t"
   },
   {
     "name": "A+N Arquitectura",
@@ -424,7 +717,23 @@
       "El listado de obras incluye Casa Nordelta y permite comparar ubicación, tipología y año de proyecto.",
       "The project list includes Casa Nordelta and shows each project’s location, type and year."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Ficha de Casa Nordelta en el listado de viviendas",
+        "Casa Nordelta in the residential project list"
+      ],
+      [
+        "Casa Nordelta · Nordelta, Tigre",
+        "Casa Nordelta · Nordelta, Tigre"
+      ],
+      [
+        "Dos números de contacto enlazados a wa.me",
+        "Two contact numbers linked to wa.me"
+      ],
+      null
+    ],
+    "districtSource": "https://an-estudio.com/proyectos/casa-nordelta/"
   },
   {
     "name": "JIT Arquitectos",
@@ -441,7 +750,23 @@
       "La obra de El Yacht, en Nordelta, figura con año, superficie cubierta y alcance de los trabajos.",
       "The El Yacht project in Nordelta lists its year, covered floor area and scope of work."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Sección «De la ciudad al Río», obra de 430 m²",
+        "“De la ciudad al Río” section, 430 m² project"
+      ],
+      [
+        "Barrio El Yacht · Nordelta, Tigre · 2024",
+        "Barrio El Yacht · Nordelta, Tigre · 2024"
+      ],
+      [
+        "Número de contacto enlazado a wa.me",
+        "Contact number linked to wa.me"
+      ],
+      null
+    ],
+    "districtSource": "https://jitarquitectos.com/elyatch.html"
   },
   {
     "name": "GMB Urbanismo Creativo",
@@ -457,6 +782,18 @@
     "note": [
       "La empresa de Nordelta presenta el proyecto Don Joaquín con ubicación y etapas en Benavídez.",
       "The Nordelta firm shows the location and phases of the Don Joaquín development in Benavídez."
+    ],
+    "evidence": [
+      [
+        "Bloque «Te presentamos Don Joaquín»",
+        "“Te presentamos Don Joaquín” project section"
+      ],
+      [
+        "Don Joaquín · Villanueva, Benavídez",
+        "Don Joaquín · Villanueva, Benavídez"
+      ],
+      null,
+      null
     ]
   },
   {
@@ -474,7 +811,22 @@
       "El portafolio de la constructora de Tigre identifica puentes y obras de infraestructura en Nordelta.",
       "The Tigre builder’s portfolio identifies bridges and infrastructure projects in Nordelta."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Enlace «Proyectos» a #proyectos",
+        "“Proyectos” link to #proyectos"
+      ],
+      [
+        "Puentes en arco · Nordelta / Puertos del Lago",
+        "Arch bridges · Nordelta / Puertos del Lago"
+      ],
+      [
+        "Enlace «Teléfono» a wa.me",
+        "“Teléfono” link to wa.me"
+      ],
+      null
+    ]
   },
   {
     "name": "Nosotros Construimos · Lago16",
@@ -491,6 +843,21 @@
       "La empresa de Tigre ofrece simular una vivienda en 3D y pedir una cotización desde el inicio.",
       "The Tigre company offers a 3D home simulator and a quote request from the homepage."
     ],
-    "chat": "link"
+    "chat": "link",
+    "evidence": [
+      [
+        "Sección «Proyectos desarrollados con nuestra plataforma»",
+        "“Proyectos desarrollados con nuestra plataforma” section"
+      ],
+      null,
+      [
+        "Enlace «Contanos qué queres construir» a wa.me",
+        "“Contanos qué queres construir” link to wa.me"
+      ],
+      [
+        "Botón «Cotizar» que abre el formulario de presupuesto",
+        "“Cotizar” button leading to the quote form"
+      ]
+    ]
   }
 ]
