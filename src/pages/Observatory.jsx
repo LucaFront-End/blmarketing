@@ -5,7 +5,7 @@ import { href, label, studyIDs } from './routes.js'
 import { csvPath } from './observatoryData.js'
 import { studyData, overview, count, studyCSV, studyZIP, matchesSignal } from './studyData.js'
 import { findings, hasBothSignals, menuBookingGroups, pairedFinding } from './studyFindings.js'
-import { districtAnchor, districtCitation, studyCitation, studyLimits, studyUsage } from './studyUsage.js'
+import { districtAnchor, districtCitation, restaurantChatSummary, restaurantDistrictCSV, studyCitation, studyLimits, studyUsage } from './studyUsage.js'
 import './observatory.css'
 
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -272,6 +272,9 @@ function Study({s,en}){
       <h2>{t('Por partido','By district')}<i>.</i></h2>
       <p>{t('En la misma página','On the same page')} · <b>{pair.hits}/{total}</b> · {pair.label}</p>
       <p className="ob-fine">{t('Cada marca representa una ficha. Las categorías se superponen. La última fila cuenta las páginas donde verificamos ambas señales juntas.', 'Each mark represents one record. Categories overlap. The last row counts pages where we verified both signals together.')}</p>
+      {s.id==='observatory' && <a href={restaurantDistrictCSV(en)} download>
+        {t('Descargar cuadro por partido','Download district breakdown')} · CSV ↓
+      </a>}
       <div className="ob-districts">{s.districts.map(d=>{
         const rows=s.rows.filter(r=>r.district===d)
         const localPair=pairedFinding(s.id,rows,en)
@@ -279,6 +282,7 @@ function Study({s,en}){
           {count(rows).map((n,i)=><div className="ob-stat" key={i}><div>{s.labels[i][+en]} <b>{n}/{rows.length}</b></div>
             <div aria-hidden="true">{rows.map((r,j)=><span key={r.name} data-hit={j<n}/>)}</div></div>)}
           <div className="ob-stat ob-pair"><div>{localPair.label} <b>{localPair.hits}/{rows.length}</b></div></div>
+          {s.id==='observatory' && <p className="ob-fine">{restaurantChatSummary(rows,en)}</p>}
           <DistrictActions study={s} en={en} district={d} hits={localPair.hits} setSelection={setSelection}/>
         </article>
       })}</div>

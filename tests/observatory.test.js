@@ -7,7 +7,37 @@ import { restaurants, tally, zones, metrics, exportRows, csvPath } from '../src/
 import { href } from '../src/pages/routes.js'
 import { pageHead } from '../src/navigation/head.js'
 import { studyNote } from '../src/pages/studyNotes.js'
-import { districtAnchor, districtCitation, studyCitation, studyUsage } from '../src/pages/studyUsage.js'
+import { districtAnchor, districtCitation, restaurantChatSummary, restaurantDistrictCSV, restaurantDistrictRows, studyCitation, studyUsage } from '../src/pages/studyUsage.js'
+
+test('restaurant district downloads and citations distinguish WhatsApp pages from the full sample', () => {
+  const study = studyData.observatory
+  assert.ok(study.rows.every(r => !r.flags[3] || r.flags[2]))
+  for (const en of [false, true]) {
+    const [header, ...records] = restaurantDistrictRows(en)
+    assert.ok(restaurantDistrictCSV(en).endsWith(en ? '-en.csv' : '-es.csv'))
+    assert.equal(header[1], en ? 'District' : 'Partido')
+    assert.equal(records.length, 8)
+    assert.deepEqual(records.map(r => r[1]), study.districts)
+    const totals = header.slice(2, -1).map((_, i) => records.reduce((sum, row) => sum + row[i+2], 0))
+    assert.deepEqual(totals, [100, 57, 23, 13, 7, 72, 37, 35, 28])
+    for (const row of records) {
+      const [date, district, n, both, menu, book, neither, chat, explicit, other, noChat, source] = row
+      const sample = study.rows.filter(r => r.district === district)
+      assert.equal(row.length, header.length)
+      assert.equal(date, '2026-12-22')
+      assert.equal(n, sample.length)
+      assert.equal(both + menu + book + neither, n)
+      assert.equal(chat + noChat, n)
+      assert.equal(explicit + other, chat)
+      assert.equal(source, 'https://blmarketing.com.ar' + href(study.id, en) + '#' + districtAnchor(district))
+      const detail = restaurantChatSummary(sample, en)
+      assert.ok(detail.includes(explicit + (en ? ' of the ' : ' de las ') + chat + ' '))
+      assert.ok(districtCitation(study, district, en).endsWith(detail + ' ' + source))
+    }
+    const tigre = records.find(r => r[1] === 'Tigre')
+    assert.deepEqual([tigre[2], tigre[3], tigre[7], tigre[8]], [27, 17, 21, 10])
+  }
+})
 
 test('district citations and matching records share the same sample and bilingual URL fragment', () => {
   const fields = {observatory:[0,1],healthStudy:[1,3],estateStudy:[1,3],buildStudy:[0,3]}

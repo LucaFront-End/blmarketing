@@ -6,6 +6,7 @@ import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
 import { guideSheets } from '../src/pages/guideSheets.js'
 import { studyData, studyCSV, studyZIP } from '../src/pages/studyData.js'
+import { restaurantDistrictCSV, restaurantDistrictRows } from '../src/pages/studyUsage.js'
 import { studyDownload } from './studyDownload.mjs'
 import { csvPath, exportRows } from '../src/pages/observatoryData.js'
 import { pageHead } from '../src/navigation/head.js'
@@ -49,7 +50,10 @@ for (const study of Object.values(studyData)) {
     await writeFile('dist' + studyZIP(study.id, en), zip)
   }
 }
-for (const en of [false, true]) await writeFile('dist' + csvPath(en), csv(exportRows(en), en))
+for (const en of [false, true]) {
+  await writeFile('dist' + csvPath(en), csv(exportRows(en), en))
+  await writeFile('dist' + restaurantDistrictCSV(en), csv(restaurantDistrictRows(en), en))
+}
 for (const { slug, rows } of Object.values({...templates,...sheets, ...guideSheets})) {
   for (const lang of [0, 1])
     await writeFile('dist/recursos/' + slug[lang] + '.csv', csv(rows[lang], Boolean(lang)))
