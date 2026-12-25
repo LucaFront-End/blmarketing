@@ -1,8 +1,35 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { bearing, frameCopy, pivot, passage, resting } from '../src/navigation/arc.js'
-import { destination } from '../src/navigation/router.js'
+import { destination, restoreInitialAnchor } from '../src/navigation/router.js'
 import { href, routes } from '../src/pages/routes.js'
+
+test('a reload restores a cited district only if the browser did not scroll', () => {
+  const run = (id, inStudy, interrupt = () => {}) => {
+    const jumps = []
+    const target = {
+      isConnected: true,
+      closest: selector => inStudy && selector === '.ob-bound',
+      scrollIntoView: options => jumps.push(options.behavior),
+    }
+    const win = {
+      scrollY: 0,
+      location: { hash: '#' + id },
+      document: { getElementById: key => key === (id === 'publicaciones' ? 'reels' : id) ? target : null },
+      requestAnimationFrame: callback => { interrupt(win, target); callback() },
+    }
+    restoreInitialAnchor(win)
+    return jumps
+  }
+  assert.deepEqual(run('tigre', true), ['instant'])
+  assert.deepEqual(run('publicaciones', false), ['instant'])
+  assert.deepEqual(run('marcas', false), ['instant'])
+  assert.deepEqual(run('tigre', false), [])
+  assert.deepEqual(run('%xx', true), [])
+  assert.deepEqual(run('fuentes', true, win => { win.scrollY = 100 }), [])
+  assert.deepEqual(run('pilar', true, win => { win.location.hash = '#tigre' }), [])
+  assert.deepEqual(run('san-miguel', true, (_, el) => { el.isConnected = false }), [])
+})
 
 for (const [w, h] of [
   [375, 667],

@@ -24,13 +24,33 @@ export function destination(event, link, here) {
   return { ...route, url }
 }
 
-function anchor(url) {
+function anchor(url, doc = document) {
   if (!url.hash) return null
   try {
-    return document.getElementById(decodeURIComponent(url.hash.slice(1)))
+    return doc.getElementById(decodeURIComponent(url.hash.slice(1)))
   } catch {
     return null
   }
+}
+
+// Manual history restoration can suppress the browser's jump on reload.
+// Only fill in a missing jump. Never override a scroll or a newer navigation.
+export function restoreInitialAnchor(win) {
+  const { location, document } = win
+  const fragment = location.hash
+  if (!fragment) return
+  const target = fragment === '#publicaciones' ? document.getElementById('reels') : anchor(location, document)
+  if (!target) return
+  if (
+    !target.closest('.ob-bound') &&
+    !['#marcas', '#campanas', '#piezas', '#tienda'].includes(fragment) &&
+    !(document.getElementById('reels') &&
+      ['#reels', '#clientes', '#sitios-web', '#publicaciones'].includes(fragment))
+  ) return
+  win.requestAnimationFrame(() => {
+    if (win.scrollY === 0 && location.hash === fragment && target.isConnected)
+      target.scrollIntoView({ behavior: 'instant' })
+  })
 }
 
 // Keep the current page usable while a new chunk is fetched. A newer
@@ -72,20 +92,7 @@ export function connectRoutes(render, prepare = () => undefined) {
     pending = false
   order.set(last, index)
   history.scrollRestoration = 'manual'
-  // On a hard refresh the browser can skip the initial fragment jump when
-  // restoration is manual. Restore the portfolio and agency wall on first load.
-  if (
-    ['#marcas', '#campanas', '#piezas', '#tienda'].includes(location.hash) ||
-    (document.getElementById('reels') &&
-      ['#reels', '#clientes', '#sitios-web', '#publicaciones'].includes(location.hash))
-  ) {
-    const fragment = location.hash
-    const target = document.getElementById(fragment === '#publicaciones' ? 'reels' : fragment.slice(1))
-    requestAnimationFrame(() => {
-      if (scrollY === 0 && location.hash === fragment && target?.isConnected)
-        target.scrollIntoView({ behavior: 'instant' })
-    })
-  }
+  restoreInitialAnchor(window)
   const remember = () => {
     if (!pending) offsets.set(last, scrollY)
   }
