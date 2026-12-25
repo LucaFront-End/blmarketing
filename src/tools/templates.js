@@ -1643,8 +1643,8 @@ export const templates = {
     service: 'meta',
     guide: 'tables',
     how: [
-      'Elegí dos períodos comparables y reemplazá los valores de ejemplo. Para medir reservas, contá cada grupo una sola vez y anotá por separado cuántas personas se sentaron. Recalculá los costos al cambiar los datos y asigná una acción a cada hallazgo.',
-      'Choose two comparable periods and replace the sample values. Count each booked group once and track individual diners separately. Recalculate the costs when figures change and assign an action to each finding.',
+      'Tomá la inversión de la campaña y las reservas del mismo origen en la agenda del salón. Contá cada grupo una vez. La plantilla vuelve a calcular los costos al editar las cifras. Podés copiar el resumen para tu cliente y descargar la tabla para revisar en equipo.',
+      'Match campaign spend to bookings from that source in the restaurant calendar. Count each party once. The template updates unit costs as you type. Copy the summary for your client and download the table for your team.',
     ],
     example: [
       'En cuatro miércoles, la pauta de $96.000 trajo 12 reservas confirmadas. Tres grupos cancelaron y uno faltó. Los ocho grupos que asistieron sumaron 24 personas. Dividí $96.000 por 24 y obtenés $4.000 por comensal.',

@@ -1,4 +1,11 @@
 export const answers = {
+  report: [
+    ['¿Qué conviene mostrarle al cliente si sube la inversión en anuncios?', 'What should a client see when ad spend goes up?'],
+    [
+      'En el ejemplo, la inversión subió $6.000 y llegaron seis comensales más con reserva. El costo promedio por comensal bajó de $5.000 a $4.000. Antes de ampliar la campaña, cruzá las reservas con los tickets del salón y revisá el margen de esas mesas. Para atribuirlas a un anuncio necesitás registrar de dónde llegó cada reserva.',
+      'In this example, spend rose by ARS 6,000 and six more diners attended with bookings. Average cost per diner fell from ARS 5,000 to ARS 4,000. Before expanding the campaign, match bookings to receipts and check the margin on those tables. To credit an ad, record the source of each booking.',
+    ],
+  ],
   landingAudit: [
     ['¿Cómo detecto dónde se pierden las consultas de mi landing?', 'How can I spot where visitors drop off on my landing page?'],
     [

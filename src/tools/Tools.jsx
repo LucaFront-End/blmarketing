@@ -12,11 +12,13 @@ import './visuals.css'
 import './links.css'
 import './textTools.css'
 import { csv } from './csv.js'
+import { calculateReport, inputs, months } from './monthlyReport.js'
 import { Generator, Copy } from './Generators.jsx'
 import './tools.css'
 
 // A next step for tools where there is a direct continuation in a BL service.
 const applyWith = {
+  report: ['meta', 'Cómo cruzamos la pauta con las ventas en Meta Ads', 'How we match Meta Ads spend to sales'],
   metaProfit: ['meta', 'Llevá el margen al presupuesto de Meta Ads', 'Plan Meta Ads spend from your margin'],
   compareAds: ['meta', 'Cómo elegir qué anuncio seguir mostrando', 'How to choose which ad to keep running'],
   roasFloor: ['meta', 'Cómo revisamos ventas de Meta Ads', 'How we review sales from Meta Ads'],
@@ -373,11 +375,61 @@ function Calculator({ item, en }) {
   )
 }
 
-function Template({ item, en }) {
-  const rows = item.rows[+en]
+function MonthlyReport({ item, en }) {
+  const [edits, setEdits] = useState({})
+  const [next, setNext] = useState('')
+  const sheet = item.rows[+en]
+  const result = calculateReport(sheet, edits, en)
+  const edited = Object.keys(edits).length > 0
+  const complete = Object.keys(edits).length === inputs.length * months.length
+  const summary = result.error ? '' : [
+    !edited && (en ? 'Example with fictional data' : 'Ejemplo con datos ficticios'),
+    edited && !complete && (en ? 'Draft · Check remaining sample figures' : 'Borrador · Revisá las cifras de ejemplo que quedan'),
+    result.summary, result.comparison,
+    next.trim() && (en ? 'Next step · ' : 'Próximo paso · ') + next.trim(),
+  ].filter(Boolean).join('\n\n')
+  return <>
+    <h2 className="tk-report-heading">{en ? 'Monthly report for a restaurant client' : 'Informe mensual para un cliente gastronómico'}</h2>
+    <p className="tk-note">
+      {en ? 'Compare four Wednesdays in each month. Replace all example figures with your own, with no thousands separators. Count diners with bookings only.'
+        : 'Compará cuatro miércoles de cada mes. Reemplazá todas las cifras de ejemplo, sin separador de miles. Contá solo a quienes vinieron con reserva.'}
+    </p>
+    <div className="tk-report-grid">
+      {months.map(col => <strong key={col}>{sheet[0][col]}</strong>)}
+      {inputs.map(i => <React.Fragment key={i}>
+        <span>{sheet[i][0]} · {sheet[i][1]}</span>
+        {months.map(col => {
+          const key = i + '-' + col
+          return <input key={key} aria-label={sheet[i][0] + ' · ' + sheet[0][col]}
+            inputMode={i === 2 ? 'decimal' : 'numeric'} autoComplete="off"
+            value={edits[key] ?? sheet[i][col]} maxLength={16}
+            onChange={event => setEdits({ ...edits, [key]: event.target.value })} />
+        })}
+      </React.Fragment>)}
+    </div>
+    <label className="tk-field">
+      {en ? 'Next step for the client (optional)' : 'Próximo paso para el cliente (opcional)'}
+      <textarea rows={2} maxLength={300} value={next} onChange={e => setNext(e.target.value)}
+        placeholder={en ? 'Try a reminder before the shift and review no-shows.' : 'Probar un recordatorio antes del turno y revisar las ausencias.'} />
+    </label>
+    <div className="tk-output tk-report-copy" aria-live="polite">
+      {result.error ? <p className="tk-error">{result.error}</p> : summary}
+    </div>
+    <div className="tk-actions">
+      <Copy en={en} text={summary} label={en ? 'Copy summary' : 'Copiar resumen'} />
+      <button className="tk-secondary" type="button" onClick={() => { setEdits({}); setNext('') }}>
+        {en ? 'Reset example' : 'Restaurar ejemplo'}
+      </button>
+    </div>
+    {result.rows && <Template item={item} en={en} calculated={edited ? result.rows : null} />}
+  </>
+}
+
+function Template({ item, en, calculated }) {
+  const rows = calculated ?? item.rows[+en]
   const [columns, ...body] = rows
   const filename = item.slug[+en] + '.csv'
-  const url = import.meta.env.DEV
+  const url = calculated || import.meta.env.DEV
     ? 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv(rows, en))
     : '/recursos/' + filename
   return (
@@ -393,7 +445,10 @@ function Template({ item, en }) {
         />
       </div>
       <p className="tk-note">
-        {en
+        {calculated ? (en
+          ? 'The table includes your figures. Sources, actions and owners are examples. The next step you wrote appears only in the summary.'
+          : 'La tabla incluye tus cifras. Las fuentes, acciones y responsables son ejemplos. El próximo paso que escribiste se copia solo con el resumen.')
+        : en
           ? 'Paste the table into cell A1 of a blank spreadsheet or import the CSV with comma separation. The examples are fictional.'
           : 'Pegá la tabla en la celda A1 de Excel o Google Sheets. Si importás el CSV, elegí punto y coma como separador. Los datos son de ejemplo.'}
       </p>
@@ -452,6 +507,8 @@ function Detail({ id, en, item, Panel }) {
             <Calculator en={en} item={item} />
           ) : item.kind === 'generator' ? (
             <Generator id={id} en={en} />
+          ) : id === 'report' ? (
+            <MonthlyReport en={en} item={item} />
           ) : (
             <Template item={item} en={en} />
           )}
