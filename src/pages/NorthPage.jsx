@@ -583,6 +583,9 @@ function AreaLinks({ en }) {
         <div className="fd-tag">{en ? 'Local guides' : 'Guías por localidad'}</div>
         <h2>{en ? 'Find your area or industry' : 'Buscá tu zona o tu rubro'}<i>.</i></h2>
         <p>{en ? 'We visit by appointment. Each guide explores one business example and the decisions behind it.' : 'Coordinamos las visitas con cada negocio. Elegí un ejemplo por localidad o por rubro para ver cómo lo trabajaríamos.'}</p>
+        <a className="fd-anchor" href={href('seo', en) + '#seo-local'}>
+          {en ? 'Local SEO for branches and mobile services' : 'SEO local para sucursales y servicios a domicilio'} ↗
+        </a>
       </div>
       <div className="nt-search">
         <input type="search" aria-label={en ? 'Search by area or industry' : 'Buscar por zona o rubro'} value={search}

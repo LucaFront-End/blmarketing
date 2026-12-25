@@ -767,6 +767,54 @@ function Next({ id, en, data, selected }) {
   )
 }
 
+function LocalSearch({ en }) {
+  const t = (es, english) => (en ? english : es)
+  return (
+    <section id="seo-local" className="md-block md-questions">
+      <div>
+        <span className="sv-small">{t('Posicionamiento web · Buenos Aires', 'Local search · Buenos Aires')}</span>
+        <h2>{t('SEO local en Zona Norte', 'Local SEO in Zona Norte')}</h2>
+        <p>{t(
+          '¿Te conviene una página por localidad? En BL Marketing cruzamos las búsquedas de Google Search Console con las consultas que recibe tu equipo. Si dos barrios comparten el mismo servicio y las mismas condiciones, mejoramos una sola página. Si cambian los turnos, la cobertura o la forma de contratar, evaluamos una guía propia.',
+          'Does every town need a page? At BL Marketing we compare Google Search Console queries with the questions your team gets. If two areas share the same service and terms, we improve one page. Different appointment options, coverage or booking steps may warrant a separate guide.',
+        )}</p>
+        <a className="bl-text-link" href={href('localSeo', en)}>
+          {t('Revisá tu web y tu ficha de Maps', 'Audit your website and Maps profile')} ↗
+        </a>
+      </div>
+      <div>
+        <details open>
+          <summary>{t('Con sede en San Isidro, ¿qué mostrarías?', 'What should a San Isidro clinic show?')}</summary>
+          <p>{t(
+            'De 10 sitios de clínicas y centros de estética que revisamos en San Isidro, 8 permitían pedir turno. Solo 5 mostraban también el horario de la sede. Antes de sumar otra página, pondríamos junto al botón de turnos la dirección, los días de atención y las especialidades disponibles en esa sede.',
+            'Of 10 clinic and beauty centre sites we reviewed in San Isidro, 8 offered appointment requests. Only 5 also showed branch hours. Before adding a page, we would place the address, opening days and specialties available at that branch beside the booking button.',
+          )}</p>
+          <p><a href={href('healthStudy', en) + '#san-isidro'}>
+            {t('Ver las 10 fichas del Observatorio BL · 22 dic 2026', 'See all 10 BL Observatory records · 22 Dec 2026')} ↗
+          </a></p>
+        </details>
+        <details>
+          <summary>{t('¿Y si vas a domicilio desde Pilar?', 'What if you travel to clients from Pilar?')}</summary>
+          <p>{t(
+            'Si un técnico de Pilar también instala equipos en Del Viso, su cliente quiere saber si llega a su barrio, cuánto cuesta la visita y qué fotos mandar para cotizar. Confirmamos esos datos con el técnico y los publicamos en la página de instalación, sin presentar Del Viso como una sucursal.',
+            'If an installer based in Pilar travels to Del Viso, customers need to know which streets are covered, what a visit costs and which photos to send for a quote. We check these details with the installer and add them to the service page without suggesting there is a Del Viso branch.',
+          )}</p>
+          <p><a href={href('zonaNorte', en) + '#localidades'}>
+            {t('Explorar ejemplos por localidad', 'Explore examples by area')} ↗
+          </a></p>
+        </details>
+        <details>
+          <summary>{t('¿Cómo medimos la campaña de SEO local?', 'How do we measure a local SEO campaign?')}</summary>
+          <p>{t(
+            'Comparamos períodos de igual duración. En Google medimos qué búsquedas mencionan la zona y a qué página llegan. En tu registro de atención contamos por separado los clics a WhatsApp, las consultas únicas y los turnos o trabajos confirmados. Si desconocemos el origen de una venta, queda sin atribuir.',
+            'We compare equal periods and check which Google queries mention the area and where visitors land. We count WhatsApp clicks, unique enquiries and confirmed bookings or jobs separately. Sales with an unknown source remain unattributed.',
+          )}</p>
+        </details>
+      </div>
+    </section>
+  )
+}
+
 function SearchEvidence({ en }) {
   const t = (es, english) => (en ? english : es)
   return (
@@ -821,6 +869,7 @@ export function ServiceDetail({ id, en, mx }) {
       {id === 'film' && <Next id={id} en={en} data={data} selected={selected} />}
       {id === 'social' && <Brief id={id} en={en} data={data} />}
       <Steps data={data} en={en} id={id} />
+      {id === 'seo' && <LocalSearch en={en} />}
       <ServiceExample id={id} en={en} mx={mx} />
       {id === 'seo' && <SearchEvidence en={en} />}
       {id !== 'social' && <Brief id={id} en={en} data={data} />}
