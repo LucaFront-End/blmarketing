@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { enquiryHref, href } from './routes.js'
+import { guideSheets } from './guideSheets.js'
 import { afterCancellations, sampleChats, sampleOrders } from './metaOrders.js'
 import './metaDecisions.css'
 
@@ -43,6 +44,7 @@ function OrderTest({ en }) {
 
 export function MetaDecisions({ en }) {
   const t = (es, eng) => (en ? eng : es)
+  const sheet = guideSheets.chatSales.slug[+en]
   return (
     <>
       <section className="md-block">
@@ -90,6 +92,13 @@ export function MetaDecisions({ en }) {
               'En BL Marketing gestionamos campañas de Meta Ads en Argentina. Acordamos a quién llegar, producimos las piezas y configuramos la medición. En el ejemplo de Pilar, te mostraríamos cuánto se invirtió en cada versión, qué pedidos pudimos asociar con ella y qué probaríamos en la siguiente tanda.',
               'BL Marketing manages Meta Ads campaigns in Argentina. We agree on the audience, produce the ads and set up tracking. For the Pilar example, we’d show spend by version, which orders we could match to each one and what we’d test next.',
             )}</p>
+            <p>{t(
+              'Para probar el informe con tus números, usá una fila por anuncio y el mismo período para ambos. En el ejemplo de la planilla, cada anuncio costó $60.000. A generó 60 chats y seis pedidos pagos. B generó 30 chats y nueve pedidos pagos. Si cada venta aporta $10.000 antes de pauta, A cubre la inversión y a B le quedan $30.000. Probá qué pasa si a B le devuelven tres pedidos.',
+              'Try the report with one row per ad over the same period. In the worksheet example, each ad cost ARS 60,000. A got 60 chats and B only 30. Yet B brought in nine paid orders and A brought in six. At ARS 10,000 per sale before ads, B contributes ARS 30,000 after ad spend and A breaks even. Try entering three returns for B.',
+            )}</p>
+            <p><a href={'/recursos/' + sheet + '.csv'} download>
+              {t('Descargar la planilla de ventas por anuncio', 'Download the sales worksheet by ad')} · CSV ↓
+            </a></p>
           </details>
           <details>
             <summary>{t('¿Cómo sé si vendí por Facebook Ads o por Instagram Ads?', 'How do I tell Facebook Ads sales from Instagram Ads sales?')}</summary>
@@ -101,7 +110,7 @@ export function MetaDecisions({ en }) {
               'En el registro del local, anotá la fuente junto al número de pedido y marcá si se entregó. Si el cliente cambió el mensaje y no podés identificar el origen, dejalo sin atribuir. ',
               'Log the source next to the order number and mark whether it was delivered. If the customer edited the message and the source is unclear, leave it unattributed. ',
             )}<a href={href('measure', en)}>{t('Ver cómo registrar consultas y ventas', 'See how to log enquiries and sales')}</a>.</p>
-            <p>{t('En nuestra ', 'In our ')}<a href={href('observatory', en)}>{t('muestra de 24 restaurantes de Pilar', 'sample of 24 restaurants in Pilar')}</a>{t(
+            <p>{t('En nuestra ', 'In our ')}<a href={href('observatory', en) + '#pilar'}>{t('muestra de 24 restaurantes de Pilar', 'sample of 24 restaurants in Pilar')}</a>{t(
               ', 17 páginas tenían WhatsApp y en 9 el botón o el mensaje indicaba que servía para reservar. Revisamos los accesos públicos, sin hacer pedidos.',
               ', 17 pages linked to WhatsApp and 9 explicitly mentioned bookings in the button or prefilled message. We checked public links without placing orders.',
             )}</p>
@@ -143,7 +152,7 @@ export function MetaDecisions({ en }) {
           </details>
           <details>
             <summary>{t('¿Pueden filmar los anuncios en mi local?', 'Can you film the ads at my business?')}</summary>
-            <p>{t('Sí. Desde Pilar coordinamos ', 'Yes. From Pilar we arrange ')}
+            <p>{t('Sí. Desde ', 'Yes. From ')}<a href={href('pilar', en)}>Pilar</a>{t(' coordinamos ', ' we arrange ')}
               <a className="bl-text-link" href={href('zonaNorte', en)}>{t('rodajes en Zona Norte', 'shoots across Zona Norte')}</a>.
               {t(' Si también necesitás redes y web, consultá qué incluye el ', ' If you also need social media and a website, explore the ')}
               <a className="bl-text-link" href={href('captacion', en)}>{t('plan Captación', 'Captación plan')}</a>.
