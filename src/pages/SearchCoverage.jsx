@@ -1,7 +1,53 @@
 import React, { useState } from 'react'
 import { enquiryHref, href } from './routes.js'
-import { coverageCost } from './searchCoverage.js'
+import { coverageCost, quoteCost } from './searchCoverage.js'
 import './searchCoverage.css'
+
+function BusinessQuotes({ en, spend, served, format }) {
+  const t = (es, eng) => en ? eng : es
+  const [quoted, setQuoted] = useState('3')
+  const [pending, setPending] = useState('2')
+  const result = /^\d+$/.test(quoted) && /^\d+$/.test(pending)
+    ? quoteCost(spend, served, Number(quoted), Number(pending))
+    : null
+  return (
+    <details className="coverage-b2b" id="b2b">
+      <summary>{t('Google Ads B2B en Buenos Aires · ¿Cuánto cuesta llegar a cotizar?', 'B2B Google Ads in Buenos Aires · What does a quote cost?')}</summary>
+      <p>{t(
+        'Probá los números de arriba con un alquiler de autoelevadores. Compras puede escribir desde Capital y pedir la entrega en Tortuguitas. Para decidir si el pedido entra en zona, usá la dirección de la planta.',
+        'Try the figures above with a forklift rental. A buyer in Buenos Aires city may need delivery in Tortuguitas. Use the factory address to decide whether the request is in your service area.',
+      )}</p>
+      <p id="b2b-hint">{t(
+        'De las consultas de tu zona, contá las que ya recibieron precio y las que siguen en evaluación. Si reenviaste el presupuesto, contalo una sola vez.',
+        'Of the local enquiries, count those already quoted and those still under review. Count revised quotes only once.',
+      )}</p>
+      <div className="coverage-fields">
+        {[[t('Con presupuesto', 'Quoted'), quoted, setQuoted], [t('Pendientes', 'Pending'), pending, setPending]].map(([label, value, setValue]) => (
+          <label key={label}>{label}
+            <input type="text" inputMode="numeric" autoComplete="off" value={value}
+              aria-invalid={served != null && !result} aria-describedby="b2b-hint b2b-cost"
+              onChange={e => setValue(e.target.value)} />
+          </label>
+        ))}
+      </div>
+      <output id="b2b-cost" aria-live="polite" aria-atomic="true">
+        {served == null ? t('Revisá primero los datos de arriba.', 'Check the campaign figures above first.')
+          : !result ? t('Ingresá cantidades enteras desde cero. La suma no puede superar las consultas de tu zona.', 'Enter whole numbers starting at zero. Their sum cannot exceed local enquiries.')
+          : <>
+            <span>{t('Sin cotizar y fuera de evaluación', 'Closed without a quote')} <b>{result.other}</b></span>
+            <span>{t('Costo por presupuesto enviado', 'Cost per quote sent')} <b>{result.current == null ? t('Aún sin cotizaciones', 'No quotes yet') : format.format(result.current)}</b></span>
+            {Number(pending) > 0 && <span>{t('Si cotizás todos los pendientes', 'If all pending requests get quotes')} <b>{format.format(result.ifAllQuoted)}</b></span>}
+          </>}
+      </output>
+      <p>{t(
+        'Dividimos la pauta total por los pedidos que recibieron precio. El escenario con pendientes mantiene la misma inversión. Compará campañas con el mismo plazo de seguimiento y verificá por separado qué alquileres se cerraron.',
+        'We divide total ad spend by the requests that received quotes. The pending scenario holds spend constant. Compare campaigns over the same follow-up window and verify completed rentals separately.',
+      )}</p>
+      <a className="bl-text-link" href={href('tortuguitas', en)}>{t('Preparar un pedido para la planta en Tortuguitas', 'Prepare a request for the Tortuguitas plant')} ↗</a>
+      <a className="bl-text-link" href={href('quoteFunnel', en)}>{t('Medir cuántos presupuestos terminaron en venta', 'Measure how many quotes became sales')} ↗</a>
+    </details>
+  )
+}
 
 export function SearchCoverage({ en, mx }) {
   const t = (es, eng) => (en ? eng : es)
@@ -74,6 +120,7 @@ export function SearchCoverage({ en, mx }) {
             {t('Revisar mi campaña con BL', 'Review my campaign with BL')} ↗
           </a>
         </details>
+        {!mx && <BusinessQuotes en={en} spend={Number(values[0])} served={costs?.served} format={format} />}
       </div>
     </section>
   )

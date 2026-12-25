@@ -32,3 +32,10 @@
 .coverage-panel output span {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35em;}
 .coverage-panel output span:last-child {padding-top: .7em; border-top: 1px solid var(--sv-rule); font-weight: 700;}
 .coverage-panel summary {font-weight: 650; cursor: pointer; padding-block: .7em;}
+.coverage-b2b {border-top: 1px solid var(--sv-rule); scroll-margin-top: 6rem;}
+.coverage-b2b .coverage-fields label:first-child {grid-column: auto;}
+.coverage-b2b .bl-text-link {display: block; margin-top: 1em;}
+.coverage-b2b input[aria-invalid="true"] {border-color: #973228;}
+@media (max-width: 460px) {
+  .coverage-b2b .coverage-fields {grid-template-columns: minmax(0, 1fr);}
+}

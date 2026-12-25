@@ -28,6 +28,13 @@ test('Six buyer journeys contain service scope, linked evidence and the correct 
       assert.equal(block?.length, 1, id)
       assert.ok(block[0].includes('href="' + href(guide, en) + '"'), id)
       assert.ok(intro(id, en).includes(term), id)
+      if (id === 'google') {
+        assert.ok(html.includes(en ? 'B2B Google Ads in Buenos Aires' : 'Google Ads B2B en Buenos Aires'))
+        const flow = html.split('id="b2b"')[1].split('</details>')[0]
+        for (const path of ['tortuguitas', 'quoteFunnel']) assert.ok(flow.includes('href="' + href(path, en) + '"'))
+        assert.match(flow, /40[.,]000/)
+        assert.match(flow, /24[.,]000/)
+      }
       for (const target of [plan, sample]) {
         assert.ok(html.includes('href="' + href(target, en) + '"'), id + ' → ' + target)
       }
