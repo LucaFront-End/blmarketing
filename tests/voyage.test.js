@@ -9,7 +9,8 @@ test('a reload restores a cited district only if the browser did not scroll', ()
     const jumps = []
     const target = {
       isConnected: true,
-      closest: selector => inStudy && selector === '.ob-bound',
+      closest: selector => inStudy && selector === '.ob-bound' ||
+        ['practica', 'cap-2'].includes(id) && selector === '.jn-article [data-chapter]',
       scrollIntoView: options => jumps.push(options.behavior),
     }
     const win = {
@@ -22,6 +23,9 @@ test('a reload restores a cited district only if the browser did not scroll', ()
     return jumps
   }
   assert.deepEqual(run('tigre', true), ['instant'])
+  assert.deepEqual(run('practica', false), ['instant'])
+  assert.deepEqual(run('cap-2', false), ['instant'])
+  assert.deepEqual(run('practica', false, win => { win.scrollY = 900 }), [])
   assert.deepEqual(run('publicaciones', false), ['instant'])
   assert.deepEqual(run('marcas', false), ['instant'])
   assert.deepEqual(run('tigre', false), [])

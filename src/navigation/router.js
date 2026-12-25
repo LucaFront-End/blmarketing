@@ -43,6 +43,7 @@ export function restoreInitialAnchor(win) {
   if (!target) return
   if (
     !target.closest('.ob-bound') &&
+    !target.closest('.jn-article [data-chapter]') &&
     !['#marcas', '#campanas', '#piezas', '#tienda'].includes(fragment) &&
     !(document.getElementById('reels') &&
       ['#reels', '#clientes', '#sitios-web', '#publicaciones'].includes(fragment))

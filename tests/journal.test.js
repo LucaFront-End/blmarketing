@@ -6,7 +6,7 @@ import { northIDs, journalIDs, articleIDs, routes, href, enquiryHref } from '../
 import { blogPosts } from '../src/pages/blogPosts.js'
 import { editions, estimate, coverPath } from '../src/pages/editions.js'
 import { performanceAt } from '../src/pages/flight.js'
-import { directDifference, guideSheets, geoSample, geoSheet, geoSummary } from '../src/pages/guideSheets.js'
+import { compareSource, directDifference, guideSheets, geoSample, geoSheet, geoSummary } from '../src/pages/guideSheets.js'
 import { csv } from '../src/tools/csv.js'
 import { pageHead } from '../src/navigation/head.js'
 
@@ -37,6 +37,21 @@ test('Sales guides use their own publication date and reproducible bilingual wor
       if (id === 'chatSales') assert.deepEqual(rows.map(([,spend,,paid,refunds,,margin,lost]) =>
         (paid - refunds) * margin - spend - lost), [0, 30000])
     }
+  }
+})
+
+test('a directory or a search URL mentioning the brand is not the cited domain', () => {
+  const site = 'https://www.BLMarketing.com.ar/'
+  assert.equal(compareSource(site, 'blmarketing.com.ar/servicios/seo-geo/#detalle'), 'same')
+  assert.equal(compareSource('ejemplo.com.ar', 'https://www.ejemplo.com.ar./'), 'same')
+  assert.equal(compareSource(site, 'https://www.guia.ar/?next=blmarketing.com.ar'), 'other')
+  assert.equal(compareSource(site, 'https://guia.ar/blmarketing.com.ar'), 'other')
+  assert.equal(compareSource(site, 'https://blmarketing.com.ar.guia.ar'), 'other')
+  assert.equal(compareSource(site, 'https://otrablmarketing.com.ar/'), 'other')
+  assert.equal(compareSource(site, 'https://datos.blmarketing.com.ar/'), 'subdomain')
+  assert.equal(compareSource(site, ''), null)
+  for (const bad of ['texto sin enlace', 'https://', 'ftp://ejemplo.com.ar', 'https://foo@ejemplo.com.ar', 'sin-dominio']) {
+    assert.equal(compareSource(site, bad), 'invalid')
   }
 })
 

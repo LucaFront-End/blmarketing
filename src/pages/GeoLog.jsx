@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { csv } from '../tools/csv.js'
-import { addGeoRound, geoByPlatform, geoRound, geoSample, geoSheet, geoSummary, guideSheets } from './guideSheets.js'
+import { addGeoRound, compareSource, geoByPlatform, geoRound, geoSample, geoSheet, geoSummary, guideSheets } from './guideSheets.js'
 import './geoLog.css'
 
 function download(rows, en, name) {
@@ -21,6 +21,7 @@ export function GeoLog({ en }) {
   const [index, setIndex] = useState(0)
   const [need, setNeed] = useState('')
   const [place, setPlace] = useState('')
+  const [site, setSite] = useState('')
   const [notice, setNotice] = useState('')
   const platforms = geoByPlatform(rows)
   function prepare() {
@@ -39,6 +40,13 @@ export function GeoLog({ en }) {
     setNotice(t(`Agregamos ${next.added} filas. Elegí una respuesta abajo para empezar.`, `Added ${next.added} rows. Select an answer below to start.`))
   }
   const current = rows[index]
+  const comparison = compareSource(site, current.url || '')
+  const feedback = {
+    invalid: t('Revisá las dos direcciones. Usá un dominio o un enlace web completo.', 'Check both addresses. Use a domain or a full web link.'),
+    same: t('Coincide el dominio. Confirmá que la página respalde lo que dice la respuesta.', 'The domain matches. Check whether the page supports the answer.'),
+    subdomain: t('Es un subdominio. Comprobá quién publica esa página antes de contarla.', 'This is a subdomain. Check who publishes that page before counting it.'),
+    other: t('La fuente está en otro dominio. Si es un directorio, el enlace que aparece en la ficha no cuenta como cita directa de la IA.', 'The source is on another domain. A link inside a directory listing does not count as a direct AI citation.'),
+  }[comparison]
   const { reviewed, mentions, citations } = geoSummary(rows)
   const format = new Intl.NumberFormat(t('es-AR', 'en-GB'), { style: 'percent', maximumFractionDigits: 1 })
   const percent = share => share === null ? '—' : format.format(share)
@@ -146,7 +154,16 @@ export function GeoLog({ en }) {
             </select>
           </label>
         </div>
-        <label>{t('URL de la fuente', 'Source URL')}<input type="url" autoComplete="off" {...field('url')} /></label>
+        <div className="jn-geo-pair">
+          <label>{t('Tu sitio para comparar', 'Your website for comparison')}
+            <input inputMode="url" autoComplete="off" placeholder="ejemplo.com.ar" value={site} onChange={e => setSite(e.target.value)} />
+          </label>
+          <label>{t('URL final de la fuente', 'Final source URL')}
+            <input type="url" placeholder="https://…" autoComplete="off" {...field('url')} />
+          </label>
+        </div>
+        <small>{t('Comparamos los dominios en tu dispositivo. El registro sigue siendo manual.', 'We compare domains on your device. You still decide what to record.')}</small>
+        <output className="jn-source-result" aria-live="polite">{feedback}</output>
       </details>
       <div className="jn-download">
         <a href={template} download={name} onClick={event => {

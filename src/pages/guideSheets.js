@@ -69,6 +69,30 @@ export function geoByPlatform(rows) {
   }))
 }
 
+// Only compare the addresses supplied by the reader. A hostname match alone
+// cannot establish who owns a page or whether it supports the claim.
+function sourceHost(input) {
+  const value = input.trim()
+  if (!value || /[\s\\]/.test(value)) return ''
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value)
+    if (url.username || url.password) return ''
+    const host = url.hostname.replace(/^www\./, '').replace(/\.$/, '')
+    return host.includes('.') && !host.split('.').includes('') ? host : ''
+  } catch {
+    return ''
+  }
+}
+
+export function compareSource(site, source) {
+  if (!site.trim() || !source.trim()) return null
+  const own = sourceHost(site)
+  const cited = sourceHost(source)
+  if (!own || !cited) return 'invalid'
+  if (own === cited) return 'same'
+  return cited.endsWith('.' + own) ? 'subdomain' : 'other'
+}
+
 export function geoSummary(rows) {
   const answered = value => value === 'yes' || value === 'no'
   const checked = rows.filter(row => answered(row.mention) && answered(row.citation))

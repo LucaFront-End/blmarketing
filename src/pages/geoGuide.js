@@ -19,6 +19,10 @@ const sources = (en) => [
     label: 'Bing Webmaster Tools · AI Performance',
     url: 'https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c',
   },
+  {
+    label: en ? 'Answer Engines Optimization · BL directory entry' : 'Answer Engines Optimization · Ficha de BL en el directorio',
+    url: 'https://answerenginesoptimization.ai/' + (en ? 'directory' : 'es/directorio') + '/bl-marketing/',
+  },
 ]
 
 export const geoCheck = {
@@ -45,6 +49,8 @@ export const geoCheck = {
         title: 'Abrí la fuente antes de contarla',
         paragraphs: [
           'Contá cada respuesta una sola vez por indicador, aunque la IA repita el nombre o incluya tres enlaces al mismo sitio. Una cita directa requiere que hayas abierto el enlace y confirmado que lleva a tu dominio. Revisá aparte si el texto de la página respalda lo que dijo el asistente.',
+          'Un ejemplo de Pilar. El 25 de diciembre de 2026 revisamos la ficha de BL Marketing que postulamos al directorio Answer Engines Optimization. Enlazaba a cinco destinos de nuestra web, entre ellos esta guía. Si un asistente nombra a BL y cita solo la ficha, anotamos una mención y cero citas directas. Para contar una cita a esta guía, el enlace de la respuesta tiene que llegar a la guía.',
+          'Podés probarlo en el registro de abajo. Abrí «Localidad, fuente y exactitud», indicá tu sitio y pegá la dirección final que aparece después de abrir la fuente. Si la IA incluye varias fuentes, revisá cada una y guardá en la fila la que respalda tu conclusión.',
         ],
         table: [
           ['Respuesta observada', 'Mención', 'Cita al sitio'],
@@ -109,6 +115,8 @@ export const geoCheck = {
         title: 'Open the source before counting it',
         paragraphs: [
           'Count an answer once per measure even if it repeats a name or provides several links to the same website. Confirm the link resolves to your domain before counting a direct citation. Check separately whether the page supports the claim.',
+          'An example from Pilar, Argentina. On 25 December 2026 we checked the BL Marketing listing we submitted to the Answer Engines Optimization directory. It linked to five destinations on our site, including this guide. If an assistant names BL and cites only the directory listing, we record one mention and zero direct citations. To count a citation to this guide, the link in the answer must lead here.',
+          'Try it in the log below. Open “Location, source and accuracy”, enter your website and paste the final address you see after opening the source. If the answer links to several sources, check each one and save the one that supports your conclusion in the row.',
         ],
         table: [
           ['What the answer does', 'Mention', 'Site citation'],

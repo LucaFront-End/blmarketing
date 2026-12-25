@@ -41,6 +41,15 @@
 .jn-geo summary {
   margin-top: 1.2em;
 }
+.jn-source-result:not(:empty) {
+  display: block;
+  margin-top: .65em;
+  padding: .8em 1em;
+  background: white;
+  color: var(--ink);
+  border-radius: .85em;
+  font-size: .92em;
+}
 .jn-geo .jn-geo-nav button,
 .jn-geo .jn-builder button {
   padding: .75em;
