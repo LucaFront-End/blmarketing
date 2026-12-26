@@ -1,5 +1,5 @@
 {
-  "revision": "974a319ca1d6236f197e829b7e6f1fbe4f0474f8",
+  "revision": "91791ff682116b8e196030bb1b69defbb5351f33",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -814,8 +814,8 @@
       "key": "2c3996836ca1f9c3d81f66ab3ec301cf"
     },
     "/sectores/marketing-gastronomico/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "b3883c6bf2cf83ba6e1c03e064722fe8"
+      "date": "2026-12-26T10:37:34.000Z",
+      "key": "3da267c0253b1a5be39819c45e41f351"
     },
     "/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -1710,8 +1710,8 @@
       "key": "3e93ee1bd5edd5342ae6d8ebcabc9a71"
     },
     "/en/industries/restaurant-marketing/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "4d719d6871e76b65042124249b83c558"
+      "date": "2026-12-26T10:37:34.000Z",
+      "key": "d00c7c28483f38a4b851f4e947120143"
     },
     "/en/mexico/": {
       "date": "2026-12-21T01:42:18.000Z",
