@@ -177,8 +177,8 @@ const intros = {
     'BL Marketing manages social media in San Miguel and Muñiz, Buenos Aires. We film on site and run WhatsApp ads for each branch.',
   ],
   gastro: [
-    'En BL Marketing filmamos reels para restaurantes de Zona Norte, Buenos Aires. Mirá los casos de Cholita, Gaori y Tarento y calculá el costo por mesa.',
-    'BL Marketing films reels for restaurants in northern Buenos Aires. See our work for Cholita, Gaori and Tarento and calculate ad spend per table.',
+    'BL Marketing hace reels y Meta Ads para restaurantes de Zona Norte, Buenos Aires. Mirá el caso de Tarento y calculá cuántas mesas cubren la pauta.',
+    'BL Marketing films reels and runs Meta Ads for restaurants in northern Buenos Aires. See our work for Tarento and how many tables cover your ad spend.',
   ],
   mexico: [
     'Marketing digital a distancia para empresas en México. Descubre cómo producimos videos con tu equipo, administramos campañas y diseñamos sitios web como Jasman.',
@@ -296,7 +296,7 @@ const searchTitles = {
   measure: ['Cómo medir consultas y ventas por WhatsApp', 'How to track WhatsApp enquiries and sales'],
   pilar: ['Agencia de marketing digital en Pilar', 'Digital marketing agency in Pilar'],
   sanMiguel: ['Agencia de redes sociales en San Miguel y Muñiz', 'Social media agency in San Miguel and Muñiz'],
-  gastro: ['Marketing gastronómico en Zona Norte · Reels y pauta', 'Restaurant marketing in northern Buenos Aires'],
+  gastro: ['Agencia de marketing para restaurantes en Zona Norte', 'Restaurant marketing agency in northern Buenos Aires'],
   mexico: ['Agencia de marketing digital para México', 'Digital marketing agency for Mexico'],
   social: ['Gestión de redes sociales para empresas', 'Social media management for businesses'],
   film: ['Producción de reels para empresas en Zona Norte', 'On-location video production in Buenos Aires'],

@@ -8,7 +8,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.table-cost-top, .table-cost output {
+.table-cost-top, .table-cost output > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -48,12 +48,30 @@
   outline-offset: 2px;
 }
 .table-cost input[aria-invalid="true"] { border-color: #a22c17; }
+.table-cost small {
+  font-size: .81rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #40585d;
+}
 .table-cost output {
-  margin-top: .35rem;
-  padding: .85rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45rem;
+  padding: .8rem clamp(.65rem, 3vw, 1rem);
   border-radius: 1rem;
   background: var(--mint);
   color: #10503f;
 }
-.table-cost output b { font-size: 1.35rem; letter-spacing: -.04em; }
-.table-cost output.table-cost-error { background: #fff0e9; color: #8a2f18; }
+.table-cost output > span:first-child:not(:only-child) {
+  border-bottom: 1px solid #10503f26;
+  padding-bottom: .45rem;
+}
+.table-cost output b { margin-inline-start: auto; text-align: right; }
+.table-cost .table-cost-primary b { font-size: 1.3rem; letter-spacing: -.04em; }
+.table-cost .table-cost-error { background: #fff0e9; color: #8a2f18; }
+.table-cost span.table-cost-error { border-radius: .6rem; padding: .5rem; }
+@media (max-width: 480px) {
+  .table-cost { gap: .35rem; }
+  .table-cost output { margin-top: .25rem; gap: .35rem; }
+}

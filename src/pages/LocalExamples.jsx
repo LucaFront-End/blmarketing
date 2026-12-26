@@ -43,7 +43,9 @@ export function LocalExample({ id, en }) {
       sheet={<TableCost en={en} />}
       to="tables" link={t('Ver la guía de reservas en Tigre y Nordelta', 'Read the Tigre and Nordelta booking guide')}
     >
-      {t('Elegí un turno, por ejemplo, el almuerzo de lunes a viernes. Usá solo las reservas que podés vincular con esa campaña. Dividí la inversión por los grupos que se sentaron a comer y compará el costo con el margen que te dejó cada mesa.', 'Choose a service, such as weekday lunch. Use only bookings you can trace to that campaign. Divide ad spend by the number of parties who showed up and compare that cost with the margin per party.')}
+      {t('Elegí un turno y contá solo las reservas que podés vincular con la campaña. Por ejemplo, si invertiste $60.000 en promocionar el almuerzo y de 20 reservas asistieron 15 grupos, cada mesa ocupada te costó $4.000 en anuncios.', 'Pick a service and count only bookings you can trace to the campaign. For example, if you spent ARS 60,000 promoting lunch and 15 of the 20 parties turned up, each occupied table cost ARS 4,000 in ads.')}
+      <br /><br />
+      {t('Probá con un margen de $5.000 por mesa. Con 12 mesas cubrís la pauta. Para ver si creció la asistencia, compará el mismo turno y día de la semana con y sin campaña.', 'Try a contribution of ARS 5,000 per table. It takes 12 tables to cover the ads. To see whether attendance grew, compare the same lunch service on the same weekday with and without ads.')}
     </BuyerExample>
   )
   return null
