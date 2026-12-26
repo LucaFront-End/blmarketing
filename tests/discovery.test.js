@@ -54,6 +54,9 @@ test('Area guides, ad examples and tools connect through visible content in the 
     assert.match(page, en ? /Sample data/ : /Datos ficticios/)
     assert.match(page, en ? /40% less/ : /40% menos/)
     for (const id of ['metaProfit', 'compareAds', 'roasFloor', 'frequency', 'tables', 'pilar', 'captacion']) links(id, ['meta'])
+    const dish = links('dishPrice', ['meta', 'tables'])
+    assert.match(dish, en ? /Calculate by ingredient/ : /Calcular por ingrediente/)
+    assert.match(dish, en ? /12-pizza batch/ : /12 pizzas/)
   }
 })
 

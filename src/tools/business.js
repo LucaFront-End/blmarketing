@@ -606,12 +606,12 @@ export const business = {
       'Calculate ingredient cost per serving, compare your current food cost percentage with your target and estimate a menu price for the dish.',
     ],
     how: [
-      'Dividí el costo de ingredientes por las porciones servidas. Compará ese costo con el precio de carta para obtener el food cost. Dividilo por la proporción objetivo para estimar el nuevo precio.',
-      'Divide ingredient cost by servings. Compare that cost with the menu price for your food cost percentage. Divide it by the target rate to estimate a new menu price.',
+      'Si tenés el ticket de compra, elegí «Calcular por ingrediente». Multiplicá el precio de cada envase por la cantidad que usás y dividí por su contenido. Sumá esos costos y dividí por los platos servidos. El costo por plato dividido por el precio de carta da la proporción que gastás en ingredientes.',
+      'With your receipt handy, choose “Calculate by ingredient”. Multiply each pack price by the amount used and divide by the pack size. Add those costs and divide by the servings. Divide that cost per dish by its menu price to get your food cost ratio.',
     ],
     example: [
-      'Una olla de 36.000 rinde doce platos de 3.000. A 8.000 por plato, los ingredientes absorben el 37,5 %. Para que sean el 30 %, la referencia es 10.000.',
-      'A 36,000 batch yields twelve dishes at 3,000 each. At 8,000 per serving, ingredients take 37.5%. A 30% target implies a 10,000 price.',
+      'Para 12 pizzas, una cuenta simplificada incluye 7.200 de harina, 24.000 de mozzarella y 4.800 de salsa. Si el frasco de 500 g cuesta 2.000, usar 1.200 g de salsa cuesta 4.800. El total de 36.000 da 3.000 por pizza. A 8.000, el food cost es 37,5 %. Para un objetivo del 30 %, dividí 3.000 por 0,30 y obtenés 10.000.',
+      'A simplified 12-pizza batch uses 7,200 in flour, 24,000 in mozzarella and 4,800 in sauce. At 2,000 per 500 g jar, 1,200 g of sauce costs 4,800. The total of 36,000 means 3,000 per pizza. A menu price of 8,000 gives a 37.5% food cost. Divide 3,000 by 0.30 for a target price of 10,000 at 30%.',
     ],
     tip: [
       'Contá las porciones que realmente salieron de la tanda. El resto del precio todavía debe cubrir personal, alquiler y otros gastos.',

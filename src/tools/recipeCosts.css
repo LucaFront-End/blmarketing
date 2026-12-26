@@ -1,0 +1,59 @@
+.tk-recipe {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.tk-recipe-mode {
+  color: var(--deep);
+  background: var(--tint);
+  padding: .8em 1.05em;
+  border-radius: 1.2em;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: .8em;
+  justify-content: space-between;
+  font-weight: 680;
+}
+.tk-recipe-mode span:last-child { font-size: 1.35em; }
+.tk-recipe p { font-size: .95rem; line-height: 1.5; }
+.tk-recipe fieldset {
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  margin: 0;
+  padding: .9rem;
+  min-width: 0;
+}
+.tk-recipe legend { font-weight: 670; padding-inline: .4rem; }
+.tk-recipe-row {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.2rem), 1fr));
+  align-items: end;
+}
+.tk-recipe-row label:first-child { grid-column: 1 / -2; }
+.tk-recipe-row select { min-height: 44px; }
+.tk-recipe-total, .tk-recipe-sub strong {
+  display: block;
+  border-radius: 1rem;
+  padding: .85em .8em;
+  background: var(--tint);
+  color: var(--deep);
+  overflow-wrap: anywhere;
+}
+.tk-recipe-sub { font-size: .96rem; font-weight: 645; min-width: 0; }
+.tk-recipe-sub strong { margin-top: .48rem; }
+.tk-recipe-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: .6rem;
+}
+.tk-recipe-actions button { text-decoration: underline; font-size: .9rem; min-height: 44px; padding-inline: .6rem; }
+.tk-recipe > .tk-secondary { justify-self: start; }
+@media (max-width: 580px) {
+  .tk-recipe-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .85rem .6rem; }
+  .tk-recipe-row .tk-field, .tk-recipe-sub { font-size: .85rem; overflow-wrap: anywhere; }
+  .tk-recipe-row .tk-field :is(input, select) { padding-inline: .5em; }
+}

@@ -15,9 +15,12 @@ import { csv } from './csv.js'
 import { calculateReport, inputs, months } from './monthlyReport.js'
 import { Generator, Copy } from './Generators.jsx'
 import './tools.css'
+import { ingredientCosts } from './ingredientCosts.js'
+import { RecipeCosts, recipeLines } from './RecipeCosts.jsx'
 
 // A next step for tools where there is a direct continuation in a BL service.
 const applyWith = {
+  dishPrice: ['meta', '¿Cuánto podés invertir en anuncios por pedido?', 'How much can you spend on ads per order?'],
   report: ['meta', 'Cómo cruzamos la pauta con las ventas en Meta Ads', 'How we match Meta Ads spend to sales'],
   metaProfit: ['meta', 'Llevá el margen al presupuesto de Meta Ads', 'Plan Meta Ads spend from your margin'],
   compareAds: ['meta', 'Cómo elegir qué anuncio seguir mostrando', 'How to choose which ad to keep running'],
@@ -272,11 +275,14 @@ function Library({ en }) {
   )
 }
 
-function Calculator({ item, en }) {
+function Calculator({ id, item, en }) {
   const { fields, calculate } = item
   const defaults = Object.fromEntries(fields.map(([key, , , initial]) => [key, String(initial)]))
   const [values, update] = useState(defaults)
   const [currency, pick] = useState('ARS')
+  const [recipe, setRecipe] = useState(null)
+  const split = id === 'dishPrice' && recipe?.active
+  const totals = split ? ingredientCosts(recipe.rows) : null
   const amounts = fields.some((f) => f[4] === 'money')
   const numbers = Object.fromEntries(
     Object.entries(values).map(([key, text]) => {
@@ -284,7 +290,10 @@ function Calculator({ item, en }) {
       return [key, /^(?:\d+\.?\d*|\.\d+)$/.test(n) ? Number(n) : NaN]
     }),
   )
-  const results = calculate(numbers, en)
+  if (split) numbers.batch = totals.total
+  const results = split && totals.total == null
+    ? (en ? 'Check the price and both quantities for each ingredient.' : 'Revisá el precio y las dos cantidades de cada ingrediente.')
+    : calculate(numbers, en)
   const format = (value, unit) => {
     const digits = unit === 'int' ? 0 : 2
     const options =
@@ -305,6 +314,7 @@ function Calculator({ item, en }) {
   const summary = valid
     ? [
         item.title[+en],
+        ...(split ? recipeLines(recipe.rows, totals, format, en) : []),
         ...fields.map((field) => field[en ? 2 : 1] + ' — ' + format(numbers[field[0]], field[4])),
         '',
         ...lines.map((line) => line.join(' — ')),
@@ -327,17 +337,24 @@ function Calculator({ item, en }) {
           </small>
         </div>
       )}
+      {id === 'dishPrice' && (
+        <RecipeCosts {...{ en, currency, recipe, setRecipe, format, totals }} />
+      )}
       <div className="tk-fields">
         {fields.map(([key, es, english, , kind]) => (
           <label className="tk-field" key={key}>
             {en ? english : es}
             {kind === 'percent' ? ' (%)' : kind === 'money' ? ' (' + currency + ')' : ''}
-            <input
+            {key === 'batch' && split ? (
+              <output className="tk-recipe-total" aria-live="polite">
+                {totals.total == null ? '—' : format(totals.total, 'money')}
+              </output>
+            ) : <input
               inputMode={kind === 'int' ? 'numeric' : 'decimal'}
               maxLength={15}
               value={values[key]}
               onChange={(e) => update({ ...values, [key]: e.target.value })}
-            />
+            />}
           </label>
         ))}
       </div>
@@ -365,6 +382,7 @@ function Calculator({ item, en }) {
           className="tk-secondary"
           onClick={() => {
             update(defaults)
+            setRecipe(null)
             pick('ARS')
           }}
         >
@@ -504,7 +522,7 @@ function Detail({ id, en, item, Panel }) {
           {Panel ? (
             <Panel id={id} en={en} />
           ) : item.kind === 'calculator' ? (
-            <Calculator en={en} item={item} />
+            <Calculator key={id} id={id} en={en} item={item} />
           ) : item.kind === 'generator' ? (
             <Generator id={id} en={en} />
           ) : id === 'report' ? (
