@@ -1,5 +1,5 @@
 {
-  "revision": "49df942b095946e6806f01ad16bc7d122ece8d96",
+  "revision": "3c19585e4517f9387904809d5af3e9a52e9af63a",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -74,8 +74,8 @@
       "key": "7f909f03284f4412ca0f8fdd0411327b"
     },
     "/observatorio/zona-norte/restaurantes/": {
-      "date": "2026-12-25T08:51:46.000Z",
-      "key": "aad86dec0d64ce44d11f63fc2cab9220"
+      "date": "2026-12-27T19:48:03.000Z",
+      "key": "4f0c335fad0920382499af99037221c3"
     },
     "/observatorio/zona-norte/clinicas-y-estetica/": {
       "date": "2026-12-24T12:45:12.000Z",
@@ -138,8 +138,8 @@
       "key": "3ef9978682919349a8a3d902370b5667"
     },
     "/herramientas/crm-seguimiento-ventas/": {
-      "date": "2026-12-21T01:42:18.000Z",
-      "key": "fcc1aab44f1a98f4107b67800e271d8e"
+      "date": "2026-12-27T19:48:03.000Z",
+      "key": "513c6d288e13aa03495c0db6eb70a07a"
     },
     "/herramientas/engagement-instagram/": {
       "date": "2026-12-21T01:42:18.000Z",
@@ -970,8 +970,8 @@
       "key": "2198781b3db93f74406d8be1b8e75f44"
     },
     "/en/observatory/zona-norte/restaurants/": {
-      "date": "2026-12-25T08:51:46.000Z",
-      "key": "1c89d1817b8999d920bbed6d0356b9fe"
+      "date": "2026-12-27T19:48:03.000Z",
+      "key": "7c0633588713d957feb1d45a56047c74"
     },
     "/en/observatory/zona-norte/clinics-and-aesthetics/": {
       "date": "2026-12-24T12:45:12.000Z",
@@ -1034,8 +1034,8 @@
       "key": "567351689bccdda82e5315791e8eb22e"
     },
     "/en/tools/sales-follow-up-tracker/": {
-      "date": "2026-12-21T01:42:18.000Z",
-      "key": "c95512bfd85e5ccf9d7399c5b604986f"
+      "date": "2026-12-27T19:48:03.000Z",
+      "key": "92563dc797d989c84a9a346824751b70"
     },
     "/en/tools/instagram-engagement/": {
       "date": "2026-12-21T01:42:18.000Z",
