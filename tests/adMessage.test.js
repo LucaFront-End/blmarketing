@@ -32,7 +32,9 @@ test('Ad previews distinguish all district, placement and goal combinations in b
       assert.equal(render(en, id).includes(tryAd), false)
     }
     assert.ok(render(en, 'leads').includes(href('google', en) + '#b2b'))
-    assert.ok(render(en, 'google').includes('id="b2b"'))
+    const google = render(en, 'google')
+    assert.ok(google.includes('id="b2b"'))
+    assert.equal(google.split('href="' + href('leads', en) + '"').length, 2)
     const drafts = new Set()
     assert.equal(meta.split('id="anuncio-whatsapp"').length, 2)
     assert.ok(meta.includes(href('observatory', en) + '#pilar'))

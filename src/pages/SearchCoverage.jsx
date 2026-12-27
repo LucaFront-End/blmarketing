@@ -86,6 +86,16 @@ export function SearchCoverage({ en, mx }) {
           'Usá la inversión y las consultas de una misma campaña y período. Contá cada pedido una vez, aunque haya varios mensajes. Dividimos la pauta por las consultas dentro de la zona, antes de saber cuántas terminaron en venta.',
           'Use ad spend and enquiries from the same campaign and period. Count each request once, even if it took several messages. We divide spend by in-area enquiries, before checking how many became sales.',
         )}</p>
+        <p>
+          {t('¿Cómo sabés si el anuncio trajo trabajo? En la ', 'Did the ad bring in a job? Use the ')}
+          <a className="bl-text-link" href={href('leads', en)}>
+            {t('planilla de seguimiento de ventas', 'sales follow-up spreadsheet')}
+          </a>
+          {t(
+            ' anotá el origen, la localidad y quién sigue cada pedido. Si el cliente manda las medidas mañana, actualizá la misma fila. Al cierre del mes, filtrá por Google Ads y compará los presupuestos enviados con los trabajos confirmados.',
+            ' to log the source, town and owner of each request. If the customer sends measurements tomorrow, update the same row. At month end, filter by Google Ads and compare quotes sent with jobs won.',
+          )}
+        </p>
         {!mx && <a className="bl-text-link" href={href('delViso', en)}>
           {t('Comparar recorridos de reparto en Del Viso', 'Compare delivery routes in Del Viso')} ↗
         </a>}
