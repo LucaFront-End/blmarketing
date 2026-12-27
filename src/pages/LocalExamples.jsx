@@ -1,6 +1,10 @@
 import React from 'react'
 import { BuyerExample } from './BuyerExamples.jsx'
 import { TableCost } from './TableCost.jsx'
+import { href } from './routes.js'
+import { adDistricts } from './adDistricts.js'
+
+const sanMiguel = adDistricts.find(item => item.name === 'San Miguel')
 
 export function LocalExample({ id, en }) {
   const t = (es, english) => en ? english : es
@@ -17,7 +21,10 @@ export function LocalExample({ id, en }) {
       detail={t('Propuesta para un consultorio. Filmamos antes de abrir, sin pacientes ni fichas a la vista.', 'Illustrative concept. Shoot before opening with no patients or records in view.')}
       to="shootPlan" link={t('Preparar mi hoja de rodaje', 'Prepare a shot list')}
     >
-      {t('Una misma toma de la entrada puede servir para un reel y para un anuncio. En el perfil dejamos las indicaciones para llegar. En la versión de Meta Ads invitamos a pedir turno y revisamos con recepción cuántas consultas terminaron en una reserva.', 'One shot of your entrance can work in a reel and an ad. Give directions on your profile. In the Meta ad, invite people to book and check with reception how many enquiries became appointments.')}
+      {t('Para un consultorio en Pilar, filmamos el acceso y mostramos dónde estacionar. En la web dejamos el mapa y la agenda de esa sede. En el anuncio de Instagram invitamos a pedir turno.', 'For a practice in Pilar, we film the entrance and show where to park. The website pairs a map with that location’s booking calendar. The Instagram ad invites patients to book.')}
+      <br /><br />
+      {t('Supongamos que el viernes hay 20 turnos, se reservan 16 y asisten 12 personas. Quedaron cuatro horarios libres y hubo cuatro ausencias. Antes de invertir más, probá un recordatorio con la ubicación y medí la ', 'Say Friday has 20 slots, 16 bookings and 12 visits. Four slots went unbooked and four were no-shows. Before spending more, test a reminder with directions and measure ')}
+      <a className="bl-text-link" href={href('occupancy', en)}>{t('ocupación real de la agenda', 'actual appointment occupancy')}</a>.
     </BuyerExample>
   )
   if (id === 'sanMiguel') return (
@@ -32,7 +39,15 @@ export function LocalExample({ id, en }) {
       detail={t('Al cierre, cada sucursal separa pedidos retirados, reservas cumplidas y mensajes que tuvo que derivar.', 'Each branch logs completed pickups, seated parties and chats forwarded to the other location.')}
       to="waLink" link={t('Armar un enlace por sucursal', 'Build a link for each branch')}
     >
-      {t('Para una cafetería con dos sucursales, probaríamos dos anuncios con videos y teléfonos distintos. Antes de activar la pauta, abrimos cada anuncio desde un celular y comprobamos con el encargado a qué equipo le llega la consulta.', 'For a two-branch café, we would test two ads with different videos and numbers. Before launch, we open each ad on a phone and confirm with the manager which team receives the enquiry.')}
+      {t('El 22 de diciembre de 2026 revisamos ', 'On 22 December 2026, we reviewed ')}
+      <a className="bl-text-link" href={href('observatory', en) + sanMiguel.anchor}>
+        {t(`${sanMiguel.total} páginas de restaurantes del partido de San Miguel`, `${sanMiguel.total} restaurant pages in San Miguel district`)}
+      </a>
+      {t(`. Encontramos WhatsApp en ${sanMiguel.chat}. En ${sanMiguel.booking} de esas ${sanMiguel.chat}, el botón o el mensaje inicial mencionaba la reserva de mesa.`, `. We found WhatsApp on ${sanMiguel.chat}. On ${sanMiguel.booking} of those ${sanMiguel.chat}, the button or opening message mentioned table bookings.`)}
+      <br /><br />
+      {t('En una cafetería con dos sucursales probaríamos ', 'For a café with two locations we would test ')}
+      <a className="bl-text-link" href={href('meta', en) + '#anuncio-whatsapp-san-miguel'}>{t('dos anuncios de WhatsApp', 'two WhatsApp ads')}</a>
+      {t('. Antes de activar la pauta, verificamos desde el celular que los pedidos lleguen a San Miguel y las reservas a Muñiz.', '. Before launch, we check on a phone that pickup orders reach San Miguel and table bookings go to Muñiz.')}
     </BuyerExample>
   )
   if (id === 'gastro') return (

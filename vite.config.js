@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { toolMeta } from './src/tools/metadata.js'
+import { adDistricts } from './src/pages/adDistricts.js'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 
@@ -12,6 +13,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       transform(_, id) {
         // Don't ship spreadsheet rows or calculation code to home page visitors.
         if (id.endsWith('/src/tools/metadata.js')) return 'export const toolMeta=' + JSON.stringify(toolMeta)
+        if (id.endsWith('/src/pages/adDistricts.js')) return 'export const adDistricts=' + JSON.stringify(adDistricts)
       },
     },
   ],

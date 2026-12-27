@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { enquiryHref, href } from './routes.js'
 import { guideSheets } from './guideSheets.js'
+import { AdMessage } from './AdMessage.jsx'
 import { afterCancellations, sampleChats, sampleOrders } from './metaOrders.js'
 import './metaDecisions.css'
 
@@ -84,6 +85,7 @@ export function MetaDecisions({ en }) {
           <a className="bl-text-link" href={enquiryHref(en, 'meta')}>
             {t('Revisar mi campaña con BL', 'Review my campaign with BL')} ↗
           </a>
+          <AdMessage en={en} />
         </div>
         <div>
           <details open>
@@ -110,10 +112,7 @@ export function MetaDecisions({ en }) {
               'En el registro del local, anotá la fuente junto al número de pedido y marcá si se entregó. Si el cliente cambió el mensaje y no podés identificar el origen, dejalo sin atribuir. ',
               'Log the source next to the order number and mark whether it was delivered. If the customer edited the message and the source is unclear, leave it unattributed. ',
             )}<a href={href('measure', en)}>{t('Ver cómo registrar consultas y ventas', 'See how to log enquiries and sales')}</a>.</p>
-            <p>{t('En nuestra ', 'In our ')}<a href={href('observatory', en) + '#pilar'}>{t('muestra de 24 restaurantes de Pilar', 'sample of 24 restaurants in Pilar')}</a>{t(
-              ', 17 páginas tenían WhatsApp y en 9 el botón o el mensaje indicaba que servía para reservar. Revisamos los accesos públicos, sin hacer pedidos.',
-              ', 17 pages linked to WhatsApp and 9 explicitly mentioned bookings in the button or prefilled message. We checked public links without placing orders.',
-            )}</p>
+            <p><a href="#anuncio-whatsapp">{t('Preparar un mensaje por anuncio', 'Draft a message for each ad')}</a></p>
           </details>
           <details>
             <summary>{t('¿Cómo comparo la propuesta de un consultor con la de una agencia?', 'How do I compare a consultant’s proposal with an agency’s?')}</summary>
