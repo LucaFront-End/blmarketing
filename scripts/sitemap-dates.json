@@ -1,5 +1,5 @@
 {
-  "revision": "91791ff682116b8e196030bb1b69defbb5351f33",
+  "revision": "49df942b095946e6806f01ad16bc7d122ece8d96",
   "pages": {
     "/zonas/jose-c-paz/": {
       "date": "2026-12-22T05:03:40.000Z",
@@ -806,12 +806,12 @@
       "key": "2de73282c72453639561d64a99e812d3"
     },
     "/zonas/pilar/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "6ea8bec9b9ea134570bd42523ea07e54"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "14c709487702681da4a984fae9f79acc"
     },
     "/zonas/san-miguel/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "2c3996836ca1f9c3d81f66ab3ec301cf"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "a953a7260888c118997ef652508361ec"
     },
     "/sectores/marketing-gastronomico/": {
       "date": "2026-12-26T10:37:34.000Z",
@@ -842,8 +842,8 @@
       "key": "792bd22ef2efae03f64750f9b3bedd0b"
     },
     "/servicios/meta-ads/": {
-      "date": "2026-12-25T13:52:02.000Z",
-      "key": "b66c49d3e119391b6a3c36ed04875c09"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "ae527339adfd897bee540dc4073851b1"
     },
     "/servicios/google-ads/": {
       "date": "2026-12-25T03:46:46.000Z",
@@ -1702,12 +1702,12 @@
       "key": "9e876b68514d17069b0c20171351bd96"
     },
     "/en/areas/pilar/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "fc2a23342a2378c359096ba3d00ad62c"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "54bb0767374f45c3ff64e94e98cf2e80"
     },
     "/en/areas/san-miguel/": {
-      "date": "2026-12-22T05:40:22.000Z",
-      "key": "3e93ee1bd5edd5342ae6d8ebcabc9a71"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "be992ef74b5af36b803682a6d4a76bea"
     },
     "/en/industries/restaurant-marketing/": {
       "date": "2026-12-26T10:37:34.000Z",
@@ -1738,8 +1738,8 @@
       "key": "3cd39be37ac2301e910cc25def2d4fb7"
     },
     "/en/services/meta-ads/": {
-      "date": "2026-12-25T13:52:02.000Z",
-      "key": "77beda575e9debb98a5cb7be561a24c4"
+      "date": "2026-12-27T19:39:57.000Z",
+      "key": "a6cd2f8c68d17e40db875de6a6401711"
     },
     "/en/services/google-ads/": {
       "date": "2026-12-25T03:46:46.000Z",
