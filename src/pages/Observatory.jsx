@@ -261,7 +261,13 @@ function Study({s,en}){
     <section id="datos">
       <span className="ob-over"><em/>{t('Buenos Aires · 22 de diciembre de 2026','Buenos Aires · 22 December 2026')}</span>
       <h2>{c.question}{!c.question.endsWith('?')&&<i>.</i>}</h2>
-      <p>{c.finding}</p><p>{c.takeaway}</p>
+      <p>{c.finding}</p>
+      <p>
+        {c.takeaway}
+        {s.id === 'observatory' && <> <a className="bl-text-link" href={href('meta', en) + '#anuncio-whatsapp'}>
+          {t('Probá mensajes de Meta Ads para reservas, retiros y envíos', 'Try Meta Ads messages for table bookings, pickup and delivery')}
+        </a>.</>}
+      </p>
       <div className="ob-totals">{s.labels.map((v,i)=><div key={i}><strong>{s.totals[i]}<small> / {total}</small></strong>{v[+en]}</div>)}</div>
       <p>{c.highlight||t('En '+s.all+' de estas '+total+' páginas verificamos las cuatro señales juntas.','We verified all four signals on '+s.all+' of these '+total+' pages.')}</p>
       <div className="ob-links"><a className="ob-btn" href="#fuentes">{t('Explorar las fichas','Explore the records')} ↓</a><a href="#metodo">{t('Cómo lo medimos','Our method')} ↘</a><a href={studyCSV(s.id,en)} download>{t('Descargar datos','Get data')} · CSV ↓</a></div>

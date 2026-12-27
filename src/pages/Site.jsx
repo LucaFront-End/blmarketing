@@ -24,7 +24,6 @@ import { studyIDs, fieldIDs, northIDs, journalIDs, resourceIDs } from './routes.
 import { NorthPage } from './NorthPage.jsx'
 import { Journal, ReadNext } from './Journal.jsx'
 import { Studio } from './Studio.jsx'
-import { Observatory } from './Observatory.jsx'
 import { FieldNote, ClientQuote } from './Evidence.jsx'
 
 function About({ en }) {
@@ -345,7 +344,7 @@ function Enquiry({ en }) {
   )
 }
 
-export function Site({ id, en, Tools }) {
+export function Site({ id, en, Tools, Observatory }) {
   const market = useMarket()
   const [pick, setPick] = useState(1)
   useEffect(() => {

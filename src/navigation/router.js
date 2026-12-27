@@ -17,6 +17,9 @@ export function destination(event, link, here) {
     return
   const url = new URL(link.href, here)
   if (url.origin !== here.origin || !/^https?:$/.test(url.protocol)) return
+  // A 404 document has no canonical or alternates and carries noindex.
+  // Load the destination document so none of that head can follow the visitor.
+  if (resolvePath(here.pathname).id === 'missing') return
   const route = resolvePath(url.pathname)
   if (route.id === 'missing') return
   // Let native in-document anchors keep their normal focus and scroll.
@@ -43,7 +46,7 @@ export function restoreInitialAnchor(win) {
   if (!target) return
   if (
     !target.closest('.ob-bound') &&
-    !['#anuncio-whatsapp', '#anuncio-whatsapp-san-miguel'].includes(fragment) &&
+    !['#anuncio-whatsapp', '#anuncio-whatsapp-san-miguel', '#b2b'].includes(fragment) &&
     !target.closest('.jn-article [data-chapter]') &&
     !['#marcas', '#campanas', '#piezas', '#tienda'].includes(fragment) &&
     !(document.getElementById('reels') &&

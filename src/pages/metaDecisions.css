@@ -30,7 +30,7 @@
 .md-test input { display: block; width: 100%; height: 44px; accent-color: #19383c; cursor: pointer; }
 .md-test output { display: block; margin-top: .6em; font-weight: 680; min-height: 2.95em; }
 .md-questions { align-items: start; }
-.ad-message {
+.bl-wa-example {
   margin-top: 2rem;
   padding: clamp(1.05rem, 2.4vw, 2rem);
   background: #e2f5ec;
@@ -40,23 +40,23 @@
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
-.ad-message h3 { scroll-margin-top: 8rem; font-size: clamp(1.42rem, 2.1vw, 2rem); line-height: 1.12; margin: 0 0 .6em; letter-spacing: -.04em; }
-.ad-message p { font-size: 1em; line-height: 1.45; }
-.ad-pickers { display: flex; flex-wrap: wrap; gap: .75rem; }
-.ad-pickers label { display: grid; gap: .3em; flex: 1 1 8.5rem; min-width: 0; font-size: .85rem; font-weight: 650; }
-.ad-pickers label:first-child { flex-basis: 100%; }
-.ad-pickers select, .ad-copy button {
+.bl-wa-example h3 { scroll-margin-top: 8rem; font-size: clamp(1.42rem, 2.1vw, 2rem); line-height: 1.12; margin: 0 0 .6em; letter-spacing: -.04em; }
+.bl-wa-example p { font-size: 1em; line-height: 1.45; }
+.bl-wa-fields { display: flex; flex-wrap: wrap; gap: .75rem; }
+.bl-wa-fields label { display: grid; gap: .3em; flex: 1 1 8.5rem; min-width: 0; font-size: .85rem; font-weight: 650; }
+.bl-wa-fields label:first-child { flex-basis: 100%; }
+.bl-wa-fields select, .bl-wa-copy button {
   width: 100%; min-width: 0; border: 1px solid #82b8a5; color: inherit;
   font: inherit; font-size: 1rem; padding: .6rem; border-radius: .8rem;
   background: white; min-height: 44px; cursor: pointer;
 }
-.ad-message :focus-visible { outline: 3px solid #175a54; outline-offset: 3px; }
-.ad-message .ad-preview { padding: 1rem; background: white; margin: 1rem 0 .7rem; border-radius: 1rem 1rem 1rem .18rem; user-select: text; }
-.ad-copy { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.ad-copy button { width: auto; font-weight: 650; padding-inline: 1rem; border-radius: 2rem; background: #173b37; color: white; border: none; }
-.ad-message aside { border-top: 1px solid #b4d6ca; padding-top: 1rem; margin-top: 1rem; font-size: .88rem; }
-.ad-message aside a { font-weight: 650; text-decoration: underline; text-underline-offset: .15em; color: inherit; }
-.ad-message aside p { margin: .5em 0 0; }
+.bl-wa-example :focus-visible { outline: 3px solid #175a54; outline-offset: 3px; }
+.bl-wa-example .bl-wa-text { padding: 1rem; background: white; margin: 1rem 0 .7rem; border-radius: 1rem 1rem 1rem .18rem; user-select: text; }
+.bl-wa-copy { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.bl-wa-copy button { width: auto; font-weight: 650; padding-inline: 1rem; border-radius: 2rem; background: #173b37; color: white; border: none; }
+.bl-wa-example aside { border-top: 1px solid #b4d6ca; padding-top: 1rem; margin-top: 1rem; font-size: .88rem; }
+.bl-wa-example aside a { font-weight: 650; text-decoration: underline; text-underline-offset: .15em; color: inherit; }
+.bl-wa-example aside p { margin: .5em 0 0; }
 .md-questions details { border-bottom: 1px solid var(--sv-rule); }
 .md-questions summary { cursor: pointer; font-size: 1.07em; font-weight: 650; padding-block: 1em; }
 .md-questions summary::marker { color: #ae4d20; }

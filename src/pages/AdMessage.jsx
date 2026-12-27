@@ -39,7 +39,7 @@ function CopyMessage({ text, en }) {
     }
   }
   return (
-    <div className="ad-copy">
+    <div className="bl-wa-copy">
       <button type="button" onClick={copy}>{en ? 'Copy message' : 'Copiar mensaje'}</button>
       <span role="status">{feedback}</span>
     </div>
@@ -62,10 +62,10 @@ export function AdMessage({ en }) {
   const { text, outcome } = adExample(area, intent, channel, en)
   const t = (es, english) => en ? english : es
   return (
-    <div className="ad-message" id="anuncio-whatsapp" role="group" aria-labelledby="anuncio-whatsapp-san-miguel">
+    <div className="bl-wa-example" id="anuncio-whatsapp" role="group" aria-labelledby="anuncio-whatsapp-san-miguel">
       <h3 id="anuncio-whatsapp-san-miguel">{t('Del anuncio a WhatsApp en Zona Norte', 'From ad to WhatsApp in northern Buenos Aires')}</h3>
       <p>{t('Armá el mensaje que verá el cliente al abrir el chat. Adaptá el ejemplo a tu local antes de publicarlo.', 'Draft the message customers see when they open the chat. Adapt this example to your restaurant before launch.')}</p>
-      <div className="ad-pickers">
+      <div className="bl-wa-fields">
         <label>{t('Partido', 'District')}
           <select value={area} onChange={event => setArea(event.target.value)}>
             {adDistricts.map(d => <option key={d.name}>{d.name}</option>)}
@@ -85,7 +85,7 @@ export function AdMessage({ en }) {
         </label>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <p className="ad-preview" dir="auto">{text}</p>
+        <p className="bl-wa-text" dir="auto">{text}</p>
         <p>{outcome}</p>
       </div>
       <CopyMessage key={text} text={text} en={en} />

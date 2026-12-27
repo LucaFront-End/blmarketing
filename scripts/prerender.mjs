@@ -1,6 +1,6 @@
 import { build } from 'vite'
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
-import { routes, href, isCasePage, journalIDs, resourceIDs } from '../src/pages/routes.js'
+import { routes, href, isCasePage, journalIDs, resourceIDs, studyIDs } from '../src/pages/routes.js'
 import { sheets } from '../src/tools/sheets.js'
 import { templates } from '../src/tools/templates.js'
 import { csv } from '../src/tools/csv.js'
@@ -26,12 +26,21 @@ if (!siteJS || !siteCSS) throw Error('Missing page assets: ' + [siteJS, siteCSS]
 const toolsJS = files.find((file) => /^Tools-.+\.js$/.test(file))
 const toolsCSS = files.find((file) => /^Tools-.+\.css$/.test(file))
 if (!toolsJS || !toolsCSS) throw Error('Missing tool assets')
+const studyJS = files.find((file) => /^Observatory-.+\.js$/.test(file))
+const studyCSS = files.find((file) => /^Observatory-.+\.css$/.test(file))
+if (!studyJS || !studyCSS) throw Error('Missing Observatory assets')
 function withSite(html, id) {
   return html.replace(
     '</head>',
     [
       '<link rel="stylesheet" crossorigin href="/assets/' + siteCSS + '">',
       '<link rel="modulepreload" crossorigin href="/assets/' + siteJS + '">',
+      ...(id === 'research' || studyIDs.includes(id)
+        ? [
+            '<link rel="stylesheet" crossorigin href="/assets/' + studyCSS + '">',
+            '<link rel="modulepreload" crossorigin href="/assets/' + studyJS + '">',
+          ]
+        : []),
       ...(resourceIDs.includes(id)
         ? [
             '<link rel="stylesheet" crossorigin href="/assets/' + toolsCSS + '">',

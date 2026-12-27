@@ -1,17 +1,26 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { enquiryHref, href } from './routes.js'
 import { coverageCost, quoteCost } from './searchCoverage.js'
 import './searchCoverage.css'
 
 function BusinessQuotes({ en, spend, served, format }) {
   const t = (es, eng) => en ? eng : es
+  const panel = useRef(null)
+  useEffect(() => {
+    const openQuoteCalculator = () => {
+      if (location.hash === '#b2b' && panel.current) panel.current.open = true
+    }
+    openQuoteCalculator()
+    window.addEventListener('hashchange', openQuoteCalculator)
+    return () => window.removeEventListener('hashchange', openQuoteCalculator)
+  }, [])
   const [quoted, setQuoted] = useState('3')
   const [pending, setPending] = useState('2')
   const result = /^\d+$/.test(quoted) && /^\d+$/.test(pending)
     ? quoteCost(spend, served, Number(quoted), Number(pending))
     : null
   return (
-    <details className="coverage-b2b" id="b2b">
+    <details className="coverage-b2b" id="b2b" ref={panel}>
       <summary>{t('Google Ads B2B en Buenos Aires · ¿Cuánto cuesta llegar a cotizar?', 'B2B Google Ads in Buenos Aires · What does a quote cost?')}</summary>
       <p>{t(
         'Probá los números de arriba con un alquiler de autoelevadores. Compras puede escribir desde Capital y pedir la entrega en Tortuguitas. Para decidir si el pedido entra en zona, usá la dirección de la planta.',

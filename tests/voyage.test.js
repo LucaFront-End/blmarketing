@@ -89,6 +89,13 @@ test('detaching from a scroll director also freezes its mutable hand and exhibit
 })
 
 const here = new URL('https://blmarketing.com.ar/')
+test('leaving a missing page loads a fresh document without its noindex directive', () => {
+  for (const path of ['/404.html', '/pagina-inexistente/', '/en/missing-url/']) {
+    for (const link of ['/', '/contacto/', '/en/', '/en/services/meta-ads/']) {
+      assert.equal(destination({ button: 0 }, { href: link, hasAttribute: () => false }, new URL(path, here)), undefined)
+    }
+  }
+})
 const navigate = (href, e = {}, a = {}) =>
   destination({ button: 0, ...e }, { href, hasAttribute: () => false, ...a }, here)
 test('both languages, enquiry, market and fragment links survive navigation', () => {

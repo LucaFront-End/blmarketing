@@ -20,6 +20,7 @@ import { RecipeCosts, recipeLines } from './RecipeCosts.jsx'
 
 // A next step for tools where there is a direct continuation in a BL service.
 const applyWith = {
+  leads: ['google', 'Calculá el costo de Google Ads por presupuesto enviado', 'Calculate your cost per quote from Google Ads', '#b2b'],
   dishPrice: ['meta', '¿Cuánto podés invertir en anuncios por pedido?', 'How much can you spend on ads per order?'],
   report: ['meta', 'Cómo cruzamos la pauta con las ventas en Meta Ads', 'How we match Meta Ads spend to sales'],
   metaProfit: ['meta', 'Llevá el margen al presupuesto de Meta Ads', 'Plan Meta Ads spend from your margin'],
@@ -550,7 +551,7 @@ function Detail({ id, en, item, Panel }) {
             {label(item.guide, en)} <Arrow diagonal />
           </a>
           {applyWith[id] && (
-            <a className="tk-guide" href={href(applyWith[id][0], en)}
+            <a className="tk-guide" href={href(applyWith[id][0], en) + (applyWith[id][3] ?? '')}
               onClick={() => analytics?.track({ event: 'tool_service_click', service: applyWith[id][0], page_path: href(id, en) })}>
               {applyWith[id][1 + Number(en)]} <Arrow diagonal />
             </a>

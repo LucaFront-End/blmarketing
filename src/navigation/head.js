@@ -1,5 +1,4 @@
-import { studyData, studyCSV } from '../pages/studyData.js'
-import { studyUsage } from '../pages/studyUsage.js'
+import { studySummary } from '../pages/studySummary.js'
 import { toolMeta } from '../tools/metadata.js'
 import { localEntries } from '../pages/localAreas.js'
 import { campaigns, picture } from '../pages/campaignData.js'
@@ -141,14 +140,14 @@ export function pageHead(id, en, existing) {
   if (id === 'research') {
     graph.push({
       '@type': 'ItemList', '@id': url + '#estudios', name: name.split(' | ')[0],
-      itemListElement: Object.keys(studyData).map((slug,i)=>({
+      itemListElement: Object.keys(studySummary.studies).map((slug,i)=>({
         '@type':'ListItem', position:i+1, name:title(slug,en), url:absolute(slug,en),
       })),
     })
   }
-  if (Object.hasOwn(studyData, id)) {
-    const study = studyData[id]
-    const usage = studyUsage(en)
+  if (Object.hasOwn(studySummary.studies, id)) {
+    const study = studySummary.studies[id]
+    const usage = studySummary.licenses[+en]
     graph.push({
       '@type': 'Dataset', '@id': url + '#dataset', name: name.split(' | ')[0],
       description, url, inLanguage: lang, creator: { '@id': org['@id'] },
@@ -158,12 +157,12 @@ export function pageHead(id, en, existing) {
       spatialCoverage: study.districts.map(town => ({
         '@type': 'Place', name: town + ', Buenos Aires, Argentina',
       })),
-      temporalCoverage: '2026-12-22', datePublished: '2026-12-22',
+      temporalCoverage: studySummary.date, datePublished: studySummary.date,
       measurementTechnique: en ? 'Manual review of public entry pages' : 'Revisión manual de páginas públicas de entrada',
       variableMeasured: study.labels.map(t=>t[+en]),
       distribution: {
         '@type': 'DataDownload', encodingFormat: 'text/csv',
-        contentUrl: origin + studyCSV(id,en),
+        contentUrl: origin + study.csv[+en],
       },
     })
   }

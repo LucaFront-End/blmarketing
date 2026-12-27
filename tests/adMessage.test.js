@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 import { adDistricts } from '../src/pages/adDistricts.js'
 import { studyData, count } from '../src/pages/studyData.js'
-import { href } from '../src/pages/routes.js'
+import { href, studyIDs } from '../src/pages/routes.js'
 
 test('Ad examples use all 100 public pages and the same booking definition as the study', () => {
   assert.equal(adDistricts.length, 8)
@@ -26,6 +26,13 @@ test('Ad previews distinguish all district, placement and goal combinations in b
   for (const en of [false, true]) {
     const meta = render(en, 'meta')
     const study = render(en, 'observatory')
+    const tryAd = href('meta', en) + '#anuncio-whatsapp'
+    assert.equal(study.split(tryAd).length, 2)
+    for (const id of studyIDs.filter(id => id !== 'observatory')) {
+      assert.equal(render(en, id).includes(tryAd), false)
+    }
+    assert.ok(render(en, 'leads').includes(href('google', en) + '#b2b'))
+    assert.ok(render(en, 'google').includes('id="b2b"'))
     const drafts = new Set()
     assert.equal(meta.split('id="anuncio-whatsapp"').length, 2)
     assert.ok(meta.includes(href('observatory', en) + '#pilar'))

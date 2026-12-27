@@ -2,7 +2,7 @@ import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App.jsx'
 import { prepareTool, toolDetails } from './tools/load.js'
-import { resolvePath, resourceIDs } from './pages/routes.js'
+import { resolvePath, resourceIDs, studyIDs } from './pages/routes.js'
 import './pages/site.css'
 import './main.css'
 import './chapters.css'
@@ -26,6 +26,7 @@ const initial = resolvePath(location.pathname)
 // The home uses its own director. Fetch the other pages only when the
 // visitor heads there. Their static HTML and CSS work even without JS.
 let Site, loading, Tools, loadingTools
+let Observatory, loadingObservatory
 function prepare(id) {
   if (id === 'home') return
   if (!Site && !loading) {
@@ -36,6 +37,13 @@ function prepare(id) {
       .finally(() => {
         loading = undefined
       })
+  }
+  if (id === 'research' || studyIDs.includes(id)) {
+    if (Observatory) return loading
+    loadingObservatory ??= import('./pages/Observatory.jsx')
+      .then(module => { Observatory = module.Observatory })
+      .finally(() => { loadingObservatory = undefined })
+    return Promise.all([loading, loadingObservatory])
   }
   if (!resourceIDs.includes(id)) return loading
   const pending = prepareTool(id)
@@ -63,7 +71,7 @@ function page(id, en, restore, key) {
   return id === 'home' ? (
     <App key={key} en={en} restore={restore} />
   ) : (
-    <Site key={key} id={id} en={en} Tools={ActiveTools} />
+    <Site key={key} id={id} en={en} Tools={ActiveTools} Observatory={Observatory} />
   )
 }
 

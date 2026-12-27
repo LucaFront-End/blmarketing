@@ -1,4 +1,4 @@
-import { count, studyData } from './studyData.js'
+import { studySummary } from './studySummary.js'
 import { href } from './routes.js'
 
 // District samples describe the partido, including when the guide is for one locality.
@@ -16,9 +16,9 @@ export function studyNote(id, en) {
   const source = sources[id]
   if (!source) return null
   const [study, district] = source
-  const rows = studyData[study].rows.filter(r => !district || r.district === district)
-  const n = rows.length
-  const [examples, action, , last] = count(rows)
+  const data = studySummary.studies[study]
+  const { n, counts } = district ? data.byDistrict[district] : data.sample
+  const [examples, action, , last] = counts
   const anchor = district ? '#' + district.toLowerCase().replaceAll(' ', '-') : ''
   const text = (es, english) => en ? english : es
   const note = (title, detail) => ({ title, detail, n, url: href(study, en) + anchor })
